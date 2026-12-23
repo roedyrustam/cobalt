@@ -1,0 +1,55 @@
+{
+  "name": "vibes-plug",
+  "version": "6.0.0",
+  "description": "Universal AI Agent Swarm & MCP plugin with 160 specialized skills and 9 autonomous subagents for Antigravity, Claude Code, Cursor, and OpenAI Codex.",
+  "homepage": "https://github.com/roedyrustam/vibes-plug",
+  "keywords": [
+    "ai-agents",
+    "multi-agent-swarm",
+    "mcp-server",
+    "model-context-protocol",
+    "openai-codex",
+    "claude-code",
+    "cursor-rules",
+    "antigravity",
+    "skill-as-a-tool",
+    "reverse-engineering",
+    "ghidra",
+    "binary-analysis",
+    "rea",
+    "fullstack",
+    "fintech",
+    "zero-to-prod",
+    "anti-slop"
+  ],
+  "logo": "assets/logo.svg",
+  "icon": "assets/logo.svg",
+  "author": {
+    "name": "Roedy Rustam",
+    "url": "https://github.com/roedyrustam"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/roedyrustam/vibes-plug.git",
+  "platforms": {
+    "antigravity": {
+      "entry": "AGENTS.md",
+      "config": "plugin.json",
+      "skillsDir": "skills/"
+    },
+    "claude": {
+      "entry": "CLAUDE.md",
+      "rulesDir": ".claude/rules/",
+      "skillsDir": "skills/"
+    },
+    "cursor": {
+      "entry": ".cursorrules",
+      "rulesDir": ".cursor/rules/",
+      "skillsDir": "skills/"
+    },
+    "codex": {
+      "entry": "CODEX.md",
+      "rulesDir": ".codex/rules/",
+      "skillsDir": "skills/"
+    }
+  }
+}

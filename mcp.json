@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "vibes-plug-tools": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/cli/mcp-server.mjs", "--profile", "core"],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}

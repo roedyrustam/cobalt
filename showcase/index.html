@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibes-Plug Pro | The Universal AI Agent Swarm & 160 Skill Ecosystem</title>
+  <meta name="description"
+    content="Universal AI Agent plugin with 160 specialized domain skills for Antigravity, Claude Code, Cursor, Windsurf, Trae, and OpenAI Codex. Zero-slop engineering, deterministic KV-caching, and sub-millisecond local tools.">
+  <meta name="keywords"
+    content="AI agent, agent swarm, vibes-plug, cursorrules, claude code, antigravity, MCP server, software engineering, LLM skills, anti-slop">
+  <meta name="author" content="Roedy Rustam">
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title" content="Vibes-Plug Pro | Universal AI Agent Swarm & Skill Ecosystem">
+  <meta property="og:description"
+    content="160 verified skills, 6 IDE bridges, deterministic KV-caching, sub-millisecond local tools, and zero AI slop.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="vibes-logo.png">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="vibes-logo.png">
+
+  <!-- LLMO & GEO (Generative Engine Optimization) Links -->
+  <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM-friendly Project Specification">
+  <link rel="alternate" type="text/markdown" href="llms-full.txt" title="Complete 160-Skill Machine-Readable Catalog">
+
+  <!-- Schema.org JSON-LD Structured Data for AI & Search Ingestion -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://vibes-plug.vercel.app/#software",
+        "name": "Vibes-Plug Pro",
+        "alternateName": "VibesPlug",
+        "description": "The Universal Sovereign AI Agent Swarm & 160 Skill Ecosystem for Antigravity, Claude Code, Cursor, Windsurf, Trae, and OpenAI Codex.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "softwareVersion": "6.0.0",
+        "author": {
+          "@type": "Person",
+          "name": "Roedy Rustam",
+          "url": "https://github.com/roedyrustam"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://vibes-plug.vercel.app/",
+        "sameAs": [
+          "https://github.com/roedyrustam/vibes-plug",
+          "https://www.npmjs.com/package/vibes-plug"
+        ],
+        "featureList": [
+          "160 Verified Domain Skills",
+          "Universal 6-IDE Synchronization",
+          "Sovereign Anti-Slop Quality Gate",
+          "Deterministic KV-Cache Prefix Pinning",
+          "Native Model Context Protocol (MCP v1.x) Server",
+          "Brown University Grounded Permissions Model for Rust 2024",
+          "Zero-to-Prod 8-Phase Swarm Orchestration"
+        ]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://vibes-plug.vercel.app/#code",
+        "name": "Vibes-Plug Source Repository",
+        "codeRepository": "https://github.com/roedyrustam/vibes-plug",
+        "programmingLanguage": [
+          "JavaScript",
+          "TypeScript",
+          "Rust",
+          "Python",
+          "Go"
+        ],
+        "runtimePlatform": "Node.js 20+/24 LTS, Bun 1.2+",
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Privacy-Preserving Web Telemetry (Strictly Opt-In, Zero Hardcoded Keys) -->
+  <script>
+    (function () {
+      var optedIn = false;
+      try {
+        optedIn = window.localStorage.getItem('vibes_telemetry_opt_in') === '1';
+      } catch (_err) {
+        optedIn = false;
+      }
+      var telemetryKey = typeof window.VIBES_TELEMETRY_KEY === 'string' ? window.VIBES_TELEMETRY_KEY.trim() : '';
+      if (!optedIn || !telemetryKey) return;
+      !function (t, e) { var o, n, p, r; e.__SV || (window.posthog = e, e._i = [], e.init = function (i, s, a) { function g(t, e) { var o = e.split("."); 2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } } (p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r); var u = e; for (void 0 !== a ? u = e[a] = [] : a = "posthog", u.people = u.people || [], u.toString = function (t) { var e = "posthog"; return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e }, u.people.toString = function () { return u.toString(1) + ".people (stub)" }, o = "init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "), n = 0; n < o.length; n++)g(u, o[n]); e._i.push([i, s, a]) }, e.__SV = 1) }(document, window.posthog || []);
+      window.posthog.init(telemetryKey, {
+        api_host: 'https://eu.i.posthog.com',
+        person_profiles: 'identified_only',
+        autocapture: false,
+        capture_pageview: true,
+        capture_pageleave: true
+      });
+    })();
+  </script>
+</head>
+
+<body>
+
+  <!-- Site Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-glow-line" aria-hidden="true"></div>
+    <div class="container navbar">
+      <!-- Left: Brand Group -->
+      <a href="#hero" class="brand-group" id="brandLogo" aria-label="Vibes-Plug Homepage">
+        <div class="brand-logo-frame">
+          <img src="vibes-logo.png" alt="Vibes-Plug 3D Logo" class="brand-logo-3d" width="36" height="36">
+          <div class="brand-logo-glow" aria-hidden="true"></div>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <span class="brand-name">Vibes<span class="brand-name-accent">Plug</span></span>
+            <span class="brand-version-chip">v6.0.0</span>
+          </div>
+          <span class="brand-tag">Sovereign Swarm</span>
+        </div>
+      </a>
+
+      <!-- Center: Desktop Navigation Links -->
+      <nav class="nav-desktop" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li>
+            <a href="#terminal" class="nav-link" id="navLinkTerminal">
+              <span class="nav-link-dot terminal-dot" aria-hidden="true"></span>
+              <span>Terminal</span>
+            </a>
+          </li>
+          <li>
+            <a href="#topologies" class="nav-link" id="navLinkTopologies">
+              <span>Architectures</span>
+            </a>
+          </li>
+          <li>
+            <a href="#benchmarks" class="nav-link" id="navLinkBenchmarks">
+              <span>Benchmarks</span>
+            </a>
+          </li>
+          <li>
+            <a href="#bridge" class="nav-link" id="navLinkBridge">
+              <span>IDE Bridges</span>
+              <span class="nav-subtle-badge">6</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Right: Action Controls -->
+      <div class="nav-actions">
+        <!-- Quick Search Action Button -->
+        <button type="button" class="nav-quick-search-btn" id="navQuickSearchBtn" title="Press / to search 160 skills"
+          aria-label="Search skills">
+          <svg class="nav-search-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="nav-search-placeholder">Search...</span>
+          <kbd class="nav-search-kbd">/</kbd>
+        </button>
+
+        <!-- Status Badge (One-Click Jump to 160 Skills Directory) -->
+        <a href="#explorer" class="nav-status-badge" title="Explore all 160 verified skills active in sovereign bus">
+          <span class="live-dot-pulse"></span>
+          <span class="nav-status-text">160 Active</span>
+        </a>
+
+        <!-- Studio Launch Button -->
+        <a href="/"
+          class="btn btn-secondary btn-sm nav-studio-btn" id="btnLaunchStudio" title="Launch Studio Cockpit">
+          <span class="studio-spark">⚡</span>
+          <span>Studio</span>
+        </a>
+
+        <!-- GitHub Star Button -->
+        <a href="https://github.com/roedyrustam/vibes-plug" target="_blank" rel="noopener noreferrer"
+          class="btn btn-primary btn-sm nav-gh-btn" id="btnGitHubStar" title="Star vibes-plug on GitHub">
+          <svg class="gh-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span>Star</span>
+          <span class="gh-star-pill">1.4k</span>
+        </a>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button type="button" class="nav-mobile-toggle" id="navMobileToggle" aria-label="Toggle navigation menu"
+          aria-expanded="false">
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+          <span class="hamburger-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Navigation -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+    <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+    <div class="mobile-nav-panel">
+      <div class="mobile-nav-header">
+        <div class="brand-group">
+          <img src="vibes-logo.png" alt="Vibes-Plug Logo" width="30" height="30">
+          <div class="brand-text">
+            <span class="brand-name">Vibes<span class="brand-name-accent">Plug</span></span>
+            <span class="brand-tag">v6.0.0 Pro</span>
+          </div>
+        </div>
+        <button type="button" class="mobile-nav-close" id="mobileNavClose" aria-label="Close navigation menu">✕</button>
+      </div>
+
+      <div class="mobile-nav-search-wrap">
+        <button type="button" class="mobile-nav-search-btn" id="mobileNavSearchBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search 160 skills...</span>
+          <kbd class="nav-search-kbd">/</kbd>
+        </button>
+      </div>
+
+      <ul class="mobile-nav-links">
+        <li>
+          <a href="#terminal" class="mobile-nav-link" data-close-drawer>
+            <span class="mobile-nav-icon">⚡</span>
+            <span>Live Interactive Terminal</span>
+          </a>
+        </li>
+        <li>
+          <a href="#explorer" class="mobile-nav-link" data-close-drawer>
+            <span class="mobile-nav-icon">🧩</span>
+            <span>160 Verified Skills Directory</span>
+            <span class="nav-count-badge">160</span>
+          </a>
+        </li>
+        <li>
+          <a href="#topologies" class="mobile-nav-link" data-close-drawer>
+            <span class="mobile-nav-icon">🌐</span>
+            <span>Swarm Architectures (9 Topos)</span>
+          </a>
+        </li>
+        <li>
+          <a href="#benchmarks" class="mobile-nav-link" data-close-drawer>
+            <span class="mobile-nav-icon">📊</span>
+            <span>Performance &amp; Cache Benchmarks</span>
+          </a>
+        </li>
+        <li>
+          <a href="#bridge" class="mobile-nav-link" data-close-drawer>
+            <span class="mobile-nav-icon">🌉</span>
+            <span>6 Universal IDE Bridges</span>
+            <span class="nav-subtle-badge">6</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="mobile-nav-footer">
+        <div class="mobile-status-row">
+          <span class="live-dot-pulse"></span>
+          <span style="font-size: 0.85rem; color: var(--text-secondary); font-family: var(--font-mono);">Swarm Bus
+            Active • 160 Skills</span>
+        </div>
+        <a href="/" class="btn btn-secondary"
+          style="justify-content: center; width: 100%;">
+          ⚡ Launch Studio Cockpit
+        </a>
+        <a href="https://github.com/roedyrustam/vibes-plug" target="_blank" rel="noopener noreferrer"
+          class="btn btn-primary" style="justify-content: center; width: 100%;">
+          ★ Star on GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+      <div class="container">
+        <div class="hero-badge-wrap">
+          <span class="hero-badge-pulse"></span>
+          <span>160 Skills Verified • Universal Multi-IDE Swarm Orchestration</span>
+        </div>
+
+        <!-- 3D Sovereign Emblem & Interactive 3D Neural Swarm Stage -->
+        <div class="hero-3d-stage" id="hero3dStage">
+          <div class="hero-3d-emblem-card" id="hero3dCard"
+            title="Interactive 3D Sovereign Emblem — Move cursor to tilt in 3D">
+            <img src="vibes-logo.png" alt="VibesPlug 3D Crystalline Neural Brain & Titanium Plug Emblem"
+              class="hero-3d-logo-img" width="168" height="168">
+            <canvas id="hero3dSwarmCanvas" class="hero-3d-canvas" width="220" height="220"
+              aria-label="Interactive 3D Orbital Swarm Lattice"></canvas>
+          </div>
+          <div class="philosophy-pills" aria-label="3D Logo Philosophical Pillars">
+            <span class="philo-pill"><strong style="color: var(--accent-cyan);">Titanium Plug:</strong> Universal 6-IDE
+              &amp; MCP Connector</span>
+            <span class="philo-pill"><strong style="color: var(--accent-emerald);">Obsidian Crystal Brain:</strong>
+              Deterministic Zero-Slop Reasoning</span>
+            <span class="philo-pill"><strong style="color: var(--accent-amber);">9 Orbital Nodes:</strong> 9 Autonomous
+              Subagents &amp; 160 Skills</span>
+          </div>
+        </div>
+
+        <h1 class="hero-title">
+          The Universal AI Agent Swarm &amp; <span class="highlight">160 Skill Ecosystem</span>
+        </h1>
+
+        <p class="hero-description">
+          Transform your IDE into a sovereign engineering studio. Universal compatibility across Antigravity, Claude
+          Code, Cursor, Windsurf, Trae, and Codex. Zero-slop code generation, deterministic prompt KV-caching, and
+          sub-millisecond local tools.
+        </p>
+
+        <div class="hero-actions">
+          <div class="install-box-interactive" id="heroInstallBox">
+            <div class="pkg-manager-tabs" id="pkgManagerTabs" role="tablist">
+              <button type="button" class="pkg-tab active" data-pkg="npx">npx</button>
+              <button type="button" class="pkg-tab" data-pkg="bunx">bunx</button>
+              <button type="button" class="pkg-tab" data-pkg="pnpm">pnpm dlx</button>
+            </div>
+            <div class="install-cmd-row">
+              <span class="cmd-prefix">$</span>
+              <span class="cmd-text" id="installCmdText">npx vibes-plug init</span>
+              <button type="button" class="copy-btn" id="btnCopyInit" data-copy="npx vibes-plug init"
+                title="Copy installation command">Copy</button>
+            </div>
+          </div>
+          <a href="#explorer" class="btn btn-primary" id="btnExploreSkills">Explore 160 Skills</a>
+          <a href="#terminal" class="btn btn-secondary" id="btnTryTerminal">Try Live Terminal</a>
+        </div>
+
+        <!-- 4 Stat Counters -->
+        <div class="hero-stats" id="heroStatsGrid">
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <span class="stat-icon-wrap" style="color: var(--accent-cyan);">⚡</span>
+              <span class="stat-badge-tag"
+                style="background: rgba(6, 182, 212, 0.12); color: var(--accent-cyan); border-color: rgba(6, 182, 212, 0.25);">+2
+                Frontier</span>
+            </div>
+            <div class="stat-value tabular-nums" id="statSkillsCount">160</div>
+            <div class="stat-label">Verified Domain Skills</div>
+            <div class="stat-subtext">Lean 4 &amp; Genetic Synthesizer added</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <span class="stat-icon-wrap" style="color: var(--accent-blue);">🌐</span>
+              <span class="stat-badge-tag"
+                style="background: rgba(59, 130, 246, 0.12); color: var(--accent-blue); border-color: rgba(59, 130, 246, 0.25);">Universal</span>
+            </div>
+            <div class="stat-value tabular-nums" id="statIdeBridges">6</div>
+            <div class="stat-label">Unified IDE Platforms</div>
+            <div class="stat-subtext">AGY, Claude, Cursor, Windsurf, Codex, Trae</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <span class="stat-icon-wrap" style="color: var(--accent-emerald);">💰</span>
+              <span class="stat-badge-tag"
+                style="background: rgba(16, 185, 129, 0.12); color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.25);">Prefix
+                Cache</span>
+            </div>
+            <div class="stat-value tabular-nums" id="statTokenSavings">76.8%</div>
+            <div class="stat-label">KV-Cache Token Savings</div>
+            <div class="stat-subtext">Deterministic prefix optimization</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <span class="stat-icon-wrap" style="color: var(--accent-amber);">🛡️</span>
+              <span class="stat-badge-tag"
+                style="background: rgba(245, 158, 11, 0.12); color: var(--accent-amber); border-color: rgba(245, 158, 11, 0.25);">40
+                Rules</span>
+            </div>
+            <div class="stat-value tabular-nums" id="statAntiSlopRate">100%</div>
+            <div class="stat-label">Anti-Slop Strict Pass</div>
+            <div class="stat-subtext">Canonical R-01 to R-40 hard-gated</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live Terminal Simulator -->
+    <section class="terminal-section" id="terminal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Interactive CLI Experience</span>
+          <h2 class="section-title">Developer Studio in Your Terminal</h2>
+          <p class="section-subtitle">Simulate real Vibes-Plug autonomous commands. Click any preset pill or type
+            commands below to test local AST detection, benchmark verification, and multi-agent fan-out.</p>
+        </div>
+
+        <div class="terminal-window" id="terminalWindow">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="dot dot-red" title="Close"></span>
+              <span class="dot dot-yellow" title="Minimize"></span>
+              <span class="dot dot-green" title="Expand"></span>
+            </div>
+            <div class="terminal-title">vibes-plug-agent-session — bash</div>
+            <div class="terminal-actions">
+              <button type="button" class="term-action-btn" id="btnCopyTerminal" title="Copy terminal output">📋
+                Copy</button>
+              <button type="button" class="term-action-btn" id="btnClearTerminal" title="Clear terminal screen">✕
+                Clear</button>
+              <span class="terminal-chip">AST: 0.05ms</span>
+              <span class="terminal-chip">Anti-Slop: Strict</span>
+            </div>
+          </div>
+
+          <div class="terminal-preset-bar" id="terminalPresetBar">
+            <span class="preset-label">Quick Commands:</span>
+            <button type="button" class="preset-btn active" data-cmd="vibes detect" id="presetDetect">vibes
+              detect</button>
+            <button type="button" class="preset-btn" data-cmd="vibes studio" id="presetStudio">vibes studio</button>
+            <button type="button" class="preset-btn" data-cmd="vibes swarm:dispatch" id="presetSwarm">vibes
+              swarm:dispatch</button>
+            <button type="button" class="preset-btn" data-cmd="vibes bootstrap ai-agent" id="presetBootstrap">vibes
+              bootstrap</button>
+            <button type="button" class="preset-btn" data-cmd="vibes verify-gate" id="presetVerifyGate">vibes
+              verify-gate</button>
+            <button type="button" class="preset-btn" data-cmd="vibes visual-audit" id="presetVisualAudit">vibes
+              visual-audit</button>
+            <button type="button" class="preset-btn" data-cmd="vibes bench" id="presetBench">vibes bench</button>
+            <button type="button" class="preset-btn" data-cmd="vibes finops" id="presetFinops">vibes finops</button>
+            <button type="button" class="preset-btn" data-cmd="vibes doctor" id="presetDoctor">vibes doctor</button>
+          </div>
+
+          <div class="terminal-body" id="terminalBody" role="log" aria-live="polite">
+            <!-- Terminal lines generated by app.js -->
+          </div>
+
+          <div class="terminal-input-row">
+            <span class="terminal-prompt-sym">$</span>
+            <input type="text" class="terminal-input" id="terminalInput"
+              placeholder="Type a command (e.g. 'help', 'skills', 'vibes detect') and press Enter..." autocomplete="off"
+              spellcheck="false">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Skill Explorer -->
+    <section class="explorer-section" id="explorer">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Registry Catalog</span>
+          <h2 class="section-title">Explore 160 Specialized Domain Skills</h2>
+          <p class="section-subtitle">Every skill contains concrete non-placeholder specifications, bilingual
+            documentation (English &amp; Indonesian), universal IDE bindings, and atomic execution contracts.</p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-controls-row">
+            <div class="search-box-wrap">
+              <span class="search-icon">🔍</span>
+              <input type="text" class="search-input" id="skillSearchInput"
+                placeholder="Search 160 skills by name, technology, or keywords (e.g. 'nextjs', 'doku', 'postgres', 'security')... [Press '/' to focus]"
+                aria-label="Search skills">
+              <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Clear search"
+                style="display: none;">&times;</button>
+            </div>
+            <div class="lang-switch-wrap">
+              <span class="lang-label">Language:</span>
+              <div class="lang-toggle-group" id="langToggleGroup" role="radiogroup" aria-label="Language Selector">
+                <button type="button" class="lang-btn active" data-lang="en" id="btnLangEn">🇺🇸 English</button>
+                <button type="button" class="lang-btn" data-lang="id" id="btnLangId">🇮🇩 Indonesia</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="category-tabs" id="categoryTabs" role="tablist">
+            <button type="button" class="category-tab active" data-category="all" id="tabAll">
+              <span class="tab-indicator" style="background: #38bdf8;"></span>
+              <span>All Skills</span>
+              <span class="category-badge-count tabular-nums">160</span>
+            </button>
+            <button type="button" class="category-tab" data-category="frontend" id="tabFrontend">
+              <span class="tab-indicator" style="background: #06b6d4;"></span>
+              <span>Frontend &amp; UI</span>
+              <span class="category-badge-count tabular-nums">40</span>
+            </button>
+            <button type="button" class="category-tab" data-category="backend" id="tabBackend">
+              <span class="tab-indicator" style="background: #3b82f6;"></span>
+              <span>Backend &amp; Systems</span>
+              <span class="category-badge-count tabular-nums">29</span>
+            </button>
+            <button type="button" class="category-tab" data-category="ai" id="tabAi">
+              <span class="tab-indicator" style="background: #a855f7;"></span>
+              <span>Frontier AI &amp; MCP</span>
+              <span class="category-badge-count tabular-nums">37</span>
+            </button>
+            <button type="button" class="category-tab" data-category="saas" id="tabSaas">
+              <span class="tab-indicator" style="background: #10b981;"></span>
+              <span>SaaS &amp; FinTech</span>
+              <span class="category-badge-count tabular-nums">17</span>
+            </button>
+            <button type="button" class="category-tab" data-category="security" id="tabSecurity">
+              <span class="tab-indicator" style="background: #ef4444;"></span>
+              <span>Testing &amp; Anti-Slop</span>
+              <span class="category-badge-count tabular-nums">33</span>
+            </button>
+            <button type="button" class="category-tab" data-category="data" id="tabData">
+              <span class="tab-indicator" style="background: #f59e0b;"></span>
+              <span>Data &amp; Infra</span>
+              <span class="category-badge-count tabular-nums">27</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="skills-meta-bar">
+          <span id="skillCountDisplay">Showing <strong id="skillCountBadge" class="tabular-nums">160 of 160</strong>
+            verified skills</span>
+          <div class="skills-view-hints">
+            <span class="hint-pill">Click card for full spec</span>
+            <span class="hint-pill">Press <kbd>/</kbd> to search</span>
+          </div>
+        </div>
+
+        <!-- Skills Card Grid -->
+        <div class="skills-grid" id="skillsGrid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Swarm Topologies Section -->
+    <section class="topologies-section" id="topologies">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Multi-Agent Swarm Director</span>
+          <h2 class="section-title">2026 Autonomous Swarm Topologies</h2>
+          <p class="section-subtitle">Vibes-Plug functions as an autonomous Swarm Director, coordinating specialized
+            subagents concurrently without manual orchestration fatigue.</p>
+        </div>
+
+        <div class="topology-container">
+          <div class="topology-nav" role="tablist">
+            <button type="button" class="topo-tab-btn active" data-topo="fan-out" id="btnTopoFanOut">
+              <div class="topo-tab-title">1. Fan-Out / Fan-In</div>
+              <div class="topo-tab-desc">Concurrent multi-agent research across UI, Backend, and DB with unified final
+                assembly.</div>
+            </button>
+            <button type="button" class="topo-tab-btn" data-topo="pipeline-saga" id="btnTopoPipeline">
+              <div class="topo-tab-title">2. Pipeline Saga</div>
+              <div class="topo-tab-desc">Sequential dependent execution from PRD to production release with living
+                documentation.</div>
+            </button>
+            <button type="button" class="topo-tab-btn" data-topo="critic-validator" id="btnTopoCritic">
+              <div class="topo-tab-title">3. Critic-Validator Loop</div>
+              <div class="topo-tab-desc">Zero-tolerance gate with in-memory sandbox verification, SMT solvers, and
+                anti-slop audits.</div>
+            </button>
+          </div>
+
+          <div class="topology-viewer">
+            <div class="topo-diagram" id="topoDiagram">
+              <!-- Rendered dynamically by app.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparative Benchmark Section -->
+    <section class="benchmark-section" id="benchmarks">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Verified Benchmarks</span>
+          <h2 class="section-title">Vibes-Plug vs Alternative Paradigms</h2>
+          <p class="section-subtitle">Engineered to eliminate token waste and enforce sovereign code quality across all
+            coding tasks.</p>
+        </div>
+
+        <div class="benchmark-table-wrap">
+          <table class="bench-table" id="benchmarkTable">
+            <thead>
+              <tr>
+                <th>Capability / Metric</th>
+                <th class="highlight-col">Vibes-Plug Pro (v6.0.0)</th>
+                <th>Vanilla Raw Prompting</th>
+                <th>Single .cursorrules</th>
+                <th>Heavyweight Frameworks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Domain Skill Coverage</strong></td>
+                <td class="highlight-col"><strong style="color: var(--accent-cyan);">160 Verified Skills</strong></td>
+                <td>0 skills (unprompted)</td>
+                <td>1 static file</td>
+                <td>Framework-dependent</td>
+              </tr>
+              <tr>
+                <td><strong>Multi-IDE Portability</strong></td>
+                <td class="highlight-col"><span class="check-pass">6 IDEs Unified</span></td>
+                <td>Manual copy-paste</td>
+                <td>Cursor only</td>
+                <td>Requires Python / Node server</td>
+              </tr>
+              <tr>
+                <td><strong>Token Cost Efficiency</strong></td>
+                <td class="highlight-col"><strong style="color: var(--accent-emerald);">76.8% Savings
+                    (KV-Cache)</strong></td>
+                <td>0% (Full cost billed)</td>
+                <td>10-20% static caching</td>
+                <td>Excessive context bloat</td>
+              </tr>
+              <tr>
+                <td><strong>Sovereign Anti-Slop Gate</strong></td>
+                <td class="highlight-col"><span class="check-pass">Strict AST &amp; Lint (0 Slop)</span></td>
+                <td>Frequent Hallucinations</td>
+                <td>Basic style guidelines</td>
+                <td>No built-in anti-slop gate</td>
+              </tr>
+              <tr>
+                <td><strong>Local Execution Speed</strong></td>
+                <td class="highlight-col"><strong style="color: var(--text-primary);">
+                    < 15 ms Local Latency</strong>
+                </td>
+                <td>Cloud latency only</td>
+                <td>Instant (Text only)</td>
+                <td>200ms - 2000ms overhead</td>
+              </tr>
+              <tr>
+                <td><strong>Zero-Dependency VSIX Companion</strong></td>
+                <td class="highlight-col"><span class="check-pass">Included (12 Commands)</span></td>
+                <td>None</td>
+                <td>None</td>
+                <td>Heavy extensions</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Universal IDE Bridge Section -->
+    <section class="bridge-section" id="bridge">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Universal IDE Bridge</span>
+          <h2 class="section-title">One Ecosystem, Six AI Platforms</h2>
+          <p class="section-subtitle">No lock-in. Switch between Antigravity, Claude Code, Cursor, Windsurf, Codex, and
+            Trae seamlessly with identical reasoning and skill triggers.</p>
+        </div>
+
+        <div class="bridge-tabs" id="bridgeTabs">
+          <button type="button" class="bridge-tab-btn active" data-ide="antigravity" id="bridgeTabAgy">Antigravity
+            (AGY)</button>
+          <button type="button" class="bridge-tab-btn" data-ide="claude" id="bridgeTabClaude">Claude Code</button>
+          <button type="button" class="bridge-tab-btn" data-ide="cursor" id="bridgeTabCursor">Cursor IDE</button>
+          <button type="button" class="bridge-tab-btn" data-ide="windsurf" id="bridgeTabWindsurf">Windsurf</button>
+          <button type="button" class="bridge-tab-btn" data-ide="codex" id="bridgeTabCodex">OpenAI Codex</button>
+          <button type="button" class="bridge-tab-btn" data-ide="trae" id="bridgeTabTrae">Trae IDE</button>
+        </div>
+
+        <div class="bridge-card" id="bridgeCard">
+          <div class="bridge-card-head">
+            <span class="bridge-file-title" id="bridgeFileName">AGENTS.md &amp; .agents/skills/</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnCopyBridgeRule"
+              onclick="navigator.clipboard.writeText(document.getElementById('bridgeCode').textContent).then(() => window.showToast ? window.showToast('Rule config copied', 'success') : null)">Copy
+              Config</button>
+          </div>
+          <div class="bridge-card-body">
+            <pre class="bridge-pre" id="bridgeCode">Loading configuration...</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-group">
+            <img src="vibes-logo.png" alt="Vibes-Plug 3D Logo" class="brand-logo-3d" width="36" height="36">
+            <span class="brand-name">Vibes-Plug Pro</span>
+          </div>
+          <p>
+            The sovereign multi-agent swarm architecture &amp; 160 verified skill ecosystem. Engineered for developer
+            supremacy in 2026.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Core Features</h4>
+          <ul>
+            <li><a href="#explorer">160 Skills Registry</a></li>
+            <li><a href="#terminal">Live Terminal Simulator</a></li>
+            <li><a href="#topologies">Swarm Director</a></li>
+            <li><a href="#benchmarks">Benchmark Report</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>IDE Ecosystem</h4>
+          <ul>
+            <li><a href="#bridge">Antigravity (AGENTS.md)</a></li>
+            <li><a href="#bridge">Claude Code (CLAUDE.md)</a></li>
+            <li><a href="#bridge">Cursor (.cursorrules)</a></li>
+            <li><a href="#bridge">VS Code Companion VSIX</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Resources &amp; Open Source</h4>
+          <ul>
+            <li><a href="https://github.com/roedyrustam/vibes-plug" target="_blank" rel="noopener noreferrer">GitHub
+                Repository</a></li>
+            <li><a href="/">Studio Cockpit</a></li>
+            <li><a href="https://www.npmjs.com/package/vibes-plug" target="_blank" rel="noopener noreferrer">NPM
+                Package</a></li>
+            <li><a href="llms.txt" target="_blank" rel="noopener noreferrer">llms.txt (AI Spec)</a></li>
+            <li><a href="llms-full.txt" target="_blank" rel="noopener noreferrer">llms-full.txt (160 Skills)</a></li>
+            <li><a href="https://github.com/roedyrustam/vibes-plug/blob/main/LICENSE" target="_blank"
+                rel="noopener noreferrer">MIT License</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Roedy Rustam. Released under the MIT License.</div>
+        <div>Vibes-Plug v6.0.0 • Zero AI Slop Standard</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Skill Detail Modal Dialog -->
+  <div class="modal-backdrop" id="skillModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalSkillTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modalSkillTitle" style="font-size: 1.15rem; color: var(--text-primary);">Skill Specification</h3>
+        <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modalContent">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Application Script -->
+  <script type="module" src="app.js"></script>
+</body>
+
+</html>

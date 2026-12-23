@@ -1,0 +1,41 @@
+{
+  "name": "vibes-plug",
+  "displayName": "Vibes Plug",
+  "version": "6.0.0",
+  "description": "Universal AI Swarm Architecture with 160 specialized domain skills, 9 native agents, and anti-slop engineering.",
+  "author": {
+    "name": "Roedy Rustam"
+  },
+  "homepage": "https://github.com/roedyrustam/vibes-plug",
+  "repository": "https://github.com/roedyrustam/vibes-plug",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": [
+    "vibes-plug",
+    "multi-agent-swarm",
+    "skill-as-a-tool",
+    "cursor-rules",
+    "claude-code",
+    "antigravity",
+    "openai-codex",
+    "reverse-engineering",
+    "ghidra",
+    "binary-analysis",
+    "rea",
+    "fullstack",
+    "anti-slop",
+    "mcp-server"
+  ],
+  "category": "developer-tools",
+  "tags": [
+    "orchestration",
+    "multi-agent",
+    "skill-as-a-tool",
+    "reverse-engineering",
+    "fullstack",
+    "skills"
+  ],
+  "skills": "./skills/",
+  "rules": "./rules/",
+  "agents": "./agents/"
+}

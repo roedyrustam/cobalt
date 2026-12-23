@@ -1,0 +1,53 @@
+---
+alwaysApply: true
+description: "Vibes-Plug 160-Skill Engineering Library & MCP Guide for Cursor IDE"
+globs: "**/*"
+---
+
+# Vibes-Plug Core Rules (Cursor IDE Edition v5.2.0)
+
+## Domain Skill Routing & Multi-Agent Delegation
+Match task intent against the 160 domain skills in `skills/` and coordinate cooperating domains cleanly:
+- Compose multi-domain skills (`doku-payment-gateway` + `saas-billing` + `payment-gateway-expert`; `senior-frontend` + `tailwind-expert` + `design-system-architect`).
+- Use explicit delegation patterns when appropriate:
+  1. **Fan-Out / Fan-In**: Parallel research and execution across Frontend, Backend, and DB.
+  2. **Pipeline Saga**: Sequential discovery → foundation → schema → APIs → UI → hardening.
+  3. **Critic-Validator Loop**: Implementer writes code → Auditor verifies invariants.
+
+## Skill Resolution & Token Efficiency Protocol
+This repository contains 160 specialized skills in `skills/` (mirrored to `.cursor/skills/` / `.agents/skills/`) and 9 native specialist subagents in `agents/`.
+
+**Cursor AI Workflow:**
+1. **Discover & Identify**: Match task intent against the 160-skill registry.
+2. **Load Lean Slice**: Prefer `vibes_get_skill` (`mode: "compact"`, `~329` tokens/slice, or `tier: "reasoning"` delta invariants) or read `skills/<skill-name>/SKILL.md` (deep blueprints live in `references/`).
+3. **Model Routing & Fallback**: Fast (`Gemini 2.5 Flash`, `Claude Haiku`, `GPT-4.1 mini`), Balanced (`Gemini 2.5 Pro`, `Claude Sonnet 4`, `GPT-4.1`), Deep Reasoning (`Gemini 2.5 Pro thinking`, `Claude Opus 4`, `o3`). Fall back cleanly across available providers.
+4. **Execute Invariants**: Strictly follow patterns, contracts, and guardrails specified in the skill.
+
+## Domain Overview
+- 🤖 **AI & Agentic**: `ai-llm-integration-expert`, `vercel-ai-sdk-expert`, `frontier-ai-models-expert`, `multi-agent-orchestration`, `mcp-server-architect`, `mcp-apps-ui-expert`, `agent-evals-benchmark-expert`, `xerj-search-expert`, `pydantic-ai-expert`, `vector-db-rag-expert`, `agentic-memory-architect`, `test-time-compute-optimizer`, `llm-finops-router`, `ai-prompt-engineering-expert`
+- 🎨 **Design & UI/UX**: `design-system-architect`, `hig`, `ui-ux-pro-max`, `tailwind-expert`, `modern-css-native-expert`, `visual-ui-auditor`, `svg-animation-motion-expert`, `website-design-cloner`
+- 🖥️ **Frontend**: `senior-frontend`, `nextjs-app-router-expert`, `tanstack-query-expert`, `state-management-expert`, `form-validation-expert`, `astro-framework-expert`, `svelte-sveltekit-expert`, `solidjs-expert`, `angular-expert`, `vue-frontend-expert`, `pwa-offline-first-expert`, `cdp-browser-debugging-expert`
+- ⚙️ **Backend & Systems**: `js-backend-expert`, `python-programming-expert`, `go-programming-expert`, `rust-programming-expert`, `typescript-expert`, `api-design-expert`, `spec-driven-development-expert`, `bun-runtime-expert`, `cloudflare-workers-expert`, `ai-cloud-sandbox-expert`
+- ☁️ **SaaS, DevOps & Cloud**: `saas-architect`, `saas-billing`, `saas-multi-tenant`, `docker-container-expert`, `ci-cd-devops-architect`, `kubernetes-gitops-platform-expert`, `cloud-hosting-expert`, `doku-payment-gateway`, `agentic-m2m-settlement`
+- 🗄️ **Database & Storage**: `database-orm-expert`, `supabase-security-expert`, `olap-columnar-analytics-expert`, `data-pipeline-etl-expert`, `search-engine-expert`
+- 🔒 **Security, QA & REA**: `anti-slop`, `production-ready-hardener`, `autonomous-tdd-debugger`, `e2e-testing-expert`, `autonomous-red-teamer`, `formal-spec-z3-verifier`, `reverse-engineer-anything`, `sovereign-id-compliance-expert`, `zero-tech-debt-auditor`, `zero-trust-secret-vault`
+- 🛠️ **Lifecycle Orchestrators**: `brainstorming`, `prd-architect`, `zero-to-prod-orchestrator`, `session-memory-manager`
+
+## Core Stack (2026 Edition)
+- **Frontend:** React 19.2+, Next.js 16+ (`next@latest` / `create-next-app@latest`) App Router, Tailwind CSS v4 (`@theme`), TypeScript 5.8+
+- **Backend:** Node.js 24 LTS, Bun 1.2+, Hono v4, Fastify 5, Python 3.14, Go 1.25+, Rust 2024 / v1.88+
+- **Database:** Prisma 6, Drizzle ORM, PostgreSQL (Supabase / Neon / Turso), pgvector
+- **AI/MCP:** Model Context Protocol (MCP v1.x), Vercel AI SDK 5/6, XERJ Vector Search Engine
+
+## Mandatory Pre-Code Deliverables (Greenfield Projects)
+When starting a new project from scratch, Cursor AI MUST generate before any code:
+1. `PRD.md` — Concrete features, user stories, acceptance criteria, typed API contracts. Zero marketing fluff.
+2. `ERD.md` — PostgreSQL DDL with Foreign Keys and Row Level Security (RLS) policies.
+3. `DOCUMENTATION.md` — System topology, component boundaries, and directory layout.
+4. Legal & Privacy Trio — `/privacy`, `/terms`, and `/delete-account` (+ backend deletion endpoint) compliant with UU PDP No. 27/2022 & GDPR Art. 17.
+
+## Anti-Slop Engineering Standards
+- No placeholders (`// TODO`, `// ...rest of code`, or fake mock stubs).
+- Complete, working implementations on the first try.
+- UI hygiene: crisp 1px borders, 5-state interactive contract (`default`, `hover`, `focus-visible`, `active`, `disabled`), `tabular-nums` for numbers, no generic purple-blue gradients.
+- Verify with `node scripts/check-anti-slop.js --strict`.
