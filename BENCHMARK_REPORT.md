@@ -24,7 +24,7 @@ The **Cobalt** architecture was evaluated against rigorous developer experience,
 - **~266 ms Pre-Disk Gate**: Enforces AST syntax checks in the isolated worker, 5-state UI contracts, and Anti-Slop verification before any file touches disk.
 - **~1,949 Symbols/sec AST Indexing**: Real-time project graph updates without developer lag.
 - **75%–90% Prompt Caching Cost Reduction**: Deterministic KV-cache prefixing delivers verifiable token savings across repeated agent turns.
-- **Zero-Tolerance Quality Standard**: 0 placeholders (`// TODO`, `// ...`), 0 mock stubs, and 100% complete implementations across 1,146 scanned repository files.
+- **Zero-Tolerance Quality Standard**: 0 placeholders (`// TODO`, `// ...`), 0 mock stubs, and 100% complete implementations across 1,139 scanned repository files.
 
 ---
 
@@ -77,7 +77,7 @@ AI agent degradation occurs when code contains superficial placeholders, omitted
 +-------------------------------------------------------------------------+
 |                  Cobalt Anti-Slop Scan Summary                      |
 +-------------------------------------------------------------------------+
-|  Total Files Scanned      : 1,146 files                                 |
+|  Total Files Scanned      : 1,139 files                                 |
 |  Strict Slop Errors       : 0 (Zero Tolerance)                          |
 |  Strict Slop Warnings     : 0 (Clean Code Invariant)                    |
 |  Ecosystem Health Score   : 100 / 100 PRISTINE                          |
@@ -121,7 +121,7 @@ npx github:roedyrustam/cobalt bench --json
 # 2. Verify Prompt Cache prefix and token economics
 npx github:roedyrustam/cobalt cache status
 
-# 3. Execute strict Anti-Slop audit across 1,146 files
+# 3. Execute strict Anti-Slop audit across 1,139 files
 node scripts/check-anti-slop.js --strict
 
 # 4. Run the full ecosystem and CLI test suites (126 tests + 63 CLI checks)

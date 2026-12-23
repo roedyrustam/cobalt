@@ -53,7 +53,7 @@ npx github:roedyrustam/cobalt --all --dry-run   # preview IDE rule targets witho
 npx github:roedyrustam/cobalt --claude --project .
 ```
 
-- **Local verification:** `npm test` (`126/126` tests + `63/63` CLI checks + `1,146` files Anti-Slop strict at `0.0%` false positives) • `npm run doctor` (`6/6`) • `npm run eval:ab` (`12/12`) • `npm run bench:skills` (`100%` recall, `95.9%` token savings) • `npm run audit:tarball` (`2.27 MB`, `0` lifecycle hooks)
+- **Local verification:** `npm test` (`126/126` tests + `63/63` CLI checks + `1,139` files Anti-Slop strict at `0.0%` false positives) • `npm run doctor` (`6/6`) • `npm run eval:ab` (`12/12`) • `npm run bench:skills` (`100%` recall, `95.9%` token savings) • `npm run audit:tarball` (`2.27 MB`, `0` lifecycle hooks)
 - **Full reports:** [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) • [`docs/DIFFERENTIATION_STRATEGY.md`](docs/DIFFERENTIATION_STRATEGY.md) • [`docs/CASE_STUDIES.md`](docs/CASE_STUDIES.md) • [`SECURITY.md`](SECURITY.md)
 - **Optional shell installers:** [`install.sh`](install.sh) (Linux/macOS/WSL) • [`install.ps1`](install.ps1) (Windows PowerShell)
 
@@ -286,7 +286,7 @@ cobalt ci:heal [command|logPath] [--dry-run|--apply]
 # Standalone Single-Binary Compiler: package zero-dependency executable
 cobalt package:binary [--platform <os>] [--arch <arch>]
 
-# Run the complete Sovereign Quality & Anti-Slop Guard (1,146 files + 126 tests + 63 CLI checks)
+# Run the complete Sovereign Quality & Anti-Slop Guard (1,139 files + 126 tests + 63 CLI checks)
 cobalt guard
 ```
 

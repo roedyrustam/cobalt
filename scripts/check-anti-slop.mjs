@@ -166,6 +166,12 @@ const IGNORE_DIRS = new Set([
   '.cache'
 ]);
 
+const IGNORE_PATH_PATTERNS = [
+  /[\\/]\.agents[\\/](?:cache|graph|memory|telemetry|worktrees)(?:[\\/]|$)/,
+  /[\\/]\.test-[^\\/]+(?:[\\/]|$)/,
+  /[\\/]\.tmp-[^\\/]+(?:[\\/]|$)/
+];
+
 const CLI_SCRIPT_DIRS = ['scripts', 'bin', 'cli', 'sidecars'];
 
 const CODE_EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.py', '.go', '.rs']);
@@ -283,6 +289,7 @@ async function collectFiles(dir, fileList = []) {
   for (const entry of entries) {
     if (IGNORE_DIRS.has(entry.name)) continue;
     const fullPath = path.join(dir, entry.name);
+    if (IGNORE_PATH_PATTERNS.some((pattern) => pattern.test(fullPath))) continue;
     if (entry.isDirectory()) {
       subDirs.push(fullPath);
     } else if (entry.isFile()) {

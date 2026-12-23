@@ -134,7 +134,8 @@
     "consensus": "node scripts/speculative-consensus.mjs",
     "supercharge": "node scripts/supercharge-all-skills.mjs",
     "skill:exec": "node scripts/skill-dispatcher.mjs",
-    "repo:optimize": "node scripts/optimize-repo-metadata.mjs"
+    "repo:optimize": "node scripts/optimize-repo-metadata.mjs",
+    "clean": "node scripts/clean.mjs"
   },
   "engines": {
     "node": ">=22.0.0"

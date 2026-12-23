@@ -132,4 +132,5 @@ npm run test:cli         # 63 CLI contract checks
 npm run verify:sync      # version, skill count, subagent count, rule parity
 npm run audit:tarball    # npm package supply-chain audit
 npm run repo:optimize    # sync GitHub description, homepage, and 20 topics
+npm run clean            # remove generated runtime state and temporary artifacts
 ```

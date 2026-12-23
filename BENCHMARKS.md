@@ -10,12 +10,12 @@
 
 | Verification Gate | Command | Verified Result | What It Proves |
 | :--- | :--- | :--- | :--- |
-| **False-Positive Hygiene (Clean Repo)** | `npm run anti-slop:strict` | **0 Errors / 0 Warnings** (`1,146` files) | `0.0%` false positive rate across the repository itself (target budget: `< 2%`). |
+| **False-Positive Hygiene (Clean Repo)** | `npm run anti-slop:strict` | **0 Errors / 0 Warnings** (`1,139` files) | `0.0%` false positive rate across the repository itself (target budget: `< 2%`). |
 | **Full Ecosystem & Security Test Suite** | `npm test` | **126 / 126 PASS** (`0` fail) + **63 / 63** CLI checks | Studio security, rate limiting, MCP JSON-RPC, Cross-IDE Policy Compiler, mutations, CLI, graph (`2,033` edges), and skill validation (`160/160`). |
 | **A/B Outcome Trap Harness** | `npm run eval:ab` | **12 / 12 (100%)** (`+225t` avg, `90ms`) | Catches 12 real framework & security traps (`0%` baseline vs `100%` guarded), including UU PDP PII redaction & DOKU SNAP BI HMAC. |
 | **Routing Precision & Negative Rejection** | `npm run bench:skills` | **100.0% Recall / 100.0% Reject** | `28/28` domain scenarios, `94.0%` Precision@3, `1.0` MRR, `8/8` off-topic negative probes rejected, `95.9%` token savings. |
 | **Unified Doctor Gate** | `npm run doctor` | **6 / 6 PASS** | Manifest SSOT sync, dependency graph, skill gate, Anti-Slop strict, bloat audit, and tarball security audit. |
-| **Supply-Chain & Tarball Integrity** | `npm run audit:tarball` | **2.27 MB / 0 Violations** | `830` packed files (~2.27 MB tarball), `0` npm lifecycle hooks (`preinstall`/`postinstall`), `0` forbidden files. |
+| **Supply-Chain & Tarball Integrity** | `npm run audit:tarball` | **2.27 MB / 0 Violations** | `831` packed files (~2.27 MB tarball), `0` npm lifecycle hooks (`preinstall`/`postinstall`), `0` forbidden files. |
 | **Cross-IDE Policy Parity** | `cobalt bridge policy check` | **Deterministic SHA-256** | Verifies `.cobaltrc.json` + `.cobalt/local-rules.json` match Cursor (`.mdc`), Claude Code, Codex, and Antigravity (`AGENTS.md`, also consumed by Kiro and OpenCode). |
 
 ---
