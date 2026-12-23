@@ -873,7 +873,7 @@ export function initShowcase() {
   // Package Manager Switcher Tabs
   if (dom.pkgManagerTabs) {
     const pkgCommands = {
-      npx: 'npx @rudyrustam/cobalt init',
+      npx: 'npx github:roedyrustam/cobalt init',
       bunx: 'bunx cobalt init',
       pnpm: 'pnpm dlx cobalt init'
     };
@@ -883,7 +883,7 @@ export function initShowcase() {
         tab.classList.add('active');
         const pkg = tab.getAttribute('data-pkg') || 'npx';
         state.pkgManager = pkg;
-        const cmd = pkgCommands[pkg] || 'npx @rudyrustam/cobalt init';
+        const cmd = pkgCommands[pkg] || 'npx github:roedyrustam/cobalt init';
         if (dom.installCmdText) dom.installCmdText.textContent = cmd;
         if (dom.btnCopyInit) dom.btnCopyInit.setAttribute('data-copy', cmd);
       });

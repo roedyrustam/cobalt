@@ -177,11 +177,11 @@
 ## Installation
 
 ```bash
-# One command to get started
-npx @rudyrustam/cobalt init
+# One command to get started (npm publication pending)
+npx github:roedyrustam/cobalt init
 
-# Or install globally
-npm i -g @rudyrustam/cobalt && cobalt init
+# Or install globally from GitHub
+npm install -g git+https://github.com/roedyrustam/cobalt.git && cobalt init
 ```
 
 ---

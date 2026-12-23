@@ -127,8 +127,8 @@ function renderPolicyBody(snapshot, policyHash) {
   lines.push(
     '',
     '## Enforcement Gates (IDE-Agnostic)',
-    '- Run `npx @rudyrustam/cobalt guard` before opening a PR (verifies Anti-Slop, contextual AST guards, and `.cobalt/local-rules.json`).',
-    '- Run `npx @rudyrustam/cobalt bridge policy check` in CI to confirm zero policy drift across Cursor, Claude Code, Codex, and Antigravity.',
+    '- Run `npx github:roedyrustam/cobalt guard` before opening a PR (verifies Anti-Slop, contextual AST guards, and `.cobalt/local-rules.json`).',
+    '- Run `npx github:roedyrustam/cobalt bridge policy check` in CI to confirm zero policy drift across Cursor, Claude Code, Codex, and Antigravity.',
     '- Zero placeholders (no TODO stubs, silent error handlers, or fake mocks); complete verified code only.'
   );
 

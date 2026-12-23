@@ -24,7 +24,7 @@ CARDS = [
         "skills": "10–18 active skills\n95.8% fewer tokens",
         "color": (6, 182, 212),       # Cyan
         "hex": "#06b6d4",
-        "msg": "$ npx @rudyrustam/cobalt pack smart --install  ->  Pinned 14 stack skills (.cobaltrc.json)",
+        "msg": "$ npx github:roedyrustam/cobalt pack smart --install  ->  Pinned 14 stack skills (.cobaltrc.json)",
     },
     {
         "num": "02",

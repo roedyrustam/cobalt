@@ -301,7 +301,7 @@ Agar setiap proyek web baru memiliki kesan pertama yang memukau, variatif, dan b
 - **Komposisi Visual**:
   - Latar obsidian gelap pekat dengan garis grid tipis 1px.
   - Mockup palet perintah interaktif di tengah (`<kbd>⌘K</kbd> untuk mencari perintah...`) dengan simulasi ketikan otomatis atau navigasi keyboard nyata.
-  - Tab pengalih bahasa pemrograman (TypeScript, Python, Rust, Go) dengan perintah instalasi satu baris siap salin (`npx @rudyrustam/cobalt init`).
+  - Tab pengalih bahasa pemrograman (TypeScript, Python, Rust, Go) dengan perintah instalasi satu baris siap salin (`npx github:roedyrustam/cobalt init`).
 
 ---
 

@@ -12,7 +12,7 @@ During a multi-table migration or repository refactor, an AI agent enables Row L
 ### How Cobalt Prevents It
 1. **Local Pre-Write / Post-Edit Gate:**
    ```bash
-   npx @rudyrustam/cobalt guard
+   npx github:roedyrustam/cobalt guard
    ```
    - `AST_SQL_TABLE_WITHOUT_RLS` parses each SQL statement boundary independently and flags `invoices` specifically.
    - `AST_RAW_SQL_INTERPOLATION` flags `db.query(\`SELECT ... ${userId}\`)` as `ERROR`, while allowing safe tagged templates like ``sql`SELECT ... ${userId}` ``.
@@ -34,8 +34,8 @@ Global foundation models frequently default to generic US/EU payment idioms: com
 ### How Cobalt Prevents It
 1. **Install only the FinTech & Backend domain pack (no 160-skill bloat):**
    ```bash
-   npx @rudyrustam/cobalt pack install fintech-id
-   npx @rudyrustam/cobalt guard:init fintech
+   npx github:roedyrustam/cobalt pack install fintech-id
+   npx github:roedyrustam/cobalt guard:init fintech
    ```
 2. **Commit `.cobalt/local-rules.json` to Git:**
    - `LOCAL_NO_FLOAT_MONEY` blocks `FLOAT`/`DOUBLE`/`REAL` monetary columns.
@@ -43,7 +43,7 @@ Global foundation models frequently default to generic US/EU payment idioms: com
    - `LOCAL_NO_PII_CONSOLE_LOG` blocks logging `nik`, `ktp`, `npwp`, `cardNumber`, `cvv`, or `secretKey` (UU PDP No. 27/2022).
 3. **Promote team-specific incidents permanently:**
    ```bash
-   npx @rudyrustam/cobalt guard:promote \
+   npx github:roedyrustam/cobalt guard:promote \
      --id=NO_UNSCOPED_REFUND \
      --name="Require idempotencyKey on refund mutations" \
      --pattern="processRefund\\([^)]*\\)(?!.*idempotencyKey)" \
@@ -61,13 +61,13 @@ In real engineering teams, developers use different AI IDEs and switch between r
 ### How Cobalt Prevents It
 1. **Pin a workspace profile to 10–18 active skills:**
    ```bash
-   npx @rudyrustam/cobalt profile init
+   npx github:roedyrustam/cobalt profile init
    ```
    Creates `.cobaltrc.json` tracking active skills, model tier (`reasoning | balanced | fast`), and MCP tool profile (`core | backend | frontend | security`).
 2. **Sync all installed IDE bridges from one source of truth:**
    ```bash
-   npx @rudyrustam/cobalt bridge sync --auto
-   npx @rudyrustam/cobalt bridge check --with-skills
+   npx github:roedyrustam/cobalt bridge sync --auto
+   npx github:roedyrustam/cobalt bridge check --with-skills
    ```
 3. **Adaptive Context Shaping & Dynamic MCP Tool-Switching:**
    - Reasoning models receive lean `~225`-token Micro-Delta Invariants (`--tier=reasoning`) instead of repetitive tutorial prose.

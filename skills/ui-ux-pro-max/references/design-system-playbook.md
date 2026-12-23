@@ -208,7 +208,7 @@ To ensure every web project features a captivating, memorable, and high-converti
 - **Visual Composition**:
   - Dark obsidian background with razor-sharp 1px grid borders.
   - Centered interactive mock command bar (`<kbd>⌘K</kbd> to search actions...`) with simulated auto-typing or interactive keyboard event listeners.
-  - Real-time tab switchers between languages (TypeScript, Python, Rust, Go) showing copyable one-line install commands (`npx @rudyrustam/cobalt init`).
+  - Real-time tab switchers between languages (TypeScript, Python, Rust, Go) showing copyable one-line install commands (`npx github:roedyrustam/cobalt init`).
 
 ---
 

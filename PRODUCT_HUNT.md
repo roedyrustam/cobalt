@@ -42,7 +42,7 @@ Here is what makes it unique:
 5. 📊 **Interactive Web Showcase & Studio**: Test commands, inspect all 160 skills, and simulate swarms directly in your browser.
 
 Try it in 1 command:
-$ npx @rudyrustam/cobalt init
+$ npx github:roedyrustam/cobalt init
 
 Or explore our live showcase:
 👉 https://cobalt.vercel.app/
@@ -74,4 +74,4 @@ A: No! Cobalt Pro is 100% free and open-source under the MIT license. You only u
 A: No. Unlike heavy local python agents, Cobalt uses deterministic KV-cache prefixing, which actually speeds up LLM responses by up to 10x via prompt caching.
 
 **Q: How do I install it in Cursor or Claude Code?**  
-A: Run `npx @rudyrustam/cobalt --all` in your terminal. It automatically configures detected IDEs including Antigravity, Claude Code, Cursor, Codex, Kiro, and OpenCode.
+A: Run `npx github:roedyrustam/cobalt --all` in your terminal. It automatically configures detected IDEs including Antigravity, Claude Code, Cursor, Codex, Kiro, and OpenCode.
