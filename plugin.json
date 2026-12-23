@@ -12,6 +12,12 @@
   "homepage": "https://github.com/roedyrustam/cobalt",
   "repository": "https://github.com/roedyrustam/cobalt",
   "license": "MIT",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Activate autonomous multi-agent swarm to design and implement this task",
+    "Dispatch fullstack-craftsman and quality-guardian in parallel",
+    "Audit codebase invariants, AST symbols, and enforce anti-slop rules"
+  ],
   "privacyPolicyUrl": "https://github.com/roedyrustam/cobalt/blob/main/PRIVACY.md",
   "termsOfServiceUrl": "https://github.com/roedyrustam/cobalt/blob/main/TERMS.md",
   "keywords": [
@@ -93,18 +99,24 @@
       "claude": {
         "entry": "CLAUDE.md",
         "rulesDir": ".claude/rules/",
-        "skillsDir": "skills/"
+        "skillsDir": "skills/",
+        "logo": "assets/logo.svg",
+        "icon": "assets/icon.png"
       },
       "cursor": {
         "entry": ".cursorrules",
         "rulesDir": ".cursor/rules/",
         "mcp": ".cursor/mcp.json",
-        "skillsDir": "skills/"
+        "skillsDir": "skills/",
+        "logo": "assets/logo.png",
+        "icon": "assets/icon.png"
       },
       "codex": {
         "entry": "CODEX.md",
         "rulesDir": ".codex/rules/",
-        "skillsDir": "skills/"
+        "skillsDir": "skills/",
+        "logo": "assets/logo.svg",
+        "icon": "assets/icon.png"
       },
       "kiro": {
         "entry": "AGENTS.md",
@@ -112,7 +124,9 @@
         "steeringDir": "dev.kiro/steering/",
         "skillsDir": "skills/",
         "mcp": "mcp.json",
-        "hooks": "hooks.json"
+        "hooks": "hooks.json",
+        "logo": "assets/logo.svg",
+        "icon": "assets/icon.png"
       },
       "opencode": {
         "entry": "AGENTS.md",
@@ -120,7 +134,9 @@
         "skillsDir": "skills/",
         "agentsDir": ".opencode/agents/",
         "pluginsDir": ".opencode/plugins/",
-        "mcp": "opencode.json"
+        "mcp": "opencode.json",
+        "logo": "assets/logo.png",
+        "icon": "assets/icon.png"
       }
     }
   }

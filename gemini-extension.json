@@ -4,7 +4,7 @@
   "description": "Universal AI Agent Swarm & MCP extension with 160 specialized skills, 9 autonomous subagents, and auto-activating Swarm Director for Antigravity, Claude Code, Cursor, OpenAI Codex, Kiro, and OpenCode.",
   "version": "6.0.0",
   "logo": "assets/logo.svg",
-  "icon": "assets/logo.svg",
+  "icon": "assets/icon.png",
   "author": {
     "name": "Roedy Rustam"
   }

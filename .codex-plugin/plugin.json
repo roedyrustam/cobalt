@@ -23,7 +23,7 @@
     "anti-slop"
   ],
   "logo": "assets/logo.svg",
-  "icon": "assets/logo.svg",
+  "icon": "assets/icon.png",
   "author": {
     "name": "Roedy Rustam",
     "url": "https://github.com/roedyrustam"

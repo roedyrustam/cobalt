@@ -9,6 +9,8 @@
   "homepage": "https://github.com/roedyrustam/cobalt",
   "repository": "https://github.com/roedyrustam/cobalt.git",
   "license": "MIT",
+  "logo": "assets/logo.svg",
+  "icon": "assets/icon.png",
   "keywords": [
     "ai-agents",
     "multi-agent-swarm",

@@ -14,8 +14,8 @@ import { validateRepoMetadata } from '../scripts/optimize-repo-metadata.mjs';
 const execFileAsync = promisify(execFile);
 const AGENT_PLUGIN_TOP_LEVEL = new Set([
   '$schema', 'name', 'displayName', 'version', 'description', 'author',
-  'homepage', 'repository', 'license', 'privacyPolicyUrl', 'termsOfServiceUrl',
-  'keywords', 'extensions'
+  'homepage', 'repository', 'license', 'logo', 'suggestedPrompts',
+  'privacyPolicyUrl', 'termsOfServiceUrl', 'keywords', 'extensions'
 ]);
 
 async function readJson(filePath) {
@@ -37,6 +37,8 @@ test('Kiro Power (Agent Plugins 1.1) and OpenCode manifests are complete', async
     assert.ok(AGENT_PLUGIN_TOP_LEVEL.has(key), `Unexpected Agent Plugins 1.1 top-level field: ${key}`);
   }
   assert.equal(manifest.name, 'cobalt');
+  assert.equal(manifest.logo, 'assets/logo.svg');
+  await fs.access(path.join(PLUGIN_ROOT, manifest.logo));
   assert.ok(manifest.keywords.includes('kiro'));
   assert.ok(manifest.keywords.includes('opencode'));
   const platforms = manifest.extensions['org.cobalt.platforms'];
@@ -141,6 +143,16 @@ test('installer generates native Kiro and OpenCode project layouts', async () =>
     assert.equal(path.resolve(marker), path.resolve(PLUGIN_ROOT));
     const installedAgents = (await fs.readdir(path.join(tmpDir, '.opencode', 'agents'))).filter((f) => f.endsWith('.md'));
     assert.equal(installedAgents.length, 9);
+
+    for (const brandDir of [
+      path.join(tmpDir, '.kiro', 'cobalt', 'assets'),
+      path.join(tmpDir, '.opencode', 'cobalt', 'assets'),
+      path.join(tmpDir, '.opencode', 'plugins', 'cobalt', 'assets')
+    ]) {
+      for (const asset of ['icon.png', 'logo.png', 'logo.svg']) {
+        await fs.access(path.join(brandDir, asset));
+      }
+    }
 
     await fs.writeFile(opencodeConfigPath, JSON.stringify({ model: 'anthropic/claude-sonnet-5-5' }, null, 2), 'utf8');
     await runNode(['scripts/install.js', '--opencode', '--project', tmpDir]);

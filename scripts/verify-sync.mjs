@@ -72,6 +72,43 @@ export function runVerifySync() {
     }
   }
 
+  const brandManifestChecks = [
+    { rel: 'plugin.json', get: (j) => [j.logo] },
+    { rel: 'gemini-extension.json', get: (j) => [j.logo, j.icon] },
+    { rel: '.codex-plugin/plugin.json', get: (j) => [j.logo, j.icon] },
+    { rel: '.cursor-plugin/plugin.json', get: (j) => [j.logo, j.icon] },
+    { rel: '.claude-plugin/plugin.json', get: (j) => [j.logo, j.icon] },
+    { rel: '.claude-plugin/marketplace.json', get: (j) => [j.metadata?.logo, j.metadata?.icon] },
+    { rel: 'package.json', get: (j) => [j.logo, j.icon] },
+    { rel: 'extensions/vscode/package.json', baseDir: 'extensions/vscode', get: (j) => [j.icon] }
+  ];
+  for (const check of brandManifestChecks) {
+    const fullPath = path.join(PLUGIN_ROOT, check.rel);
+    if (!fs.existsSync(fullPath)) {
+      violations.push(`${check.rel} is missing`);
+      continue;
+    }
+    const parsed = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+    const brandPaths = check.get(parsed);
+    if (brandPaths.some((value) => !value)) {
+      violations.push(`${check.rel} is missing Cobalt logo/icon manifest fields`);
+    }
+    for (const brandPath of brandPaths.filter(Boolean)) {
+      if (path.isAbsolute(brandPath) || brandPath.startsWith('http')) {
+        violations.push(`${check.rel} brand asset must be a repo-relative path: ${brandPath}`);
+      } else if (!fs.existsSync(path.join(PLUGIN_ROOT, check.baseDir || '', brandPath))) {
+        violations.push(`${check.rel} points to missing brand asset: ${brandPath}`);
+      }
+    }
+  }
+  const pluginManifest = JSON.parse(fs.readFileSync(path.join(PLUGIN_ROOT, 'plugin.json'), 'utf8'));
+  const platformManifests = pluginManifest.extensions?.['org.cobalt.platforms'] || {};
+  for (const [platform, config] of Object.entries(platformManifests)) {
+    if (!config.logo || !config.icon) {
+      violations.push(`plugin.json org.cobalt.platforms.${platform} missing logo/icon`);
+    }
+  }
+
   const catalogPath = path.join(PLUGIN_ROOT, 'CATALOG.json');
   if (fs.existsSync(catalogPath)) {
     const catalog = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));

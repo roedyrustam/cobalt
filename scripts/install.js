@@ -62,7 +62,39 @@ const platforms = {
     },
 };
 
-const DEFAULT_EXCLUDES = new Set(['.git', 'node_modules', 'cobalt']);
+const DEFAULT_EXCLUDES = new Set(['.git', 'node_modules']);
+const BRAND_ASSET_FILES = ['icon.png', 'logo.png', 'logo.svg'];
+
+function installBrandAssets(destinationRoot) {
+    const sourceAssets = path.join(PLUGIN_ROOT, 'assets');
+    const destinationAssets = path.join(destinationRoot, 'assets');
+    fs.mkdirSync(destinationAssets, { recursive: true });
+    for (const file of BRAND_ASSET_FILES) {
+        const source = path.join(sourceAssets, file);
+        if (fs.existsSync(source)) {
+            fs.copyFileSync(source, path.join(destinationAssets, file));
+        }
+    }
+    const manifestSource = path.join(PLUGIN_ROOT, 'plugin.json');
+    const manifestDest = path.join(destinationRoot, 'plugin.json');
+    if (fs.existsSync(manifestSource)) {
+        fs.copyFileSync(manifestSource, manifestDest);
+    }
+    return destinationAssets;
+}
+
+function installPlatformBrand(destinationRoot, platformManifest) {
+    const assetsDir = installBrandAssets(destinationRoot);
+    if (platformManifest) {
+        const source = path.join(PLUGIN_ROOT, platformManifest);
+        if (fs.existsSync(source)) {
+            const dest = path.join(destinationRoot, platformManifest);
+            fs.mkdirSync(path.dirname(dest), { recursive: true });
+            fs.copyFileSync(source, dest);
+        }
+    }
+    return assetsDir;
+}
 
 function copyRecursiveSync(src, dest, excludes = DEFAULT_EXCLUDES) {
     const stat = fs.lstatSync(src);
@@ -208,6 +240,9 @@ function installKiroLayout(kiroRoot, scope) {
     });
     console.log(`  Configured Kiro MCP -> ${mcpDest}`);
 
+    const brandDest = installPlatformBrand(path.join(kiroRoot, 'cobalt'), null);
+    console.log(`  Installed Cobalt logo & icon -> ${brandDest}`);
+
     const hookScript = path.join(PLUGIN_ROOT, 'scripts', 'kiro-hook-bridge.mjs');
     const hooksDest = path.join(kiroRoot, 'hooks');
     fs.mkdirSync(hooksDest, { recursive: true });
@@ -259,7 +294,9 @@ function installOpenCodeLayout(baseDir, options = {}) {
         const pluginDest = path.join(opencodeDir, 'plugins', 'cobalt');
         copyRecursiveSync(pluginSrc, pluginDest);
         fs.writeFileSync(path.join(pluginDest, '.cobalt-root'), path.resolve(PLUGIN_ROOT) + '\n', 'utf8');
+        installBrandAssets(path.join(opencodeDir, 'cobalt'));
         console.log(`  Installed OpenCode plugin -> ${pluginDest}`);
+        console.log(`  Installed Cobalt logo & icon -> ${path.join(opencodeDir, 'cobalt')}`);
     }
 
     const configPath = path.join(opencodeDir, 'opencode.json');
@@ -315,11 +352,15 @@ function installForClaude(projectDir) {
         console.log(`  ✅ Copied skills → ${skillsDest}`);
     }
 
+    const globalBrandDir = installPlatformBrand(path.join(globalClaudeDir, 'cobalt'), '.claude-plugin/plugin.json');
+    console.log(`  ✅ Installed Cobalt logo & icon → ${globalBrandDir}`);
+
     if (projectDir) {
         const projClaude = path.join(projectDir, '.claude');
         if (!fs.existsSync(projClaude)) fs.mkdirSync(projClaude, { recursive: true });
         fs.copyFileSync(claudeMdSrc, path.join(projectDir, 'CLAUDE.md'));
         copyRecursiveSync(rulesDir, path.join(projClaude, 'rules'));
+        installPlatformBrand(path.join(projClaude, 'cobalt'), '.claude-plugin/plugin.json');
         console.log(`  ✅ Per-project install → ${projectDir}`);
     }
 }
@@ -372,6 +413,9 @@ function installForCursor(projectDir) {
         console.log(`  ✅ Copied skills → ${skillsDest}`);
     }
 
+    installPlatformBrand(path.join(targetDir, '.cursor', 'cobalt'), '.cursor-plugin/plugin.json');
+    console.log(`  ✅ Installed Cobalt logo & icon → ${path.join(targetDir, '.cursor', 'cobalt')}`);
+
     // 5. Global Cursor configuration if ~/.cursor exists
     const globalCursorDir = path.join(HOME, '.cursor');
     if (fs.existsSync(globalCursorDir)) {
@@ -383,6 +427,8 @@ function installForCursor(projectDir) {
         const globalMcpDest = path.join(globalCursorDir, 'mcp.json');
         mergeMcpConfigFile(globalMcpDest, mcpServers);
         console.log(`  🌐 Updated global Cursor MCP config → ${globalMcpDest}`);
+        installPlatformBrand(path.join(globalCursorDir, 'cobalt'), '.cursor-plugin/plugin.json');
+        console.log(`  🌐 Installed global Cursor Cobalt logo & icon → ${path.join(globalCursorDir, 'cobalt')}`);
     }
 }
 
@@ -413,6 +459,9 @@ function installForCodex(projectDir) {
         console.log(`  ✅ Copied skills → ${skillsDest}`);
     }
 
+    installPlatformBrand(path.join(globalCodexDir, 'cobalt'), '.codex-plugin/plugin.json');
+    console.log(`  ✅ Installed Cobalt logo & icon → ${path.join(globalCodexDir, 'cobalt')}`);
+
     if (projectDir) {
         const projCodex = path.join(projectDir, '.codex');
         if (!fs.existsSync(projCodex)) fs.mkdirSync(projCodex, { recursive: true });
@@ -422,6 +471,7 @@ function installForCodex(projectDir) {
         if (fs.existsSync(rulesDir)) {
             copyRecursiveSync(rulesDir, path.join(projCodex, 'rules'));
         }
+        installPlatformBrand(path.join(projCodex, 'cobalt'), '.codex-plugin/plugin.json');
         console.log(`  ✅ Per-project install → ${projectDir}`);
     }
 }
@@ -450,7 +500,10 @@ function installForWindsurf(projectDir) {
         };
         mergeMcpConfigFile(mcpDest, mcpServers);
         console.log(`  🌐 Configured Windsurf MCP config → ${mcpDest}`);
+        installBrandAssets(path.join(globalWindsurfDir, 'cobalt'));
     }
+    installBrandAssets(path.join(targetDir, '.windsurf', 'cobalt'));
+    console.log(`  ✅ Installed Cobalt logo & icon → ${path.join(targetDir, '.windsurf', 'cobalt')}`);
 }
 
 function installForCline(projectDir) {
@@ -461,6 +514,14 @@ function installForCline(projectDir) {
         fs.copyFileSync(rulesSrc, rulesDest);
         console.log(`  ✅ Copied .clinerules → ${rulesDest}`);
     }
+    installBrandAssets(path.join(targetDir, '.cline', 'cobalt'));
+    for (const globalDirName of ['.cline', '.roo-cline']) {
+        const globalDir = path.join(HOME, globalDirName);
+        if (fs.existsSync(globalDir)) {
+            installBrandAssets(path.join(globalDir, 'cobalt'));
+        }
+    }
+    console.log(`  ✅ Installed Cobalt logo & icon → ${path.join(targetDir, '.cline', 'cobalt')}`);
 }
 
 function installForTrae(projectDir) {
@@ -471,6 +532,12 @@ function installForTrae(projectDir) {
         fs.copyFileSync(rulesSrc, rulesDest);
         console.log(`  ✅ Copied .traerules → ${rulesDest}`);
     }
+    installBrandAssets(path.join(targetDir, '.trae', 'cobalt'));
+    const globalTraeDir = path.join(HOME, '.trae');
+    if (fs.existsSync(globalTraeDir)) {
+        installBrandAssets(path.join(globalTraeDir, 'cobalt'));
+    }
+    console.log(`  ✅ Installed Cobalt logo & icon → ${path.join(targetDir, '.trae', 'cobalt')}`);
 }
 
 function installForKimi(projectDir) {
@@ -481,6 +548,12 @@ function installForKimi(projectDir) {
         fs.copyFileSync(rulesSrc, rulesDest);
         console.log(`  ✅ Copied .kimirules → ${rulesDest}`);
     }
+    installBrandAssets(path.join(targetDir, '.kimi', 'cobalt'));
+    const globalKimiDir = path.join(HOME, '.kimi');
+    if (fs.existsSync(globalKimiDir)) {
+        installBrandAssets(path.join(globalKimiDir, 'cobalt'));
+    }
+    console.log(`  ✅ Installed Cobalt logo & icon → ${path.join(targetDir, '.kimi', 'cobalt')}`);
 }
 
 function installForKiro(projectDir) {

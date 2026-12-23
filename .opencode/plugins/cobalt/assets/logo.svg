@@ -1,0 +1,120 @@
+<svg width="256" height="256" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cobalt emblem">
+  <defs>
+    <linearGradient id="bg" x1="64" y1="40" x2="448" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B1B36"/>
+      <stop offset="0.48" stop-color="#060D1B"/>
+      <stop offset="1" stop-color="#02050A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(256 238) rotate(90) scale(246)">
+      <stop offset="0" stop-color="#2563EB" stop-opacity="0.46"/>
+      <stop offset="0.52" stop-color="#1D4ED8" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="border" x1="48" y1="16" x2="464" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7DD3FC" stop-opacity="0.62"/>
+      <stop offset="0.5" stop-color="#2563EB" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#38BDF8" stop-opacity="0.42"/>
+    </linearGradient>
+    <linearGradient id="cFill" x1="132" y1="92" x2="384" y2="426" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9BE7FF"/>
+      <stop offset="0.28" stop-color="#38BDF8"/>
+      <stop offset="0.58" stop-color="#2563EB"/>
+      <stop offset="0.84" stop-color="#1E40AF"/>
+      <stop offset="1" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="cEdge" x1="110" y1="96" x2="402" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E0F7FF" stop-opacity="0.95"/>
+      <stop offset="0.42" stop-color="#7DD3FC" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#1E3A8A" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="facetLight" x1="96" y1="64" x2="320" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="facetDark" x1="424" y1="448" x2="220" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#020617" stop-opacity="0.48"/>
+      <stop offset="1" stop-color="#020617" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="facetA" x1="256" y1="212" x2="294" y2="234" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E0F7FF"/>
+      <stop offset="1" stop-color="#7DD3FC"/>
+    </linearGradient>
+    <linearGradient id="facetB" x1="294" y1="234" x2="294" y2="278" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7DD3FC"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="facetC" x1="294" y1="278" x2="256" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="facetD" x1="256" y1="300" x2="218" y2="278" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1E40AF"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="facetE" x1="218" y1="278" x2="218" y2="234" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2F6FE0"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="facetF" x1="218" y1="234" x2="256" y2="212" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7DD3FC"/>
+      <stop offset="1" stop-color="#BAE6FD"/>
+    </linearGradient>
+    <radialGradient id="coreGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(256 256) rotate(90) scale(64)">
+      <stop offset="0" stop-color="#E0F7FF" stop-opacity="0.95"/>
+      <stop offset="0.32" stop-color="#38BDF8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cClip">
+      <path d="M 424 158 L 256 62 L 88 158 L 88 354 L 256 450 L 424 354 L 424 300 L 377 300 L 377 327 L 256 396 L 135 327 L 135 185 L 256 116 L 377 185 L 377 212 L 424 212 Z"/>
+    </clipPath>
+    <filter id="emblemShadow" x="40" y="24" width="432" height="464" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#2563EB" flood-opacity="0.55"/>
+    </filter>
+    <filter id="crystalShadow" x="180" y="184" width="152" height="152" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#38BDF8" flood-opacity="0.7"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="96" fill="url(#glow)"/>
+  <circle cx="256" cy="256" r="176" fill="url(#coreGlow)" opacity="0.34"/>
+  <rect x="6" y="6" width="500" height="500" rx="90" stroke="url(#border)" stroke-width="3"/>
+
+  <g opacity="0.52" stroke="#38BDF8" stroke-width="2">
+    <polygon points="256,44 439,150 439,362 256,468 73,362 73,150" stroke-opacity="0.2"/>
+    <polygon points="256,30 451,143 451,369 256,482 61,369 61,143" stroke-opacity="0.09" stroke-dasharray="8 10"/>
+  </g>
+  <g fill="#7DD3FC" opacity="0.58">
+    <circle cx="256" cy="44" r="4"/>
+    <circle cx="439" cy="150" r="4"/>
+    <circle cx="439" cy="362" r="4"/>
+    <circle cx="256" cy="468" r="4"/>
+    <circle cx="73" cy="362" r="4"/>
+    <circle cx="73" cy="150" r="4"/>
+  </g>
+
+  <g filter="url(#emblemShadow)">
+    <path d="M 424 158 L 256 62 L 88 158 L 88 354 L 256 450 L 424 354 L 424 300 L 377 300 L 377 327 L 256 396 L 135 327 L 135 185 L 256 116 L 377 185 L 377 212 L 424 212 Z" fill="url(#cFill)"/>
+    <g clip-path="url(#cClip)">
+      <polygon points="48,18 292,18 112,486 48,486" fill="url(#facetLight)"/>
+      <polygon points="464,28 464,492 224,492" fill="url(#facetDark)"/>
+      <polygon points="88,354 135,327 135,185 88,158" fill="#FFFFFF" opacity="0.06"/>
+      <polygon points="424,212 377,212 377,185 424,158" fill="#FFFFFF" opacity="0.1"/>
+      <polygon points="424,300 377,300 377,327 424,354" fill="#020617" opacity="0.14"/>
+    </g>
+    <path d="M 424 158 L 256 62 L 88 158 L 88 354 L 256 450 L 424 354 L 424 300 L 377 300 L 377 327 L 256 396 L 135 327 L 135 185 L 256 116 L 377 185 L 377 212 L 424 212 Z" stroke="url(#cEdge)" stroke-width="3.5" stroke-linejoin="round"/>
+  </g>
+
+  <g filter="url(#crystalShadow)">
+    <polygon points="256,210 295,233 295,279 256,302 217,279 217,233" fill="url(#facetC)"/>
+    <polygon points="256,210 295,233 256,256" fill="url(#facetA)"/>
+    <polygon points="295,233 295,279 256,256" fill="url(#facetB)"/>
+    <polygon points="295,279 256,302 256,256" fill="url(#facetC)"/>
+    <polygon points="256,302 217,279 256,256" fill="url(#facetD)"/>
+    <polygon points="217,279 217,233 256,256" fill="url(#facetE)"/>
+    <polygon points="217,233 256,210 256,256" fill="url(#facetF)"/>
+    <polygon points="256,210 295,233 295,279 256,302 217,279 217,233" stroke="#BAE6FD" stroke-opacity="0.78" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="256" cy="256" r="8" fill="#F0FBFF"/>
+    <circle cx="256" cy="256" r="14" fill="none" stroke="#E0F7FF" stroke-opacity="0.55" stroke-width="2"/>
+  </g>
+</svg>
