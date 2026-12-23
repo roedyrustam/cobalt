@@ -564,7 +564,7 @@ function main() {
 ║   Universal AI Plugin for All Major AI IDE Platforms     ║
 ╚══════════════════════════════════════════════════════════╝
 
-Usage: npx cobalt [options] or node install.js [options]
+Usage: npx @rudyrustam/cobalt [options] or node install.js [options]
 
 Options:
   --all                   Install for all detected platforms
@@ -583,11 +583,11 @@ Options:
   --help, -h              Show this help message
 
 Examples:
-  npx cobalt --all
-  npx cobalt --claude
-  npx cobalt --codex
-  npx cobalt --cursor --project ./my-app
-  npx cobalt --windsurf --project ./my-app
+  npx @rudyrustam/cobalt --all
+  npx @rudyrustam/cobalt --claude
+  npx @rudyrustam/cobalt --codex
+  npx @rudyrustam/cobalt --cursor --project ./my-app
+  npx @rudyrustam/cobalt --windsurf --project ./my-app
   node scripts/install.js --all
 `);
         return;

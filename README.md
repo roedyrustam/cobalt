@@ -9,7 +9,7 @@ Add executable AST guardrails, cross-IDE policy parity (`Cursor`, `Claude Code`,
 
 <p align="center">
   <a href="https://cobalt.vercel.app/"><img src="./assets/badges/showcase.svg" alt="Web Showcase" height="28" /></a>
-  <a href="https://www.npmjs.com/package/cobalt"><img src="./assets/badges/npm.svg" alt="NPM Version" height="28" /></a>
+  <a href="https://www.npmjs.com/package/@rudyrustam/cobalt"><img src="./assets/badges/npm.svg" alt="NPM Version" height="28" /></a>
   <a href="docs/BENCHMARKS.md"><img src="./assets/badges/verifiers.svg" alt="20 Core Verifiers" height="28" /></a>
   <a href="https://github.com/roedyrustam/cobalt/blob/main/LICENSE"><img src="./assets/badges/license.svg" alt="License" height="28" /></a>
   <a href="https://github.com/roedyrustam/cobalt/blob/main/SECURITY.md"><img src="./assets/badges/telemetry.svg" alt="Security Policy" height="28" /></a>
@@ -24,14 +24,14 @@ Add executable AST guardrails, cross-IDE policy parity (`Cursor`, `Claude Code`,
 
 ```bash
 # 1. Detect your stack and install only 10–18 relevant skills (95.8% fewer tokens)
-npx cobalt pack smart --install
+npx @rudyrustam/cobalt pack smart --install
 
 # 2. Run deterministic guardrails & Anti-Slop strict gate (or emit SARIF v2.1.0)
-npx cobalt guard
-npx cobalt guard --format=sarif --sarif-out=reports/cobalt-guard.sarif
+npx @rudyrustam/cobalt guard
+npx @rudyrustam/cobalt guard --format=sarif --sarif-out=reports/cobalt-guard.sarif
 
 # 3. Preview safe auto-fixes as a unified diff before writing to disk
-npx cobalt fix src/app.css
+npx @rudyrustam/cobalt fix src/app.css
 ```
 
 **Drop into GitHub Actions as a PR Gate (`.github/workflows/ci.yml`):**
@@ -47,10 +47,10 @@ npx cobalt fix src/app.css
 <summary><b>More setup options (Cross-IDE dry-run, shell installers & benchmarks)</b></summary>
 
 ```bash
-npx cobalt profile init      # pin .cobaltrc.json profile
-npx cobalt doctor            # verify local setup
-npx cobalt --all --dry-run   # preview IDE rule targets without writing
-npx cobalt --claude --project .
+npx @rudyrustam/cobalt profile init      # pin .cobaltrc.json profile
+npx @rudyrustam/cobalt doctor            # verify local setup
+npx @rudyrustam/cobalt --all --dry-run   # preview IDE rule targets without writing
+npx @rudyrustam/cobalt --claude --project .
 ```
 
 - **Local verification:** `npm test` (`120/120` tests + `63/63` CLI checks + `1,123` files Anti-Slop strict at `0.0%` false positives) • `npm run doctor` (`6/6`) • `npm run eval:ab` (`12/12`) • `npm run bench:skills` (`100%` recall, `95.9%` token savings) • `npm run audit:tarball` (`2.21 MB`, `0` lifecycle hooks)
@@ -100,7 +100,7 @@ npx cobalt --claude --project .
 
 ## 🧩 Verifier-Backed Domain Library (160 Optional Modules, Load Only 10–18)
 
-Rather than dumping every prompt into your context window, Cobalt centers on **20 Core Deterministic Verifiers** (see [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)) backed by an optional library of **160 domain modules** that are auto-selected per stack (`npx cobalt pack smart --install`) for **95.9% lower token overhead**.
+Rather than dumping every prompt into your context window, Cobalt centers on **20 Core Deterministic Verifiers** (see [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)) backed by an optional library of **160 domain modules** that are auto-selected per stack (`npx @rudyrustam/cobalt pack smart --install`) for **95.9% lower token overhead**.
 
 > 📖 **Browse Complete Directory**: View the comprehensive [160-Skill Interactive Catalog (`CATALOG.md`)](CATALOG.md) or explore the interactive live showcase at [**cobalt.vercel.app**](https://cobalt.vercel.app/) or generate machine-readable indexes anytime via `cobalt docs markdown` or `cobalt docs json`.
 
@@ -309,7 +309,7 @@ Welcome to **Cobalt** — **20 Core Deterministic Verifiers — < 2% False Posit
 #### Method 1: CLI (NPM Installation - Recommended)
 The CLI automatically scaffolds the required master rules for your specific IDE.
 ```bash
-npm i -g cobalt
+npm i -g @rudyrustam/cobalt
 cobalt init
 ```
 
@@ -481,7 +481,7 @@ Selamat datang di **Cobalt** — **20 Core Deterministic Verifiers — < 2% Fals
 #### Metode 1: CLI (Instalasi NPM - Rekomendasi Instan)
 CLI akan otomatis mengonfigurasi aturan utama (*master rules*) sesuai dengan IDE yang Anda gunakan.
 ```bash
-npm i -g cobalt
+npm i -g @rudyrustam/cobalt
 cobalt init
 ```
 
@@ -634,7 +634,7 @@ Setiap skill dari 160 skill dilengkapi dengan eksekusi deterministik dan guardra
 
 #### 方法 1: CLI (NPM 安装 - 推荐)
 ```bash
-npm i -g cobalt
+npm i -g @rudyrustam/cobalt
 cobalt init
 ```
 
@@ -724,7 +724,7 @@ Willkommen bei **Cobalt** — **20 deterministische Kern-Verifizierer — < 2 % 
 
 #### Methode 1: CLI (NPM-Installation - Empfohlen)
 ```bash
-npm i -g cobalt
+npm i -g @rudyrustam/cobalt
 cobalt init
 ```
 
@@ -814,7 +814,7 @@ npm test
 
 #### 方法 1: CLI (NPM インストール - 推奨)
 ```bash
-npm i -g cobalt
+npm i -g @rudyrustam/cobalt
 cobalt init
 ```
 

@@ -42,7 +42,10 @@ jobs:
       - name: Audit packaged tarball
         run: npm run audit:tarball
 
-      - name: Publish to npm with provenance
-        run: npm publish --provenance --access public
+      - name: Install npm 12 for staged publishing
+        run: npm install -g npm@12
+
+      - name: Stage npm package with provenance
+        run: npm stage publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

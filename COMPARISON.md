@@ -178,10 +178,10 @@
 
 ```bash
 # One command to get started
-npx cobalt init
+npx @rudyrustam/cobalt init
 
 # Or install globally
-npm i -g cobalt && cobalt init
+npm i -g @rudyrustam/cobalt && cobalt init
 ```
 
 ---

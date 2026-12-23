@@ -96,7 +96,7 @@ npm run doctor
 npm run eval:ab
 npm run bench:skills
 npm run audit:tarball
-npx cobalt bridge policy check
+npx @rudyrustam/cobalt bridge policy check
 ```
 
 To run live multi-provider A/B benchmarks, set `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, or `GEMINI_API_KEY`:

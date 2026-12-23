@@ -65,19 +65,19 @@ Cobalt is a production-grade, zero-slop developer plugin, CLI toolchain, and Mod
 
 \`\`\`bash
 # Initialize a new zero-to-prod project with curated skills
-npx cobalt init my-project
+npx @rudyrustam/cobalt init my-project
 cd my-project
 
 # Or inject skills into an existing codebase
-npx cobalt sync
-npx cobalt doctor
+npx @rudyrustam/cobalt sync
+npx @rudyrustam/cobalt doctor
 \`\`\`
 
 ## Documentation & Skill Index
 
 - [Full ${skillCount}-Skill Catalog (llms-full.txt)](llms-full.txt): Complete machine-readable catalog of all ${skillCount} domain skills with trigger contracts and technical specifications.
 - [GitHub Repository](https://github.com/roedyrustam/cobalt): Source code, issue tracker, and releases.
-- [npm Package](https://www.npmjs.com/package/cobalt): Official npm package distribution.
+- [npm Package](https://www.npmjs.com/package/@rudyrustam/cobalt): Official npm package distribution.
 - [Web Showcase & Interactive Studio](https://cobalt.vercel.app/): Interactive skill explorer and terminal simulator.
 
 ## Essential Core Skills

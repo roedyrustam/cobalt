@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### NPM Package Scope
+- **Scoped Package Name (`package.json`, `package-lock.json`, docs, showcase)**: The unscoped `cobalt` npm name is owned by an unrelated 2012 package, so the package is now published as `@rudyrustam/cobalt` with public access; CLI docs, badges, generated LLM docs, and publish workflow updated accordingly. The `cobalt` binary name remains unchanged.
+
 ### Repository Metadata & Topic Automation
 - **GitHub Metadata Sync (`.github/repo-metadata.json`, `scripts/optimize-repo-metadata.mjs`, `.github/workflows/repo-metadata.yml`)**: Description, homepage, and 20 discoverability topics are now versioned in-repo and synced automatically via `npm run repo:optimize` (or the workflow when `REPO_METADATA_TOKEN` is configured). Topic validation enforces GitHub limits and package/plugin keyword parity.
 
