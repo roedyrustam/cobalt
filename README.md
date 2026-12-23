@@ -79,7 +79,7 @@ npx github:roedyrustam/cobalt --claude --project .
 
 ## 📊 Why Cobalt?
 
-| Metric / Capability | Vanilla Vibe Coding (Prompts) | Static IDE Rules (.cursorrules) | ⚡ Cobalt Pro (Swarm) |
+| Metric / Capability | Manual Ad-hoc Prompting | Static IDE Rules (.cursorrules) | ⚡ Cobalt Pro (Swarm) |
 | :--- | :--- | :--- | :--- |
 | **Deterministic PR Gate** | ❌ No merge enforcement | ⚠️ Advisory prose only | 🛡️ **20 Core Verifiers + SARIF v2.1.0 (< 2% FP target)** |
 | **Regional & FinTech Compliance** | ❌ Generic prompts | ⚠️ Basic docs | 💳 **UU PDP No. 27/2022, DOKU SNAP BI HMAC, Double-Entry Ledger** |

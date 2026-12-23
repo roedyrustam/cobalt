@@ -7,7 +7,7 @@ A complete, high-converting launch asset package for launching Cobalt Pro on Pro
 ## 🏷️ Product Info
 
 - **Product Name**: Cobalt Pro
-- **Tagline**: The 160-Skill Autonomous AI Agent Swarm for Vibe Coding
+- **Tagline**: The 160-Skill Autonomous AI Agent Swarm for AI-Assisted Coding
 - **Primary Category**: Developer Tools, Artificial Intelligence, Open Source
 - **Pricing**: Free & Open Source (MIT)
 - **Website URL**: https://cobalt.vercel.app/
@@ -25,7 +25,7 @@ Turn Antigravity, Cursor, Claude Code, Codex, Kiro & OpenCode into an autonomous
 ```markdown
 Hi Product Hunt community! 👋 I'm Roedy Rustam, creator of Cobalt Pro.
 
-Like many of you, I've spent hundreds of hours "vibe coding" with frontier LLMs (Claude 3.7 Sonnet, Gemini 2.0 Pro, GPT-4o). While the speed is intoxicating, the reality soon sets in:
+Like many of you, I've spent hundreds of hours coding with frontier LLMs (Claude 3.7 Sonnet, Gemini 2.0 Pro, GPT-4o). While the speed is intoxicating, the reality soon sets in:
 
 ❌ AI Code Slop: Lazy `// TODO` stubs in production auth routines.
 ❌ Fragmented Context: Asking one model to be architect, DBA, and frontend dev causes rapid hallucination and context drift.

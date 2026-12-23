@@ -158,7 +158,7 @@
     "mcp",
     "model-context-protocol",
     "mcp-server",
-    "vibe-coding",
+    "cobalt-plugin",
     "agentic-ai",
     "claude-skills",
     "cursor",

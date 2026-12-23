@@ -255,7 +255,7 @@ pub fn create_router(state: AppState) -> Router {
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let database_url = std::env::var("DATABASE_URL").unwrap_or_else(|_| {
-        "postgres://postgres:postgres@localhost:5432/vibe_production".to_string()
+        "postgres://postgres:postgres@localhost:5432/cobalt_production".to_string()
     });
 
     let pool = PgPoolOptions::new()

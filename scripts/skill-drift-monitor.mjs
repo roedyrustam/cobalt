@@ -39,7 +39,6 @@ export const DEPRECATED_SKILL_REFS = Object.freeze([
   'edge-serverless-db-expert',
   'ai-evals-benchmark-expert',
   'ui-ux-expert',
-  'vibe-code-gardener',
   'monday-design-aesthetic',
   'rea-tool-design',
   'rea-analysis-optimization',

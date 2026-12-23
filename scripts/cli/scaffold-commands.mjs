@@ -58,7 +58,7 @@ export async function runWizard(pluginRoot) {
   try {
     const projectName = await input({
       message: 'Enter your project name (alphanumeric/kebab-case):',
-      default: 'my-vibe-app',
+      default: 'my-cobalt-app',
       validate: (val) => (isValidIdentifier(val) ? true : 'Must be a safe alphanumeric/kebab-case identifier.')
     });
 

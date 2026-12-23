@@ -28,8 +28,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Hook Layout**: Moved the legacy Claude lifecycle hooks to `hooks/hooks.json`; root `hooks.json` now implements portable Agent Plugins 1.1 handlers via `scripts/portable-hook.mjs`.
 
 ### Cobalt Rebrand / Rebranding Cobalt
-- **CLI & Plugin Identity (`package.json`, `cli/cobalt.mjs`, `scripts/install.js`, `install.sh`, `install.ps1`, `scripts/bundle-binary.mjs`)**: Renamed the plugin and CLI from `vibes` to `cobalt`; installer flags delegate to `scripts/install.js`, binary/wrappers emit `cobalt`, and documentation, skills, showcase, and tests use `cobalt`.
-- **Internal Namespace Migration**: Renamed MCP tools (`vibes_*` → `cobalt_*`), resource URIs (`vibes://`, `ui://vibes/*` → `cobalt://`, `ui://cobalt/*`), config/state (`.vibes` → `.cobalt`, `.vibesrc.json` → `.cobaltrc.json`, `VIBES_*` → `COBALT_*`), VS Code namespace (`vibes.*` → `cobalt.*`), action/engine/policy/worktree identifiers, and generated artifacts. Only the Google Font `Great Vibes` remains unchanged.
+- **CLI & Plugin Identity (`package.json`, `cli/cobalt.mjs`, `scripts/install.js`, `install.sh`, `install.ps1`, `scripts/bundle-binary.mjs`)**: Renamed the plugin and CLI from the legacy brand name to `cobalt`; installer flags delegate to `scripts/install.js`, binary/wrappers emit `cobalt`, and documentation, skills, showcase, and tests use `cobalt`.
+- **Internal Namespace Migration**: Renamed MCP tools to `cobalt_*`, resource URIs to `cobalt://`/`ui://cobalt/*`, config/state to `.cobalt`/`.cobaltrc.json`/`COBALT_*`, VS Code namespace to `cobalt.*`, action/engine/policy/worktree identifiers, and generated artifacts. Only the Google Font `Great Vibes` remains unchanged.
 - **Version Truth Alignment (`skills/*/SKILL.md`, `.cursor/skills/**`, `docs/SKILL_STANDARD.md`, `SECURITY.md`, `COMPARISON.md`, `extensions/vscode/README.md`, script metadata)**: Bumped all 160 skill frontmatter versions from `5.2.0`/`5.2.1` to `6.0.0`, aligned mirrored Cursor skills, documentation, packaging examples, and script fallback metadata, then regenerated `CATALOG.*`, `showcase/skills-data.js`, `llms*.txt`, `.skill-slices.json`, and `.cache-prefix.json`. Historical release notes and the Apple App Store guideline `5.2.0(v)` are preserved.
 - **Brand Assets & CI (`.github/actions/cobalt-guard/action.yml`, `.github/workflows/cobalt-guard.yml`, `.github/workflows/publish.yml`)**: Replaced the legacy brain-plug artwork with the faceted hexagonal C + crystal core Cobalt emblem (`assets/logo.svg`, `assets/logo.png`, `assets/icon.png`, `showcase/cobalt-logo.png`, `extensions/vscode/icon.png`, `logo.jpg`), regenerated `cobalt-swarm-demo.gif`, refreshed benchmark/launch asset metadata, and added the reusable guard action along with guard and tag-only publish workflows.
 
@@ -828,7 +828,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Orchestrators & Swarm Integration**:
   - Registered `anti-slop` in `skills/brainstorming/SKILL.md` across Testing & Security and Execution Handoff matrices.
   - Integrated `anti-slop` into `skills/zero-to-prod-orchestrator/SKILL.md` (Phase 1, Phase 6 Code Quality Audit, and general token efficiency guidelines in both English & Indonesian).
-  - Cross-referenced `anti-slop` in `production-ready-hardener`, `vibe-code-gardener`, and `token-saver`.
+  - Cross-referenced `anti-slop` in `production-ready-hardener`, legacy `code-gardener`, and `token-saver`.
   - Updated all ecosystem documentation and counts to 145+ skills (`package.json`, `plugin.json`, `AGENTS.md`, `CLAUDE.md`, `BLUEPRINT.md`, `README.md`).
 
 ---
