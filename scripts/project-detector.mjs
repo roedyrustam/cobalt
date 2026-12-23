@@ -12,7 +12,7 @@
  *   cobalt detect [targetDir] [--apply] [--json]
  * 
  * @author Roedy Rustam
- * @version 5.2.0
+ * @version 6.0.0
  */
 
 import fs from 'node:fs/promises';

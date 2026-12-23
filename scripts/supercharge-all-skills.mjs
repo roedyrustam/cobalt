@@ -632,7 +632,7 @@ async function superchargeAllSkills() {
       }
     }
 
-    // 5. Enforce lean v5.2.0 architecture (Sovereign Execution Matrix lives in rules/AGENTS.md & .skill-slices.json)
+    // 5. Enforce lean v6.0.0 architecture (Sovereign Execution Matrix lives in rules/AGENTS.md & .skill-slices.json)
     // Refresh Frontier Model Cascade / Fallback rows only if a skill explicitly retains the matrix.
     if (content.includes('### Sovereign Execution, Token Efficiency & Invariants')) {
       content = content.replace(/\| \*\*Frontier Model Cascade\*\* \| [^\r\n]+/, `| **Frontier Model Cascade** | ${profile.tierEn} |`);

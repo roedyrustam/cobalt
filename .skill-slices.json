@@ -1,8 +1,8 @@
 {
   "schema": "cobalt-skill-slices/v6.0.0",
   "version": "6.0.0",
-  "compiledAt": "2026-12-23T21:00:41.909Z",
-  "contentDigest": "29f5618e20edfe16d5d8900d927bc47d39da960621dc0803b01233a6c7a9a35c",
+  "compiledAt": "2026-12-23T21:31:30.344Z",
+  "contentDigest": "9709b710774627534c2af84821ca762a1a4dfa92eb8e2408877f0695df45580e",
   "totalSkills": 160,
   "totalCodeBlueprints": 889,
   "domains": {
@@ -218,7 +218,7 @@
   "slices": {
     "a2a-agent-protocol-expert": {
       "skill": "a2a-agent-protocol-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "A2A agent protocol interoperability, Agent Cards, and MCP bridging",
       "supportedActions": [
@@ -282,7 +282,7 @@
     },
     "affective-computing-emotion-ai": {
       "skill": "affective-computing-emotion-ai",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Affective computing, emotion AI, and multimodal sentiment analysis",
       "supportedActions": [
@@ -348,7 +348,7 @@
     },
     "agent-evals-benchmark-expert": {
       "skill": "agent-evals-benchmark-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Deterministic AI agent evals: trajectory grading, tool-call accuracy, negative routing gates, and CI regression suites",
       "supportedActions": [
@@ -397,7 +397,7 @@
     },
     "agentic-coding-workflow-expert": {
       "skill": "agentic-coding-workflow-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "AI coding workflows, multi-agent code swarms, and CI/CD self-healing",
       "supportedActions": [
@@ -465,7 +465,7 @@
     },
     "agentic-m2m-settlement": {
       "skill": "agentic-m2m-settlement",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "Autonomous M2M agent settlement, SNAP BI, and stablecoin clearing",
       "supportedActions": [
@@ -531,7 +531,7 @@
     },
     "agentic-memory-architect": {
       "skill": "agentic-memory-architect",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Long-term episodic memory (Mem0, Letta) and pgvector HNSW storage",
       "supportedActions": [
@@ -600,7 +600,7 @@
     },
     "agentic-micro-economy-architect": {
       "skill": "agentic-micro-economy-architect",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "M2M micro-economies, agent wallets, swarm budgets, and HTTP 402",
       "supportedActions": [
@@ -666,7 +666,7 @@
     },
     "ai-cloud-sandbox-expert": {
       "skill": "ai-cloud-sandbox-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "database-storage",
       "description": "Isolated cloud microVM sandboxes for AI code execution: Firecracker, E2B, Modal, Daytona, and egress controls",
       "supportedActions": [
@@ -721,7 +721,7 @@
     },
     "ai-code-review-autonomous": {
       "skill": "ai-code-review-autonomous",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "Autonomous AI code self-review, CodeRabbit 2.x PR summarization, security/perf static gates, and developer feedback",
       "supportedActions": [
@@ -786,7 +786,7 @@
     },
     "ai-llm-integration-expert": {
       "skill": "ai-llm-integration-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "LLM integration, MCP v1.x protocols, hybrid reasoning, and RAG",
       "supportedActions": [
@@ -850,7 +850,7 @@
     },
     "ai-media-generation-expert": {
       "skill": "ai-media-generation-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "AI media generation: Flux, Sora, Runway, ElevenLabs TTS, and Whisper",
       "supportedActions": [
@@ -914,7 +914,7 @@
     },
     "ai-prompt-engineering-expert": {
       "skill": "ai-prompt-engineering-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Prompt engineering, strict JSON Schema",
       "supportedActions": [
@@ -980,7 +980,7 @@
     },
     "ai-safety-governance-expert": {
       "skill": "ai-safety-governance-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "AI safety, guardrails (NeMo, Llama Guard), bias audit, EU AI Act",
       "supportedActions": [
@@ -1046,7 +1046,7 @@
     },
     "angular-expert": {
       "skill": "angular-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Angular 22+ (latest) enterprise apps: Zoneless Signals, Standalone, Vitest, and NgRx SignalStore",
       "supportedActions": [
@@ -1113,7 +1113,7 @@
     },
     "anti-slop": {
       "skill": "anti-slop",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "Zero-tolerance Anti-AI Slop engine: crisp UI, clean code, no slop",
       "supportedActions": [
@@ -1180,7 +1180,7 @@
     },
     "api-design-expert": {
       "skill": "api-design-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "API design best practices: REST, GraphQL, gRPC, tRPC, OpenAPI 3.1",
       "supportedActions": [
@@ -1247,7 +1247,7 @@
     },
     "api-gateway-proxy-expert": {
       "skill": "api-gateway-proxy-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "API gateways, reverse proxies, and service mesh (Kong, Traefik, NGINX)",
       "supportedActions": [
@@ -1315,7 +1315,7 @@
     },
     "app-analyzer-optimizer": {
       "skill": "app-analyzer-optimizer",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "Deep application architecture audit, bottleneck detection, and perf",
       "supportedActions": [
@@ -1381,7 +1381,7 @@
     },
     "app-promo-media-expert": {
       "skill": "app-promo-media-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "mobile-desktop",
       "description": "App store screenshots, promo graphics, and programmatic video teasers",
       "supportedActions": [
@@ -1448,7 +1448,7 @@
     },
     "apple-ecosystem-expert": {
       "skill": "apple-ecosystem-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "mobile-desktop",
       "description": "Apple ecosystem development: iOS support, Safari WebKit, and HIG",
       "supportedActions": [
@@ -1514,7 +1514,7 @@
     },
     "astro-framework-expert": {
       "skill": "astro-framework-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Astro 7+ (latest) framework: Live Content Collections, Islands, Fonts API, and View Transitions",
       "supportedActions": [
@@ -1580,7 +1580,7 @@
     },
     "async-queue-temporal-expert": {
       "skill": "async-queue-temporal-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Async queues, distributed cron scheduling, durable sagas: BullMQ v5, Inngest, Trigger.dev, and Temporal.io",
       "supportedActions": [
@@ -1645,7 +1645,7 @@
     },
     "authentication-identity-expert": {
       "skill": "authentication-identity-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "Authentication, authorization (RBAC/ABAC), OAuth2, Clerk, and Auth.js",
       "supportedActions": [
@@ -1709,7 +1709,7 @@
     },
     "autonomous-api-drift-healer": {
       "skill": "autonomous-api-drift-healer",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Autonomous API schema drift detection and breaking change healing",
       "supportedActions": [
@@ -1770,7 +1770,7 @@
     },
     "autonomous-red-teamer": {
       "skill": "autonomous-red-teamer",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "Authorized defensive security auditing, dynamic fuzzing, vulnerability verification (XSS, SQLi, SSRF), and automated remediation patches",
       "supportedActions": [
@@ -1835,7 +1835,7 @@
     },
     "autonomous-tdd-debugger": {
       "skill": "autonomous-tdd-debugger",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "Autonomous TDD test runner, stack trace analysis, and code self-heal",
       "supportedActions": [
@@ -1895,7 +1895,7 @@
     },
     "biome-linter-formatter-expert": {
       "skill": "biome-linter-formatter-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "Biome Rust linter & formatter, ESLint/Prettier migration, and tooling",
       "supportedActions": [
@@ -1963,7 +1963,7 @@
     },
     "blockchain-web3-expert": {
       "skill": "blockchain-web3-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "Web3 and dApp integration: viem, wagmi v2, ethers.js, and contracts",
       "supportedActions": [
@@ -2023,7 +2023,7 @@
     },
     "brainstorming": {
       "skill": "brainstorming",
-      "version": "5.2.1",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Master ideation protocol & architectural matrix before coding begins",
       "supportedActions": [
@@ -2056,7 +2056,7 @@
     },
     "browser-automation-expert": {
       "skill": "browser-automation-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Authorized browser automation (Stagehand, Browser-Use, Playwright), structured web extraction (Crawl4AI, Firecrawl), and visual QA",
       "supportedActions": [
@@ -2111,7 +2111,7 @@
     },
     "browser-extension-mv3-pro": {
       "skill": "browser-extension-mv3-pro",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "mobile-desktop",
       "description": "Manifest V3 browser extensions, SidePanel API, and service workers",
       "supportedActions": [
@@ -2171,7 +2171,7 @@
     },
     "bun-runtime-expert": {
       "skill": "bun-runtime-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Bun 1.2+ runtime: native Bun.sql, Bun.s3, multi-core HTTP, bun:test",
       "supportedActions": [
@@ -2236,7 +2236,7 @@
     },
     "cdp-browser-debugging-expert": {
       "skill": "cdp-browser-debugging-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Live Chrome DevTools Protocol (CDP) & Playwright MCP debugging: DOM inspection, network traces, hydration errors, and Web Vitals",
       "supportedActions": [
@@ -2286,7 +2286,7 @@
     },
     "chatbot-messaging-expert": {
       "skill": "chatbot-messaging-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Chatbots & messaging APIs: WhatsApp Business, Telegram, Discord, Slack",
       "supportedActions": [
@@ -2341,7 +2341,7 @@
     },
     "ci-cd-devops-architect": {
       "skill": "ci-cd-devops-architect",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "devops-cicd",
       "description": "CI/CD deployment pipelines, GitHub Actions reusable workflows, keyless OIDC auth, Docker, Kubernetes, and IaC",
       "supportedActions": [
@@ -2407,7 +2407,7 @@
     },
     "cloud-hosting-expert": {
       "skill": "cloud-hosting-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "devops-cicd",
       "description": "Multi-tenant SaaS deployment on modern edge (Vercel, Cloudflare)",
       "supportedActions": [
@@ -2475,7 +2475,7 @@
     },
     "cloudflare-workers-expert": {
       "skill": "cloudflare-workers-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "devops-cicd",
       "description": "Cloudflare Workers ecosystem: D1, KV, R2, Queues, Durable Objects",
       "supportedActions": [
@@ -2542,7 +2542,7 @@
     },
     "compliance-gdpr-privacy-expert": {
       "skill": "compliance-gdpr-privacy-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "Data privacy compliance: GDPR, CCPA, PDPA, and privacy-by-design",
       "supportedActions": [
@@ -2606,7 +2606,7 @@
     },
     "composable-mach-architect": {
       "skill": "composable-mach-architect",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Composable MACH architecture: microservices, API mesh, and headless",
       "supportedActions": [
@@ -2672,7 +2672,7 @@
     },
     "computer-use-os-agent-expert": {
       "skill": "computer-use-os-agent-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Computer-using agents (CUA), desktop GUI automation, and VM sandbox",
       "supportedActions": [
@@ -2736,7 +2736,7 @@
     },
     "data-pipeline-etl-expert": {
       "skill": "data-pipeline-etl-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "database-storage",
       "description": "Data pipelines, ETL/ELT, dbt, Airflow, ClickHouse, and DuckDB",
       "supportedActions": [
@@ -2802,7 +2802,7 @@
     },
     "data-telemetry-expert": {
       "skill": "data-telemetry-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "devops-cicd",
       "description": "Observability, OpenTelemetry, metrics, and analytics (PostHog, Mixpanel)",
       "supportedActions": [
@@ -2867,7 +2867,7 @@
     },
     "data-visualization-expert": {
       "skill": "data-visualization-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Data visualization dashboards using D3.js, Recharts, and Tremor",
       "supportedActions": [
@@ -2931,7 +2931,7 @@
     },
     "database-orm-expert": {
       "skill": "database-orm-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "database-storage",
       "description": "Unified database ORM, schema migrations, edge DBs, and Supabase CLI",
       "supportedActions": [
@@ -2997,7 +2997,7 @@
     },
     "deep-research-analyst": {
       "skill": "deep-research-analyst",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Autonomous deep research, evidence graph synthesis, citation checks",
       "supportedActions": [
@@ -3064,7 +3064,7 @@
     },
     "dependency-upgrade-migrator": {
       "skill": "dependency-upgrade-migrator",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "Dependency upgrades, breaking change migrations, and codemod tooling",
       "supportedActions": [
@@ -3132,7 +3132,7 @@
     },
     "design-system-architect": {
       "skill": "design-system-architect",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "UI design systems, design tokens, headless primitives, and WCAG 2.2",
       "supportedActions": [
@@ -3200,7 +3200,7 @@
     },
     "desktop-electron-expert": {
       "skill": "desktop-electron-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "mobile-desktop",
       "description": "Electron 33+ desktop apps, IPC security, multi-window, and packaging",
       "supportedActions": [
@@ -3260,7 +3260,7 @@
     },
     "docker-container-expert": {
       "skill": "docker-container-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "devops-cicd",
       "description": "Production Docker containerization, BuildKit, distroless, and Compose",
       "supportedActions": [
@@ -3327,7 +3327,7 @@
     },
     "documentation-site-expert": {
       "skill": "documentation-site-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Technical documentation sites: Mintlify, Docusaurus, and Storybook",
       "supportedActions": [
@@ -3399,7 +3399,7 @@
     },
     "doku-payment-gateway": {
       "skill": "doku-payment-gateway",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "DOKU payment gateway & MCP server: Checkout, SNAP BI (VA, QRIS), webhooks, and AI agentic commerce tools",
       "supportedActions": [
@@ -3468,7 +3468,7 @@
     },
     "domain-driven-design-expert": {
       "skill": "domain-driven-design-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Domain-Driven Design (DDD), aggregates, bounded contexts, and CQRS",
       "supportedActions": [
@@ -3533,7 +3533,7 @@
     },
     "double-entry-ledger-fintech-expert": {
       "skill": "double-entry-ledger-fintech-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "database-storage",
       "description": "Immutable double-entry ledgers, TigerBeetle, and balance reconciliation",
       "supportedActions": [
@@ -3598,7 +3598,7 @@
     },
     "durable-agent-execution-expert": {
       "skill": "durable-agent-execution-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Durable agent execution, Temporal AI workflows, and state replay",
       "supportedActions": [
@@ -3662,7 +3662,7 @@
     },
     "e2e-testing-expert": {
       "skill": "e2e-testing-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "End-to-end & component testing with Playwright 1.50+, fixtures, and Vitest 3–5.x",
       "supportedActions": [
@@ -3727,7 +3727,7 @@
     },
     "ecommerce-expert": {
       "skill": "ecommerce-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "E-commerce architecture, product catalogs, cart, and checkout UX",
       "supportedActions": [
@@ -3788,7 +3788,7 @@
     },
     "email-notification-expert": {
       "skill": "email-notification-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Transactional email (Resend), React Email, and notification pipelines",
       "supportedActions": [
@@ -3855,7 +3855,7 @@
     },
     "ephemeral-generative-ui-architect": {
       "skill": "ephemeral-generative-ui-architect",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Ephemeral generative UI streaming with React 19 RSC & Vercel AI SDK",
       "supportedActions": [
@@ -3920,7 +3920,7 @@
     },
     "error-resilience-expert": {
       "skill": "error-resilience-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "devops-cicd",
       "description": "Error resilience, circuit breakers, retries, and graceful degradation",
       "supportedActions": [
@@ -3985,7 +3985,7 @@
     },
     "event-driven-architect": {
       "skill": "event-driven-architect",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Event-driven microservices, message queues, and event sourcing",
       "supportedActions": [
@@ -4050,7 +4050,7 @@
     },
     "feature-flag-analytics-expert": {
       "skill": "feature-flag-analytics-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "devops-cicd",
       "description": "Feature flags, progressive rollouts (PostHog), and A/B testing",
       "supportedActions": [
@@ -4115,7 +4115,7 @@
     },
     "fga-rebac-authorization-expert": {
       "skill": "fga-rebac-authorization-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "Fine-grained ReBAC authorization (OpenFGA, SpiceDB) and permissions",
       "supportedActions": [
@@ -4182,7 +4182,7 @@
     },
     "file-upload-media-expert": {
       "skill": "file-upload-media-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "File uploads (S3, R2, Supabase), presigned URLs, and media pipelines",
       "supportedActions": [
@@ -4249,7 +4249,7 @@
     },
     "firebase-security-expert": {
       "skill": "firebase-security-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "database-storage",
       "description": "Firebase security rules, authentication audit, and App Check",
       "supportedActions": [
@@ -4314,7 +4314,7 @@
     },
     "flutter-dart-expert": {
       "skill": "flutter-dart-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "mobile-desktop",
       "description": "Flutter 3.27+ and Dart 3.7+ cross-platform apps and Riverpod 3",
       "supportedActions": [
@@ -4379,7 +4379,7 @@
     },
     "form-validation-expert": {
       "skill": "form-validation-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Form validation with React Hook Form, Zod v4, and server actions",
       "supportedActions": [
@@ -4444,7 +4444,7 @@
     },
     "formal-spec-z3-verifier": {
       "skill": "formal-spec-z3-verifier",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "Formal verification with Z3 SMT, Lean 4 theorem proving, TLA+, and Dafny mathematical invariant gating",
       "supportedActions": [
@@ -4513,7 +4513,7 @@
     },
     "frontier-ai-models-expert": {
       "skill": "frontier-ai-models-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Frontier AI models orchestration (Grok 4.7, Gemini 4, Claude 5.5)",
       "supportedActions": [
@@ -4577,7 +4577,7 @@
     },
     "fullstack-expert": {
       "skill": "fullstack-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Polyglot fullstack development: TypeScript, Python, Go, and Rust",
       "supportedActions": [
@@ -4645,7 +4645,7 @@
     },
     "gemini-agent-booster": {
       "skill": "gemini-agent-booster",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Master optimization protocol for Gemini Agent, 2M+ context & tools",
       "supportedActions": [
@@ -4709,7 +4709,7 @@
     },
     "geospatial-maps-expert": {
       "skill": "geospatial-maps-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "database-storage",
       "description": "Maps and geospatial data: Mapbox GL JS, Leaflet, and PostGIS",
       "supportedActions": [
@@ -4764,7 +4764,7 @@
     },
     "global-a11y-i18n-expert": {
       "skill": "global-a11y-i18n-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Web accessibility (WCAG 2.2), automated axe-core & Playwright a11y testing, and internationalization (i18n/RTL)",
       "supportedActions": [
@@ -4824,7 +4824,7 @@
     },
     "glsl-shader-expert": {
       "skill": "glsl-shader-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "mobile-desktop",
       "description": "Web shaders: TSL, WebGPU WGSL, and WebGL GLSL in Three.js",
       "supportedActions": [
@@ -4890,7 +4890,7 @@
     },
     "go-programming-expert": {
       "skill": "go-programming-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Go 1.24+ microservices, sqlc, net/http, and concurrency patterns",
       "supportedActions": [
@@ -4957,7 +4957,7 @@
     },
     "graph-rag-knowledge-expert": {
       "skill": "graph-rag-knowledge-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "database-storage",
       "description": "Knowledge Graphs, GraphRAG, Neo4j, and multi-hop relational search",
       "supportedActions": [
@@ -5021,7 +5021,7 @@
     },
     "graphql-apollo-expert": {
       "skill": "graphql-apollo-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "GraphQL APIs with Apollo Server/Client, NestJS, and query caching",
       "supportedActions": [
@@ -5087,7 +5087,7 @@
     },
     "headless-cms-expert": {
       "skill": "headless-cms-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Headless CMS integration: Sanity, Payload CMS, Strapi, Contentful, and Headless WordPress (WPGraphQL, ACF)",
       "supportedActions": [
@@ -5152,7 +5152,7 @@
     },
     "hig": {
       "skill": "hig",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Human Interface Guidelines (HIG): Hierarchy, Harmony, Consistency, Apple HIG 2026 & Material 3",
       "supportedActions": [
@@ -5201,7 +5201,7 @@
     },
     "htmx-hypermedia-expert": {
       "skill": "htmx-hypermedia-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "HTMX 2.0+ hypermedia-driven apps and modern HTML-over-the-wire",
       "supportedActions": [
@@ -5269,7 +5269,7 @@
     },
     "js-backend-expert": {
       "skill": "js-backend-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Node.js 24+, Bun, and Deno backend development (Hono, Fastify, Express)",
       "supportedActions": [
@@ -5334,7 +5334,7 @@
     },
     "kubernetes-gitops-platform-expert": {
       "skill": "kubernetes-gitops-platform-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "devops-cicd",
       "description": "Kubernetes & GitOps platform engineering: ArgoCD, Cilium, and KEDA",
       "supportedActions": [
@@ -5397,7 +5397,7 @@
     },
     "kv-cache-prefix-optimizer": {
       "skill": "kv-cache-prefix-optimizer",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Deterministic prompt prefix engineering, 2M+ context window budget slicing, and KV-cache hit optimization",
       "supportedActions": [
@@ -5457,7 +5457,7 @@
     },
     "legacy-code-translator": {
       "skill": "legacy-code-translator",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Safely modernize legacy codebases (PHP, old React, MVC refactoring) into modern clean architectures",
       "supportedActions": [
@@ -5522,7 +5522,7 @@
     },
     "living-codebase-ast-graph": {
       "skill": "living-codebase-ast-graph",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "In-memory AST code knowledge graphs and refactoring blast radius",
       "supportedActions": [
@@ -5588,7 +5588,7 @@
     },
     "llm-finops-router": {
       "skill": "llm-finops-router",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "AI FinOps, adaptive complexity-scored model cascading (Grok, Gemini, Claude), LiteLLM routing, and token cost control",
       "supportedActions": [
@@ -5637,7 +5637,7 @@
     },
     "llm-observability-expert": {
       "skill": "llm-observability-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Production LLM observability, token cost tracking, and GenAI tracing",
       "supportedActions": [
@@ -5702,7 +5702,7 @@
     },
     "local-slm-edge-ai-expert": {
       "skill": "local-slm-edge-ai-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Local SLMs & edge AI: WebLLM, Transformers.js v3, and WebGPU",
       "supportedActions": [
@@ -5756,7 +5756,7 @@
     },
     "logging-error-tracking-expert": {
       "skill": "logging-error-tracking-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "devops-cicd",
       "description": "Structured logging (Pino) and error tracking (Sentry, Axiom)",
       "supportedActions": [
@@ -5821,7 +5821,7 @@
     },
     "mcp-apps-ui-expert": {
       "skill": "mcp-apps-ui-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Interactive MCP Apps & ui:// resources: sandboxed HTML/iframe UIs, host theming, and postMessage bridges",
       "supportedActions": [
@@ -5876,7 +5876,7 @@
     },
     "mcp-sampling-critic": {
       "skill": "mcp-sampling-critic",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "MCP client sampling and critic-in-the-loop multi-model consensus",
       "supportedActions": [
@@ -5931,7 +5931,7 @@
     },
     "mcp-server-architect": {
       "skill": "mcp-server-architect",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Model Context Protocol (MCP v1.x) server design in TS and Python",
       "supportedActions": [
@@ -5992,7 +5992,7 @@
     },
     "micro-frontend-architect": {
       "skill": "micro-frontend-architect",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Micro-frontends with Webpack & Vite Module Federation",
       "supportedActions": [
@@ -6058,7 +6058,7 @@
     },
     "mobile-expo-expert": {
       "skill": "mobile-expo-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "mobile-desktop",
       "description": "React Native & Expo SDK 53–58 cross-platform mobile app development",
       "supportedActions": [
@@ -6125,7 +6125,7 @@
     },
     "modern-css-native-expert": {
       "skill": "modern-css-native-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Native CSS 2026: Anchor Positioning, View Transitions 2, @starting-style",
       "supportedActions": [
@@ -6182,7 +6182,7 @@
     },
     "monorepo-architect": {
       "skill": "monorepo-architect",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "devops-cicd",
       "description": "Scalable monorepo architecture with Turborepo and pnpm workspaces",
       "supportedActions": [
@@ -6249,7 +6249,7 @@
     },
     "multi-agent-orchestration": {
       "skill": "multi-agent-orchestration",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Multi-agent systems, swarm patterns, and agentic memory coordination",
       "supportedActions": [
@@ -6315,7 +6315,7 @@
     },
     "n8n-automation-expert": {
       "skill": "n8n-automation-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Workflow automation with n8n, custom nodes, and webhook triggers",
       "supportedActions": [
@@ -6376,7 +6376,7 @@
     },
     "neurosymbolic-genetic-synthesizer": {
       "skill": "neurosymbolic-genetic-synthesizer",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Neurosymbolic genetic code synthesis, Quality-Diversity MAP-Elites, and FunSearch optimization",
       "supportedActions": [
@@ -6435,7 +6435,7 @@
     },
     "nextjs-app-router-expert": {
       "skill": "nextjs-app-router-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Next.js 16+ (latest) App Router: Turbopack, Cache Components, proxy.ts, RSC, Server Actions, and React Compiler",
       "supportedActions": [
@@ -6502,7 +6502,7 @@
     },
     "olap-columnar-analytics-expert": {
       "skill": "olap-columnar-analytics-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "database-storage",
       "description": "Real-time OLAP & columnar analytics: ClickHouse, DuckDB, Iceberg",
       "supportedActions": [
@@ -6564,7 +6564,7 @@
     },
     "parallel-tool-orchestrator": {
       "skill": "parallel-tool-orchestrator",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Parallel tool calling, MCP batching, and async subagent fan-out",
       "supportedActions": [
@@ -6619,7 +6619,7 @@
     },
     "passkeys-webauthn-identity-expert": {
       "skill": "passkeys-webauthn-identity-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "FIDO2",
       "supportedActions": [
@@ -6685,7 +6685,7 @@
     },
     "payment-gateway-expert": {
       "skill": "payment-gateway-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "Payment gateways integration (Stripe, Midtrans) and secure webhooks",
       "supportedActions": [
@@ -6745,7 +6745,7 @@
     },
     "pdf-document-generation-expert": {
       "skill": "pdf-document-generation-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "PDF generation and document processing (React PDF, Puppeteer)",
       "supportedActions": [
@@ -6801,7 +6801,7 @@
     },
     "performance-web-vitals": {
       "skill": "performance-web-vitals",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Web performance optimization: Core Web Vitals (LCP, INP, CLS)",
       "supportedActions": [
@@ -6869,7 +6869,7 @@
     },
     "post-quantum-crypto-migrator": {
       "skill": "post-quantum-crypto-migrator",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "NIST post-quantum cryptography migration (ML-KEM, ML-DSA)",
       "supportedActions": [
@@ -6933,7 +6933,7 @@
     },
     "prd-architect": {
       "skill": "prd-architect",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Continuous PRD, ERD, and architectural documentation generation",
       "supportedActions": [
@@ -6988,7 +6988,7 @@
     },
     "production-ready-hardener": {
       "skill": "production-ready-hardener",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "Pre-deployment application hardening across security, perf, and tests",
       "supportedActions": [
@@ -7049,7 +7049,7 @@
     },
     "prompt-injection-firewall": {
       "skill": "prompt-injection-firewall",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "Runtime defenses against prompt injection, jailbreaks, and SSRF",
       "supportedActions": [
@@ -7115,7 +7115,7 @@
     },
     "property-mutation-testing-expert": {
       "skill": "property-mutation-testing-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "Property-based testing (fast-check) and mutation testing (Stryker)",
       "supportedActions": [
@@ -7181,7 +7181,7 @@
     },
     "pwa-offline-first-expert": {
       "skill": "pwa-offline-first-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "mobile-desktop",
       "description": "Offline-first PWA architecture, OPFS SQLite, and local sync",
       "supportedActions": [
@@ -7246,7 +7246,7 @@
     },
     "pydantic-ai-expert": {
       "skill": "pydantic-ai-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Type-safe Python AI agents with Pydantic AI and structured outputs",
       "supportedActions": [
@@ -7311,7 +7311,7 @@
     },
     "python-programming-expert": {
       "skill": "python-programming-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Python 3.13/3.14+ type safety, FastAPI, Pydantic v2, uv, and pytest",
       "supportedActions": [
@@ -7378,7 +7378,7 @@
     },
     "rate-limit-abuse-prevention": {
       "skill": "rate-limit-abuse-prevention",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "API rate limiting, bot protection, DDoS mitigation, and abuse defense",
       "supportedActions": [
@@ -7443,7 +7443,7 @@
     },
     "reactive-sync-engine-expert": {
       "skill": "reactive-sync-engine-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "database-storage",
       "description": "Reactive sync engines (Zero, ElectricSQL) and instant mutations",
       "supportedActions": [
@@ -7506,7 +7506,7 @@
     },
     "realtime-collaboration-expert": {
       "skill": "realtime-collaboration-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Real-time collaboration: WebSockets, WebRTC, and CRDTs (Yjs)",
       "supportedActions": [
@@ -7571,7 +7571,7 @@
     },
     "reverse-engineer-anything": {
       "skill": "reverse-engineer-anything",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "Reverse-engineer binaries, firmware, web apps, and REA tools/CI/changelogs with Ghidra, LLDB & Evidence",
       "supportedActions": [
@@ -7630,7 +7630,7 @@
     },
     "rich-text-editor-expert": {
       "skill": "rich-text-editor-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Rich text editors integration (Tiptap, Lexical) & collaboration",
       "supportedActions": [
@@ -7690,7 +7690,7 @@
     },
     "rust-programming-expert": {
       "skill": "rust-programming-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Rust 2024",
       "supportedActions": [
@@ -7757,7 +7757,7 @@
     },
     "saas-architect": {
       "skill": "saas-architect",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Master SaaS orchestrator: MVP launches (0 to 1) and transformation",
       "supportedActions": [
@@ -7818,7 +7818,7 @@
     },
     "saas-billing": {
       "skill": "saas-billing",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "SaaS billing state machines, subscription lifecycle, and webhooks",
       "supportedActions": [
@@ -7883,7 +7883,7 @@
     },
     "saas-multi-tenant": {
       "skill": "saas-multi-tenant",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "database-storage",
       "description": "Multi-tenant SaaS architecture with PostgreSQL RLS isolation",
       "supportedActions": [
@@ -7948,7 +7948,7 @@
     },
     "sbom-supply-chain-security-expert": {
       "skill": "sbom-supply-chain-security-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "Supply chain security, CycloneDX SBOM, Cosign signing, SLSA Level 3",
       "supportedActions": [
@@ -8011,7 +8011,7 @@
     },
     "scalability-clean-code": {
       "skill": "scalability-clean-code",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "Clean code architecture, SOLID principles, and system scalability",
       "supportedActions": [
@@ -8076,7 +8076,7 @@
     },
     "search-engine-expert": {
       "skill": "search-engine-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "database-storage",
       "description": "Full-text search engines: Typesense, Meilisearch, and Elasticsearch",
       "supportedActions": [
@@ -8141,7 +8141,7 @@
     },
     "self-healing-cloud-orchestrator": {
       "skill": "self-healing-cloud-orchestrator",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "devops-cicd",
       "description": "Real-time log monitoring, proactive background health probes/watchers, crash detection, and auto-hotfixing",
       "supportedActions": [
@@ -8196,7 +8196,7 @@
     },
     "senior-frontend": {
       "skill": "senior-frontend",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Senior frontend: React 19, Next.js 16+ (latest), TypeScript, and Tailwind v4",
       "supportedActions": [
@@ -8261,7 +8261,7 @@
     },
     "seo": {
       "skill": "seo",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Comprehensive SEO audits: technical, schema, and AI search readiness",
       "supportedActions": [
@@ -8327,7 +8327,7 @@
     },
     "session-memory-manager": {
       "skill": "session-memory-manager",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Session memory lifecycle, context handoffs, and compact checkpoints",
       "supportedActions": [
@@ -8392,7 +8392,7 @@
     },
     "solidjs-expert": {
       "skill": "solidjs-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "SolidJS 2+ and SolidStart (latest) fine-grained reactivity and server rendering",
       "supportedActions": [
@@ -8453,7 +8453,7 @@
     },
     "sovereign-id-compliance-expert": {
       "skill": "sovereign-id-compliance-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Indonesian & SEA digital compliance: UU PDP No. 27/2022, PSE Komdigi, BI SNAP, consent ledgers, and data residency",
       "supportedActions": [
@@ -8515,7 +8515,7 @@
     },
     "spa-orchestrator": {
       "skill": "spa-orchestrator",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Single-Page (SPA) & Multi-Page (MPA) client architecture, TanStack Router, multi-entry asset bundling, and Hono RPC",
       "supportedActions": [
@@ -8580,7 +8580,7 @@
     },
     "spec-driven-development-expert": {
       "skill": "spec-driven-development-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Spec-Driven Development: TypeSpec, OpenAPI 3.1, Swagger UI, Orval/openapi-fetch typed codegen, and contract testing",
       "supportedActions": [
@@ -8642,7 +8642,7 @@
     },
     "speculative-multi-draft-synthesizer": {
       "skill": "speculative-multi-draft-synthesizer",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Speculative multi-agent drafting and AST-aware code consensus",
       "supportedActions": [
@@ -8707,7 +8707,7 @@
     },
     "sse-websocket-streaming-expert": {
       "skill": "sse-websocket-streaming-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Real-time Server-Sent Events (SSE), WebSockets, and data streaming",
       "supportedActions": [
@@ -8772,7 +8772,7 @@
     },
     "state-management-expert": {
       "skill": "state-management-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Modern client state management: Zustand, Jotai, and TanStack Store",
       "supportedActions": [
@@ -8837,7 +8837,7 @@
     },
     "supabase-security-expert": {
       "skill": "supabase-security-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "database-storage",
       "description": "Supabase security audit: RLS policies, RBAC, and data leak prevention",
       "supportedActions": [
@@ -8903,7 +8903,7 @@
     },
     "svelte-sveltekit-expert": {
       "skill": "svelte-sveltekit-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Svelte 5 Runes and SvelteKit 3+ (latest) server-first application architecture",
       "supportedActions": [
@@ -8969,7 +8969,7 @@
     },
     "svg-animation-motion-expert": {
       "skill": "svg-animation-motion-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Web animations: Framer Motion 12+, GSAP 3, and CSS scroll animations",
       "supportedActions": [
@@ -9036,7 +9036,7 @@
     },
     "synthetic-data-finetuning-expert": {
       "skill": "synthetic-data-finetuning-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Synthetic dataset generation, QLoRA fine-tuning, and local SLM export",
       "supportedActions": [
@@ -9101,7 +9101,7 @@
     },
     "tailwind-expert": {
       "skill": "tailwind-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Tailwind CSS v4, CSS-first @theme configuration, and modern styling",
       "supportedActions": [
@@ -9160,7 +9160,7 @@
     },
     "tanstack-query-expert": {
       "skill": "tanstack-query-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "TanStack Query v5, useSuspenseQuery, SSR hydration, and cache invalidation",
       "supportedActions": [
@@ -9222,7 +9222,7 @@
     },
     "tauri-expert": {
       "skill": "tauri-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "mobile-desktop",
       "description": "Tauri 2.x cross-platform desktop & mobile apps with Rust 1.90+",
       "supportedActions": [
@@ -9288,7 +9288,7 @@
     },
     "test-time-compute-optimizer": {
       "skill": "test-time-compute-optimizer",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Dynamic test-time compute allocation, thinking budget orchestration, and reasoning token optimization across Gemini 4, Claude 5.5, Grok 4.7 & o3",
       "supportedActions": [
@@ -9348,7 +9348,7 @@
     },
     "typescript-expert": {
       "skill": "typescript-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "TypeScript 5.8–7.x strict type system, generics, isolated declarations, and branded types",
       "supportedActions": [
@@ -9413,7 +9413,7 @@
     },
     "ui-ux-pro-max": {
       "skill": "ui-ux-pro-max",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Comprehensive UI/UX design guide and BM25 search engine for 11 stacks",
       "supportedActions": [
@@ -9478,7 +9478,7 @@
     },
     "vector-db-rag-expert": {
       "skill": "vector-db-rag-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "database-storage",
       "description": "High-performance Vector DBs, Deep RAG, pgvector HNSW, and re-ranking",
       "supportedActions": [
@@ -9537,7 +9537,7 @@
     },
     "vercel-ai-sdk-expert": {
       "skill": "vercel-ai-sdk-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Vercel AI SDK Core/UI, streaming structured data, and tool calling",
       "supportedActions": [
@@ -9603,7 +9603,7 @@
     },
     "visual-ui-auditor": {
       "skill": "visual-ui-auditor",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Multimodal vision UI audit against crisp borders, accessibility, and 40 anti-slop rules",
       "supportedActions": [
@@ -9663,7 +9663,7 @@
     },
     "voice-ai-realtime-agent": {
       "skill": "voice-ai-realtime-agent",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "ai-llm",
       "description": "Ultra-low latency conversational voice AI (<300ms) with WebRTC",
       "supportedActions": [
@@ -9724,7 +9724,7 @@
     },
     "vue-frontend-expert": {
       "skill": "vue-frontend-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Vue 3.5+ Composition API, Nuxt 4+ (latest), Pinia, and reactive architecture",
       "supportedActions": [
@@ -9790,7 +9790,7 @@
     },
     "wasm-edge-computing-expert": {
       "skill": "wasm-edge-computing-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "WebAssembly (WASM), WASI Preview 2, Cloudflare edge computing, and ephemeral WASM sandboxes for untrusted code",
       "supportedActions": [
@@ -9857,7 +9857,7 @@
     },
     "web-3d-graphics-expert": {
       "skill": "web-3d-graphics-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "mobile-desktop",
       "description": "WebGPU & WebGL 3D graphics in browser with Three.js, Babylon, and R3F",
       "supportedActions": [
@@ -9921,7 +9921,7 @@
     },
     "web-game-engine-expert": {
       "skill": "web-game-engine-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "mobile-desktop",
       "description": "Modern web game development: Three.js, Babylon.js, ECS, and physics",
       "supportedActions": [
@@ -9986,7 +9986,7 @@
     },
     "website-design-cloner": {
       "skill": "website-design-cloner",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "frontend",
       "description": "Reverse-engineer live websites, UI screenshots/Figma mockups, and spatial motion videos into clean production code & design tokens",
       "supportedActions": [
@@ -10053,7 +10053,7 @@
     },
     "webxr-ar-vr-expert": {
       "skill": "webxr-ar-vr-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "mobile-desktop",
       "description": "WebXR spatial computing, WebVR, AR, and Mixed Reality in Babylon.js",
       "supportedActions": [
@@ -10113,7 +10113,7 @@
     },
     "xerj-search-expert": {
       "skill": "xerj-search-expert",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "database-storage",
       "description": "XERJ search engine: vector DB, memory store, and 13 embedded MCP tools",
       "supportedActions": [
@@ -10178,7 +10178,7 @@
     },
     "zero-tech-debt-auditor": {
       "skill": "zero-tech-debt-auditor",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "Autonomous scanner and refactorer to eliminate technical debt",
       "supportedActions": [
@@ -10244,7 +10244,7 @@
     },
     "zero-to-prod-orchestrator": {
       "skill": "zero-to-prod-orchestrator",
-      "version": "5.2.1",
+      "version": "6.0.0",
       "domain": "api-contracts",
       "description": "Master orchestrator to build apps from zero to production readiness",
       "supportedActions": [
@@ -10294,7 +10294,7 @@
     },
     "zero-trust-secret-vault": {
       "skill": "zero-trust-secret-vault",
-      "version": "5.2.0",
+      "version": "6.0.0",
       "domain": "testing-security",
       "description": "Zero-trust secret management (Infisical, Vault) and key rotation",
       "supportedActions": [

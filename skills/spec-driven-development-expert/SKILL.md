@@ -2,7 +2,7 @@
 name: spec-driven-development-expert
 description: "Spec-Driven Development: TypeSpec, OpenAPI 3.1, Swagger UI, Orval/openapi-fetch typed codegen, and contract testing / Pengembangan berbasis spesifikasi: TypeSpec, OpenAPI 3.1, Swagger UI, codegen Orval/openapi-fetch, dan kontrak."
 author: "Roedy Rustam"
-version: "5.2.0"
+version: "6.0.0"
 
 ---
 

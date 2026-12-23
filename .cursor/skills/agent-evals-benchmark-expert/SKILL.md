@@ -2,7 +2,7 @@
 name: agent-evals-benchmark-expert
 description: "Deterministic AI agent evals: trajectory grading, tool-call accuracy, negative routing gates, and CI regression suites / Evaluasi agen AI deterministik: penilaian trajektori, akurasi tool-call, gerbang routing negatif, dan regresi CI."
 author: "Roedy Rustam"
-version: "5.2.0"
+version: "6.0.0"
 ---
 
 # Agent Evals & Trajectory Benchmark Expert (2026 Edition)

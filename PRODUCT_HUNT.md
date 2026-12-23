@@ -1,4 +1,4 @@
-# Product Hunt Launch Kit – Cobalt Pro (v5.2.0)
+# Product Hunt Launch Kit – Cobalt Pro (v6.0.0)
 
 A complete, high-converting launch asset package for launching Cobalt Pro on Product Hunt.
 
@@ -57,8 +57,8 @@ Everything is 100% open source under the MIT license. I'd love your feedback, fe
 1. **Logo / Avatar**: `logo.jpg` (512x512 square brand mark, rounded corners).
 2. **Hero Gallery Images (1270x760)**:
    - Slide 1: Swarm Director in action (`cobalt-swarm-demo.gif`).
-   - Slide 2: Interactive Web Showcase & Skill Explorer (`hero_section_styled_1792436430573.png`).
-   - Slide 3: 7 Sovereign Engines & Benchmark Scorecard (100/100 pass rate).
+   - Slide 2: Interactive Web Showcase & Skill Explorer (`showcase/index.html` / https://cobalt.vercel.app/).
+   - Slide 3: 20 Core Verifiers & Benchmark Scorecard (120/120 tests pass).
    - Slide 4: Multi-IDE Universal Bridge (Antigravity, Cursor, Claude Code, Codex, Windsurf, Trae).
    - Slide 5: Anti-Slop Quality Gate scorecard (`verify-gate`).
 3. **Demo Video**: 60-second video walkthrough showing terminal scaffolding, live Studio Cockpit, and multi-agent code generation.

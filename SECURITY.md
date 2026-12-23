@@ -9,7 +9,7 @@ Only the latest minor release series of **Cobalt** receives active security patc
 | 6.0.x   | :white_check_mark: |
 | < 6.0.0 | :x:                |
 
-## Trust & Supply-Chain Hardening (`v5.2.0`)
+## Trust & Supply-Chain Hardening (`v6.0.0`)
 - **Zero Lifecycle Install Hooks**: No `preinstall`, `install`, or `postinstall` scripts in `package.json` (verified in CI by `npm run audit:tarball`).
 - **Installer Minimal Footprint**: `install.sh` and `install.ps1` are excluded from the npm package tarball (`"files"` whitelist), `install.ps1` writes CLI wrappers only to `%USERPROFILE%\.local\bin` (never `Microsoft\WindowsApps`), and `scripts/install.js` supports `--dry-run` preview with zero network telemetry.
 - **Strictly Opt-In Telemetry**: `scripts/telemetry.mjs` defaults to `enabled: false`, performs zero filesystem writes unless explicitly enabled (`cobalt telemetry enable`), and transmits zero network events unless both opted in AND `COBALT_TELEMETRY_KEY` is provided.

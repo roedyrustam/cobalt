@@ -2,7 +2,7 @@
 name: neurosymbolic-genetic-synthesizer
 description: "Neurosymbolic genetic code synthesis, Quality-Diversity MAP-Elites, and FunSearch optimization / Sintesis kode genetik neurosimbolik, Quality-Diversity MAP-Elites, dan optimasi FunSearch."
 author: "Roedy Rustam"
-version: "5.2.0"
+version: "6.0.0"
 ---
 
 # Neurosymbolic Genetic Synthesizer (Quality-Diversity & FunSearch Engine)

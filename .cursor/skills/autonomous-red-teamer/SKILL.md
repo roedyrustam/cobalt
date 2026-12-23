@@ -2,7 +2,7 @@
 name: autonomous-red-teamer
 description: "Authorized defensive security auditing, dynamic fuzzing, vulnerability verification (XSS, SQLi, SSRF), and automated remediation patches / Audit keamanan defensif resmi, fuzzing dinamis, verifikasi kerentanan (XSS, SQLi, SSRF), dan patch perbaikan otomatis."
 author: "Roedy Rustam"
-version: "5.2.0"
+version: "6.0.0"
 
 ---
 

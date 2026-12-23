@@ -2,7 +2,7 @@
 name: mcp-apps-ui-expert
 description: "Interactive MCP Apps & ui:// resources: sandboxed HTML/iframe UIs, host theming, and postMessage bridges / Aplikasi UI interaktif MCP & resource ui://: HTML/iframe sandbox, tema host, dan bridge postMessage."
 author: "Roedy Rustam"
-version: "5.2.0"
+version: "6.0.0"
 ---
 
 # MCP Apps Interactive UI Expert (2026 Edition)

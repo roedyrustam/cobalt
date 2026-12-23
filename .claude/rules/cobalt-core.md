@@ -1,4 +1,4 @@
-# Cobalt Core Rules (Claude • v5.2.0 • 160 Skills • 9 Subagents)
+# Cobalt Core Rules (Claude • v6.0.0 • 160 Skills • 9 Subagents)
 
 ## Skill Routing & Domain Synchronization
 Evaluate user intent against the 160 skills in `skills/` and coordinate relevant domains without boilerplate duplication:

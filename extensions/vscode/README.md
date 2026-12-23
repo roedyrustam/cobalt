@@ -31,9 +31,9 @@ cd extensions/vscode
 vsce package
 
 # 3. Install in VSCode / Cursor
-code --install-extension cobalt-companion-5.2.0.vsix
+code --install-extension cobalt-companion-6.0.0.vsix
 # or in Cursor:
-cursor --install-extension cobalt-companion-5.2.0.vsix
+cursor --install-extension cobalt-companion-6.0.0.vsix
 ```
 
 ### Option B: Local Development / Debugging

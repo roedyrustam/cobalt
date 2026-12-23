@@ -2,7 +2,7 @@
 name: website-design-cloner
 description: "Reverse-engineer live websites, UI screenshots/Figma mockups, and spatial motion videos into clean production code & design tokens / Rekayasa balik desain website, screenshot/Figma, dan video animasi UI menjadi kode produksi."
 author: "Roedy Rustam"
-version: "5.2.0"
+version: "6.0.0"
 ---
 
 # Website Design Cloner & Reverse Engineering Expert (2026 Edition)

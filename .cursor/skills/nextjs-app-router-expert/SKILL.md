@@ -2,7 +2,7 @@
 name: nextjs-app-router-expert
 description: "Next.js 16+ (latest) App Router: Turbopack, Cache Components, proxy.ts, RSC, Server Actions, and React Compiler / Panduan Next.js 16+ (terbaru) App Router: Turbopack, Cache Components, proxy.ts, RSC, Server Actions, dan React Compiler."
 author: "Roedy Rustam"
-version: "5.2.0"
+version: "6.0.0"
 
 ---
 

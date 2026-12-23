@@ -2,7 +2,7 @@
 name: form-validation-expert
 description: "Form validation with React Hook Form, Zod v4, and server actions / Validasi formulir dengan React Hook Form, Zod v4, dan server actions."
 author: "Roedy Rustam"
-version: "5.2.0"
+version: "6.0.0"
 ---
 
 # Form & Validation Expert (2026 Edition)

@@ -2,7 +2,7 @@
 name: reverse-engineer-anything
 description: "Reverse-engineer binaries, firmware, web apps, and REA tools/CI/changelogs with Ghidra, LLDB & Evidence / Rekayasa balik biner, firmware, web apps, serta tooling/CI/changelog REA dengan Ghidra, LLDB & Evidence."
 author: "morluto"
-version: "5.2.0"
+version: "6.0.0"
 ---
 
 # REA

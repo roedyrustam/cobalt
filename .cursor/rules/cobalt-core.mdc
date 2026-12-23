@@ -4,7 +4,7 @@ description: "Cobalt 160-Skill Engineering Library & MCP Guide for Cursor IDE"
 globs: "**/*"
 ---
 
-# Cobalt Core Rules (Cursor IDE Edition v5.2.0)
+# Cobalt Core Rules (Cursor IDE Edition v6.0.0)
 
 ## Domain Skill Routing & Multi-Agent Delegation
 Match task intent against the 160 domain skills in `skills/` and coordinate cooperating domains cleanly:

@@ -48,14 +48,14 @@ function normalizeArtifactUri(filePath = '') {
  * @param {Array<Object>} findings
  * @param {Object} [options]
  * @param {string} [options.toolName='Cobalt Guard']
- * @param {string} [options.toolVersion='5.2.0']
+ * @param {string} [options.toolVersion='6.0.0']
  * @param {string} [options.informationUri='https://github.com/roedyrustam/cobalt']
  * @param {string} [options.defaultUri='workspace']
  * @returns {Object}
  */
 export function toSarifReport(findings = [], options = {}) {
   const toolName = options.toolName || 'Cobalt Guard';
-  const toolVersion = options.toolVersion || '5.2.0';
+  const toolVersion = options.toolVersion || '6.0.0';
   const informationUri = options.informationUri || 'https://github.com/roedyrustam/cobalt';
   const defaultUri = options.defaultUri || 'workspace';
 

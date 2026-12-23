@@ -4,7 +4,7 @@
 
 **How does Cobalt Pro compare to other AI coding agent tools?**
 
-*Last updated: December 2026 • v5.2.0 (160 Skills)*
+*Last updated: December 2026 • v6.0.0 (160 Skills)*
 </div>
 
 ---

@@ -2,7 +2,7 @@
 name: ai-code-review-autonomous
 description: "Autonomous AI code self-review, CodeRabbit 2.x PR summarization, security/perf static gates, and developer feedback / Review kode otomatis AI, ringkasan PR CodeRabbit 2.x, gerbang keamanan, dan umpan balik developer."
 author: "Roedy Rustam"
-version: "5.2.0"
+version: "6.0.0"
 
 ---
 

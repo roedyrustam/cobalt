@@ -2,7 +2,7 @@
 name: e2e-testing-expert
 description: "End-to-end & component testing with Playwright 1.50+, fixtures, and Vitest 3–5.x / Pengujian E2E dengan Playwright 1.50+, fixtures, dan Vitest 3–5.x."
 author: "Roedy Rustam"
-version: "5.2.0"
+version: "6.0.0"
 
 ---
 

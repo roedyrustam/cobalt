@@ -2,7 +2,7 @@
 name: legacy-code-translator
 description: "Safely modernize legacy codebases (PHP, old React, MVC refactoring) into modern clean architectures / Modernisasi codebase legacy (PHP, React lama, refaktor MVC) ke arsitektur modern yang bersih."
 author: "Roedy Rustam"
-version: "5.2.0"
+version: "6.0.0"
 ---
 
 # Legacy Code Translator (Strangler Fig & Refactoring Engine)

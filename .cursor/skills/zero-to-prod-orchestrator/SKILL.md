@@ -2,7 +2,7 @@
 name: zero-to-prod-orchestrator
 description: "Master orchestrator to build apps from zero to production readiness / Master orkestrator membangun aplikasi dari nol hingga siap produksi."
 author: "Roedy Rustam"
-version: "5.2.1"
+version: "6.0.0"
 ---
 
 # Zero to Production Orchestrator

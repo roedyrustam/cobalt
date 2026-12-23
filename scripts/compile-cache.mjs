@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Cobalt KV-Cache Prefix Compiler (2026 Edition - v5.2.0)
+ * Cobalt KV-Cache Prefix Compiler (2026 Edition - v6.0.0)
  *
  * Enforces byte-deterministic instruction prefixes across all frontier models:
  * - Google Gemini (Context Caching & TTFT reduction)

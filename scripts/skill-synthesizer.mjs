@@ -12,7 +12,7 @@
  *   cobalt learn <skill-name> [--from-repo <dir>] [--category <domain>]
  * 
  * @author Roedy Rustam
- * @version 5.2.0
+ * @version 6.0.0
  */
 
 import fs from 'node:fs/promises';

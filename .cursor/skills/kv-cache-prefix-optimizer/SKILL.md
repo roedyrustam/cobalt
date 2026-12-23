@@ -2,7 +2,7 @@
 name: kv-cache-prefix-optimizer
 description: "Deterministic prompt prefix engineering, 2M+ context window budget slicing, and KV-cache hit optimization / Rekayasa prefix prompt deterministik, manajemen context window 2M+, dan optimasi cache KV."
 author: "Roedy Rustam"
-version: "5.2.0"
+version: "6.0.0"
 
 ---
 

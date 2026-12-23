@@ -2,7 +2,7 @@
 name: zero-tech-debt-auditor
 description: "Autonomous scanner and refactorer to eliminate technical debt / Scanner otonom dan refaktor kode untuk menghapus utang teknis."
 author: "Roedy Rustam"
-version: "5.2.0"
+version: "6.0.0"
 ---
 
 # Zero Tech Debt Auditor / Auditor Nol Utang Teknis

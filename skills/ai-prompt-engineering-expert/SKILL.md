@@ -2,7 +2,7 @@
 name: ai-prompt-engineering-expert
 description: "Prompt engineering, strict JSON Schema / Zod structured output contracts, MCP enforcement, and evals (Promptfoo, DeepEval) / Rekayasa prompt, kontrak output terstruktur JSON Schema ketat, MCP, dan evaluasi AI."
 author: "Roedy Rustam"
-version: "5.2.0"
+version: "6.0.0"
 
 ---
 

@@ -348,7 +348,7 @@ function main() {
     }
 
     const pkg = require('../package.json');
-    const version = pkg.version || '5.2.0';
+    const version = pkg.version || '6.0.0';
     let skillCount = 160;
     try {
         skillCount = fs.readdirSync(path.join(PLUGIN_ROOT, 'skills'), { withFileTypes: true }).filter(e => e.isDirectory()).length || 160;

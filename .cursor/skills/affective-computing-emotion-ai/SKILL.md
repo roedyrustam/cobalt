@@ -2,7 +2,7 @@
 name: affective-computing-emotion-ai
 description: "Affective computing, emotion AI, and multimodal sentiment analysis / Komputasi afektif, AI emosional, dan analisis sentimen multimodal."
 author: "Roedy Rustam"
-version: "5.2.0"
+version: "6.0.0"
 ---
 
 # Affective Computing & Emotion AI (2026 Sovereign Edition)

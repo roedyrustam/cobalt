@@ -2,7 +2,7 @@
 name: brainstorming
 description: "Master ideation protocol & architectural matrix before coding begins / Protokol ideasi utama & matriks arsitektur sebelum coding dimulai."
 author: "Roedy Rustam"
-version: "5.2.1"
+version: "6.0.0"
 ---
 
 # Brainstorming & Skill Orchestration Protocol
