@@ -10,7 +10,7 @@
  *   cobalt mcp:setup [--client <name>] [--dry-run]
  * 
  * @author Roedy Rustam
- * @version 4.7.0
+ * @version 6.0.0
  */
 
 import fs from 'node:fs/promises';

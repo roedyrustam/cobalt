@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * scripts/visual-ui-healer.mjs
- * Multimodal Vision UI & Responsive Layout Self-Healing Engine (v4.7.0)
+ * Multimodal Vision UI & Responsive Layout Self-Healing Engine (v6.0.0)
  *
  * Audits UI components for Pillar 7 Visual Sanitation and 40 Mandatory Anti-Slop Rules:
  * 1. Touch target accessibility (minimum 44x44px / 48x48px on interactive buttons/links)

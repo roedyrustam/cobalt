@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 /**
  * scripts/supercharge-all-skills.mjs
- * Sovereign Skill Supercharger Engine (v4.7.0)
+ * Sovereign Skill Supercharger Engine (v6.0.0)
  *
- * Strengthens all 171 skills across the Cobalt ecosystem:
+ * Strengthens all 160 skills across the Cobalt ecosystem:
  * 1. Modernizes any remaining legacy model references to the Late-2026 Frontier Matrix
  *    with mandatory Availability Fallback Invariants (Gemini 4 -> Gemini 3.8 Flash,
  *    Claude Opus 5.5 -> Claude Opus 4.6).
  * 2. Enriches skills that have < 2 code blocks with complete, production-ready
- *    TypeScript executable blueprints (ensuring 100% of 171 skills have >= 2 code blocks).
+ *    TypeScript executable blueprints (ensuring 100% of 160 skills have >= 2 code blocks).
  * 3. Injects a domain-tailored, bilingual Sovereign Execution, Token Efficiency & Invariants
- *    Matrix into all 171 skills (English & Bahasa Indonesia), binding every skill to
+ *    Matrix into all 160 skills (English & Bahasa Indonesia), binding every skill to
  *    `cobalt skill exec <skill> <action>` and `cobalt_skill_dispatch`.
  */
 
@@ -605,16 +605,16 @@ async function superchargeAllSkills() {
     const originalContent = content;
 
     // 1. Modernize stale model references and skill counts
-    content = content.replace(/161-Skill Ecosystem Registry/g, '171-Skill Ecosystem Registry');
-    content = content.replace(/daftar 161 skill/g, 'daftar 171 skill');
+    content = content.replace(/\b\d+-Skill Ecosystem Registry\b/g, '160-Skill Ecosystem Registry');
+    content = content.replace(/daftar \d+ skill/g, 'daftar 160 skill');
     content = content.replace(/override_params:\s*\{\s*model:\s*"gemini-2\.5-pro"/g, 'override_params: { model: "gemini-4-argon-medium"');
     content = content.replace(/\(Gemini 2\.5 Flash\)/g, '(Gemini 4 Argon / Gemini 3.8 Flash)');
     content = content.replace(/Bing index \+ GPT-4o/g, 'Bing index + GPT-5.6 Sol');
     content = content.replace(/`gpt-4o-realtime-preview`/g, '`gpt-5.6-realtime`');
     content = content.replace(/gpt-4o-realtime-preview/g, 'gpt-5.6-realtime');
 
-    // 2. Ensure version is bumped to 4.7.0 if any lower
-    content = content.replace(/version:\s*"4\.[0-6]\.\d+"/g, 'version: "4.7.0"');
+    // 2. Ensure any pre-6.0.0 frontmatter version is normalized to 6.0.0
+    content = content.replace(/version:\s*"(?!6\.0\.0)\d+\.\d+\.\d+"/g, 'version: "6.0.0"');
 
     // 3. Resolve domain profile
     const adapter = resolveSkillAdapter(skillName);

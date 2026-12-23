@@ -53,10 +53,10 @@ CARDS = [
     {
         "num": "05",
         "title": "PR Gate & CI",
-        "skills": "SARIF v2.1.0 output\n122/122 tests pass",
+        "skills": "SARIF v2.1.0 output\n120/120 tests pass",
         "color": (16, 185, 129),     # Emerald Green
         "hex": "#10b981",
-        "msg": "$ cobalt guard --format=sarif  ->  0 errors • 0 anti-slop • 2.99 MB clean tarball",
+        "msg": "$ cobalt guard --format=sarif  ->  0 errors • 0 anti-slop • 2.31 MB clean tarball",
     },
 ]
 

@@ -286,7 +286,7 @@ cobalt ci:heal [command|logPath] [--dry-run|--apply]
 # Standalone Single-Binary Compiler: package zero-dependency executable
 cobalt package:binary [--platform <os>] [--arch <arch>]
 
-# Run the complete Sovereign Quality & Anti-Slop Guard (940+ files + 80+ tests)
+# Run the complete Sovereign Quality & Anti-Slop Guard (1,123 files + 120 tests + 63 CLI checks)
 cobalt guard
 ```
 

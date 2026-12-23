@@ -2540,7 +2540,7 @@ test('Cobalt CLI Test Suite', async (t) => {
     await expectViolation({ skill: 'thinking-budget-orchestrator', code: 'resolveThinkingBudget("trivial") { return 65536; }' }, 'THINKING_BUDGET_STATIC_OVERSPEND_TRIVIAL');
     await expectViolation({ skill: 'visual-ui-auditor', code: '<div className="bg-gradient-to-r from-blue-600 to-purple-600">Card</div>' }, 'VISUAL_AUDITOR_GENERIC_NEON_GRADIENT_SLOP');
 
-    // Wave 18 (Gelombang 18) Deepened Skill Guardrail Assertions (Grand Finale: 178/178 Skills)
+    // Wave 18 (Gelombang 18) Deepened Skill Guardrail Assertions (Grand Finale: 160/160 Skills)
     await expectViolation({ skill: 'voice-ai-realtime-agent', code: 'async function converse() {\n  const text = await stt.transcribe(chunk);\n  const ans = await llm.generate(text);\n  await tts.speak(ans);\n}' }, 'VOICE_AI_SEQUENTIAL_LATENCY_VIOLATION');
     await expectViolation({ skill: 'web-game-engine-expert', code: 'function update(deltaTime) {\n  physics.step(deltaTime);\n}' }, 'GAME_ENGINE_VARIABLE_DELTA_PHYSICS');
     await expectViolation({ skill: 'web-scraper', code: 'const results = await Promise.all(urls.map(async (u) => scrape(u)));' }, 'SCRAPER_UNBOUNDED_PROMISE_ALL');

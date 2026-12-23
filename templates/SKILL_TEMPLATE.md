@@ -2,7 +2,7 @@
 name: skill-baru
 description: "Comprehensive template for creating new cobalt skills with proper structure, trigger conditions, and bilingual support / Template komprehensif untuk membuat skill cobalt baru dengan struktur yang tepat, kondisi pemicu, dan dukungan bilingual."
 author: "Roedy Rustam"
-version: "4.8.0"
+version: "6.0.0"
 
 ---
 

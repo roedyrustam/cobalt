@@ -3,6 +3,8 @@
  * Validates FastMCP tool schemas, A2A /.well-known/agent.json cards, KV-cache prefixing, and model cascades.
  */
 
+import { ECOSYSTEM_META } from '../lib/metadata.mjs';
+
 export const aiMcpAdapter = {
   domain: 'ai-llm',
   supportedSkills: [
@@ -80,7 +82,7 @@ export const aiMcpAdapter = {
           agentCardPath: '/.well-known/agent.json',
           agentCard: {
             name: agentName,
-            version: '4.5.0',
+            version: ECOSYSTEM_META.version,
             protocol: 'A2A-1.0',
             capabilities: {
               streaming: true,

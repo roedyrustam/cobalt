@@ -1,7 +1,7 @@
 # Privacy Policy / Kebijakan Privasi
 
 **cobalt** — Universal AI Agent Swarm & MCP Plugin  
-Version 4.8.0 | Effective: 2026-11-01
+Version 6.0.0 | Effective: 2026-12-24
 
 ---
 

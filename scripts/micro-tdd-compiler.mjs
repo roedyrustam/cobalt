@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * scripts/micro-tdd-compiler.mjs
- * In-Memory Hot-Loop TDD & Micro-Spec Compiler Engine (v4.7.0)
+ * In-Memory Hot-Loop TDD & Micro-Spec Compiler Engine (v6.0.0)
  *
  * Provides ultra-fast (<15ms) in-memory contract verification and test execution:
  * - Direct in-memory transpilation and isolated VM evaluation

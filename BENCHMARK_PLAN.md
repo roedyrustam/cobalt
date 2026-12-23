@@ -2,7 +2,7 @@
 
 > **Repository:** [roedyrustam/cobalt](https://github.com/roedyrustam/cobalt)\
 > **Target Platform:** Google Antigravity (Windows 11)\
-> **Scope:** Multi-Agent Swarm Orchestration & Large Modular Skill Packs (155+ specialized skills)\
+> **Scope:** Multi-Agent Swarm Orchestration & Large Modular Skill Packs (160 specialized skills)\
 > **Status:** Draft / Ready for Baseline Execution
 
 ---
@@ -23,7 +23,7 @@ To ensure reproducible results, all benchmark runs should record the following e
 | :--- | :--- |
 | **OS** | Windows 11 (x64) |
 | **IDE / Agent Host** | Google Antigravity (record exact version/build per run) |
-| **Plugin / Skill Pack** | Cobalt (155 specialized skills, multi-agent swarm architecture) |
+| **Plugin / Skill Pack** | Cobalt (160 specialized skills, multi-agent swarm architecture) |
 | **Model Tier** | Record exact Gemini / Antigravity model variant used |
 | **Quota / Rate Limit Tier** | Free / Standard / Expanded Developer Access |
 
@@ -57,7 +57,7 @@ Each evaluation phase will run against a consistent set of TypeScript and Python
 
 * Compare **single-agent execution** vs. **multi-agent swarm orchestration** on Tier 1 and Tier 2 tasks.
 * Capture raw token counts, wall-clock latency, tool-call sequences, and error traces.
-* Establish the unoptimized baseline for Cobalt's full 155-skill manifest.
+* Establish the unoptimized baseline for Cobalt's full 160-skill manifest.
 
 ### Phase 2: Context & Skill-Pack Optimization
 

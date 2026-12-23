@@ -2,10 +2,10 @@
  * Cobalt Community Skill Registry & Modular Hub
  * 
  * Manages modular skill discovery, searching, packaging, and project-local installation.
- * Enforces the 178 Skill Gold Standard and Anti-Slop Directive on any custom skill package.
+ * Enforces the 160 Skill Gold Standard and Anti-Slop Directive on any custom skill package.
  * 
  * @author Roedy Rustam
- * @version 4.7.0
+ * @version 6.0.0
  */
 
 import fs from 'node:fs/promises';
@@ -299,7 +299,7 @@ export async function installSkill(skillName, options = {}) {
 }
 
 /**
- * Audits and packages a custom skill directory against the 161 Gold Standard
+ * Audits and packages a custom skill directory against the 160 Gold Standard
  * @param {string} skillDir 
  * @param {Object} [options]
  * @returns {Promise<Object>}

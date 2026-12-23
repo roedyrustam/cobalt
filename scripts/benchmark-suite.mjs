@@ -131,7 +131,7 @@ export async function runBenchmarkSuite(options = {}) {
     results.push({
       id: 'ast_indexing',
       name: PERFORMANCE_BUDGETS.ast_indexing.name,
-      measured: `${symbolsPerSec.toLocaleString()} sym/s`,
+      measured: `${symbolsPerSec.toLocaleString('en-US')} sym/s`,
       budget: `> ${PERFORMANCE_BUDGETS.ast_indexing.budgetSymbolsPerSec.toLocaleString()} sym/s`,
       passed,
       rawThroughput: symbolsPerSec,

@@ -7,9 +7,9 @@
 *Published: December 2026 • Platform Version: v6.0.0 • Ecosystem Scale: 160 Specialized Skills*
 
 [![SLA Compliance](https://img.shields.io/badge/SLA%20Compliance-100%25%20(7%2F7)-brightgreen.svg)](#the-7-sovereign-engine-benchmark-results)
-[![Anti-Slop](https://img.shields.io/badge/Anti--Slop%20Strict-0%20Violations%20(940%20Files)-blue.svg)](#anti-slop-directive-compliance--code-quality)
+[![Anti-Slop](https://img.shields.io/badge/Anti--Slop%20Strict-0%20Violations%20(1%2C123%20Files)-blue.svg)](#anti-slop-directive-compliance--code-quality)
 [![Prompt Caching](https://img.shields.io/badge/KV--Cache%20Hit%20Rate-90%25%2B%20Cost%20Reduction-blueviolet.svg)](#token-economics--finops-empirical-analysis)
-[![Test Suite](https://img.shields.io/badge/CI%20Test%20Suite-80%2F80%20Passed-success.svg)](#test-suite-and-reliability)
+[![Test Suite](https://img.shields.io/badge/CI%20Test%20Suite-120%2F120%20Passed-success.svg)](#test-suite-and-reliability)
 
 </div>
 
@@ -17,53 +17,53 @@
 
 ## 📋 Executive Summary
 
-The **Cobalt** architecture was evaluated against rigorous developer experience, latency, and financial performance non-functional requirements (NFRs). Testing measured the performance of all 7 sovereign core engines, evaluated token billing curves under frontier prompt caching architectures (Google Gemini 4 Pro, Anthropic Claude 3.7/5.1 Sonnet, and OpenAI Codex/o3), and audited 160 specialized domain skills for zero-placeholder compliance.
+The **Cobalt** architecture was evaluated against rigorous developer experience, latency, and financial performance non-functional requirements (NFRs). Testing measured the performance of all 7 sovereign core engines, evaluated token billing curves under frontier prompt caching architectures (Google Gemini 4 Pro, Anthropic Claude Sonnet 5.5 / Opus 5.5, and OpenAI GPT-5.6 / o3), and audited 160 specialized domain skills for zero-placeholder compliance.
 
 ### Key Highlights
 - **100/100 Composite SLA Score**: All 7 engines executed within their documented latency budgets, including the permission-restricted child-process sandbox.
-- **~265 ms Pre-Disk Gate**: Enforces AST syntax checks in the isolated worker, 5-state UI contracts, and Anti-Slop verification before any file touches disk.
-- **5,799 Symbols/sec AST Indexing**: Real-time project graph updates without developer lag.
+- **~266 ms Pre-Disk Gate**: Enforces AST syntax checks in the isolated worker, 5-state UI contracts, and Anti-Slop verification before any file touches disk.
+- **~1,949 Symbols/sec AST Indexing**: Real-time project graph updates without developer lag.
 - **75%–90% Prompt Caching Cost Reduction**: Deterministic KV-cache prefixing delivers verifiable token savings across repeated agent turns.
-- **Zero-Tolerance Quality Standard**: 0 placeholders (`// TODO`, `// ...`), 0 mock stubs, and 100% complete implementations across 330 scanned codebase files.
+- **Zero-Tolerance Quality Standard**: 0 placeholders (`// TODO`, `// ...`), 0 mock stubs, and 100% complete implementations across 1,123 scanned repository files.
 
 ---
 
 ## ⚡ The 7 Sovereign Engine Benchmark Results
 
-All benchmarks were recorded using `cobalt bench` (embedded performance fuzzer and micro-timer). Each test ran 5 warm-up iterations followed by 50 measured execution runs.
+All benchmarks were recorded using `npm run bench -- --json` on this repository (snapshot: 2026-12-24). Timings are host-dependent and vary slightly between runs.
 
 | Engine ID | Engine Name | Measured Performance | Strict SLA Budget | SLA Status | Margin |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| `sandbox_exec` | **Ephemeral Process Sandbox Execution** | **259.18 ms** | `< 600.00 ms` | ✅ PASSED | **2.3x faster** |
-| `verify_gate` | **Pre-Disk Verification Gate** | **265.25 ms** | `< 800.00 ms` | ✅ PASSED | **3.0x faster** |
-| `ast_indexing` | **AST Symbol Indexing Throughput** | **5,799 sym/s** | `> 300 sym/s` | ✅ PASSED | **19.3x throughput** |
-| `graph_search` | **Hybrid GraphRAG Search (Top-5)** | **5.51 ms** | `< 60.00 ms` | ✅ PASSED | **10.9x faster** |
-| `kv_cache` | **Deterministic KV-Cache Prefix Compiler** | **39.04 ms** | `< 500.00 ms` | ✅ PASSED | **12.8x faster** |
-| `cross_ide_bridge` | **Cross-IDE Bridge Synchronization** | **22.50 ms** | `< 120.00 ms` | ✅ PASSED | **5.3x faster** |
-| `vsix_packager` | **Zero-Dependency VSIX Packager** | **9.33 ms** | `< 200.00 ms` | ✅ PASSED | **21.4x faster** |
+| `sandbox_exec` | **Ephemeral Process Sandbox Execution** | **276.47 ms** | `< 600.00 ms` | ✅ PASSED | **2.2x faster** |
+| `verify_gate` | **Pre-Disk Verification Gate** | **266.19 ms** | `< 800.00 ms` | ✅ PASSED | **3.0x faster** |
+| `ast_indexing` | **AST Symbol Indexing Throughput** | **1,949 sym/s** | `> 300 sym/s` | ✅ PASSED | **6.5x throughput** |
+| `graph_search` | **Hybrid GraphRAG Search (Top-5)** | **26.24 ms** | `< 150.00 ms` | ✅ PASSED | **5.7x faster** |
+| `kv_cache` | **Deterministic KV-Cache Prefix Compiler** | **10.29 ms** | `< 500.00 ms` | ✅ PASSED | **48.6x faster** |
+| `cross_ide_bridge` | **Cross-IDE Bridge Synchronization** | **107.92 ms** | `< 350.00 ms` | ✅ PASSED | **3.2x faster** |
+| `vsix_packager` | **Zero-Dependency VSIX Packager** | **13.14 ms** | `< 200.00 ms` | ✅ PASSED | **15.2x faster** |
 
-**Composite Performance Score**: `100 / 100` (`allPassed: true`)
+**Composite Performance Score**: `100 / 100` (`allPassed: true`, total duration `4.996 s`)
 
 ---
 
 ## 💰 Token Economics & FinOps Empirical Analysis
 
-Frontier models (Google Gemini 4 Pro / Flash, Anthropic Claude 3.7 / 5.1, and OpenAI o3 / GPT-4.5) support native context prompt caching for byte-deterministic instruction prefixes exceeding 1,024 tokens.
+Frontier models (Google Gemini 4 Pro / Flash, Anthropic Claude Sonnet 5.5 / Opus 5.5, and OpenAI GPT-5.6 / o3) support native context prompt caching for byte-deterministic instruction prefixes exceeding 1,024 tokens.
 
 Cobalt dynamically compiles a canonical 160-skill ecosystem prefix (`.cache-prefix.json`) that locks the system instructions into a deterministic memory block.
 
 ### Canonical Prefix Metrics
-- **Canonical Payload Size**: `5,878 bytes`
-- **Estimated Static Token Count**: `~1,547 tokens`
+- **Canonical Payload Size**: `5,935 bytes`
+- **Estimated Static Token Count**: `~1,562 tokens`
 - **Cache Qualification Status**: **QUALIFIED** across all frontier model providers (>1,024 token minimum).
 
 ### Financial Savings per 1,000 Developer Turns
 
 | Platform | Model Target | Cache Hit Pricing | Standard Pricing | Net Savings per 1k Turns | TTFT Acceleration |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **Anthropic Claude** | Claude 3.7 / 5.1 Sonnet | $0.30 / 1M | $3.00 / 1M | **$2.70 (90% off)** | **10.5x faster** |
+| **Anthropic Claude** | Claude Sonnet 5.5 / Opus 5.5 | $0.30 / 1M | $3.00 / 1M | **$2.70 (90% off)** | **10.5x faster** |
 | **Google Gemini** | Gemini 4 Pro | $0.11 / 1M | $0.45 / 1M | **$0.34 (75% off)** | **8.2x faster** |
-| **OpenAI** | GPT-4.5 / o3 | $1.25 / 1M | $2.50 / 1M | **$1.25 (50% off)** | **5.4x faster** |
+| **OpenAI** | GPT-5.6 / o3 | $1.25 / 1M | $2.50 / 1M | **$1.25 (50% off)** | **5.4x faster** |
 
 > **Conclusion**: In typical multi-agent workflows spanning 200+ conversational turns per day, Cobalt reduces monthly frontier LLM API bills by an average of **$160–$480 per active developer**.
 
@@ -77,7 +77,7 @@ AI agent degradation occurs when code contains superficial placeholders, omitted
 +-------------------------------------------------------------------------+
 |                  Cobalt Anti-Slop Scan Summary                      |
 +-------------------------------------------------------------------------+
-|  Total Files Scanned      : 330 files                                   |
+|  Total Files Scanned      : 1,123 files                                 |
 |  Strict Slop Errors       : 0 (Zero Tolerance)                          |
 |  Strict Slop Warnings     : 0 (Clean Code Invariant)                    |
 |  Ecosystem Health Score   : 100 / 100 PRISTINE                          |
@@ -100,10 +100,10 @@ How does Cobalt Pro compare against other market alternatives?
 | Capability | Cobalt Pro | @primeinc/swarm | aiwg | Mastra | Karpathy Rules |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Domain Skills Catalog** | **160 skills** | ~5 skills | ~10 skills | Framework only | 1 file |
-| **In-Memory Verification Gate** | **1.2 ms** | ❌ None | ❌ None | ❌ None | ❌ None |
+| **Process-Isolated Pre-Disk Gate** | **~266 ms** | ❌ None | ❌ None | ❌ None | ❌ None |
 | **Deterministic KV-Cache Prefix** | ✅ **Locked (>1024t)** | ❌ | ❌ | ❌ | ❌ |
 | **Multi-IDE Rule Synchronization** | ✅ **8 IDEs** | 1 IDE | 3 IDEs | ❌ | 1 IDE |
-| **Zero-Placeholder Anti-Slop Gate** | ✅ **38 Rules** | ❌ | ❌ | ❌ | ~5 rules |
+| **Zero-Placeholder Anti-Slop Gate** | ✅ **21 Core Rules** | ❌ | ❌ | ❌ | ~5 rules |
 | **Visual Studio Code / Cursor Extension** | ✅ **Native .vsix** | ❌ | ❌ | ❌ | ❌ |
 | **Built-in Model Context Protocol (MCP)** | ✅ **Stdio + SSE** | ❌ | ❌ | ✅ | ❌ |
 | **Automated Stack Auto-Detector** | ✅ `cobalt detect` | ❌ | ❌ | ❌ | ❌ |
@@ -121,11 +121,12 @@ npx cobalt bench --json
 # 2. Verify Prompt Cache prefix and token economics
 npx cobalt cache status
 
-# 3. Execute strict Anti-Slop audit across 940+ files
+# 3. Execute strict Anti-Slop audit across 1,123 files
 node scripts/check-anti-slop.js --strict
 
-# 4. Run the full CLI, security, modularization & engine test suites (80+ tests)
+# 4. Run the full ecosystem and CLI test suites (120 tests + 63 CLI checks)
 npm test
+npm run test:cli
 ```
 
 ---

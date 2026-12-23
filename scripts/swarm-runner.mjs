@@ -493,7 +493,7 @@ async function main() {
   if (!jsonOutput) {
     console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║    Cobalt Autonomous Swarm Runner (v4.8.0)           ║
+║    Cobalt Autonomous Swarm Runner (v6.0.0)           ║
 ╚══════════════════════════════════════════════════════════╝
 `);
   }
