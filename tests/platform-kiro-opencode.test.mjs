@@ -230,6 +230,46 @@ test('repository metadata stays aligned with package keywords and GitHub limits'
   assert.ok(validateRepoMetadata({ ...metadata, topics: [...metadata.topics, 'UPPER_CASE'] }, pkg).length > 0);
 });
 
+test('README uses GitHub installation while npm release is pending, and legacy vibe naming stays removed', async () => {
+  const readme = await fs.readFile(path.join(PLUGIN_ROOT, 'README.md'), 'utf8');
+  assert.ok(readme.includes('npx github:roedyrustam/cobalt --all'));
+  assert.ok(readme.includes('npx github:roedyrustam/cobalt init my-project'));
+  assert.equal(readme.includes('npx @rudyrustam/cobalt'), false);
+  assert.equal(readme.includes('npm i -g @rudyrustam/cobalt'), false);
+  assert.ok(readme.includes('not yet published on npm'));
+
+  const legacyPattern = new RegExp('vi' + 'bes?', 'i');
+  const allowedFontPattern = /Great[ +%20]Vibes/i;
+  const skippedDirs = new Set(['.git', 'node_modules', '.agents']);
+  const skippedExt = new Set(['.gif', '.png', '.jpg', '.jpeg', '.ico', '.vsix', '.tgz']);
+  const offenders = [];
+  async function walk(dir) {
+    for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
+      if (skippedDirs.has(entry.name)) continue;
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        await walk(fullPath);
+        continue;
+      }
+      if (skippedExt.has(path.extname(entry.name).toLowerCase())) continue;
+      if (fullPath === path.join(PLUGIN_ROOT, 'tests', 'platform-kiro-opencode.test.mjs')) continue;
+      let content;
+      try {
+        content = await fs.readFile(fullPath, 'utf8');
+      } catch {
+        continue;
+      }
+      for (const line of content.split(/\r?\n/)) {
+        if (legacyPattern.test(line) && !allowedFontPattern.test(line)) {
+          offenders.push(`${path.relative(PLUGIN_ROOT, fullPath)}: ${line.trim().slice(0, 80)}`);
+        }
+      }
+    }
+  }
+  await walk(PLUGIN_ROOT);
+  assert.deepEqual(offenders, []);
+});
+
 test('cross-IDE bridge detects OpenCode and Kiro workspaces', async () => {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-platform-detect-'));
   try {

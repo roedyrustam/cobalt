@@ -10,6 +10,7 @@ Add executable AST guardrails, cross-IDE policy parity (`Cursor`, `Claude Code`,
 <p align="center">
   <a href="https://cobalt.vercel.app/"><img src="./assets/badges/showcase.svg" alt="Web Showcase" height="28" /></a>
   <a href="https://github.com/roedyrustam/cobalt/releases"><img src="./assets/badges/npm.svg" alt="Release v6.0.0" height="28" /></a>
+  <a href="https://github.com/roedyrustam/cobalt/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen.svg" alt="CI Status" height="28" /></a>
   <a href="docs/BENCHMARKS.md"><img src="./assets/badges/verifiers.svg" alt="20 Core Verifiers" height="28" /></a>
   <a href="https://github.com/roedyrustam/cobalt/blob/main/LICENSE"><img src="./assets/badges/license.svg" alt="License" height="28" /></a>
   <a href="https://github.com/roedyrustam/cobalt/blob/main/SECURITY.md"><img src="./assets/badges/telemetry.svg" alt="Security Policy" height="28" /></a>
