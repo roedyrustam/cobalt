@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Repository Metadata & Topic Automation
+- **GitHub Metadata Sync (`.github/repo-metadata.json`, `scripts/optimize-repo-metadata.mjs`, `.github/workflows/repo-metadata.yml`)**: Description, homepage, and 20 discoverability topics are now versioned in-repo and synced automatically via `npm run repo:optimize` (or the workflow when `REPO_METADATA_TOKEN` is configured). Topic validation enforces GitHub limits and package/plugin keyword parity.
+
 ### Kiro Power & OpenCode Plugin Support
 - **Kiro Power (Agent Plugins 1.1)**: Root `plugin.json` now complies with the closed Agent Plugins 1.1 schema, `mcp.json` and `hooks.json` share the 1.1 schema version, and `dev.kiro/` ships power instructions plus steering. Added `--kiro` project layout generation (`.kiro/steering`, `.kiro/skills`, `.kiro/agents/*.json`, `.kiro/hooks/cobalt-guard.json`, `.kiro/settings/mcp.json`) and `scripts/kiro-hook-bridge.mjs`.
 - **OpenCode**: Added root `opencode.json`, a native plugin package under `.opencode/plugins/cobalt/` that registers the Cobalt MCP server, 9 OpenCode subagents under `.opencode/agents/`, `--opencode` installer support, and cross-IDE bridge detection/sync.

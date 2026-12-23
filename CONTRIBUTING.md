@@ -9,6 +9,9 @@
 
 Thank you for contributing to **Cobalt**! This guide is designed to make it easy for you if you have *forked* this repository on GitHub to add or update *skills* according to proper standards.
 
+### Repository Metadata & Topics
+Repository description, homepage, and GitHub topics are defined in `.github/repo-metadata.json` and must stay aligned with `package.json` keywords. Preview changes with `node scripts/optimize-repo-metadata.mjs --dry-run`, then apply with `npm run repo:optimize` (requires the GitHub CLI and an authenticated account with admin access to the repository).
+
 ### Contribution Flow (Step-by-Step)
 
 #### 1. Sync Your Local Repository

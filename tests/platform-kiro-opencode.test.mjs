@@ -9,6 +9,7 @@ import { promisify } from 'node:util';
 import { PLUGIN_ROOT } from '../scripts/lib/metadata.mjs';
 import { detectInstalledPlatforms } from '../scripts/cross-ide-bridge.mjs';
 import { configureClient } from '../scripts/mcp-setup.mjs';
+import { validateRepoMetadata } from '../scripts/optimize-repo-metadata.mjs';
 
 const execFileAsync = promisify(execFile);
 const AGENT_PLUGIN_TOP_LEVEL = new Set([
@@ -214,6 +215,19 @@ test('mcp-setup configures native Kiro and OpenCode MCP client shapes', async ()
   } finally {
     await fs.rm(tmpDir, { recursive: true, force: true });
   }
+});
+
+test('repository metadata stays aligned with package keywords and GitHub limits', async () => {
+  const metadata = await readJson(path.join(PLUGIN_ROOT, '.github', 'repo-metadata.json'));
+  const pkg = await readJson(path.join(PLUGIN_ROOT, 'package.json'));
+  assert.deepEqual(validateRepoMetadata(metadata, pkg), []);
+  assert.equal(metadata.topics.length, 20);
+  assert.ok(metadata.topics.includes('kiro'));
+  assert.ok(metadata.topics.includes('opencode'));
+  assert.ok(metadata.topics.includes('mcp'));
+  assert.ok(pkg.keywords.includes('agent-plugins'));
+  assert.equal(typeof pkg.scripts['repo:optimize'], 'string');
+  assert.ok(validateRepoMetadata({ ...metadata, topics: [...metadata.topics, 'UPPER_CASE'] }, pkg).length > 0);
 });
 
 test('cross-IDE bridge detects OpenCode and Kiro workspaces', async () => {
