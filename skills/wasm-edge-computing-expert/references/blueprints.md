@@ -55,7 +55,7 @@ pub fn compute_sha256_batch(input: &[u8], iterations: u32) -> Result<BatchHashRe
 
 ```typescript
 // src/workers/wasm-compute.worker.ts
-import initWasm, { compute_sha256_batch } from '../pkg/vibes_wasm_kernel.js';
+import initWasm, { compute_sha256_batch } from '../pkg/cobalt_wasm_kernel.js';
 
 let initialized = false;
 
@@ -149,7 +149,7 @@ world edge-signer {
 ```toml
 # Cargo.toml
 [package]
-name = "vibes-wasm-kernel"
+name = "cobalt-wasm-kernel"
 version = "0.1.0"
 edition = "2024"
 

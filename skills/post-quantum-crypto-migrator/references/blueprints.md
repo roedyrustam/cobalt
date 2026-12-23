@@ -39,7 +39,7 @@ export class HybridPqcEngine {
     // 3. NIST SP 800-56C Dual Combiner (HKDF-SHA256)
     // Ensures security: even if ML-KEM is broken, X25519 holds; if X25519 is broken, ML-KEM holds
     const keyMaterial = Buffer.concat([classicalSharedSecret, pqSharedSecret]);
-    const salt = Buffer.from('vibes-pqc-v1-hybrid-salt', 'utf-8');
+    const salt = Buffer.from('cobalt-pqc-v1-hybrid-salt', 'utf-8');
     const info = Buffer.from('encryption-key-derivation', 'utf-8');
 
     const derivedSecret = crypto.hkdfSync('sha256', keyMaterial, salt, info, 32);

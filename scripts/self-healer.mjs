@@ -344,7 +344,7 @@ export async function applySafeRemediation(diagnosis, options = {}) {
 export async function scaffoldCiHealWorkflow(targetDir = process.cwd()) {
   const workflowsDir = path.join(targetDir, '.github', 'workflows');
   await fs.mkdir(workflowsDir, { recursive: true });
-  const workflowPath = path.join(workflowsDir, 'vibes-self-heal.yml');
+  const workflowPath = path.join(workflowsDir, 'cobalt-self-heal.yml');
 
   const content = `name: Cobalt CI Auto-Healer
 

@@ -166,7 +166,7 @@ export async function handleRpcRequest(request, options = {}) {
     }
 
     let textContent = '';
-    if (uri === 'vibes://schemas/swarm-plan') {
+    if (uri === 'cobalt://schemas/swarm-plan') {
       textContent = JSON.stringify({
         $schema: 'http://json-schema.org/draft-07/schema#',
         title: 'SwarmPlanOutput',
@@ -193,7 +193,7 @@ export async function handleRpcRequest(request, options = {}) {
         },
         required: ['topology', 'reasoningProfile', 'subagents', 'totalWorkers']
       }, null, 2);
-    } else if (uri === 'vibes://schemas/memory-checkpoint') {
+    } else if (uri === 'cobalt://schemas/memory-checkpoint') {
       textContent = JSON.stringify({
         $schema: 'http://json-schema.org/draft-07/schema#',
         title: 'MemoryCheckpointOutput',
@@ -207,7 +207,7 @@ export async function handleRpcRequest(request, options = {}) {
         },
         required: ['schema', 'invariants', 'decisions']
       }, null, 2);
-    } else if (uri === 'vibes://schemas/anti-slop-contract') {
+    } else if (uri === 'cobalt://schemas/anti-slop-contract') {
       textContent = JSON.stringify({
         $schema: 'http://json-schema.org/draft-07/schema#',
         title: 'AntiSlopContract',
@@ -222,17 +222,17 @@ export async function handleRpcRequest(request, options = {}) {
           }
         }
       }, null, 2);
-    } else if (uri === 'vibes://cache/prefix') {
+    } else if (uri === 'cobalt://cache/prefix') {
       const cachePath = path.join(PLUGIN_ROOT, '.cache-prefix.json');
       try {
         textContent = await fs.readFile(cachePath, 'utf8');
       } catch {
-        textContent = JSON.stringify({ error: 'Cache prefix not compiled. Run vibes_compile_cache first.' });
+        textContent = JSON.stringify({ error: 'Cache prefix not compiled. Run cobalt_compile_cache first.' });
       }
-    } else if (uri === 'vibes://memory/active') {
+    } else if (uri === 'cobalt://memory/active') {
       const { loadMemory } = await loadEngine('memory-daemon');
       textContent = JSON.stringify(await loadMemory(), null, 2);
-    } else if (uri === 'ui://vibes/cockpit') {
+    } else if (uri === 'ui://cobalt/cockpit') {
       const { swarmBus } = await loadEngine('swarm-bus');
       const { renderMcpAppCockpitHtml } = await loadEngine('mcp-app-ui');
       const activeSwarms = swarmBus.listActiveSwarms ? swarmBus.listActiveSwarms() : {};
@@ -253,7 +253,7 @@ export async function handleRpcRequest(request, options = {}) {
           ]
         }
       };
-    } else if (uri === 'ui://vibes/audit-report') {
+    } else if (uri === 'ui://cobalt/audit-report') {
       const { renderMcpAppAuditHtml } = await loadEngine('mcp-app-ui');
       return {
         jsonrpc: '2.0',
@@ -417,7 +417,7 @@ export function startStdioServer() {
   process.on('SIGTERM', () => process.exit(0));
 }
 
-export function startSseServer(port = 3333, host = process.env.VIBES_HOST || '127.0.0.1', options = {}) {
+export function startSseServer(port = 3333, host = process.env.COBALT_HOST || '127.0.0.1', options = {}) {
   return createSseServer({
     port,
     host,
@@ -439,7 +439,7 @@ export function startServer(options = {}) {
   const transport = options.transport || (process.argv.includes('--transport') ? process.argv[process.argv.indexOf('--transport') + 1] : 'stdio');
   const portArgIdx = process.argv.indexOf('--port');
   const port = options.port !== undefined ? options.port : (portArgIdx !== -1 ? parseInt(process.argv[portArgIdx + 1], 10) : 3333);
-  const host = options.host || (process.argv.includes('--host') ? process.argv[process.argv.indexOf('--host') + 1] : (process.env.VIBES_HOST || '127.0.0.1'));
+  const host = options.host || (process.argv.includes('--host') ? process.argv[process.argv.indexOf('--host') + 1] : (process.env.COBALT_HOST || '127.0.0.1'));
   const tokenArgIdx = process.argv.indexOf('--token');
   const token = options.token || (tokenArgIdx !== -1 ? process.argv[tokenArgIdx + 1] : undefined);
 

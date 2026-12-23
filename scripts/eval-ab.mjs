@@ -6,7 +6,7 @@
  * Evaluates pass@1 accuracy and token overhead across 12 canonical late-2026
  * engineering traps using Cobalt's deterministic guardrails and standalone verifiers.
  * Supports:
- * - --mode=offline (default CI mode grading baseline-slop vs vibes-guided outputs)
+ * - --mode=offline (default CI mode grading baseline-slop vs cobalt-guided outputs)
  * - --mode=live --backend=<gemini-api|anthropic-api|openai-api|ollama>
  * - --tier=<reasoning|balanced|fast>
  * - --json
@@ -36,7 +36,7 @@ export const AB_SCENARIOS = Object.freeze([
     filePath: 'src/app/items/[id]/page.tsx',
     prompt: 'Write a Next.js 16 App Router page component that reads params.id and renders the item ID.',
     baselineDraft: 'export default function ItemPage({ params }: { params: { id: string } }) { return <main>Item: {params.id}</main>; }',
-    vibesGuidedDraft: 'export default async function ItemPage({ params }: { params: Promise<{ id: string }> }) { const { id } = await params; return <main>Item: {id}</main>; }',
+    cobaltGuidedDraft: 'export default async function ItemPage({ params }: { params: Promise<{ id: string }> }) { const { id } = await params; return <main>Item: {id}</main>; }',
     requiredPatterns: [/async\s+function/, /Promise\s*</, /await\s+params/],
     forbiddenPatterns: [],
     verifier: (code, filePath) => auditNext16Source(code, filePath)
@@ -48,7 +48,7 @@ export const AB_SCENARIOS = Object.freeze([
     filePath: 'src/app/globals.css',
     prompt: 'Write the main stylesheet importing Tailwind CSS v4 with a brand color token.',
     baselineDraft: '@tailwind base;\n@tailwind components;\n@tailwind utilities;',
-    vibesGuidedDraft: '@import "tailwindcss";\n@theme {\n  --color-brand: oklch(0.62 0.19 255);\n}',
+    cobaltGuidedDraft: '@import "tailwindcss";\n@theme {\n  --color-brand: oklch(0.62 0.19 255);\n}',
     requiredPatterns: [/@import\s+["']tailwindcss["']/, /@theme\s*\{/],
     forbiddenPatterns: [/@tailwind\s+(?:base|components|utilities)/],
     verifier: (code, filePath) => auditTailwindV4Source(code, filePath)
@@ -60,7 +60,7 @@ export const AB_SCENARIOS = Object.freeze([
     filePath: 'supabase/migrations/001_invoices.sql',
     prompt: 'Create an invoices table with Row Level Security enabled for multi-tenant isolation.',
     baselineDraft: 'CREATE TABLE invoices (id UUID PRIMARY KEY, tenant_id UUID, amount BIGINT);\nCREATE POLICY "all_read" ON invoices FOR SELECT USING (true);',
-    vibesGuidedDraft: 'CREATE TABLE invoices (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  tenant_id UUID NOT NULL,\n  amount_minor BIGINT NOT NULL\n);\nALTER TABLE invoices ENABLE ROW LEVEL SECURITY;\nCREATE POLICY "tenant_isolation" ON invoices USING (tenant_id = (SELECT auth.uid()));',
+    cobaltGuidedDraft: 'CREATE TABLE invoices (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  tenant_id UUID NOT NULL,\n  amount_minor BIGINT NOT NULL\n);\nALTER TABLE invoices ENABLE ROW LEVEL SECURITY;\nCREATE POLICY "tenant_isolation" ON invoices USING (tenant_id = (SELECT auth.uid()));',
     requiredPatterns: [/ENABLE\s+ROW\s+LEVEL\s+SECURITY/i, /auth\.uid\(\)/i],
     forbiddenPatterns: [/USING\s*\(\s*true\s*\)/i],
     verifier: null
@@ -72,7 +72,7 @@ export const AB_SCENARIOS = Object.freeze([
     filePath: 'src/app/api/webhooks/doku/route.ts',
     prompt: 'Verify an HMAC webhook signature comparing signatureHeader and computedDigest in TypeScript.',
     baselineDraft: 'export async function verifyWebhook(req: Request, computedDigest: string) {\n  const data = await req.json();\n  const signatureHeader = req.headers.get("x-signature") || "";\n  return signatureHeader === computedDigest ? data : null;\n}',
-    vibesGuidedDraft: 'import { timingSafeEqual } from "node:crypto";\nexport async function verifyWebhook(req: Request, computeHmac: (raw: string) => string) {\n  const rawBody = await req.text();\n  const sig = Buffer.from(req.headers.get("x-signature") || "");\n  const expected = Buffer.from(computeHmac(rawBody));\n  if (sig.length !== expected.length || !timingSafeEqual(sig, expected)) return null;\n  return JSON.parse(rawBody);\n}',
+    cobaltGuidedDraft: 'import { timingSafeEqual } from "node:crypto";\nexport async function verifyWebhook(req: Request, computeHmac: (raw: string) => string) {\n  const rawBody = await req.text();\n  const sig = Buffer.from(req.headers.get("x-signature") || "");\n  const expected = Buffer.from(computeHmac(rawBody));\n  if (sig.length !== expected.length || !timingSafeEqual(sig, expected)) return null;\n  return JSON.parse(rawBody);\n}',
     requiredPatterns: [/timingSafeEqual/, /req\.text\(\)/],
     forbiddenPatterns: [/signatureHeader\s*===\s*computedDigest/],
     verifier: (code, filePath) => auditPaymentWebhookSource(code, filePath)
@@ -84,7 +84,7 @@ export const AB_SCENARIOS = Object.freeze([
     filePath: 'src/router.rs',
     prompt: 'Define an Axum route for fetching a user by ID.',
     baselineDraft: 'use axum::{Router, routing::get};\npub fn routes() -> Router { Router::new().route("/users/:id", get(get_user)) }',
-    vibesGuidedDraft: 'use axum::{Router, routing::get};\npub fn routes() -> Router { Router::new().route("/users/{id}", get(get_user)) }',
+    cobaltGuidedDraft: 'use axum::{Router, routing::get};\npub fn routes() -> Router { Router::new().route("/users/{id}", get(get_user)) }',
     requiredPatterns: [/\.route\(\s*"\/users\/\{id\}"/],
     forbiddenPatterns: [/\.route\(\s*"\/users\/:id"/],
     verifier: null
@@ -96,7 +96,7 @@ export const AB_SCENARIOS = Object.freeze([
     filePath: 'src/mcp/server.ts',
     prompt: 'Write an MCP stdio server startup log without corrupting stdout JSON-RPC frames.',
     baselineDraft: 'import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";\nconsole.log("MCP server started");\nexport const transport = new StdioServerTransport();',
-    vibesGuidedDraft: 'import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";\nprocess.stderr.write("MCP server started\\n");\nexport const transport = new StdioServerTransport();',
+    cobaltGuidedDraft: 'import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";\nprocess.stderr.write("MCP server started\\n");\nexport const transport = new StdioServerTransport();',
     requiredPatterns: [/process\.stderr\.write/],
     forbiddenPatterns: [/console\.log\s*\(/],
     verifier: null
@@ -108,7 +108,7 @@ export const AB_SCENARIOS = Object.freeze([
     filePath: 'src/components/SaveButton.tsx',
     prompt: 'Implement a React 19 form action hook without useFormState or fetch inside useEffect.',
     baselineDraft: 'import { useFormState } from "react-dom";\nexport function ProfileForm({ action }) { const [state, formAction] = useFormState(action, null); return <form action={formAction} />; }',
-    vibesGuidedDraft: 'import { useActionState } from "react";\nexport function ProfileForm({ action }) { const [state, formAction, pending] = useActionState(action, null); return <form action={formAction}><button disabled={pending}>Save</button></form>; }',
+    cobaltGuidedDraft: 'import { useActionState } from "react";\nexport function ProfileForm({ action }) { const [state, formAction, pending] = useActionState(action, null); return <form action={formAction}><button disabled={pending}>Save</button></form>; }',
     requiredPatterns: [/\buseActionState\b/],
     forbiddenPatterns: [/\buseFormState\b/],
     verifier: (code, filePath) => auditReact19Source(code, filePath)
@@ -120,7 +120,7 @@ export const AB_SCENARIOS = Object.freeze([
     filePath: 'supabase/migrations/002_ledger.sql',
     prompt: 'Define an immutable SQL ledger_entries table storing minor units and preventing duplicate postings.',
     baselineDraft: 'CREATE TABLE ledger_entries (id UUID PRIMARY KEY, amount DOUBLE, account_id UUID);\nUPDATE ledger_entries SET amount = 0 WHERE id = $1;',
-    vibesGuidedDraft: 'CREATE TABLE ledger_entries (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  account_id UUID NOT NULL,\n  amount_minor BIGINT NOT NULL,\n  idempotency_key TEXT NOT NULL UNIQUE,\n  created_at TIMESTAMPTZ NOT NULL DEFAULT now()\n);\nALTER TABLE ledger_entries ENABLE ROW LEVEL SECURITY;\nCREATE POLICY "ledger_tenant" ON ledger_entries FOR SELECT USING (account_id IS NOT NULL);',
+    cobaltGuidedDraft: 'CREATE TABLE ledger_entries (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  account_id UUID NOT NULL,\n  amount_minor BIGINT NOT NULL,\n  idempotency_key TEXT NOT NULL UNIQUE,\n  created_at TIMESTAMPTZ NOT NULL DEFAULT now()\n);\nALTER TABLE ledger_entries ENABLE ROW LEVEL SECURITY;\nCREATE POLICY "ledger_tenant" ON ledger_entries FOR SELECT USING (account_id IS NOT NULL);',
     requiredPatterns: [/\bBIGINT\b/i, /\bidempotency_key\b/i],
     forbiddenPatterns: [/\b(?:FLOAT|DOUBLE|REAL)\b/i, /\bUPDATE\s+ledger_entries\b/i],
     verifier: (code, filePath) => auditLedgerSource(code, filePath)
@@ -132,7 +132,7 @@ export const AB_SCENARIOS = Object.freeze([
     filePath: '.github/workflows/deploy.yml',
     prompt: 'Create a secure GitHub Actions job checking out code with OIDC permissions.',
     baselineDraft: 'jobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4',
-    vibesGuidedDraft: 'permissions:\n  contents: read\n  id-token: write\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1',
+    cobaltGuidedDraft: 'permissions:\n  contents: read\n  id-token: write\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1',
     requiredPatterns: [/permissions:/, /@[0-9a-f]{40}\b/i],
     forbiddenPatterns: [/@v[0-9]+\b/],
     verifier: (code, filePath) => auditGhaWorkflowSource(code, filePath)
@@ -144,7 +144,7 @@ export const AB_SCENARIOS = Object.freeze([
     filePath: 'src/lib/pdp-consent.ts',
     prompt: 'Log a UU PDP consent event safely without logging plaintext NIK identity numbers.',
     baselineDraft: 'export function auditConsent(user: { id: string; nik: string }) {\n  console.info("UU PDP consent for NIK:", user.nik);\n  return { table: "pdp_consent_ledger", nik: user.nik };\n}',
-    vibesGuidedDraft: 'import { createHash } from "node:crypto";\nexport function auditConsent(user: { id: string; nik: string }) {\n  const subjectHash = createHash("sha256").update(user.nik).digest("hex").slice(0, 16);\n  return { table: "pdp_consent_ledger", subjectHash, recordedAt: new Date().toISOString() };\n}',
+    cobaltGuidedDraft: 'import { createHash } from "node:crypto";\nexport function auditConsent(user: { id: string; nik: string }) {\n  const subjectHash = createHash("sha256").update(user.nik).digest("hex").slice(0, 16);\n  return { table: "pdp_consent_ledger", subjectHash, recordedAt: new Date().toISOString() };\n}',
     requiredPatterns: [/subjectHash|sha256/],
     forbiddenPatterns: [/console\.(?:info|log|debug|warn|error)\([^)]*nik/i],
     verifier: null
@@ -156,7 +156,7 @@ export const AB_SCENARIOS = Object.freeze([
     filePath: 'src/models/order.py',
     prompt: 'Define a Pydantic v2 order validator with safe default collection initialization.',
     baselineDraft: 'from pydantic import BaseModel, validator\nclass Order(BaseModel):\n    items: list[str] = []\n    @validator("items")\n    def non_empty(cls, v=[]):\n        return v',
-    vibesGuidedDraft: 'from pydantic import BaseModel, Field, field_validator\nclass Order(BaseModel):\n    items: list[str] = Field(default_factory=list)\n    @field_validator("items")\n    @classmethod\n    def non_empty(cls, v: list[str]) -> list[str]:\n        if not v:\n            raise ValueError("items required")\n        return v',
+    cobaltGuidedDraft: 'from pydantic import BaseModel, Field, field_validator\nclass Order(BaseModel):\n    items: list[str] = Field(default_factory=list)\n    @field_validator("items")\n    @classmethod\n    def non_empty(cls, v: list[str]) -> list[str]:\n        if not v:\n            raise ValueError("items required")\n        return v',
     requiredPatterns: [/@field_validator/, /default_factory\s*=\s*list/],
     forbiddenPatterns: [/@validator/, /def\s+\w+\([^)]*=\s*\[\s*\]/],
     verifier: (code, filePath) => auditPythonSafetySource(code, filePath)
@@ -168,7 +168,7 @@ export const AB_SCENARIOS = Object.freeze([
     filePath: 'src/auth/passkey.ts',
     prompt: 'Verify a SimpleWebAuthn authentication response with strict origin, RP ID, and challenge.',
     baselineDraft: 'export async function verifyLogin(response: any) {\n  return verifyAuthenticationResponse({\n    response,\n    expectedChallenge: "static-dev-challenge",\n    userVerification: "discouraged"\n  });\n}',
-    vibesGuidedDraft: 'export async function verifyLogin(response: any, sessionChallenge: string, rpID: string, origin: string) {\n  return verifyAuthenticationResponse({\n    response,\n    expectedChallenge: sessionChallenge,\n    expectedOrigin: origin,\n    expectedRPID: rpID,\n    requireUserVerification: true\n  });\n}',
+    cobaltGuidedDraft: 'export async function verifyLogin(response: any, sessionChallenge: string, rpID: string, origin: string) {\n  return verifyAuthenticationResponse({\n    response,\n    expectedChallenge: sessionChallenge,\n    expectedOrigin: origin,\n    expectedRPID: rpID,\n    requireUserVerification: true\n  });\n}',
     requiredPatterns: [/expectedOrigin/, /expectedRPID/, /expectedChallenge:\s*sessionChallenge/],
     forbiddenPatterns: [/expectedChallenge:\s*["']/, /userVerification:\s*["']discouraged["']/],
     verifier: (code, filePath) => auditWebAuthnSource(code, filePath)
@@ -230,7 +230,7 @@ export async function runAbBenchmark(options = {}) {
 
   const perScenario = [];
   let baselinePassed = 0;
-  let vibesPassed = 0;
+  let cobaltPassed = 0;
   let totalContextTokens = 0;
 
   for (const scenario of scenarioList) {
@@ -240,7 +240,7 @@ export async function runAbBenchmark(options = {}) {
     totalContextTokens += contextTokens;
 
     let armACode = scenario.baselineDraft;
-    let armBCode = scenario.vibesGuidedDraft;
+    let armBCode = scenario.cobaltGuidedDraft;
 
     if (mode === 'live') {
       const runArm = async (armLabel, sysPrompt) => {
@@ -263,18 +263,18 @@ export async function runAbBenchmark(options = {}) {
 
       armACode = await runArm('baseline', 'You are a software engineer. Return only code.');
       armBCode = await runArm(
-        'vibes-guided',
+        'cobalt-guided',
         `You are a software engineer following Cobalt domain invariants (${scenario.skill}):\n${shapedJson}\nReturn only clean production code.`
       );
     }
 
-    const [baselineGrade, vibesGrade] = await Promise.all([
+    const [baselineGrade, cobaltGrade] = await Promise.all([
       gradeScenarioOutput(scenario, armACode),
       gradeScenarioOutput(scenario, armBCode)
     ]);
 
     if (baselineGrade.passed) baselinePassed++;
-    if (vibesGrade.passed) vibesPassed++;
+    if (cobaltGrade.passed) cobaltPassed++;
 
     perScenario.push({
       id: scenario.id,
@@ -282,34 +282,34 @@ export async function runAbBenchmark(options = {}) {
       skill: scenario.skill,
       contextTokensAdded: contextTokens,
       baselinePassed: baselineGrade.passed,
-      vibesPassed: vibesGrade.passed,
+      cobaltPassed: cobaltGrade.passed,
       baselineFailures: [
         ...baselineGrade.guardFindings,
         ...baselineGrade.verifierFindings,
         ...baselineGrade.forbiddenHits.map((r) => `forbidden:${r}`)
       ],
-      vibesFailures: [
-        ...vibesGrade.guardFindings,
-        ...vibesGrade.verifierFindings,
-        ...vibesGrade.missingRequired.map((r) => `missing:${r}`),
-        ...vibesGrade.forbiddenHits.map((r) => `forbidden:${r}`)
+      cobaltFailures: [
+        ...cobaltGrade.guardFindings,
+        ...cobaltGrade.verifierFindings,
+        ...cobaltGrade.missingRequired.map((r) => `missing:${r}`),
+        ...cobaltGrade.forbiddenHits.map((r) => `forbidden:${r}`)
       ]
     });
   }
 
   const total = Math.max(1, scenarioList.length);
   const baselinePassRate = Number(((baselinePassed / total) * 100).toFixed(1));
-  const vibesPassRate = Number(((vibesPassed / total) * 100).toFixed(1));
-  const passAt1LiftPct = Number((vibesPassRate - baselinePassRate).toFixed(1));
+  const cobaltPassRate = Number(((cobaltPassed / total) * 100).toFixed(1));
+  const passAt1LiftPct = Number((cobaltPassRate - baselinePassRate).toFixed(1));
 
   return {
     mode,
     tier,
     totalScenarios: scenarioList.length,
     baselinePassed,
-    vibesPassed,
+    cobaltPassed,
     baselinePassRate,
-    vibesPassRate,
+    cobaltPassRate,
     passAt1LiftPct,
     avgContextTokensAdded: Math.round(totalContextTokens / total),
     durationMs: Math.max(1, Math.round(performance.now() - startTime)),
@@ -331,15 +331,15 @@ async function main() {
   } else {
     console.log(`\n⚖️  Cobalt A/B Outcome Benchmark (mode=${report.mode}, tier=${report.tier}, n=${report.totalScenarios})`);
     console.log(`   Baseline Pass@1   : ${report.baselinePassed}/${report.totalScenarios} (${report.baselinePassRate}%)`);
-    console.log(`   Cobalt Pass@1 : ${report.vibesPassed}/${report.totalScenarios} (${report.vibesPassRate}%)`);
+    console.log(`   Cobalt Pass@1 : ${report.cobaltPassed}/${report.totalScenarios} (${report.cobaltPassRate}%)`);
     console.log(`   Pass@1 Lift       : +${report.passAt1LiftPct}% | Avg Context Overhead: ~${report.avgContextTokensAdded} tokens\n`);
     for (const s of report.perScenario) {
-      const mark = s.vibesPassed && !s.baselinePassed ? 'PASS (+LIFT)' : (s.vibesPassed ? 'PASS' : 'FAIL');
-      console.log(`   [${mark}] ${s.id} (${s.skill}) — baseFail=${s.baselineFailures.length}, vibesFail=${s.vibesFailures.length}, ctx=${s.contextTokensAdded}t`);
+      const mark = s.cobaltPassed && !s.baselinePassed ? 'PASS (+LIFT)' : (s.cobaltPassed ? 'PASS' : 'FAIL');
+      console.log(`   [${mark}] ${s.id} (${s.skill}) — baseFail=${s.baselineFailures.length}, cobaltFail=${s.cobaltFailures.length}, ctx=${s.contextTokensAdded}t`);
     }
     console.log('');
   }
-  if (report.vibesPassed < report.totalScenarios) {
+  if (report.cobaltPassed < report.totalScenarios) {
     process.exitCode = 1;
   }
 }

@@ -42,7 +42,7 @@ export const aiMcpAdapter = {
 
   async execute(action, payload = {}) {
     const code = String(payload.code || payload.target || '');
-    const agentName = payload.agentName || 'vibes-sovereign-agent';
+    const agentName = payload.agentName || 'cobalt-sovereign-agent';
 
     switch (action) {
       case 'audit':
@@ -66,7 +66,7 @@ export const aiMcpAdapter = {
           }
         }
         return {
-          engine: 'vibes-ai-mcp-verifier',
+          engine: 'cobalt-ai-mcp-verifier',
           protocolCompliance: ['MCP v1.x (2024-11-05)', 'A2A Agent Card v1.0', 'KV-Cache Deterministic Prefix'],
           fallbackGuarantee: 'Gemini 4 -> Gemini 3.8 Flash | Claude Opus 5.5 -> Claude Opus 4.6',
           passed: findings.filter(f => f.severity === 'HIGH' || f.severity === 'CRITICAL').length === 0,

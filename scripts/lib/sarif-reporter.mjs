@@ -64,7 +64,7 @@ export function toSarifReport(findings = [], options = {}) {
 
   for (const item of findings) {
     if (!item || typeof item !== 'object') continue;
-    const ruleId = String(item.ruleId || item.id || 'VIBES_GUARD_RULE');
+    const ruleId = String(item.ruleId || item.id || 'COBALT_GUARD_RULE');
     const level = normalizeSeverityToSarifLevel(item.severity);
     const shortName = String(item.name || item.title || ruleId);
     const remediation = String(item.remediation || item.error || '').trim();
@@ -174,7 +174,7 @@ export function guardReportToFindings(report = {}) {
   for (const stage of stages) {
     if (!stage || stage.passed) continue;
     const rawId = String(stage.id || 'guard-gate');
-    const ruleId = `VIBES_GUARD_${rawId.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '').toUpperCase()}`;
+    const ruleId = `COBALT_GUARD_${rawId.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '').toUpperCase()}`;
     findings.push({
       ruleId,
       severity: 'ERROR',
@@ -203,7 +203,7 @@ export function normalizeVerifierFindings(rawResult, defaults = {}) {
   return list
     .filter((item) => item && typeof item === 'object')
     .map((item) => ({
-      ruleId: item.ruleId || item.rule || item.id || defaults.ruleId || 'VIBES_VERIFIER',
+      ruleId: item.ruleId || item.rule || item.id || defaults.ruleId || 'COBALT_VERIFIER',
       severity: item.severity || defaults.severity || 'WARN',
       name: item.name || item.title || item.message || item.rule || 'Verifier finding',
       remediation: item.remediation || (item.name && item.message ? item.message : ''),

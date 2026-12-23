@@ -41,77 +41,77 @@
   "contributes": {
     "commands": [
       {
-        "command": "vibes.openSwarmCockpit",
+        "command": "cobalt.openSwarmCockpit",
         "title": "Cobalt: Open Autonomous Swarm Cockpit",
         "category": "Cobalt"
       },
       {
-        "command": "vibes.swarmStatus",
+        "command": "cobalt.swarmStatus",
         "title": "Cobalt: Check Auto-Swarm Status & Roster",
         "category": "Cobalt"
       },
       {
-        "command": "vibes.enableAutoSwarm",
+        "command": "cobalt.enableAutoSwarm",
         "title": "Cobalt: Enable Automatic Swarm Mode",
         "category": "Cobalt"
       },
       {
-        "command": "vibes.openStudio",
+        "command": "cobalt.openStudio",
         "title": "Cobalt: Open Studio Cockpit",
         "category": "Cobalt"
       },
       {
-        "command": "vibes.wizard",
+        "command": "cobalt.wizard",
         "title": "Cobalt: Project Scaffolding Wizard",
         "category": "Cobalt"
       },
       {
-        "command": "vibes.runGuard",
+        "command": "cobalt.runGuard",
         "title": "Cobalt: Run Sovereign Anti-Slop Guard",
         "category": "Cobalt"
       },
       {
-        "command": "vibes.criticValidate",
+        "command": "cobalt.criticValidate",
         "title": "Cobalt: Critic Validate Active File",
         "category": "Cobalt"
       },
       {
-        "command": "vibes.finopsStatus",
+        "command": "cobalt.finopsStatus",
         "title": "Cobalt: View Token Savings & FinOps Report",
         "category": "Cobalt"
       },
       {
-        "command": "vibes.sync",
+        "command": "cobalt.sync",
         "title": "Cobalt: Synchronize Primary Trigger & 160 Skills",
         "category": "Cobalt"
       },
       {
-        "command": "vibes.bridgeSync",
+        "command": "cobalt.bridgeSync",
         "title": "Cobalt: Synchronize Cross-IDE Rules & Bridge",
         "category": "Cobalt"
       },
       {
-        "command": "vibes.learnSkill",
+        "command": "cobalt.learnSkill",
         "title": "Cobalt: Synthesize Gold-Standard AI Skill",
         "category": "Cobalt"
       },
       {
-        "command": "vibes.verifyGate",
+        "command": "cobalt.verifyGate",
         "title": "Cobalt: Pre-Disk Verification Gate on Active File",
         "category": "Cobalt"
       },
       {
-        "command": "vibes.swarmDispatch",
+        "command": "cobalt.swarmDispatch",
         "title": "Cobalt: Dispatch Concurrent Multi-Agent Swarm",
         "category": "Cobalt"
       },
       {
-        "command": "vibes.graphSearch",
+        "command": "cobalt.graphSearch",
         "title": "Cobalt: Local Hybrid GraphRAG Search",
         "category": "Cobalt"
       },
       {
-        "command": "vibes.detect",
+        "command": "cobalt.detect",
         "title": "Cobalt: Detect Project Stack & Recommend Skills",
         "category": "Cobalt"
       }
@@ -119,66 +119,66 @@
     "menus": {
       "editor/context": [
         {
-          "command": "vibes.criticValidate",
+          "command": "cobalt.criticValidate",
           "group": "7_modification",
           "when": "editorTextFocus"
         },
         {
-          "command": "vibes.verifyGate",
+          "command": "cobalt.verifyGate",
           "group": "7_modification",
           "when": "editorTextFocus"
         }
       ],
       "commandPalette": [
         {
-          "command": "vibes.openStudio"
+          "command": "cobalt.openStudio"
         },
         {
-          "command": "vibes.wizard"
+          "command": "cobalt.wizard"
         },
         {
-          "command": "vibes.runGuard"
+          "command": "cobalt.runGuard"
         },
         {
-          "command": "vibes.criticValidate"
+          "command": "cobalt.criticValidate"
         },
         {
-          "command": "vibes.finopsStatus"
+          "command": "cobalt.finopsStatus"
         },
         {
-          "command": "vibes.sync"
+          "command": "cobalt.sync"
         },
         {
-          "command": "vibes.bridgeSync"
+          "command": "cobalt.bridgeSync"
         },
         {
-          "command": "vibes.learnSkill"
+          "command": "cobalt.learnSkill"
         },
         {
-          "command": "vibes.verifyGate"
+          "command": "cobalt.verifyGate"
         },
         {
-          "command": "vibes.swarmDispatch"
+          "command": "cobalt.swarmDispatch"
         },
         {
-          "command": "vibes.graphSearch"
+          "command": "cobalt.graphSearch"
         }
       ]
     },
     "configuration": {
       "title": "Cobalt Pro",
       "properties": {
-        "vibes.studioPort": {
+        "cobalt.studioPort": {
           "type": "number",
           "default": 3888,
           "description": "Port number for the local Cobalt Studio Cockpit web dashboard."
         },
-        "vibes.antiSlopStrictMode": {
+        "cobalt.antiSlopStrictMode": {
           "type": "boolean",
           "default": true,
           "description": "Treat all Anti-Slop warnings as fatal errors in CI and local guard runs."
         },
-        "vibes.defaultReasoningProfile": {
+        "cobalt.defaultReasoningProfile": {
           "type": "string",
           "enum": [
             "speed",

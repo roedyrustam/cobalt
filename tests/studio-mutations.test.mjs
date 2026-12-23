@@ -32,7 +32,7 @@ async function startQuietServer(options) {
 
 test('Studio Modular Static Assets, Security Headers & Mutating Routes Suite', async (t) => {
   const originalCwd = process.cwd();
-  const tempWorkspace = await fs.mkdtemp(path.join(os.tmpdir(), 'vibes-studio-test-'));
+  const tempWorkspace = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-studio-test-'));
   const port = 49331;
   process.chdir(tempWorkspace);
 
@@ -56,8 +56,8 @@ test('Studio Modular Static Assets, Security Headers & Mutating Routes Suite', a
     }
     assert.match(htmlRes.body, /id="readonly-banner"/);
     assert.match(htmlRes.body, /id="auth-modal"/);
-    assert.doesNotMatch(htmlRes.body, /\{\{VIBES_PORT\}\}/);
-    assert.match(htmlRes.body, new RegExp(`window\\.__VIBES_STUDIO_PORT__ = ${port};`));
+    assert.doesNotMatch(htmlRes.body, /\{\{COBALT_PORT\}\}/);
+    assert.match(htmlRes.body, new RegExp(`window\\.__COBALT_STUDIO_PORT__ = ${port};`));
     const inlineScripts = [...htmlRes.body.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
     for (const match of inlineScripts) {
       if (match[1].trim()) {

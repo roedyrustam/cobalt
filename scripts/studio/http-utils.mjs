@@ -65,7 +65,7 @@ export function isMutatingPath(method, pathname) {
 }
 
 export function isTrustProxyEnabled() {
-  return process.env.VIBES_TRUST_PROXY === '1';
+  return process.env.COBALT_TRUST_PROXY === '1';
 }
 
 export function resolveClientIp(req, { trustProxy = isTrustProxyEnabled() } = {}) {
@@ -81,7 +81,7 @@ export function isAllowedStudioOrigin(origin, req) {
   if (/^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(origin)) {
     return true;
   }
-  const extraOrigins = (process.env.VIBES_ALLOWED_ORIGINS || '')
+  const extraOrigins = (process.env.COBALT_ALLOWED_ORIGINS || '')
     .split(',')
     .map(s => s.trim())
     .filter(Boolean);
@@ -129,11 +129,11 @@ export function resolveSafeWorkspacePath(inputPath, baseDir = process.cwd()) {
 }
 
 export function isAuthorizedStudioRequest(req, expectedTokenOverride) {
-  const expectedToken = expectedTokenOverride || process.env.VIBES_STUDIO_TOKEN || process.env.VIBES_MCP_TOKEN || '';
+  const expectedToken = expectedTokenOverride || process.env.COBALT_STUDIO_TOKEN || process.env.COBALT_MCP_TOKEN || '';
   if (!expectedToken) return true;
   const authHeader = String(req.headers.authorization || '');
   const bearerToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
-  const providedToken = bearerToken || String(req.headers['x-vibes-token'] || '').trim();
+  const providedToken = bearerToken || String(req.headers['x-cobalt-token'] || '').trim();
   if (!providedToken) return false;
   const expectedBuf = Buffer.from(expectedToken, 'utf8');
   const providedBuf = Buffer.from(providedToken, 'utf8');

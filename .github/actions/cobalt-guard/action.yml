@@ -1,0 +1,47 @@
+name: 'Cobalt Sovereign Guard'
+description: 'Run Deterministic Anti-Slop, structural AST guards, and team .cobalt/local-rules.json checks with GitHub annotations and SARIF v2.1.0 output.'
+author: 'Roedy Rustam'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  target:
+    description: 'Directory or file path to audit (defaults to repository root ".")'
+    required: false
+    default: '.'
+  strict:
+    description: 'Fail CI on warnings as well as errors ("true" or "false")'
+    required: false
+    default: 'true'
+  sarif-out:
+    description: 'Optional output path to write a SARIF v2.1.0 report (e.g., "cobalt-guard.sarif")'
+    required: false
+    default: ''
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: '22'
+
+    # Delegates to scripts/check-anti-slop.js, structural AST guards, and local rules via scripts/run-guard.mjs.
+    - name: Run Cobalt Sovereign Guard
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        TARGET: ${{ inputs.target }}
+        STRICT_MODE: ${{ inputs.strict }}
+        SARIF_OUT: ${{ inputs.sarif-out }}
+      run: |
+        GUARD_ROOT="$(cd "$ACTION_PATH/../../.." && pwd)"
+        GUARD_ARGS=("--target=$TARGET" "--format=github")
+        if [ "$STRICT_MODE" != "true" ]; then
+          GUARD_ARGS+=("--no-strict")
+        fi
+        if [ -n "$SARIF_OUT" ]; then
+          GUARD_ARGS+=("--sarif-out=$SARIF_OUT")
+        fi
+        node "$GUARD_ROOT/scripts/run-guard.mjs" "${GUARD_ARGS[@]}"

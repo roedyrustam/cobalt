@@ -172,7 +172,7 @@
     {
       "name": "brainstorming",
       "description": "Master ideation protocol & architectural matrix before coding begins / Protokol ideasi utama & matriks arsitektur sebelum coding dimulai.",
-      "version": "5.2.0",
+      "version": "5.2.1",
       "author": "Roedy Rustam"
     },
     {
@@ -952,7 +952,7 @@
     {
       "name": "zero-to-prod-orchestrator",
       "description": "Master orchestrator to build apps from zero to production readiness / Master orkestrator membangun aplikasi dari nol hingga siap produksi.",
-      "version": "5.2.0",
+      "version": "5.2.1",
       "author": "Roedy Rustam"
     },
     {

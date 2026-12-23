@@ -662,7 +662,7 @@ export function renderHtml(activeSwarmRun = null) {
 <body>
   <div class="header">
     <div class="brand">
-      ${iconDataUrl ? `<img src="${iconDataUrl}" class="brand-logo-img" alt="Cobalt" />` : `<div class="brand-logo">V</div>`}
+      ${iconDataUrl ? `<img src="${iconDataUrl}" class="brand-logo-img" alt="Cobalt" />` : `<div class="brand-logo">C</div>`}
       <div>
         <div class="brand-title">Cobalt Swarm Cockpit</div>
         <div class="brand-sub tabular-nums">v${ECOSYSTEM_META.version} • ${ECOSYSTEM_META.skillCount} Skills • ${ECOSYSTEM_META.subagentCount} Subagents</div>

@@ -34,7 +34,7 @@ async function createTempGitRepo(prefix) {
 test('action.yml E2E: fails dirty PR commit, emits line-accurate annotations and valid SARIF 2.1.0', async () => {
   const actionYaml = await fs.readFile(path.join(PLUGIN_ROOT, 'action.yml'), 'utf8');
   const scriptSource = extractEmbeddedActionScript(actionYaml);
-  const tmpRepo = await createTempGitRepo('vibes-action-dirty-');
+  const tmpRepo = await createTempGitRepo('cobalt-action-dirty-');
 
   try {
     await fs.mkdir(path.join(tmpRepo, 'app', 'users', '[id]'), { recursive: true });
@@ -51,7 +51,7 @@ test('action.yml E2E: fails dirty PR commit, emits line-accurate annotations and
     execFileSync('git', ['add', '.'], { cwd: tmpRepo, stdio: 'ignore' });
     execFileSync('git', ['commit', '-m', 'add dirty page'], { cwd: tmpRepo, stdio: 'ignore' });
 
-    const sarifRel = 'reports/vibes-guard.sarif';
+    const sarifRel = 'reports/cobalt-guard.sarif';
     const result = spawnSync(process.execPath, ['--input-type=module'], {
       cwd: tmpRepo,
       input: scriptSource,
@@ -82,7 +82,7 @@ test('action.yml E2E: fails dirty PR commit, emits line-accurate annotations and
 test('action.yml E2E: passes clean PR commit with 0 errors and 0 warnings', async () => {
   const actionYaml = await fs.readFile(path.join(PLUGIN_ROOT, 'action.yml'), 'utf8');
   const scriptSource = extractEmbeddedActionScript(actionYaml);
-  const tmpRepo = await createTempGitRepo('vibes-action-clean-');
+  const tmpRepo = await createTempGitRepo('cobalt-action-clean-');
 
   try {
     await fs.mkdir(path.join(tmpRepo, 'app', 'users', '[id]'), { recursive: true });
@@ -121,7 +121,7 @@ test('action.yml E2E: passes clean PR commit with 0 errors and 0 warnings', asyn
 test('action.yml E2E: catches dirty file from earlier commit in multi-commit PR via BASE_REF', async () => {
   const actionYaml = await fs.readFile(path.join(PLUGIN_ROOT, 'action.yml'), 'utf8');
   const scriptSource = extractEmbeddedActionScript(actionYaml);
-  const tmpRepo = await createTempGitRepo('vibes-action-multicommit-');
+  const tmpRepo = await createTempGitRepo('cobalt-action-multicommit-');
 
   try {
     const baseSha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: tmpRepo, encoding: 'utf8' }).trim();

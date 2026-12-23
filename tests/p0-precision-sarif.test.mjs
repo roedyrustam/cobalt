@@ -79,10 +79,10 @@ test('guardReportToFindings and toGithubAnnotations format failures accurately',
   };
   const findings = guardReportToFindings(report);
   assert.equal(findings.length, 1);
-  assert.equal(findings[0].ruleId, 'VIBES_GUARD_ANTI_SLOP_STRICT');
+  assert.equal(findings[0].ruleId, 'COBALT_GUARD_ANTI_SLOP_STRICT');
 
   const annotations = toGithubAnnotations(findings);
-  assert.ok(annotations.startsWith('::error file=package.json,line=1,title=VIBES_GUARD_ANTI_SLOP_STRICT::'));
+  assert.ok(annotations.startsWith('::error file=package.json,line=1,title=COBALT_GUARD_ANTI_SLOP_STRICT::'));
   assert.ok(annotations.includes('%0A'));
 });
 

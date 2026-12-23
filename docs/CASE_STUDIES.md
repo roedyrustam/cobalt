@@ -37,7 +37,7 @@ Global foundation models frequently default to generic US/EU payment idioms: com
    npx cobalt pack install fintech-id
    npx cobalt guard:init fintech
    ```
-2. **Commit `.vibes/local-rules.json` to Git:**
+2. **Commit `.cobalt/local-rules.json` to Git:**
    - `LOCAL_NO_FLOAT_MONEY` blocks `FLOAT`/`DOUBLE`/`REAL` monetary columns.
    - `LOCAL_NO_NAIVE_HMAC_COMPARE` blocks non-constant-time `signature === expected` comparisons and enforces `crypto.timingSafeEqual`.
    - `LOCAL_NO_PII_CONSOLE_LOG` blocks logging `nik`, `ktp`, `npwp`, `cardNumber`, `cvv`, or `secretKey` (UU PDP No. 27/2022).
@@ -63,7 +63,7 @@ In real engineering teams, developers use different AI IDEs and switch between r
    ```bash
    npx cobalt profile init
    ```
-   Creates `.vibesrc.json` tracking active skills, model tier (`reasoning | balanced | fast`), and MCP tool profile (`core | backend | frontend | security`).
+   Creates `.cobaltrc.json` tracking active skills, model tier (`reasoning | balanced | fast`), and MCP tool profile (`core | backend | frontend | security`).
 2. **Sync all installed IDE bridges from one source of truth:**
    ```bash
    npx cobalt bridge sync --auto

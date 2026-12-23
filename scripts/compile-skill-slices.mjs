@@ -163,7 +163,7 @@ export async function compileSkillSlices() {
   }
 
   const payload = {
-    schema: `vibes-skill-slices/v${ECOSYSTEM_META.version}`,
+    schema: `cobalt-skill-slices/v${ECOSYSTEM_META.version}`,
     version: ECOSYSTEM_META.version,
     compiledAt,
     contentDigest,

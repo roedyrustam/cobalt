@@ -3,7 +3,7 @@
  * scripts/lib/policy-compiler.mjs
  * Deterministic Cross-IDE Policy Compiler & Parity Engine
  *
- * Compiles a project's Single Source of Truth (`.vibesrc.json` + `.vibes/local-rules.json`
+ * Compiles a project's Single Source of Truth (`.cobaltrc.json` + `.cobalt/local-rules.json`
  * + episodic memory counts) into native, format-accurate policy files for Cursor (.mdc),
  * Claude Code, OpenAI Codex, and Antigravity/universal `AGENTS.md` (managed marker block).
  *
@@ -18,8 +18,8 @@ import { loadWorkspaceProfile } from './workspace-profile.mjs';
 import { loadLocalGuardRules } from './local-guardrails.mjs';
 import { ECOSYSTEM_META } from './metadata.mjs';
 
-export const POLICY_MARKER_START_PREFIX = '<!-- VIBES-POLICY:START hash=';
-export const POLICY_MARKER_END = '<!-- VIBES-POLICY:END -->';
+export const POLICY_MARKER_START_PREFIX = '<!-- COBALT-POLICY:START hash=';
+export const POLICY_MARKER_END = '<!-- COBALT-POLICY:END -->';
 
 const DEFAULT_CORE_SKILLS = [
   'anti-slop',
@@ -28,9 +28,9 @@ const DEFAULT_CORE_SKILLS = [
 ];
 
 export const POLICY_TARGETS = Object.freeze([
-  { id: 'cursor', name: 'Cursor IDE', relPath: '.cursor/rules/vibes-project-policy.mdc', mode: 'file' },
-  { id: 'claude', name: 'Claude Code', relPath: '.claude/rules/vibes-project-policy.md', mode: 'file' },
-  { id: 'codex', name: 'OpenAI Codex', relPath: '.codex/rules/vibes-project-policy.md', mode: 'file' },
+  { id: 'cursor', name: 'Cursor IDE', relPath: '.cursor/rules/cobalt-project-policy.mdc', mode: 'file' },
+  { id: 'claude', name: 'Claude Code', relPath: '.claude/rules/cobalt-project-policy.md', mode: 'file' },
+  { id: 'codex', name: 'OpenAI Codex', relPath: '.codex/rules/cobalt-project-policy.md', mode: 'file' },
   { id: 'antigravity', name: 'Antigravity / Universal', relPath: 'AGENTS.md', mode: 'block' }
 ]);
 
@@ -103,7 +103,7 @@ function renderPolicyBody(snapshot, policyHash) {
     `# Project Policy Contract — \`${snapshot.project}\``,
     '',
     `> Managed by Cobalt Cross-IDE Policy Compiler (v${snapshot.ecosystemVersion}) • Hash: \`${policyHash}\``,
-    `> Single Source of Truth: \`.vibesrc.json\` + \`.vibes/local-rules.json\`. Do not edit this block manually.`,
+    `> Single Source of Truth: \`.cobaltrc.json\` + \`.cobalt/local-rules.json\`. Do not edit this block manually.`,
     '',
     `- **Detected Stacks:** ${snapshot.detectedStacks.length > 0 ? snapshot.detectedStacks.join(', ') : 'generic'}`,
     `- **Model Tier:** \`${snapshot.modelTier}\` | **MCP Tool Profile:** \`${snapshot.toolProfile}\``,
@@ -127,7 +127,7 @@ function renderPolicyBody(snapshot, policyHash) {
   lines.push(
     '',
     '## Enforcement Gates (IDE-Agnostic)',
-    '- Run `npx cobalt guard` before opening a PR (verifies Anti-Slop, contextual AST guards, and `.vibes/local-rules.json`).',
+    '- Run `npx cobalt guard` before opening a PR (verifies Anti-Slop, contextual AST guards, and `.cobalt/local-rules.json`).',
     '- Run `npx cobalt bridge policy check` in CI to confirm zero policy drift across Cursor, Claude Code, Codex, and Antigravity.',
     '- Zero placeholders (no TODO stubs, silent error handlers, or fake mocks); complete verified code only.'
   );
@@ -180,7 +180,7 @@ function upsertManagedBlock(existingContent, newBlock) {
 }
 
 function extractEmbeddedPolicyHash(content) {
-  const match = normalizeLineEndings(content).match(/<!--\s*VIBES-POLICY:START\s+hash=([a-f0-9]{12})\s*-->/);
+  const match = normalizeLineEndings(content).match(/<!--\s*COBALT-POLICY:START\s+hash=([a-f0-9]{12})\s*-->/);
   return match ? match[1] : null;
 }
 
@@ -226,7 +226,7 @@ export async function compileProjectPolicy(targetDir = process.cwd(), options = 
   return {
     targetDir: resolvedDir,
     policyHash,
-    hasVibesRc: Boolean(profile),
+    hasCobaltRc: Boolean(profile),
     summary: {
       project: snapshot.project,
       modelTier: snapshot.modelTier,
@@ -282,7 +282,7 @@ export async function writeCompiledPolicy(targetDir = process.cwd(), options = {
     dryRun,
     targetDir: compiled.targetDir,
     policyHash: compiled.policyHash,
-    hasVibesRc: compiled.hasVibesRc,
+    hasCobaltRc: compiled.hasCobaltRc,
     summary: compiled.summary,
     written
   };
@@ -326,7 +326,7 @@ export async function verifyPolicyParity(targetDir = process.cwd(), options = {}
   return {
     inSync: driftedTargets.length === 0 && missingTargets.length === 0,
     policyHash: compiled.policyHash,
-    hasVibesRc: compiled.hasVibesRc,
+    hasCobaltRc: compiled.hasCobaltRc,
     checkedCount: compiled.targets.length,
     driftedTargets,
     missingTargets,

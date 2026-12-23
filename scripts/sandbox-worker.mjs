@@ -17,7 +17,7 @@ const CONSOLE_BOOTSTRAP = `
     try { return typeof a === 'object' && a !== null ? JSON.stringify(a) : String(a); }
     catch { return '[unserializable]'; }
   }).join(' ');
-  Object.defineProperty(globalThis, '__vibesLogs', { value: logs, enumerable: false });
+  Object.defineProperty(globalThis, '__cobaltLogs', { value: logs, enumerable: false });
   globalThis.console = Object.freeze({
     log: (...a) => { logs.push(fmt(a)); },
     info: (...a) => { logs.push(fmt(a)); },
@@ -27,8 +27,8 @@ const CONSOLE_BOOTSTRAP = `
 })();
 `;
 
-const READ_LOGS = 'JSON.stringify(globalThis.__vibesLogs)';
-const READ_RESULT = '(() => { try { const s = JSON.stringify(globalThis.__vibesResult); return s === undefined ? "null" : s; } catch (e) { return JSON.stringify("[unserializable: " + (e && e.message) + "]"); } })()';
+const READ_LOGS = 'JSON.stringify(globalThis.__cobaltLogs)';
+const READ_RESULT = '(() => { try { const s = JSON.stringify(globalThis.__cobaltResult); return s === undefined ? "null" : s; } catch (e) { return JSON.stringify("[unserializable: " + (e && e.message) + "]"); } })()';
 
 function safeErrorMessage(err) {
   if (err === null || (typeof err !== 'object' && typeof err !== 'function')) {
@@ -42,7 +42,7 @@ function safeErrorMessage(err) {
 
 function createContext(options = {}) {
   const context = vm.createContext(Object.create(null), {
-    name: 'vibes-ephemeral-sandbox',
+    name: 'cobalt-ephemeral-sandbox',
     codeGeneration: { strings: false, wasm: Boolean(options.allowWasm) },
     microtaskMode: 'afterEvaluate'
   });
@@ -70,27 +70,27 @@ function runEval(payload) {
     return { success: false, result: null, logs: [], error: err.message, syntaxError: true };
   }
 
-  const wrapped = 'try {\n' + source + '\n} catch (__vibesErr) {\n'
-    + '  globalThis.__vibesThrew = true;\n'
+  const wrapped = 'try {\n' + source + '\n} catch (__cobaltErr) {\n'
+    + '  globalThis.__cobaltThrew = true;\n'
     + '  let __m;\n'
-    + '  try { __m = (__vibesErr !== null && typeof __vibesErr === "object") ? String(__vibesErr.message) : String(__vibesErr); }\n'
+    + '  try { __m = (__cobaltErr !== null && typeof __cobaltErr === "object") ? String(__cobaltErr.message) : String(__cobaltErr); }\n'
     + '  catch (__x) { __m = "Sandbox threw an unserializable error"; }\n'
-    + '  globalThis.__vibesErrMsg = __m;\n'
+    + '  globalThis.__cobaltErrMsg = __m;\n'
     + '}';
 
   try {
     const script = new vm.Script(wrapped, { filename: 'ephemeral-sandbox.js', lineOffset: -1 });
     const value = script.runInContext(context, { timeout: timeoutMs, breakOnSigint: true });
 
-    if (vm.runInContext('globalThis.__vibesThrew === true', context, { timeout: 50 }) === true) {
-      const msg = vm.runInContext('typeof globalThis.__vibesErrMsg === "string" ? globalThis.__vibesErrMsg : "Sandbox error"', context, { timeout: 50 });
+    if (vm.runInContext('globalThis.__cobaltThrew === true', context, { timeout: 50 }) === true) {
+      const msg = vm.runInContext('typeof globalThis.__cobaltErrMsg === "string" ? globalThis.__cobaltErrMsg : "Sandbox error"', context, { timeout: 50 });
       return { success: false, result: null, logs: readLogs(context), error: String(msg) };
     }
 
     let result = null;
     if (value !== null && value !== undefined) {
       if (typeof value === 'object' || typeof value === 'function') {
-        context.__vibesResult = value;
+        context.__cobaltResult = value;
         const serialized = vm.runInContext(READ_RESULT, context, { timeout: Math.max(50, timeoutMs) });
         result = typeof serialized === 'string' ? JSON.parse(serialized) : null;
       } else if (typeof value === 'symbol' || typeof value === 'bigint') {

@@ -67,7 +67,7 @@ export const securityAdapter = {
       case 'verify':
       case 'eval': {
         return {
-          engine: 'vibes-red-team-sentinel',
+          engine: 'cobalt-red-team-sentinel',
           passed: findings.filter(f => f.severity === 'CRITICAL' || f.severity === 'HIGH').length === 0,
           findingsCount: findings.length,
           findings,

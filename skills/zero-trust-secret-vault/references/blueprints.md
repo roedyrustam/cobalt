@@ -201,13 +201,13 @@ title = "Cobalt Zero-Trust Gitleaks Configuration"
 useDefault = true
 
 [[rules]]
-id = "vibes-private-key-pem"
+id = "cobalt-private-key-pem"
 description = "Detect PEM-encoded Private Keys"
 regex = '''-----BEGIN (?:RSA |EC |OPENSSH |PRIVATE )?PRIVATE KEY-----'''
 tags = ["key", "pem", "zero-trust"]
 
 [[rules]]
-id = "vibes-doku-stripe-live-secret"
+id = "cobalt-doku-stripe-live-secret"
 description = "Detect Live Payment Gateway Secret Keys"
 regex = '''(?i)(?:sk_live_[0-9a-zA-Z]{24,}|SK-[0-9a-zA-Z]{20,})'''
 tags = ["fintech", "payment", "secret"]

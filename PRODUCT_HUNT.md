@@ -56,7 +56,7 @@ Everything is 100% open source under the MIT license. I'd love your feedback, fe
 
 1. **Logo / Avatar**: `logo.jpg` (240x240 square icon, rounded corners).
 2. **Hero Gallery Images (1270x760)**:
-   - Slide 1: Swarm Director in action (`vibes-swarm-demo.gif`).
+   - Slide 1: Swarm Director in action (`cobalt-swarm-demo.gif`).
    - Slide 2: Interactive Web Showcase & Skill Explorer (`hero_section_styled_1792436430573.png`).
    - Slide 3: 7 Sovereign Engines & Benchmark Scorecard (100/100 pass rate).
    - Slide 4: Multi-IDE Universal Bridge (Antigravity, Cursor, Claude Code, Codex, Windsurf, Trae).

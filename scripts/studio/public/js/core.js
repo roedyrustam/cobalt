@@ -3,8 +3,8 @@ let currentCategory = 'all';
 let searchQuery = '';
 let activeModalSkill = null;
 const selectedSkills = new Set();
-const studioPort = window.__VIBES_STUDIO_PORT__ || Number(location.port) || 3000;
-const STUDIO_TOKEN_STORAGE_KEY = 'vibes_studio_token';
+const studioPort = window.__COBALT_STUDIO_PORT__ || Number(location.port) || 3000;
+const STUDIO_TOKEN_STORAGE_KEY = 'cobalt_studio_token';
 let studioReadOnly = false;
 
 function escapeHtml(str) {

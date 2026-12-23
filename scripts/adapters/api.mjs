@@ -72,7 +72,7 @@ export const apiAdapter = {
           }
         }
         return {
-          engine: 'vibes-contract-verifier',
+          engine: 'cobalt-contract-verifier',
           standard: 'OpenAPI 3.1.0 / TypeSpec / Hono RPC',
           valid: findings.filter(f => f.severity === 'ERROR').length === 0,
           findingsCount: findings.length,

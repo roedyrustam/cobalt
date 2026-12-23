@@ -365,7 +365,7 @@ async function executeWorkerTask(workerSpec, taskDescription, profile, swarmId, 
 const DISPATCH_SPINNER = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
 
 async function animateDispatchProgress(workersList) {
-  if ((!process.stdout.isTTY && !process.env.VIBES_FORCE_ANIMATE) || process.env.NODE_TEST_CONTEXT) return;
+  if ((!process.stdout.isTTY && !process.env.COBALT_FORCE_ANIMATE) || process.env.NODE_TEST_CONTEXT) return;
   const total = Math.max(1, workersList.length);
   for (let i = 0; i < workersList.length; i++) {
     const pct = Math.round(((i + 1) / total) * 100);

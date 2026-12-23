@@ -416,7 +416,7 @@ function appendTerminalLine(content, isCommand = false) {
   if (isCommand) {
     const promptSpan = document.createElement('span');
     promptSpan.className = 'term-prompt';
-    promptSpan.textContent = 'developer@vibes-studio:~$';
+    promptSpan.textContent = 'developer@cobalt-studio:~$';
     const cmdSpan = document.createElement('span');
     cmdSpan.className = 'term-cmd';
     cmdSpan.textContent = String(content ?? '');
@@ -1119,7 +1119,7 @@ Type '<span class="term-cmd">help</span>' or click any preset badge above to sim
 
 /**
  * Interactive 3D Philosophical Swarm Lattice & Perspective Tilt Engine
- * Renders 9 autonomous orbital subagent nodes in 3D space around the Sovereign Neural Plug emblem
+ * Renders 9 autonomous orbital subagent nodes in 3D space around the Cobalt hexagonal C emblem
  */
 function initHero3dSwarmCore() {
   const card = document.getElementById('hero3dCard');

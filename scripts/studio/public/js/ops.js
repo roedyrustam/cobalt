@@ -112,26 +112,26 @@ function copyMcpOutput() {
 }
 
 const TOOL_SAMPLES = {
-  vibes_list_skills: '{}',
-  vibes_get_skill: '{\n  "skillName": "senior-frontend"\n}',
-  vibes_ast_query: '{\n  "action": "symbols",\n  "filePath": "cli/cobalt.mjs"\n}',
-  vibes_eval_sql: '{\n  "sql": "CREATE TABLE users (id UUID PRIMARY KEY, email TEXT NOT NULL);"\n}',
-  vibes_arbitrate_code: '{\n  "candidates": [\n    { "id": "A", "label": "Draft A", "code": "export const add = (a: number, b: number): number => a + b;" }\n  ]\n}',
-  vibes_verify_invariants: '{\n  "typeScriptCode": "type Status = \"idle\" | \"running\" | \"done\";"\n}',
-  vibes_compile_cache: '{}',
-  vibes_memory: '{\n  "action": "query",\n  "text": "Architecture"\n}',
-  vibes_swarm: '{\n  "taskDescription": "Build a secure webhook handler for DOKU SNAP BI",\n  "reasoningProfile": "deep"\n}',
-  vibes_batch: '{\n  "calls": [\n    { "tool": "vibes_list_skills", "arguments": {} },\n    { "tool": "vibes_memory", "arguments": { "action": "checkpoint" } }\n  ]\n}',
-  vibes_critic_validate: '{\n  "target": "function saveUser(user: any) {\n  return db.query(\"SELECT * FROM users WHERE id = \" + user.id);\n}",\n  "language": "typescript",\n  "strictness": "standard"\n}',
-  vibes_visual_audit: '{\n  "target": "<button className=\"rounded-lg border border-border/50 px-4 py-2 hover:bg-muted font-medium tabular-nums\">Pay Rp 150.000</button>",\n  "viewport": "desktop"\n}',
-  vibes_eval_sandbox: '{\n  "code": "const arr = [1, 2, 3]; arr.map(x => x * 10);",\n  "timeoutMs": 500\n}',
-  vibes_swarm_dispatch: '{\n  "task": "Build DOKU payment integration with Postgres RLS",\n  "concurrency": 2,\n  "reasoning": "deep"\n}',
-  vibes_finops_report: '{\n  "action": "status"\n}',
-  vibes_graph_query: '{\n  "symbolName": "startStudioServer"\n}',
-  vibes_pr_review: '{\n  "target": "HEAD~1"\n}',
-  vibes_self_heal: '{\n  "command": "npm test",\n  "dryRun": true\n}',
-  vibes_registry_search: '{\n  "query": "payment"\n}',
-  vibes_registry_install: '{\n  "skillName": "spec-driven-development-expert"\n}'
+  cobalt_list_skills: '{}',
+  cobalt_get_skill: '{\n  "skillName": "senior-frontend"\n}',
+  cobalt_ast_query: '{\n  "action": "symbols",\n  "filePath": "cli/cobalt.mjs"\n}',
+  cobalt_eval_sql: '{\n  "sql": "CREATE TABLE users (id UUID PRIMARY KEY, email TEXT NOT NULL);"\n}',
+  cobalt_arbitrate_code: '{\n  "candidates": [\n    { "id": "A", "label": "Draft A", "code": "export const add = (a: number, b: number): number => a + b;" }\n  ]\n}',
+  cobalt_verify_invariants: '{\n  "typeScriptCode": "type Status = \"idle\" | \"running\" | \"done\";"\n}',
+  cobalt_compile_cache: '{}',
+  cobalt_memory: '{\n  "action": "query",\n  "text": "Architecture"\n}',
+  cobalt_swarm: '{\n  "taskDescription": "Build a secure webhook handler for DOKU SNAP BI",\n  "reasoningProfile": "deep"\n}',
+  cobalt_batch: '{\n  "calls": [\n    { "tool": "cobalt_list_skills", "arguments": {} },\n    { "tool": "cobalt_memory", "arguments": { "action": "checkpoint" } }\n  ]\n}',
+  cobalt_critic_validate: '{\n  "target": "function saveUser(user: any) {\n  return db.query(\"SELECT * FROM users WHERE id = \" + user.id);\n}",\n  "language": "typescript",\n  "strictness": "standard"\n}',
+  cobalt_visual_audit: '{\n  "target": "<button className=\"rounded-lg border border-border/50 px-4 py-2 hover:bg-muted font-medium tabular-nums\">Pay Rp 150.000</button>",\n  "viewport": "desktop"\n}',
+  cobalt_eval_sandbox: '{\n  "code": "const arr = [1, 2, 3]; arr.map(x => x * 10);",\n  "timeoutMs": 500\n}',
+  cobalt_swarm_dispatch: '{\n  "task": "Build DOKU payment integration with Postgres RLS",\n  "concurrency": 2,\n  "reasoning": "deep"\n}',
+  cobalt_finops_report: '{\n  "action": "status"\n}',
+  cobalt_graph_query: '{\n  "symbolName": "startStudioServer"\n}',
+  cobalt_pr_review: '{\n  "target": "HEAD~1"\n}',
+  cobalt_self_heal: '{\n  "command": "npm test",\n  "dryRun": true\n}',
+  cobalt_registry_search: '{\n  "query": "payment"\n}',
+  cobalt_registry_install: '{\n  "skillName": "spec-driven-development-expert"\n}'
 };
 
 function onMcpToolChange() {

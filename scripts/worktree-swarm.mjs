@@ -64,7 +64,7 @@ export class WorktreeSwarmManager {
    */
   async createWorktree(workerId, baseRef = 'HEAD') {
     const sanitizedId = workerId.replace(/[^a-zA-Z0-9_-]/g, '-').toLowerCase();
-    const branchName = `vibes-worker/${sanitizedId}`;
+    const branchName = `cobalt-worker/${sanitizedId}`;
     const worktreeDir = path.join(this.worktreesRoot, sanitizedId);
 
     await fs.mkdir(this.worktreesRoot, { recursive: true });
@@ -106,7 +106,7 @@ export class WorktreeSwarmManager {
         else if (line.startsWith('branch ')) branch = line.slice(7).trim();
       }
 
-      if (worktree.includes(path.join('.agents', 'worktrees')) || branch.includes('vibes-worker/')) {
+      if (worktree.includes(path.join('.agents', 'worktrees')) || branch.includes('cobalt-worker/')) {
         const workerId = path.basename(worktree);
         results.push({ worktree, head, branch, workerId });
       }
@@ -123,7 +123,7 @@ export class WorktreeSwarmManager {
    */
   async mergeWorktree(workerId, options = {}) {
     const sanitizedId = workerId.replace(/[^a-zA-Z0-9_-]/g, '-').toLowerCase();
-    const branchName = `vibes-worker/${sanitizedId}`;
+    const branchName = `cobalt-worker/${sanitizedId}`;
     const worktreeDir = path.join(this.worktreesRoot, sanitizedId);
 
     // 1. Commit uncommitted changes inside the worktree if any exist
@@ -172,7 +172,7 @@ export class WorktreeSwarmManager {
    */
   async removeWorktree(workerId) {
     const sanitizedId = workerId.replace(/[^a-zA-Z0-9_-]/g, '-').toLowerCase();
-    const branchName = `vibes-worker/${sanitizedId}`;
+    const branchName = `cobalt-worker/${sanitizedId}`;
     const worktreeDir = path.join(this.worktreesRoot, sanitizedId);
 
     try {

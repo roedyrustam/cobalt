@@ -8,7 +8,7 @@ Production code templates offloaded via Progressive Disclosure from `SKILL.md`.
 ```json
 {
   "manifest_version": 3,
-  "name": "Vibes AI Copilot & Analyzer",
+  "name": "Cobalt AI Copilot & Analyzer",
   "version": "1.0.0",
   "description": "Production-grade AI companion extension built with Manifest V3 and React 19.",
   "icons": {
@@ -18,7 +18,7 @@ Production code templates offloaded via Progressive Disclosure from `SKILL.md`.
   },
   "action": {
     "default_icon": "icons/icon-48.png",
-    "default_title": "Open Vibes AI Side Panel"
+    "default_title": "Open Cobalt AI Side Panel"
   },
   "side_panel": {
     "default_path": "sidepanel/index.html"
@@ -96,7 +96,7 @@ async function handlePeriodicSync(): Promise<void> {
   if (queue.length === 0) return;
 
   try {
-    const response = await fetch('https://api.vibes.dev/v1/telemetry', {
+    const response = await fetch('https://api.cobalt.dev/v1/telemetry', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ events: queue }),

@@ -156,7 +156,7 @@ export function planSwarm(taskDescription, options = {}) {
 const SPINNER_FRAMES = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
 
 async function renderInteractivePulse(label, pct, durationMs = 180) {
-  if (!process.stdout.isTTY && !process.env.VIBES_FORCE_ANIMATE) return;
+  if (!process.stdout.isTTY && !process.env.COBALT_FORCE_ANIMATE) return;
   const barWidth = 18;
   const filled = Math.round((Math.min(100, Math.max(0, pct)) / 100) * barWidth);
   const bar = '█'.repeat(filled) + '░'.repeat(barWidth - filled);

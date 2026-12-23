@@ -35,13 +35,13 @@ async function startQuietServer(options) {
 }
 
 test('Cross-IDE Policy Compiler & Parity Gate Suite', async (t) => {
-  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'vibes-policy-test-'));
+  const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-policy-test-'));
   t.after(async () => {
     await fs.rm(tempDir, { recursive: true, force: true });
   });
 
   await fs.writeFile(
-    path.join(tempDir, '.vibesrc.json'),
+    path.join(tempDir, '.cobaltrc.json'),
     JSON.stringify({
       schemaVersion: 1,
       project: 'demo-fintech-app',
@@ -54,9 +54,9 @@ test('Cross-IDE Policy Compiler & Parity Gate Suite', async (t) => {
     'utf8'
   );
 
-  await fs.mkdir(path.join(tempDir, '.vibes'), { recursive: true });
+  await fs.mkdir(path.join(tempDir, '.cobalt'), { recursive: true });
   await fs.writeFile(
-    path.join(tempDir, '.vibes', 'local-rules.json'),
+    path.join(tempDir, '.cobalt', 'local-rules.json'),
     JSON.stringify({
       rules: [
         {
@@ -77,7 +77,7 @@ test('Cross-IDE Policy Compiler & Parity Gate Suite', async (t) => {
 
   await t.test('produces deterministic policyHash ignoring volatile timestamps', async () => {
     const first = await compileProjectPolicy(tempDir);
-    const rcPath = path.join(tempDir, '.vibesrc.json');
+    const rcPath = path.join(tempDir, '.cobaltrc.json');
     const rc = JSON.parse(await fs.readFile(rcPath, 'utf8'));
     rc.updatedAt = '2026-12-31T23:59:59.000Z';
     await fs.writeFile(rcPath, JSON.stringify(rc, null, 2), 'utf8');
@@ -93,18 +93,18 @@ test('Cross-IDE Policy Compiler & Parity Gate Suite', async (t) => {
     assert.equal(written.success, true);
     assert.equal(written.written.length, 4);
 
-    const cursorMdc = await fs.readFile(path.join(tempDir, '.cursor/rules/vibes-project-policy.mdc'), 'utf8');
+    const cursorMdc = await fs.readFile(path.join(tempDir, '.cursor/rules/cobalt-project-policy.mdc'), 'utf8');
     assert.match(cursorMdc, /^---\ndescription: Cobalt managed project policy/);
     assert.match(cursorMdc, /alwaysApply: true/);
     assert.match(cursorMdc, /LOCAL_NO_RAW_FLOAT_MONEY/);
 
-    const claudeMd = await fs.readFile(path.join(tempDir, '.claude/rules/vibes-project-policy.md'), 'utf8');
+    const claudeMd = await fs.readFile(path.join(tempDir, '.claude/rules/cobalt-project-policy.md'), 'utf8');
     assert.match(claudeMd, /doku-payment-gateway/);
 
     const agentsMd = await fs.readFile(path.join(tempDir, 'AGENTS.md'), 'utf8');
     assert.match(agentsMd, /# My Team Rules/);
     assert.match(agentsMd, /Always write clear commit messages\./);
-    assert.match(agentsMd, /<!-- VIBES-POLICY:START hash=/);
+    assert.match(agentsMd, /<!-- COBALT-POLICY:START hash=/);
 
     const parity = await verifyPolicyParity(tempDir);
     assert.equal(parity.inSync, true);
@@ -113,13 +113,13 @@ test('Cross-IDE Policy Compiler & Parity Gate Suite', async (t) => {
   });
 
   await t.test('detects cross-IDE policy drift and heals cleanly on recompile', async () => {
-    const codexPath = path.join(tempDir, '.codex/rules/vibes-project-policy.md');
+    const codexPath = path.join(tempDir, '.codex/rules/cobalt-project-policy.md');
     const current = await fs.readFile(codexPath, 'utf8');
     await fs.writeFile(codexPath, current.replace(/hash=[a-f0-9]{12}/, 'hash=000000000000'), 'utf8');
 
     const drifted = await verifyPolicyParity(tempDir);
     assert.equal(drifted.inSync, false);
-    assert.deepEqual(drifted.driftedTargets, ['.codex/rules/vibes-project-policy.md']);
+    assert.deepEqual(drifted.driftedTargets, ['.codex/rules/cobalt-project-policy.md']);
 
     await writeCompiledPolicy(tempDir);
     const healed = await verifyPolicyParity(tempDir);

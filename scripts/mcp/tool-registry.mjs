@@ -2,12 +2,12 @@ import { ECOSYSTEM_META } from '../lib/metadata.mjs';
 
 // Legacy tool-call aliases retained for backward compatibility; validated against the canonical schema.
 export const TOOL_ALIASES = Object.freeze({
-  vibes_ci_heal: 'vibes_self_heal'
+  cobalt_ci_heal: 'cobalt_self_heal'
 });
 
 export const TOOLS = [
   {
-    name: 'vibes_ast_query',
+    name: 'cobalt_ast_query',
     description: 'Surgically inspect code symbols, extract function bodies, or calculate dependency blast-radius without dumping thousands of tokens into the context window.',
     inputSchema: {
       type: 'object',
@@ -30,7 +30,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_eval_sql',
+    name: 'cobalt_eval_sql',
     description: 'Simulate and validate SQL DDL migrations in-memory before applying to a database. Checks for missing Row Level Security (RLS), missing Foreign Key indexes, and destructive drops.',
     inputSchema: {
       type: 'object',
@@ -47,7 +47,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_arbitrate_code',
+    name: 'cobalt_arbitrate_code',
     description: 'Process Reward Model (PRM) Arbiter: scores and arbitrates competing code drafts based on Type Safety, Anti-Slop Directive, Error Resilience, and Complexity.',
     inputSchema: {
       type: 'object',
@@ -70,7 +70,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_verify_invariants',
+    name: 'cobalt_verify_invariants',
     description: 'Neuro-Symbolic Invariant Verifier: mathematically proves state machine transitions, reachability, deadlock freedom, and produces SMT-LIB 2.0 specifications for Z3/CVC5 theorem provers.',
     inputSchema: {
       type: 'object',
@@ -87,7 +87,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_get_skill',
+    name: 'cobalt_get_skill',
     description: 'Retrieve domain instructions, production patterns, and templates for any specialized skills in the cobalt registry. Supports compact micro-slice mode (<350 tokens) and language-segmented loading (lang: en|id) for 45-85% token savings.',
     inputSchema: {
       type: 'object',
@@ -120,7 +120,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_list_skills',
+    name: 'cobalt_list_skills',
     description: 'List all AI domain skills in the Cobalt ecosystem with domain categories, descriptions, and metadata.',
     inputSchema: {
       type: 'object',
@@ -133,7 +133,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_inject_skill',
+    name: 'cobalt_inject_skill',
     description: 'Inject one or more skills from the global registry into the active project (.agents/skills/<name>).',
     inputSchema: {
       type: 'object',
@@ -147,7 +147,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_memory',
+    name: 'cobalt_memory',
     description: 'Local Episodic Memory Engine: record architectural decisions with TTL decay, query past invariants, prune stale memories, or generate ultra-compact handoff checkpoints (<150 tokens).',
     inputSchema: {
       type: 'object',
@@ -155,7 +155,7 @@ export const TOOLS = [
         action: {
           type: 'string',
           enum: ['record', 'query', 'prune', 'checkpoint', 'list', 'promote-rule'],
-          description: 'Memory action to perform (including promote-rule to add a declarative rule to .vibes/local-rules.json).'
+          description: 'Memory action to perform (including promote-rule to add a declarative rule to .cobalt/local-rules.json).'
         },
         rule: {
           type: 'object',
@@ -186,7 +186,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_swarm',
+    name: 'cobalt_swarm',
     description: 'Autonomous Swarm Orchestrator: plan and execute Fan-Out/Fan-In, Pipeline Saga, or Critic-Validator topologies with Dynamic Thinking Budget control for complex multi-domain development tasks.',
     inputSchema: {
       type: 'object',
@@ -205,7 +205,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_compile_cache',
+    name: 'cobalt_compile_cache',
     description: 'Deterministic KV-Cache Prefix Compiler: compiles and verifies canonical instruction prefix (>1024 tokens) for prompt caching across Gemini, Claude, Codex, and Cursor.',
     inputSchema: {
       type: 'object',
@@ -213,7 +213,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_batch',
+    name: 'cobalt_batch',
     description: 'Parallel Tool Execution: execute multiple cobalt tools concurrently in a single turn and return aggregated results.',
     inputSchema: {
       type: 'object',
@@ -235,7 +235,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_critic_validate',
+    name: 'cobalt_critic_validate',
     description: 'Autonomous Critic-in-the-Loop Quality Gate: audits code drafts, PRDs, or SQL against 7 Anti-Slop pillars, type safety, silent catch blocks, and 5-state UI contracts before disk writes.',
     inputSchema: {
       type: 'object',
@@ -259,7 +259,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_visual_audit',
+    name: 'cobalt_visual_audit',
     description: 'Multimodal Vision UI Auditor (Pillar 6): audits UI code or screenshot image files against Anti-Slop Pillar 7, 1px crisp borders, 3-tier radius, tabular numbers, and generates multimodal vision prompt rubrics for Gemini 4 Pro / Flash Vision and Claude 3.7 / 5.1.',
     inputSchema: {
       type: 'object',
@@ -278,7 +278,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_eval_sandbox',
+    name: 'cobalt_eval_sandbox',
     description: 'Ephemeral Micro-Sandbox: dry-run untrusted JavaScript, TypeScript (native type stripping, enums supported), or WebAssembly binaries in a null-prototype realm with string/wasm code generation disabled, strict timeout, and zero host access.',
     inputSchema: {
       type: 'object',
@@ -313,7 +313,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_swarm_dispatch',
+    name: 'cobalt_swarm_dispatch',
     description: 'Headless Concurrent Swarm Dispatcher: dispatches parallel multi-agent workers concurrently with automated skill binding, in-memory sandbox verification, and Critic-in-the-Loop auditing.',
     inputSchema: {
       type: 'object',
@@ -336,7 +336,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_finops_report',
+    name: 'cobalt_finops_report',
     description: 'Local FinOps & Token Savings Tracker: query local token metrics, cache hit efficiency, and financial savings from KV-Cache prefix locking across Gemini, Claude, and OpenAI.',
     inputSchema: {
       type: 'object',
@@ -354,7 +354,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_graph_query',
+    name: 'cobalt_graph_query',
     description: 'Codebase AST Symbol Knowledge Graph: query symbols (functions, classes, interfaces, types) across project files in sub-milliseconds without LLM context flooding.',
     inputSchema: {
       type: 'object',
@@ -368,7 +368,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_pr_review',
+    name: 'cobalt_pr_review',
     description: 'Autonomous Sovereign PR Review Critic Bot: inspects git diffs or file changes, audits Anti-Slop Directive rules and Pillar 7 visual standards, and generates a structured Markdown review scorecard.',
     inputSchema: {
       type: 'object',
@@ -385,7 +385,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_self_heal',
+    name: 'cobalt_self_heal',
     description: 'Autonomous Self-Healing CI & Test Diagnoser: executes a test suite, parses CI failure logs, isolates broken AST symbols, detects Node version incompatibilities, and formulates or applies verified remediation patches with automated rollback safety.',
     inputSchema: {
       type: 'object',
@@ -406,7 +406,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_registry_search',
+    name: 'cobalt_registry_search',
     description: 'Skill Registry Hub Search: queries modular skills and plugins across core catalog and community packages by capability, keyword, or domain category.',
     inputSchema: {
       type: 'object',
@@ -424,7 +424,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_registry_install',
+    name: 'cobalt_registry_install',
     description: 'Skill Registry Hub Install: installs a curated skill from the registry into the local project .agents/skills/.',
     inputSchema: {
       type: 'object',
@@ -438,7 +438,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_bridge_status',
+    name: 'cobalt_bridge_status',
     description: 'Inspect cross-IDE state bridge: checks synchronization of rules, Anti-Slop Directive coverage, and episodic checkpoints across Google Gemini / Antigravity, Claude Code, Cursor IDE, OpenAI Codex, Windsurf, Trae, and Cline.',
     inputSchema: {
       type: 'object',
@@ -451,7 +451,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_bridge_sync',
+    name: 'cobalt_bridge_sync',
     description: 'Synchronize multi-skill universal rules, Anti-Slop directives, and prompt caching prefixes to all or specific IDE platforms (claude, cursor, codex, windsurf, cline, trae, antigravity).',
     inputSchema: {
       type: 'object',
@@ -469,7 +469,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_learn_skill',
+    name: 'cobalt_learn_skill',
     description: 'Autonomous Skill Synthesizer: analyzes a local repository, TypeScript definitions, or documentation to synthesize a 100% complete, fully implemented, bilingual Gold-Standard AI skill with zero placeholders.',
     inputSchema: {
       type: 'object',
@@ -501,7 +501,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_verify_gate',
+    name: 'cobalt_verify_gate',
     description: 'Pre-Disk Verification Gate: performs in-memory pre-persistence audit on candidate code strings or files against AST syntax, Sovereign Anti-Slop Directive, and Pillar 7 visual standards before allowing disk write.',
     inputSchema: {
       type: 'object',
@@ -522,7 +522,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_swarm_bus',
+    name: 'cobalt_swarm_bus',
     description: 'Real-Time Swarm Concurrency Bus: queries active multi-agent swarms, event telemetry ring buffer, or broadcasts an inter-agent synchronization signal.',
     inputSchema: {
       type: 'object',
@@ -552,7 +552,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_graph_search',
+    name: 'cobalt_graph_search',
     description: 'Local Hybrid GraphRAG Search: performs sub-millisecond lexical BM25 and TF-IDF vector cosine similarity search across AST symbol graph and project files.',
     inputSchema: {
       type: 'object',
@@ -570,7 +570,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_package_extension',
+    name: 'cobalt_package_extension',
     description: 'VS Code & Cursor Marketplace Packager: validates companion extension manifest and builds a zero-dependency Open Packaging Conventions (OPC) compliant .vsix binary package.',
     inputSchema: {
       type: 'object',
@@ -583,7 +583,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_run_benchmark',
+    name: 'cobalt_run_benchmark',
     description: 'Performance Benchmark Suite & Regression Fuzzer: benchmarks all 7 sovereign engines (Micro-Sandbox, Pre-Disk Gate, AST Symbol Indexer, GraphRAG Search, Deterministic KV-Cache, Cross-IDE Bridge, and VSIX Packager) against strict SLA latency and throughput budgets.',
     inputSchema: {
       type: 'object',
@@ -596,7 +596,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_git_hooks',
+    name: 'cobalt_git_hooks',
     description: 'Git Pre-Commit Hook Manager: inspects status, installs, or removes the automated Anti-Slop and Pre-Disk Verification Gate pre-commit hook in the repository.',
     inputSchema: {
       type: 'object',
@@ -615,7 +615,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_optimize_budget',
+    name: 'cobalt_optimize_budget',
     description: 'Dynamic Token Budget Optimizer: scores multi-dimensional task complexity (domain breadth, architectural risk, code structure) and outputs calibrated thinking budgets (1K to 64K tokens), optimal model recommendations, and provider configurations for Gemini 4, Claude 3.7/5.1, and OpenAI o3.',
     inputSchema: {
       type: 'object',
@@ -629,7 +629,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_skill_drift',
+    name: 'cobalt_skill_drift',
     description: 'Automated Skill Health & Framework Drift Monitor: audits all registered skills across the Cobalt catalog or deep dives into a specific skill. Verifies 2026 framework alignment (React 19, Next 15, Tailwind v4, Node 24), cross-skill dependency graph integrity (in/out-degree centrality, 0 dead links), master orchestrator registration, and Anti-Slop Directive compliance.',
     inputSchema: {
       type: 'object',
@@ -642,7 +642,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_terminal_monitor',
+    name: 'cobalt_terminal_monitor',
     description: 'Sovereign Cockpit & Live Monitor: queries current snapshot of Studio connectivity, Ecosystem Health, Token Economics & FinOps savings, Performance SLAs, and recent Swarm Event Bus telemetry.',
     inputSchema: {
       type: 'object',
@@ -650,7 +650,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_speculative_consensus',
+    name: 'cobalt_speculative_consensus',
     description: 'Speculative Multi-Draft Consensus Synthesizer: analyzes competing code implementations across 5 orthogonal vectors (Anti-Slop, Error Resilience, Cyclomatic Simplicity, Type Safety, and Micro-Sandbox Performance), ranks candidates, and synthesizes the optimal consensus code.',
     inputSchema: {
       type: 'object',
@@ -683,7 +683,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_detect_stack',
+    name: 'cobalt_detect_stack',
     description: 'Smart Project & Stack Detector: inspects target workspace files (package.json, Cargo.toml, go.mod, pubspec.yaml, wrangler.toml, etc.) to detect frameworks and recommend a tailored bundle of specialized Cobalt skills.',
     inputSchema: {
       type: 'object',
@@ -698,18 +698,18 @@ export const TOOLS = [
         },
         writeProfile: {
           type: 'boolean',
-          description: 'Whether to write a lean .vibesrc.json dynamic workspace profile locking 10-18 active skills.'
+          description: 'Whether to write a lean .cobaltrc.json dynamic workspace profile locking 10-18 active skills.'
         },
         tier: {
           type: 'string',
           enum: ['reasoning', 'balanced', 'fast'],
-          description: 'Target model tier written into .vibesrc.json when writeProfile is true.'
+          description: 'Target model tier written into .cobaltrc.json when writeProfile is true.'
         }
       }
     }
   },
   {
-    name: 'vibes_skill_dispatch',
+    name: 'cobalt_skill_dispatch',
     description: 'Universal Skill-as-a-Tool (SaaT) Dispatcher: executes deterministic domain actions (blueprint, slice, extract-code, rules, read, audit, eval, verify, generate, fuzz, optimize, health, budget, chain) for any registered skill (or skill="auto" for contextual routing).',
     inputSchema: {
       type: 'object',
@@ -732,7 +732,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_tool_profile',
+    name: 'cobalt_tool_profile',
     description: 'Dynamic MCP Tool Profile & Context Masking Manager: inspect tool profiles (core, frontend, backend, security, ai-mcp, full) or switch the active MCP tool mask on-the-fly to slash context tokens by 60-75% without losing execution capability.',
     inputSchema: {
       type: 'object',
@@ -768,7 +768,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_gemini_cache',
+    name: 'cobalt_gemini_cache',
     description: 'Prepares monolithic repository context caching payload and estimates tokens for Google Gemini 4 Pro / 3.8 Flash Context Caching API (>32k tokens, 75-90% cost discount).',
     inputSchema: {
       type: 'object',
@@ -785,7 +785,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_gemini_budget',
+    name: 'cobalt_gemini_budget',
     description: 'Dynamic System-2 Thinking Budget Controller: analyzes task complexity and generates calibrated Google GenAI thinkingConfig (thinkingBudget: 2K-64K tokens) for Gemini 4 Pro / Gemini 3.8 Flash.',
     inputSchema: {
       type: 'object',
@@ -799,7 +799,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_sentinel_audit',
+    name: 'cobalt_sentinel_audit',
     description: 'Fast In-Memory Sentinel Gate: audits a candidate file or workspace file against Anti-Slop Directive (Pillars 1-7), 5-state UI contract, and in-memory SQL security before persistence.',
     inputSchema: {
       type: 'object',
@@ -817,7 +817,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_blackboard',
+    name: 'cobalt_blackboard',
     description: 'Swarm A2A Shared Blackboard: read, write, or list shared contracts (schemas, API DTOs, architectural decisions) across concurrent subagents in real-time.',
     inputSchema: {
       type: 'object',
@@ -843,7 +843,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_evolve_skill',
+    name: 'cobalt_evolve_skill',
     description: 'Autonomous Skill & Codex Evolver: inspects codebase architectures, detects framework drift, and synthesizes 100% complete Gold-Standard AI skills and multi-platform codex rules (Antigravity, Claude Code, Cursor, Codex, Windsurf) with zero placeholders.',
     inputSchema: {
       type: 'object',
@@ -874,7 +874,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_a2a_card',
+    name: 'cobalt_a2a_card',
     description: 'RFC-A2A Protocol Agent Card: generates or exports official JSON agent discovery card for federated multi-agent handshakes and capabilities negotiation.',
     inputSchema: {
       type: 'object',
@@ -891,7 +891,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_drift_heal',
+    name: 'cobalt_drift_heal',
     description: 'P8 Tri-Layer Schema Drift Healer: detects structural drift across PostgreSQL DDL, Drizzle ORM (pgTable), Prisma (model), and TypeScript/Zod/OpenAPI contracts, synthesizing zero-drift TS/Zod + SQL patches.',
     inputSchema: {
       type: 'object',
@@ -916,7 +916,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_worktree_swarm',
+    name: 'cobalt_worktree_swarm',
     description: 'Ephemeral Git Worktree Swarm Isolation: creates, merges, removes, or cleans up isolated worker worktrees under .agents/worktrees to prevent subagent file collision.',
     inputSchema: {
       type: 'object',
@@ -942,7 +942,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_semantic_search',
+    name: 'cobalt_semantic_search',
     description: 'Local Zero-Cost Semantic Code & Skills Search: embeds and hybrid-retrieves codebase symbols and all registered skills via in-process TF-IDF n-gram vectors with zero API tokens.',
     inputSchema: {
       type: 'object',
@@ -965,7 +965,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_micro_tdd',
+    name: 'cobalt_micro_tdd',
     description: 'In-Memory Micro-TDD & Contract Compiler: transpiles and executes code against test assertions in <15ms isolated VM without disk I/O, preventing broken code regressions.',
     inputSchema: {
       type: 'object',
@@ -987,7 +987,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_visual_heal',
+    name: 'cobalt_visual_heal',
     description: 'Multimodal Vision UI & Responsive Layout Self-Healing: audits UI components against WCAG 2.2 44px touch targets, naked focus rings, container overflow, and slop gradients, synthesizing drop-in patches.',
     inputSchema: {
       type: 'object',
@@ -1008,7 +1008,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_audit_tarball',
+    name: 'cobalt_audit_tarball',
     description: 'Supply-Chain Tarball & Lifecycle Hook Auditor: verifies npm pack contents against forbidden files/binaries/secrets, validates zero dangerous lifecycle hooks, and optionally checks SHA-256 skill/script integrity manifests.',
     inputSchema: {
       type: 'object',
@@ -1025,7 +1025,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_audit_bloat',
+    name: 'cobalt_audit_bloat',
     description: 'Zero-Bloat Skill Compression & Overlap Analyzer: computes token footprint per skill and pairwise Jaccard similarity to identify oversized skills and redundant overlaps.',
     inputSchema: {
       type: 'object',
@@ -1046,7 +1046,7 @@ export const TOOLS = [
     }
   },
   {
-    name: 'vibes_eval_skills',
+    name: 'cobalt_eval_skills',
     description: 'Deterministic Skill Routing & Token-Compression Eval Harness: measures domain routing recall, per-task slice token savings %, and canonical KV-cache prefix sorting.',
     inputSchema: {
       type: 'object',
@@ -1067,15 +1067,15 @@ export const TOOL_PROFILES = Object.freeze({
     name: 'Core Agent Substrate',
     description: 'Ultra-lean essential tools for general coding, memory, and validation (~75% token reduction)',
     tools: [
-      'vibes_ast_query',
-      'vibes_critic_validate',
-      'vibes_memory',
-      'vibes_get_skill',
-      'vibes_list_skills',
-      'vibes_swarm',
-      'vibes_batch',
-      'vibes_detect_stack',
-      'vibes_tool_profile'
+      'cobalt_ast_query',
+      'cobalt_critic_validate',
+      'cobalt_memory',
+      'cobalt_get_skill',
+      'cobalt_list_skills',
+      'cobalt_swarm',
+      'cobalt_batch',
+      'cobalt_detect_stack',
+      'cobalt_tool_profile'
     ]
   },
   frontend: {
@@ -1083,20 +1083,20 @@ export const TOOL_PROFILES = Object.freeze({
     name: 'Frontend & UI Craft',
     description: 'Core substrate + visual UI auditor, SaaT dispatcher, and extension packager (~65% token reduction)',
     tools: [
-      'vibes_ast_query',
-      'vibes_critic_validate',
-      'vibes_memory',
-      'vibes_get_skill',
-      'vibes_list_skills',
-      'vibes_swarm',
-      'vibes_batch',
-      'vibes_detect_stack',
-      'vibes_visual_audit',
-      'vibes_visual_heal',
-      'vibes_skill_dispatch',
-      'vibes_verify_gate',
-      'vibes_package_extension',
-      'vibes_tool_profile'
+      'cobalt_ast_query',
+      'cobalt_critic_validate',
+      'cobalt_memory',
+      'cobalt_get_skill',
+      'cobalt_list_skills',
+      'cobalt_swarm',
+      'cobalt_batch',
+      'cobalt_detect_stack',
+      'cobalt_visual_audit',
+      'cobalt_visual_heal',
+      'cobalt_skill_dispatch',
+      'cobalt_verify_gate',
+      'cobalt_package_extension',
+      'cobalt_tool_profile'
     ]
   },
   backend: {
@@ -1104,24 +1104,24 @@ export const TOOL_PROFILES = Object.freeze({
     name: 'Backend, Database & Systems',
     description: 'Core substrate + SQL evaluation, invariant verifier, AST symbol graph query & search, self-healing (~60% token reduction)',
     tools: [
-      'vibes_ast_query',
-      'vibes_critic_validate',
-      'vibes_memory',
-      'vibes_get_skill',
-      'vibes_list_skills',
-      'vibes_swarm',
-      'vibes_batch',
-      'vibes_detect_stack',
-      'vibes_eval_sql',
-      'vibes_verify_invariants',
-      'vibes_graph_query',
-      'vibes_graph_search',
-      'vibes_self_heal',
-      'vibes_drift_heal',
-      'vibes_skill_dispatch',
-      'vibes_blackboard',
-      'vibes_skill_drift',
-      'vibes_tool_profile'
+      'cobalt_ast_query',
+      'cobalt_critic_validate',
+      'cobalt_memory',
+      'cobalt_get_skill',
+      'cobalt_list_skills',
+      'cobalt_swarm',
+      'cobalt_batch',
+      'cobalt_detect_stack',
+      'cobalt_eval_sql',
+      'cobalt_verify_invariants',
+      'cobalt_graph_query',
+      'cobalt_graph_search',
+      'cobalt_self_heal',
+      'cobalt_drift_heal',
+      'cobalt_skill_dispatch',
+      'cobalt_blackboard',
+      'cobalt_skill_drift',
+      'cobalt_tool_profile'
     ]
   },
   security: {
@@ -1129,27 +1129,27 @@ export const TOOL_PROFILES = Object.freeze({
     name: 'Security, TDD & Verification',
     description: 'Core substrate + micro-sandbox, pre-disk gate, PR review bot, git hooks, benchmark, bridge (~55% token reduction)',
     tools: [
-      'vibes_ast_query',
-      'vibes_critic_validate',
-      'vibes_memory',
-      'vibes_get_skill',
-      'vibes_list_skills',
-      'vibes_swarm',
-      'vibes_batch',
-      'vibes_detect_stack',
-      'vibes_eval_sandbox',
-      'vibes_micro_tdd',
-      'vibes_verify_gate',
-      'vibes_sentinel_audit',
-      'vibes_skill_dispatch',
-      'vibes_pr_review',
-      'vibes_git_hooks',
-      'vibes_bridge_status',
-      'vibes_bridge_sync',
-      'vibes_run_benchmark',
-      'vibes_audit_tarball',
-      'vibes_eval_skills',
-      'vibes_tool_profile'
+      'cobalt_ast_query',
+      'cobalt_critic_validate',
+      'cobalt_memory',
+      'cobalt_get_skill',
+      'cobalt_list_skills',
+      'cobalt_swarm',
+      'cobalt_batch',
+      'cobalt_detect_stack',
+      'cobalt_eval_sandbox',
+      'cobalt_micro_tdd',
+      'cobalt_verify_gate',
+      'cobalt_sentinel_audit',
+      'cobalt_skill_dispatch',
+      'cobalt_pr_review',
+      'cobalt_git_hooks',
+      'cobalt_bridge_status',
+      'cobalt_bridge_sync',
+      'cobalt_run_benchmark',
+      'cobalt_audit_tarball',
+      'cobalt_eval_skills',
+      'cobalt_tool_profile'
     ]
   },
   'ai-mcp': {
@@ -1157,37 +1157,37 @@ export const TOOL_PROFILES = Object.freeze({
     name: 'AI Swarm & MCP Protocol',
     description: 'Core substrate + KV-cache compiler, swarm dispatcher & bus, FinOps tracker, consensus synthesizer (~50% token reduction)',
     tools: [
-      'vibes_ast_query',
-      'vibes_critic_validate',
-      'vibes_memory',
-      'vibes_get_skill',
-      'vibes_list_skills',
-      'vibes_swarm',
-      'vibes_batch',
-      'vibes_detect_stack',
-      'vibes_compile_cache',
-      'vibes_swarm_dispatch',
-      'vibes_swarm_bus',
-      'vibes_finops_report',
-      'vibes_learn_skill',
-      'vibes_optimize_budget',
-      'vibes_speculative_consensus',
-      'vibes_arbitrate_code',
-      'vibes_blackboard',
-      'vibes_a2a_card',
-      'vibes_evolve_skill',
-      'vibes_gemini_cache',
-      'vibes_gemini_budget',
-      'vibes_worktree_swarm',
-      'vibes_semantic_search',
-      'vibes_audit_bloat',
-      'vibes_eval_skills',
-      'vibes_tool_profile'
+      'cobalt_ast_query',
+      'cobalt_critic_validate',
+      'cobalt_memory',
+      'cobalt_get_skill',
+      'cobalt_list_skills',
+      'cobalt_swarm',
+      'cobalt_batch',
+      'cobalt_detect_stack',
+      'cobalt_compile_cache',
+      'cobalt_swarm_dispatch',
+      'cobalt_swarm_bus',
+      'cobalt_finops_report',
+      'cobalt_learn_skill',
+      'cobalt_optimize_budget',
+      'cobalt_speculative_consensus',
+      'cobalt_arbitrate_code',
+      'cobalt_blackboard',
+      'cobalt_a2a_card',
+      'cobalt_evolve_skill',
+      'cobalt_gemini_cache',
+      'cobalt_gemini_budget',
+      'cobalt_worktree_swarm',
+      'cobalt_semantic_search',
+      'cobalt_audit_bloat',
+      'cobalt_eval_skills',
+      'cobalt_tool_profile'
     ]
   }
 });
 
-let currentActiveProfile = (process.env.VIBES_TOOL_PROFILE || 'full').toLowerCase();
+let currentActiveProfile = (process.env.COBALT_TOOL_PROFILE || 'full').toLowerCase();
 if (!TOOL_PROFILES[currentActiveProfile]) {
   currentActiveProfile = 'full';
 }
@@ -1257,43 +1257,43 @@ export function recommendToolProfileForContext({ filePath = '', prompt = '', cod
 
 export const MCP_RESOURCES = [
   {
-    uri: 'vibes://schemas/swarm-plan',
+    uri: 'cobalt://schemas/swarm-plan',
     name: 'Swarm Plan Output Schema',
     description: 'JSON Schema contract for Autonomous Swarm Director execution plans',
     mimeType: 'application/json'
   },
   {
-    uri: 'vibes://schemas/memory-checkpoint',
+    uri: 'cobalt://schemas/memory-checkpoint',
     name: 'Episodic Memory Checkpoint Schema',
     description: 'JSON Schema contract for ultra-compact project state handoff',
     mimeType: 'application/json'
   },
   {
-    uri: 'vibes://schemas/anti-slop-contract',
+    uri: 'cobalt://schemas/anti-slop-contract',
     name: 'Sovereign Anti-Slop Directive Contract',
     description: 'JSON Schema contract for 5-state UI, zero-placeholder, and error resilience',
     mimeType: 'application/json'
   },
   {
-    uri: 'vibes://cache/prefix',
+    uri: 'cobalt://cache/prefix',
     name: 'Deterministic KV-Cache Prefix',
     description: `Compiled ${ECOSYSTEM_META.skillCount}-skill canonical prefix (>1024 tokens) for prompt caching`,
     mimeType: 'application/json'
   },
   {
-    uri: 'vibes://memory/active',
+    uri: 'cobalt://memory/active',
     name: 'Active Episodic Memory Graph',
     description: 'Currently recorded architectural decisions and project state',
     mimeType: 'application/json'
   },
   {
-    uri: 'ui://vibes/cockpit',
+    uri: 'ui://cobalt/cockpit',
     name: 'Cobalt Native MCP App Cockpit',
     description: 'Interactive Swarm Cockpit HTML UI rendered inside MCP App hosts',
     mimeType: 'text/html'
   },
   {
-    uri: 'ui://vibes/audit-report',
+    uri: 'ui://cobalt/audit-report',
     name: 'Cobalt Verification Gate UI',
     description: 'Interactive Anti-Slop & Guardrail Audit report UI for MCP App hosts',
     mimeType: 'text/html'

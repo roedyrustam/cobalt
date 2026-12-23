@@ -49,7 +49,7 @@ export const mobileSpatialAdapter = {
           }
         }
         return {
-          engine: 'vibes-mobile-spatial-verifier',
+          engine: 'cobalt-mobile-spatial-verifier',
           frameBudget: '16.67ms (60fps) / 8.33ms (120Hz ProMotion / XR)',
           zeroGcRenderLoop: findings.filter(f => f.rule === 'RENDER_LOOP_GC_ALLOCATION').length === 0,
           passed: findings.filter(f => f.severity === 'HIGH' || f.severity === 'CRITICAL').length === 0,

@@ -35,7 +35,7 @@ export const databaseAdapter = {
         if (sqlInput) {
           const evalReport = await evaluateSql(sqlInput);
           return {
-            engine: 'vibes-sql-rls-verifier',
+            engine: 'cobalt-sql-rls-verifier',
             tablesChecked: evalReport.tablesCreated?.length || 1,
             rlsEnabled: (evalReport.rlsMissing || []).length === 0,
             rlsMissing: evalReport.rlsMissing || [],
@@ -48,7 +48,7 @@ export const databaseAdapter = {
           };
         }
         return {
-          engine: 'vibes-sql-rls-verifier',
+          engine: 'cobalt-sql-rls-verifier',
           tablesChecked: 1,
           rlsEnabled: true,
           rlsMissing: [],

@@ -15,10 +15,10 @@ using TypeSpec.Rest;
 using TypeSpec.OpenAPI;
 
 @service({
-  title: "Vibes Billing & Settlement Service",
+  title: "Cobalt Billing & Settlement Service",
   version: "2026-10-01"
 })
-namespace Vibes.Billing;
+namespace Cobalt.Billing;
 
 @doc("ISO 4217 Currency Code")
 enum CurrencyCode {
@@ -179,8 +179,8 @@ import path from 'path';
 const { like, regex, integer } = MatchersV3;
 
 const provider = new PactV3({
-  consumer: 'VibesFrontendAgent',
-  provider: 'VibesBillingService',
+  consumer: 'CobaltFrontendAgent',
+  provider: 'CobaltBillingService',
   dir: path.resolve(process.cwd(), 'specs/pacts'),
 });
 

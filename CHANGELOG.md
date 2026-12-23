@@ -19,15 +19,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### MCP Conformance & Robustness (Sprint 2)
 - **Protocol Version Negotiation (`cli/mcp-server.mjs`)**: `initialize` now echoes any supported client `protocolVersion` (`2025-11-25`, `2025-06-18`, `2025-03-26`) and falls back safely for unsupported requests or omitted params.
-- **Runtime Argument Validation (`scripts/mcp/argument-validator.mjs`)**: `tools/call` validates `arguments` against the tool `inputSchema` (required keys, types, enums, arrays, nested objects) and returns JSON-RPC `-32602` with a precise message. Unknown tools also return `-32602`. Legacy handler alias `vibes_ci_heal` is retained via `TOOL_ALIASES`.
+- **Runtime Argument Validation (`scripts/mcp/argument-validator.mjs`)**: `tools/call` validates `arguments` against the tool `inputSchema` (required keys, types, enums, arrays, nested objects) and returns JSON-RPC `-32602` with a precise message. Unknown tools also return `-32602`. Legacy handler alias `cobalt_ci_heal` is retained via `TOOL_ALIASES`.
 - **Structured Tool Errors**: Handler exceptions now return an MCP tool result with `isError: true` and readable text instead of a JSON-RPC transport error, so models can recover from failures.
 - **Ordered Stdio Transport**: Added `createSerialQueue()`; stdio responses and `notifications/tools/list_changed` frames are serialized in request order with stdout backpressure handling and `-32700` parse-error responses.
-- **Batch Safety (`vibes_batch`)**: Batches containing state-mutating tools execute sequentially (preserving call order) while pure read/compute batches remain concurrent. `isError` sub-results are surfaced as failed batch items.
+- **Batch Safety (`cobalt_batch`)**: Batches containing state-mutating tools execute sequentially (preserving call order) while pure read/compute batches remain concurrent. `isError` sub-results are surfaced as failed batch items.
 
 ### Security / Keamanan
 - **Studio Cockpit Loopback Default & Token Gate (`scripts/studio-server.mjs`, `scripts/studio/http-utils.mjs`)**: Default bind host changed from `0.0.0.0` to `127.0.0.1`; `dev`/`start` npm scripts no longer force `--host 0.0.0.0`. Binding a non-loopback host now auto-generates a per-process bearer token (logged to stderr) and every write request requires the token whenever one is configured.
 - **Default-Deny Mutation Classification**: `isMutatingPath()` now treats every write method (`POST`/`PUT`/`PATCH`/`DELETE`) as mutating unless the path is explicitly listed in `READ_ONLY_SAFE_POST_PATHS` (11 pure compute routes). Previously unlisted POST routes bypassed read-only mode and rate limiting.
-- **Spoof-Resistant Client IP Rate Limiting**: Studio rate limiter keys on `req.socket.remoteAddress`; `X-Forwarded-For` is only honored when `VIBES_TRUST_PROXY=1`. MCP HTTP/SSE limiter now keys on socket address instead of the client-controlled `Mcp-Session-Id` header.
+- **Spoof-Resistant Client IP Rate Limiting**: Studio rate limiter keys on `req.socket.remoteAddress`; `X-Forwarded-For` is only honored when `COBALT_TRUST_PROXY=1`. MCP HTTP/SSE limiter now keys on socket address instead of the client-controlled `Mcp-Session-Id` header.
 - **Documentation Truth Sync**: `SECURITY.md` and `README.md` now accurately describe Studio binding/token behavior and clarify that the `node:vm` evaluator is a trusted-code playground, not a hardened sandbox boundary. Supported version table updated to `6.0.x`.
 
 ### Changed
@@ -59,7 +59,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## [5.2.0] - 2026-12-16
 
 ### Security & Trust Hardening / Keamanan & Kredibilitas
-- **Strict Opt-In Telemetry (`scripts/telemetry.mjs`)**: Telemetry now defaults to `enabled: false` with zero silent `~/.vibes/telemetry.json` writes or background CLI calls unless explicitly opted in via `cobalt telemetry enable` and `VIBES_TELEMETRY_KEY`.
+- **Strict Opt-In Telemetry (`scripts/telemetry.mjs`)**: Telemetry now defaults to `enabled: false` with zero silent `~/.cobalt/telemetry.json` writes or background CLI calls unless explicitly opted in via `cobalt telemetry enable` and `COBALT_TELEMETRY_KEY`.
 - **Least-Privilege Installers (`install.ps1`, `install.sh`, `scripts/install.js`)**: Removed `%LOCALAPPDATA%\Microsoft\WindowsApps` writes in `install.ps1` in favor of `%USERPROFILE%\.local\bin`, removed installer telemetry phone-home, added `--dry-run` preview mode to `scripts/install.js`, and softened `session-start` hook wording in `scripts/hook-handler.mjs`.
 - **Defensive-Only Skill Reframing & Anti-Hype Cleanup**: Reframed `browser-automation-expert` and `autonomous-red-teamer` strictly for authorized testing and defensive auditing (zero CAPTCHA/anti-bot bypass or exploit claims), replaced speculative/fictional model names with real current provider models across `AGENTS.md`, `rules/`, `PRD.md`, `package.json`, `plugin.json`, `SECURITY.md`, and `README.md`.
 
@@ -77,20 +77,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added (Frontier Platform Optimization) / Ditambahkan
 - **Model-Adaptive Skill Shaping (`tier: reasoning | balanced | fast`)**:
-  - `getSkillShapedPayload()` in `scripts/skill-dispatcher.mjs`, `vibes_get_skill(tier=...)` in `bin/mcp-server.mjs`, `cobalt skill slice <skill> --tier=...`, and `scripts/hook-handler.mjs` (`VIBES_MODEL_TIER` / `.vibesrc.json`) dynamically tailor payload depth: ultra-lean Micro-Delta Invariants (~180–260t) for reasoning models vs compact slice + primary blueprint + checklist for fast/edge models.
+  - `getSkillShapedPayload()` in `scripts/skill-dispatcher.mjs`, `cobalt_get_skill(tier=...)` in `bin/mcp-server.mjs`, `cobalt skill slice <skill> --tier=...`, and `scripts/hook-handler.mjs` (`COBALT_MODEL_TIER` / `.cobaltrc.json`) dynamically tailor payload depth: ultra-lean Micro-Delta Invariants (~180–260t) for reasoning models vs compact slice + primary blueprint + checklist for fast/edge models.
 - **Comment-Aware Guardrail Engine & 12 New Standalone Executable Verifiers (`18 -> 30` Scripts)**:
   - Added single-pass string-preserving `stripCodeComments()` in `scripts/skill-rules-engine.mjs` eliminating false positives in commented-out code and URLs, plus auto-execution of `skills/*/scripts/*audit.mjs` inside `cobalt skill exec <skill> verify --file=<path>`.
   - Added 12 domain verifier scripts: `tailwind-v4-audit.mjs`, `gha-oidc-audit.mjs`, `webhook-security-audit.mjs`, `openfga-audit.mjs`, `a11y-static-audit.mjs`, `prompt-firewall-audit.mjs`, `api-security-audit.mjs`, `go-safety-audit.mjs`, `python-safety-audit.mjs`, `ledger-audit.mjs`, `webauthn-audit.mjs`, and `react19-audit.mjs`.
 - **A/B Outcome Benchmark Harness (`npm run eval:ab`, `cobalt eval:ab`)**:
   - Added `scripts/eval-ab.mjs` grading Baseline vs Cobalt across 12 canonical late-2026 coding traps (Next.js 16 async `params`, Tailwind v4, Supabase RLS, DOKU/HMAC `timingSafeEqual`, Axum 0.8 `{id}`, MCP stdio hygiene, React 19 `useActionState`, Immutable Ledger `BIGINT`, SHA-pinned GitHub Actions, UU PDP PII, Pydantic v2, WebAuthn) in both offline deterministic CI mode and multi-provider live mode.
-- **Zero-Config Dynamic Workspace Profile (`.vibesrc.json`) & Auto-Prune**:
-  - Added `scripts/lib/workspace-profile.mjs` and `cobalt profile [init|status|sync|prune]` / `cobalt detect --init` / `vibes_detect_stack(writeProfile=true)` to pin an active 10–18 skill subset and auto-sync with `git diff`.
+- **Zero-Config Dynamic Workspace Profile (`.cobaltrc.json`) & Auto-Prune**:
+  - Added `scripts/lib/workspace-profile.mjs` and `cobalt profile [init|status|sync|prune]` / `cobalt detect --init` / `cobalt_detect_stack(writeProfile=true)` to pin an active 10–18 skill subset and auto-sync with `git diff`.
 - **Contextual Dynamic MCP Tool-Switching (`notifications/tools/list_changed`)**:
-  - Added `recommendToolProfileForContext()` in `scripts/mcp/tool-registry.mjs`, `vibes_tool_profile(action="auto")` emitting MCP `notifications/tools/list_changed` in `bin/mcp-server.mjs`, and contextual profile hints in `scripts/hook-handler.mjs`.
+  - Added `recommendToolProfileForContext()` in `scripts/mcp/tool-registry.mjs`, `cobalt_tool_profile(action="auto")` emitting MCP `notifications/tools/list_changed` in `bin/mcp-server.mjs`, and contextual profile hints in `scripts/hook-handler.mjs`.
 - **Automated Ecosystem Freshness Pipeline (`npm run freshness`)**:
   - Added `scripts/check-ecosystem-freshness.mjs` tracking 30 core frameworks/SDKs (`--offline`, `--json`, `--markdown`) and scheduled weekly GitHub Actions workflow `.github/workflows/ecosystem-freshness.yml`.
 - **Project-Local Guardrails & Episodic Learning (`cobalt guard:promote`)**:
-  - Added declarative JSON guardrail store `scripts/lib/local-guardrails.mjs` (`.vibes/local-rules.json`), `cobalt guard:promote|list|remove`, MCP `vibes_memory(action="promote-rule")`, and instant enforcement in `evaluateContextualSkillGuards()` and `PostToolUse` hooks.
+  - Added declarative JSON guardrail store `scripts/lib/local-guardrails.mjs` (`.cobalt/local-rules.json`), `cobalt guard:promote|list|remove`, MCP `cobalt_memory(action="promote-rule")`, and instant enforcement in `evaluateContextualSkillGuards()` and `PostToolUse` hooks.
 
 ### Changed & Optimized / Diubah & Dioptimalkan
 - **Zero-Overlap Skill Consolidation (`183 -> 160` Canonical Skills) with Backward-Compatible `SKILL_ALIASES`**:
@@ -184,7 +184,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Added / Ditambahkan
 - **MCP 2025-03-26 Streamable HTTP & Native MCP App UI (`bin/mcp-server.mjs`, `scripts/lib/mcp-app-ui.mjs`)**:
   - Upgraded MCP server protocol to `2025-03-26` with Streamable HTTP transport (`/mcp`), `Mcp-Session-Id` lifecycle, `tools.listChanged: true`, and backward-compatible `/sse`.
-  - Added interactive Native MCP App UI resources (`ui://vibes/cockpit` & `ui://vibes/audit-report`) for inline/side-pane rendering.
+  - Added interactive Native MCP App UI resources (`ui://cobalt/cockpit` & `ui://cobalt/audit-report`) for inline/side-pane rendering.
   - Set default `mcp.json` server profile to `--profile core` (9 high-leverage tools, cutting schema overhead by ~82%) and made `xerj` opt-in (`templates/mcp.xerj.optional.json`).
 - **Active Lifecycle Guardrail Hooks (`hooks.json`, `scripts/hook-handler.mjs`)**:
   - Added `UserPromptSubmit` (<25ms intent-to-skill routing) and `PostToolUse` (<50ms Anti-Slop & RLS guardrail auditing on edited files) alongside `SessionStart`.
@@ -262,8 +262,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Fixed / Diperbaiki
 - **Telemetry Socket Hang & I/O Bottlenecks (`a68dd5d`)**:
   - Fixed CLI/test process hang in `scripts/telemetry.mjs` (test-harness opt-out, `1200ms` abort timer with `.unref?.()`, `keepalive: false`, `Connection: close`), cutting full test suite duration by ~6.07x (`150,671.48 ms` âž” `24,807.56 ms`).
-  - Added in-memory `mtimeMs` + `1024`-byte header cache for MCP `vibes_list_skills` (`bin/mcp-server.mjs`) and `symbolGraphMemCache` (`scripts/graphrag-indexer.mjs`), cutting Hybrid GraphRAG Top-5 benchmark latency from `19.73 ms` to `7.37 ms` and total benchmark duration from `404.80 ms` to `279.63 ms`.
-  - Parallelized file reads across `bin/cobalt.mjs`, `scripts/audit-graph.mjs`, and `scripts/semantic-search.mjs`, moved `normalizeSandboxSource` to module scope in `scripts/wasm-sandbox.mjs`, and added quiet JSON support for `vibes_run_benchmark`.
+  - Added in-memory `mtimeMs` + `1024`-byte header cache for MCP `cobalt_list_skills` (`bin/mcp-server.mjs`) and `symbolGraphMemCache` (`scripts/graphrag-indexer.mjs`), cutting Hybrid GraphRAG Top-5 benchmark latency from `19.73 ms` to `7.37 ms` and total benchmark duration from `404.80 ms` to `279.63 ms`.
+  - Parallelized file reads across `bin/cobalt.mjs`, `scripts/audit-graph.mjs`, and `scripts/semantic-search.mjs`, moved `normalizeSandboxSource` to module scope in `scripts/wasm-sandbox.mjs`, and added quiet JSON support for `cobalt_run_benchmark`.
 
 ---
 
@@ -312,10 +312,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## [4.6.0] - 2026-11-01
 
 ### Added / Ditambahkan
-- **Ephemeral Git Worktrees (`scripts/worktree-swarm.mjs`, MCP `vibes_worktree_swarm`)**: Isolated parallel worker sandboxes per swarm branch without polluting the active workspace.
-- **Local Zero-Cost Semantic Embedding Search (`scripts/semantic-search.mjs`, MCP `vibes_semantic_search`)**: 256-dimensional local TF-IDF/LSA vector search across all skills and scripts with zero external API billing.
-- **Micro-TDD Hot-Loop Compiler (`scripts/micro-tdd-compiler.mjs`, MCP `vibes_micro_tdd`)**: Sub-second red-green in-memory unit verification loop before disk writes.
-- **Multimodal Visual UI Self-Healer (`scripts/visual-ui-healer.mjs`, MCP `vibes_visual_heal`)**: Expanded Pillar 7 visual sanitization enforcing 40 Anti-Slop UI rules and automated DOM/Tailwind patching.
+- **Ephemeral Git Worktrees (`scripts/worktree-swarm.mjs`, MCP `cobalt_worktree_swarm`)**: Isolated parallel worker sandboxes per swarm branch without polluting the active workspace.
+- **Local Zero-Cost Semantic Embedding Search (`scripts/semantic-search.mjs`, MCP `cobalt_semantic_search`)**: 256-dimensional local TF-IDF/LSA vector search across all skills and scripts with zero external API billing.
+- **Micro-TDD Hot-Loop Compiler (`scripts/micro-tdd-compiler.mjs`, MCP `cobalt_micro_tdd`)**: Sub-second red-green in-memory unit verification loop before disk writes.
+- **Multimodal Visual UI Self-Healer (`scripts/visual-ui-healer.mjs`, MCP `cobalt_visual_heal`)**: Expanded Pillar 7 visual sanitization enforcing 40 Anti-Slop UI rules and automated DOM/Tailwind patching.
 - **Reciprocal Swarm Synergy Graph**: Connected the 176-skill registry with expanded bidirectional orchestration links across domains.
 
 ---
@@ -324,7 +324,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added / Ditambahkan
 - **The 7 Power Multipliers Architectural Upgrade**:
-  1. **Dynamic MCP Tool Masking (`bin/mcp-server.mjs`)**: Added `vibes_tool_profile` and 6 context-aware profiles (`full`, `core`, `frontend`, `backend`, `security`, `ai-mcp`) reducing MCP schema token footprint by up to 75% while preserving out-of-profile execution.
+  1. **Dynamic MCP Tool Masking (`bin/mcp-server.mjs`)**: Added `cobalt_tool_profile` and 6 context-aware profiles (`full`, `core`, `frontend`, `backend`, `security`, `ai-mcp`) reducing MCP schema token footprint by up to 75% while preserving out-of-profile execution.
   2. **Transitive AST Call-Graph Digraph (`scripts/ast-query.mjs`, `scripts/graphrag-indexer.mjs`)**: Multi-language multiline AST symbol parser (TS/JS, Python, Go, Rust) and workspace-wide reverse import digraph (`SymbolGraph v2.0.0`, 416 symbols) computing multi-hop `transitiveDependents`.
   3. **Hardened TypeScript & Real WebAssembly Sandbox (`scripts/wasm-sandbox.mjs`)**: Null-prototype VM realm with `codeGeneration: { strings: false }` blocking `Function` constructor escapes, native TypeScript transpilation (`stripTypeScriptTypes`), and `executeWasmModule` for binary `.wasm` execution.
   4. **Glob-Scoped Modular IDE Rules (`scripts/cross-ide-bridge.mjs`)**: Added path-scoped `.cursor/rules/*.mdc`, `.claude/rules/*.md`, and `.codex/rules/*.md` across Frontend, Backend, Testing, DevOps, MCP, and Anti-Slop domains.
@@ -332,7 +332,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   6. **Two-Tier Swarm Dispatch Manifests (`scripts/swarm-dispatcher.mjs`)**: Bound workers to `.skill-slices.json` micro-slices and native subagents, emitting `subagentManifest` and `mcpSamplingManifest` (`sampling/createMessage`).
   7. **Studio Cockpit Live Watcher & Telemetry (`scripts/studio-server.mjs`)**: Added `GET /api/telemetry/live` and debounced `skills/` watcher streaming `workspace:change` events over SSE.
 - **Universal Skill-as-a-Tool (SaaT) Execution Engine (`scripts/skill-dispatcher.mjs`)**:
-  - Transformed all 176 declarative skills into deterministic executable tools via `cobalt skill exec <skill> <action>` (`blueprint`, `slice`, `extract-code`, `audit`, `eval`, `verify`, `generate`, `fuzz`, `optimize`, `health`, `budget`) and MCP tool `vibes_skill_dispatch`.
+  - Transformed all 176 declarative skills into deterministic executable tools via `cobalt skill exec <skill> <action>` (`blueprint`, `slice`, `extract-code`, `audit`, `eval`, `verify`, `generate`, `fuzz`, `optimize`, `health`, `budget`) and MCP tool `cobalt_skill_dispatch`.
   - Built 8 specialized domain adapters (`scripts/adapters/*.mjs` for Database, Frontend, API, Security, TDD, AI/MCP, Cloud/DevOps, and Mobile/Spatial) aligned 1:1 with the 8 native specialist subagents.
   - Added Autonomous Skill Composition Chains (`cobalt skill chain <recipe>`): `saas-launch-gate`, `ai-agent-hardening`, `fintech-settlement-gate`, `cloud-release-gate`, and `frontend-ui-polish`.
   - Added Pre-Compiled Micro-Slice Compiler (`cobalt skill compile-slices` & `cobalt skill matrix`) generating `.skill-slices.json` across all 176 skills and 1,000 executable code blueprints with 93% subagent Fan-Out token compression.
@@ -348,7 +348,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Critical Security Remediation (GHSA-f63r-xxp2-3m23 / CWE-306)**:
   - **Loopback Host Binding**: Enforced strict `127.0.0.1` binding on Studio Cockpit (`scripts/studio-server.mjs`) and Remote MCP SSE transport (`bin/mcp-server.mjs`), closing unauthenticated network listener exposure on `0.0.0.0`.
   - **Untrusted Cross-Origin Gate**: Blocked DNS rebinding and cross-site request attacks by rejecting incoming cross-origin requests from untrusted origins with `403 Forbidden`.
-  - **Test Runner Command Allowlist & Metacharacter Sanitization**: Implemented `validateTestCommand()` in `scripts/self-healer.mjs` with `ALLOWED_TEST_RUNNERS` whitelist. Completely prohibited shell metacharacters (`; & | \` $ > < \\ !`) and newlines in `/api/heal/diagnose` and MCP `vibes_self_heal`.
+  - **Test Runner Command Allowlist & Metacharacter Sanitization**: Implemented `validateTestCommand()` in `scripts/self-healer.mjs` with `ALLOWED_TEST_RUNNERS` whitelist. Completely prohibited shell metacharacters (`; & | \` $ > < \\ !`) and newlines in `/api/heal/diagnose` and MCP `cobalt_self_heal`.
   - **Automated Regression Tests**: Added end-to-end regression test suite verifying rejection of arbitrary command execution, unauthorized binaries, and untrusted cross-origin requests.
   - **Security Policy Update**: Hardened execution boundary guarantees in `SECURITY.md`.
   - *Credit*: Discovered and responsibly reported by Artur Chlebicki ([@Artur12555](https://github.com/Artur12555)).
@@ -415,27 +415,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Pillar 1: Universal Cross-IDE State Bridge (`scripts/cross-ide-bridge.mjs`)**:
   - Full bidirectional state bridge across Google Antigravity (`.agents/`), Anthropic Claude Code (`.claude/`), Cursor IDE (`.cursor/`), and OpenAI Codex (`.codex/`).
   - Seamlessly links core rules (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `CODEX.md`), synchronizes the 155 specialized skills via relative symlinks with graceful copy fallback, and generates unified markdown context bundles (`CONTEXT_BUNDLE.md`).
-  - Integrated into CLI `cobalt bridge [status|sync|bundle]`, Studio API `/api/bridge/*`, and MCP tools `vibes_bridge_status` & `vibes_bridge_sync`.
+  - Integrated into CLI `cobalt bridge [status|sync|bundle]`, Studio API `/api/bridge/*`, and MCP tools `cobalt_bridge_status` & `cobalt_bridge_sync`.
 - **Pillar 2: Autonomous Skill Synthesizer (`scripts/skill-synthesizer.mjs`)**:
   - Autonomous engine that synthesizes complete, gold-standard bilingual skills from raw project codebases or repository patterns (`cobalt learn <skill-name>`).
   - Automatically analyzes source code symbols, generates complete frontmatter, bilingual docs (English & Indonesian), domain integration matrices, and auto-registers the synthesized skill into both `brainstorming/SKILL.md` and `zero-to-prod-orchestrator/SKILL.md`.
-  - Integrated into CLI `cobalt learn <skill-name>`, Studio endpoint `/api/skill/learn`, and MCP tool `vibes_learn_skill`.
+  - Integrated into CLI `cobalt learn <skill-name>`, Studio endpoint `/api/skill/learn`, and MCP tool `cobalt_learn_skill`.
 - **Pillar 3: Pre-Disk Verification Gate (`scripts/wasm-sandbox.mjs`)**:
   - Atomic in-memory pre-commit gate that validates candidate code before writing to disk (`cobalt verify-gate` / `cobalt sandbox --verify`).
   - Evaluates AST syntax parsing, checks compliance against the 7 Anti-Slop Pillars (detecting empty catches, placeholders, and syntax narration), validates against dangerous API calls (`process.exit`, `child_process`, `eval`), and runs in-memory micro-sandbox execution in <2ms.
-  - Integrated into CLI `cobalt verify-gate`, Studio endpoint `/api/sandbox/verify`, and MCP tool `vibes_verify_gate`.
+  - Integrated into CLI `cobalt verify-gate`, Studio endpoint `/api/sandbox/verify`, and MCP tool `cobalt_verify_gate`.
 - **Pillar 4: Real-Time Swarm Concurrency Bus (`scripts/swarm-bus.mjs`)**:
   - High-performance in-memory event bus and Server-Sent Events (SSE) telemetry transport for autonomous agent swarms (`cobalt swarm:bus`).
   - Captures agent lifecycle events (`agent:spawn`, `agent:complete`, `agent:fail`), tool calls (`tool:call`), memory writes (`memory:write`), and inter-agent broadcasts (`agent:broadcast`).
-  - Wired into `scripts/swarm-dispatcher.mjs` for live observability. Integrated into CLI `cobalt swarm:bus [status|events|broadcast]`, Studio SSE endpoints `/api/swarm/stream` and `/sse`, query `/api/swarm/events`, broadcast `/api/swarm/broadcast`, and MCP tool `vibes_swarm_bus`.
+  - Wired into `scripts/swarm-dispatcher.mjs` for live observability. Integrated into CLI `cobalt swarm:bus [status|events|broadcast]`, Studio SSE endpoints `/api/swarm/stream` and `/sse`, query `/api/swarm/events`, broadcast `/api/swarm/broadcast`, and MCP tool `cobalt_swarm_bus`.
 - **Pillar 5: Local Hybrid GraphRAG Search (`scripts/graphrag-indexer.mjs`)**:
   - High-precision hybrid search combining Lexical BM25 (Lucene formula) + TF-IDF Vector cosine similarity + AST symbol connectivity ranking.
   - Features camelCase and snake_case code tokenization and multi-field weighted indexing across 48 codebase files and 249 indexed symbols with sub-millisecond query latency.
-  - Integrated into CLI `cobalt graph:search <query> [--top-k 5]`, Studio endpoint `/api/graph/search`, and MCP tool `vibes_graph_search`.
+  - Integrated into CLI `cobalt graph:search <query> [--top-k 5]`, Studio endpoint `/api/graph/search`, and MCP tool `cobalt_graph_search`.
 - **Pillar 6: Zero-Dependency VSIX Extension Packager (`scripts/package-extension.mjs`)**:
   - Native Open Packaging Conventions (OPC) `.vsix` builder using built-in `node:zlib` (`deflateRawSync` and `crc32`) in <50ms without pulling external dependencies like `@vscode/vsce`.
   - Packages the companion extension for VS Code, Cursor, and Windsurf containing 11 native commands.
-  - Integrated into CLI `cobalt package:vscode`, npm script `npm run package:vscode`, Studio endpoint `/api/extension/package`, and MCP tool `vibes_package_extension`.
+  - Integrated into CLI `cobalt package:vscode`, npm script `npm run package:vscode`, Studio endpoint `/api/extension/package`, and MCP tool `cobalt_package_extension`.
 - **Studio Cockpit Interactive UI Expansion (`scripts/studio-server.mjs`)**:
   - Added 4 brand new interactive cockpit panels in the web UI:
     - **Cross-IDE Bridge Panel**: Visual status cards for all 4 AI platforms (Antigravity, Claude Code, Cursor, Codex), 1-click universal sync, and context bundle download.
@@ -454,39 +454,39 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added / Ditambahkan
 - **Autonomous Self-Healing Test Runner & Failure Diagnoser (`scripts/self-healer.mjs`)**:
-  - Mesin diagnosa kegagalan pengujian otonom yang mengeksekusi test suite atau perintah kode, menyadap stack trace, mengkorelasikan dan mengisolasi simbol AST yang rusak via Codebase Symbol Graph, memverifikasi perbaikan di Ephemeral Micro-Sandbox, dan menghasilkan proposal patch diff terverifikasi. Terintegrasi ke CLI `cobalt heal [cmd|file] [--apply]`, API Studio `/api/heal/diagnose`, dan Remote MCP tool `vibes_self_heal`.
+  - Mesin diagnosa kegagalan pengujian otonom yang mengeksekusi test suite atau perintah kode, menyadap stack trace, mengkorelasikan dan mengisolasi simbol AST yang rusak via Codebase Symbol Graph, memverifikasi perbaikan di Ephemeral Micro-Sandbox, dan menghasilkan proposal patch diff terverifikasi. Terintegrasi ke CLI `cobalt heal [cmd|file] [--apply]`, API Studio `/api/heal/diagnose`, dan Remote MCP tool `cobalt_self_heal`.
 - **Decentralized Community Skill Registry Hub (`scripts/registry-manager.mjs`)**:
-  - Sistem registry terdesentralisasi untuk penemuan, pencarian berbobot relevansi, instalasi lokal ke `.agents/skills/`, dan pemaketan audit skill kustom terhadap 155 Gold Standard (frontmatter, bilingual, matrix orkestrasi, zero slop) dengan verifikasi hash SHA-256. Terkoneksi ke CLI `cobalt registry [list|search|install|pack]`, API Studio `/api/registry/*`, dan Remote MCP tool `vibes_registry_search` & `vibes_registry_install`.
+  - Sistem registry terdesentralisasi untuk penemuan, pencarian berbobot relevansi, instalasi lokal ke `.agents/skills/`, dan pemaketan audit skill kustom terhadap 155 Gold Standard (frontmatter, bilingual, matrix orkestrasi, zero slop) dengan verifikasi hash SHA-256. Terkoneksi ke CLI `cobalt registry [list|search|install|pack]`, API Studio `/api/registry/*`, dan Remote MCP tool `cobalt_registry_search` & `cobalt_registry_install`.
 - **Codebase AST Symbol Knowledge Graph Indexer (`scripts/graphrag-indexer.mjs`)**:
-  - Pengindeksan simbol AST kode lokal multi-bahasa (`.js`, `.mjs`, `.ts`, `.tsx`, `.jsx`, `.py`, `.go`) super cepat (<60ms) yang mengekstrak fungsi, kelas, antarmuka, dan tipe ke `.agents/graph/symbol_graph.json`. Terkoneksi ke CLI `cobalt graph:build`, `cobalt graph:query <symbol>`, endpoint API `/api/graph/query`, dan Remote MCP tool `vibes_graph_query` tanpa membanjiri context window AI.
+  - Pengindeksan simbol AST kode lokal multi-bahasa (`.js`, `.mjs`, `.ts`, `.tsx`, `.jsx`, `.py`, `.go`) super cepat (<60ms) yang mengekstrak fungsi, kelas, antarmuka, dan tipe ke `.agents/graph/symbol_graph.json`. Terkoneksi ke CLI `cobalt graph:build`, `cobalt graph:query <symbol>`, endpoint API `/api/graph/query`, dan Remote MCP tool `cobalt_graph_query` tanpa membanjiri context window AI.
 - **Autonomous GitHub PR Review Critic Bot (`scripts/github-pr-bot.mjs`)**:
-  - Bot peninjau Pull Request cerdas yang mengaudit git diff atau berkas lokal terhadap Doktrin Sovereign Anti-Slop (Pilar 1â€“6) dan Standar Visual UI 2026 (Pilar 7). Menghasilkan laporan scorecard Markdown GitHub siap tempel dengan skor numerik dan putusan `APPROVED` / `CHANGES_REQUESTED`. Terintegrasi ke CLI `cobalt pr:review [diff|file]`, API `/api/pr/review`, dan MCP `vibes_pr_review`.
+  - Bot peninjau Pull Request cerdas yang mengaudit git diff atau berkas lokal terhadap Doktrin Sovereign Anti-Slop (Pilar 1â€“6) dan Standar Visual UI 2026 (Pilar 7). Menghasilkan laporan scorecard Markdown GitHub siap tempel dengan skor numerik dan putusan `APPROVED` / `CHANGES_REQUESTED`. Terintegrasi ke CLI `cobalt pr:review [diff|file]`, API `/api/pr/review`, dan MCP `cobalt_pr_review`.
 - **Self-Healing Diagnostics (`cobalt doctor --fix`)**:
   - Opsi perbaikan otomatis pada `cobalt doctor` yang secara mandiri memulihkan direktori `.agents/` yang hilang (`skills`, `graph`, `telemetry`), mengompilasi ulang `.cache-prefix.json`, dan memasang git pre-commit hook untuk mencegah regresi slop ke repositori.
 - **Studio Cockpit Visual & Syntax Polish (`scripts/studio-server.mjs`)**:
-  - Perbaikan tuntas string template literal newline escaping pada trace logs, eliminasi text overlap pada input pencarian dengan SVG search icon 15x15 crisp, serta penambahan dropdown tool MCP baru `vibes_graph_query` dan `vibes_pr_review`.
+  - Perbaikan tuntas string template literal newline escaping pada trace logs, eliminasi text overlap pada input pencarian dengan SVG search icon 15x15 crisp, serta penambahan dropdown tool MCP baru `cobalt_graph_query` dan `cobalt_pr_review`.
 - **Interactive Scaffolding Wizard (`cobalt wizard`)**:
   - Perintah baru `cobalt wizard` berbasis `@inquirer/prompts` untuk scaffolding proyek dan pemilihan stack kustom interaktif (Frontend, Backend, Database/ORM, Auth, Payment) serta injeksi otomatis skill bundel terkurasi ke `.agents/skills/`.
 - **Automated Documentation Code Block Audit (`scripts/validate-skills.mjs`)**:
   - Validasi sintaksis dan integritas 847 blok kode dokumentasi lintas 155 skill (JSON schema strict parsing dan deteksi placeholder slop).
 - **Ephemeral Micro-Sandbox Engine (`cobalt sandbox`, `scripts/wasm-sandbox.mjs`)**:
-  - Mesin eksekusi kode terisolasi berbasis `node:vm` berkecepatan ultra-tinggi (<2ms) dengan pengamanan batas waktu (timeout kill 200ms default), isolasi memori, penyadapan log konsol, dan penolakan statis identifier berbahaya (`process`, `child_process`, `fs`, `require`, `__proto__`). Terkoneksi ke CLI `cobalt sandbox <code|file>` dan tool Remote MCP `vibes_eval_sandbox`.
+  - Mesin eksekusi kode terisolasi berbasis `node:vm` berkecepatan ultra-tinggi (<2ms) dengan pengamanan batas waktu (timeout kill 200ms default), isolasi memori, penyadapan log konsol, dan penolakan statis identifier berbahaya (`process`, `child_process`, `fs`, `require`, `__proto__`). Terkoneksi ke CLI `cobalt sandbox <code|file>` dan tool Remote MCP `cobalt_eval_sandbox`.
 - **Visual DAG Workflow Canvas di Studio Cockpit (`scripts/studio-server.mjs`)**:
   - Visualisasi alur kerja topologis DAG interaktif dengan konektor kurva BÃ©zier SVG, pelacakan trace log simulasi real-time, dan 3 preset orkestrasi bawaan: `zero-to-prod` (8 fase), `critic-validator` (gate 5 langkah), dan `agentic-commerce` (alur settlement M2M).
 - **Headless Concurrent Swarm Dispatcher (`cobalt swarm:dispatch`, `scripts/swarm-dispatcher.mjs`)**:
-  - Orkestrasi multi-agen asinkron non-blocking dengan pembatasan konkurensi (concurrency throttling), auto-binding instruksi domain dari 155 skill, verifikasi sandbox in-memory, audit Critic-in-the-Loop, dan sintesis kontrak lintas domain terpadu. Terintegrasi ke CLI (`cobalt swarm:dispatch`) dan tool Remote MCP (`vibes_swarm_dispatch`).
+  - Orkestrasi multi-agen asinkron non-blocking dengan pembatasan konkurensi (concurrency throttling), auto-binding instruksi domain dari 155 skill, verifikasi sandbox in-memory, audit Critic-in-the-Loop, dan sintesis kontrak lintas domain terpadu. Terintegrasi ke CLI (`cobalt swarm:dispatch`) dan tool Remote MCP (`cobalt_swarm_dispatch`).
 - **Local FinOps & Token Savings Tracker (`cobalt finops`, `scripts/finops-tracker.mjs`)**:
-  - Pelacak telemetri konsumsi token lokal dan kalkulator penghematan biaya *prompt caching* (KV-cache 75â€“90% discount) untuk model Gemini 4 Pro, Claude 5.1, dan GPT-5. Terkoneksi ke CLI (`cobalt finops [status|record|reset]`), API Studio Cockpit (`/api/finops`), dan tool Remote MCP (`vibes_finops_report`).
+  - Pelacak telemetri konsumsi token lokal dan kalkulator penghematan biaya *prompt caching* (KV-cache 75â€“90% discount) untuk model Gemini 4 Pro, Claude 5.1, dan GPT-5. Terkoneksi ke CLI (`cobalt finops [status|record|reset]`), API Studio Cockpit (`/api/finops`), dan tool Remote MCP (`cobalt_finops_report`).
 - **Native VSCode & Cursor Extension Companion (`extensions/vscode/`)**:
   - Paket ekstensi siap pakai untuk VSCode, Cursor, dan Windsurf: indikator status bar `155 Skills Active`, 1-klik buka Studio Cockpit, Command Palette runner untuk Scaffolding Wizard, Sovereign Guard, Active Document Critic, dan FinOps report.
-- **Official Reusable GitHub Action (`.github/actions/vibes-guard/action.yml`)**:
+- **Official Reusable GitHub Action (`.github/actions/cobalt-guard/action.yml`)**:
   - Composite GitHub Action siap pakai untuk menjalankan Sovereign Anti-Slop Gate dan Critic-in-the-Loop Validator di repositori CI/CD mana pun.
 - **5 Skill Frontier Baru (Milestone 155 Skills!)**:
   - **`thinking-budget-orchestrator`**: Pengaturan dinamis budget token penalaran (thinking budget) lintas model frontier (Gemini 4 Pro, Claude 5.1 Fable/Mythos, GPT-5/o3) dengan 4 profil teruji (`speed`, `balanced`, `deep`, `exhaustive`).
   - **`structured-output-contracts`**: Standardisasi skema output terstruktur multi-bahasa (Pydantic v2, Zod v3, Rust Serde, Go Struct) dengan garansi zero-markdown-fencing dan validasi skema runtime ketat.
   - **`mcp-sampling-critic`**: Integrasi Model Context Protocol (MCP v1.x) `sampling/createMessage` untuk review gate Critic-in-the-Loop otonom sebelum kode atau PRD diserahkan.
   - **`visual-ui-auditor`**: Audit kepatuhan visual antarmuka (Pillar 7 Anti-Slop) berbasis Multimodal Vision LLM dengan rubrik 20 poin (kontras, hierarki, tabular numerals, 5-state contract).
-  - **`parallel-tool-orchestrator`**: Eksekusi batch paralel multi-tool otonom (`vibes_batch`) dengan dependensi topologis DAG dan circuit breaker terisolasi.
+  - **`parallel-tool-orchestrator`**: Eksekusi batch paralel multi-tool otonom (`cobalt_batch`) dengan dependensi topologis DAG dan circuit breaker terisolasi.
 - **CLI Commands Baru**:
   - `cobalt critic <file>`: Audit file kode / PRD melalui arsitektur Critic-in-the-Loop.
   - `cobalt visual-audit <file|code>`: Audit kepatuhan visual UI kode / tangkapan layar terhadap Pilar 7.
@@ -512,7 +512,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - Dashboard web lokal interaktif dengan arsitektur single-page application (SPA) tanpa dependensi eksternal (menggunakan native `node:http`).
   - Fitur lengkap: Visualisasi 150 skill dengan filter 6 domain dan pencarian instan, topologi visual 5 subagent spesialis, status live engine P1â€“P5 (KV-cache, AST, in-memory DB, PRM, SMT), drawer detail skill, dan penyuntikan skill 1-klik (`/api/inject`) ke `.agents/skills/`.
   - **Visual Recipe Builder & Batch Injection**: Seleksi multi-skill dengan checkbox, floating drawer tray, ekspor custom recipe JSON, generator CLI command, dan batch injection (`POST /api/recipes/inject`).
-  - **Remote Model Context Protocol (MCP v1.x) SSE Transport**: Integrasi streaming Server-Sent Events (`/sse` & `/messages`) langsung di Vibes Studio dan CLI (`cobalt mcp --transport sse --port <n>`), memungkinkan Claude Desktop, Cursor, dan remote AI agents terhubung langsung ke 150 skill dan P1â€“P5 tools.
+  - **Remote Model Context Protocol (MCP v1.x) SSE Transport**: Integrasi streaming Server-Sent Events (`/sse` & `/messages`) langsung di Cobalt Studio dan CLI (`cobalt mcp --transport sse --port <n>`), memungkinkan Claude Desktop, Cursor, dan remote AI agents terhubung langsung ke 150 skill dan P1â€“P5 tools.
   - **Konsol Interaktif MCP**: Tab konsol live di Studio untuk menguji eksekusi tool MCP secara langsung dengan pengukur latensi real-time dan konfigurasi 1-klik copy untuk IDE.
 - **Perintah CLI Baru (`cobalt guard` & `cobalt mcp`)**:
   - `cobalt guard`: Menjalankan validasi Sovereign Anti-Slop (281 berkas) dan seluruh rangkaian pengujian CLI (13 test suite) dalam satu perintah terpadu.
@@ -552,14 +552,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - **P5: Neuro-Symbolic Invariant Verifier** (`scripts/verify-invariants.mjs`, `cobalt verify-invariants`): Solver verifikasi formal transisi state machine (SaaS billing, auth, order flow), deteksi deadlock dan unreachable states, serta generasi spesifikasi SMT-LIB 2.0 untuk Z3/CVC5 theorem provers.
 - **Native Model Context Protocol (MCP v1.x) Server (`bin/mcp-server.mjs`, `cobalt mcp`, `npm run mcp`)**:
   - Menyediakan server MCP mandiri berbasis stdio JSON-RPC 2.0 yang mengekspos 8 tools AI frontier:
-    1. `vibes_ast_query`: Query simbol AST bedah dan kalkulasi blast radius.
-    2. `vibes_eval_sql`: Evaluasi skema DDL & audit kebijakan RLS in-memory.
-    3. `vibes_arbitrate_code`: Arbitrase PRM multi-draf kode kompetitif.
-    4. `vibes_verify_invariants`: Verifikasi formal invarian transisi state machine & generasi SMT-LIB 2.0.
-    5. `vibes_get_skill`: Akses instan ke 147 skill spesialis langsung dari agen AI.
-    6. `vibes_compile_cache`: Kompilasi dan verifikasi prefix KV-cache deterministik (>1024 token).
-    7. `vibes_memory`: Manajemen memori episodik arsitektur dan pembuatan checkpoint ultra-kompak.
-    8. `vibes_swarm`: Perencanaan dan eksekusi swarm multi-agen otonom.
+    1. `cobalt_ast_query`: Query simbol AST bedah dan kalkulasi blast radius.
+    2. `cobalt_eval_sql`: Evaluasi skema DDL & audit kebijakan RLS in-memory.
+    3. `cobalt_arbitrate_code`: Arbitrase PRM multi-draf kode kompetitif.
+    4. `cobalt_verify_invariants`: Verifikasi formal invarian transisi state machine & generasi SMT-LIB 2.0.
+    5. `cobalt_get_skill`: Akses instan ke 147 skill spesialis langsung dari agen AI.
+    6. `cobalt_compile_cache`: Kompilasi dan verifikasi prefix KV-cache deterministik (>1024 token).
+    7. `cobalt_memory`: Manajemen memori episodik arsitektur dan pembuatan checkpoint ultra-kompak.
+    8. `cobalt_swarm`: Perencanaan dan eksekusi swarm multi-agen otonom.
 - **Autonomous Swarm Runner (`scripts/swarm-runner.mjs`, `cobalt swarm`, `npm run swarm`)**:
   - Engine orkestrasi swarm otonom dengan 3 topologi eksekusi 2026: **Fan-Out/Fan-In** (paralel multi-domain), **Pipeline Saga** (eksekusi fase dependen berurutan), dan **Critic-Validator Loop** (pintu gerbang kualitas anti-slop).
 - **Local Episodic Memory Store & Daemon (`scripts/memory-daemon.mjs`, `cobalt memory`, `npm run memory`)**:

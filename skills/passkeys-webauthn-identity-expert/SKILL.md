@@ -90,9 +90,9 @@ Allow a single RP ID to share passkeys across regional country domains and notif
 ```json
 {
   "origins": [
-    "https://app.vibes-platform.io",
-    "https://id.vibes-platform.io",
-    "https://eu.vibes-platform.io"
+    "https://app.cobalt-platform.io",
+    "https://id.cobalt-platform.io",
+    "https://eu.cobalt-platform.io"
   ]
 }
 ```

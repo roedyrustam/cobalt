@@ -5,7 +5,7 @@ Evaluate user intent against the 160 skills in `skills/` and coordinate relevant
 - Multiple domains synchronize cleanly: Frontend (`senior-frontend`), Backend (`js-backend-expert`), Database (`database-orm-expert`), Payments (`doku-payment-gateway`, `saas-billing`), QA (`autonomous-tdd-debugger`), Hardening (`production-ready-hardener`, `anti-slop`).
 
 ## Skill Resolution Protocol
-1. Before any task, identify relevant skills from `skills/` directory (or call `vibes_get_skill` with `mode: "compact"` for `<350t` micro-slices).
+1. Before any task, identify relevant skills from `skills/` directory (or call `cobalt_get_skill` with `mode: "compact"` for `<350t` micro-slices).
 2. Read the `SKILL.md` file of each relevant skill before writing code.
 3. Skills contain domain-specific patterns, best practices, and code templates — always prioritize these over generic knowledge.
 

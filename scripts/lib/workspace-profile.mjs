@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * scripts/lib/workspace-profile.mjs
- * Zero-Config Dynamic Workspace Profile (.vibesrc.json) + Auto-Prune Engine
+ * Zero-Config Dynamic Workspace Profile (.cobaltrc.json) + Auto-Prune Engine
  *
  * Scans active workspace dependencies and git diffs to pin a lean 10-18 skill
  * working set, active MCP tool profile, model tier, and local guardrail path.
@@ -17,7 +17,7 @@ import { resolveSkillAlias } from './domain-catalog.mjs';
 
 const execFileAsync = promisify(execFile);
 
-export const VIBESRC_FILENAME = '.vibesrc.json';
+export const COBALTRC_FILENAME = '.cobaltrc.json';
 const CORE_BASELINE_SKILLS = ['anti-slop', 'spec-driven-development-expert', 'production-ready-hardener'];
 
 /**
@@ -39,10 +39,10 @@ export function inferToolProfileFromStacks(detectedStacks = [], skills = []) {
 }
 
 /**
- * Loads `.vibesrc.json` asynchronously; returns null when absent or invalid.
+ * Loads `.cobaltrc.json` asynchronously; returns null when absent or invalid.
  */
 export async function loadWorkspaceProfile(cwd = process.cwd()) {
-  const rcPath = path.resolve(cwd, VIBESRC_FILENAME);
+  const rcPath = path.resolve(cwd, COBALTRC_FILENAME);
   try {
     const raw = await fs.readFile(rcPath, 'utf8');
     return JSON.parse(raw);
@@ -55,10 +55,10 @@ export async function loadWorkspaceProfile(cwd = process.cwd()) {
 }
 
 /**
- * Loads `.vibesrc.json` synchronously for sub-25ms lifecycle hooks.
+ * Loads `.cobaltrc.json` synchronously for sub-25ms lifecycle hooks.
  */
 export function loadWorkspaceProfileSync(cwd = process.cwd()) {
-  const rcPath = path.resolve(cwd, VIBESRC_FILENAME);
+  const rcPath = path.resolve(cwd, COBALTRC_FILENAME);
   try {
     if (!fsSync.existsSync(rcPath)) return null;
     return JSON.parse(fsSync.readFileSync(rcPath, 'utf8'));
@@ -69,10 +69,10 @@ export function loadWorkspaceProfileSync(cwd = process.cwd()) {
 }
 
 /**
- * Atomically writes `.vibesrc.json` to the target directory.
+ * Atomically writes `.cobaltrc.json` to the target directory.
  */
 export async function writeWorkspaceProfile(targetDir = process.cwd(), profile = {}) {
-  const rcPath = path.resolve(targetDir, VIBESRC_FILENAME);
+  const rcPath = path.resolve(targetDir, COBALTRC_FILENAME);
   await fs.mkdir(path.dirname(rcPath), { recursive: true });
   const tmpPath = `${rcPath}.${process.pid}.${Math.random().toString(36).slice(2, 8)}.tmp`;
   await fs.writeFile(tmpPath, JSON.stringify(profile, null, 2) + '\n', 'utf8');
@@ -111,7 +111,7 @@ export async function generateWorkspaceProfile(targetDir = process.cwd(), option
     pinnedSkills: [...new Set(pinned)].sort(),
     toolProfile: options.toolProfile || inferToolProfileFromStacks(detection.detectedStacks, activeSkills),
     modelTier,
-    localRulesPath: path.join('.vibes', 'local-rules.json').replace(/\\/g, '/'),
+    localRulesPath: path.join('.cobalt', 'local-rules.json').replace(/\\/g, '/'),
     lazyLoadOtherSkills: true,
     updatedAt: new Date().toISOString()
   };
@@ -129,7 +129,7 @@ const GIT_FILE_SKILL_SIGNALS = [
 ];
 
 /**
- * Re-synchronizes `.vibesrc.json` using current stack detection and changed git files,
+ * Re-synchronizes `.cobaltrc.json` using current stack detection and changed git files,
  * preserving user-pinned skills and pruning stale stack skills.
  */
 export async function syncWorkspaceProfileWithGitDiff(targetDir = process.cwd(), options = {}) {
@@ -175,7 +175,7 @@ export async function syncWorkspaceProfileWithGitDiff(targetDir = process.cwd(),
   }
 
   return {
-    rcPath: path.join(resolvedDir, VIBESRC_FILENAME),
+    rcPath: path.join(resolvedDir, COBALTRC_FILENAME),
     changedFilesCount: changedFiles.length,
     added,
     pruned,

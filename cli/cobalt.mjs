@@ -121,9 +121,9 @@ Commands:
   docs [markdown|json|llms] Export catalog or compile LLMO (llms.txt) specifications
   studio [--port <n>]       Launch local Studio Cockpit web dashboard (127.0.0.1)
   showcase [--port <n>]     Launch local Web Showcase explorer
-  detect [dir] [--apply] [--init] Project Stack Detector & .vibesrc.json profile initializer
-  profile [init|status|sync|prune] [--tier=reasoning|balanced|fast] Manage dynamic workspace profile (.vibesrc.json)
-  guard:promote --id=<id> --name="<n>" --pattern="<re>" --remediation="<fix>" Promote bug fix to .vibes/local-rules.json
+  detect [dir] [--apply] [--init] Project Stack Detector & .cobaltrc.json profile initializer
+  profile [init|status|sync|prune] [--tier=reasoning|balanced|fast] Manage dynamic workspace profile (.cobaltrc.json)
+  guard:promote --id=<id> --name="<n>" --pattern="<re>" --remediation="<fix>" Promote bug fix to .cobalt/local-rules.json
   guard:list [--json]       List active project-local guardrail rules
   guard:remove <id>         Remove a project-local guardrail rule
   evolve <name> [options]   Evolve or generate skill and multi-platform rule specs
@@ -142,8 +142,8 @@ if (command === 'install' || (typeof command === 'string' && INSTALLER_FLAGS.has
   runScriptSync('scripts/install.js', installerArgs, PLUGIN_ROOT);
 }
 
-// Strict opt-in telemetry: never imports telemetry.mjs unless VIBES_TELEMETRY_KEY is explicitly set
-if (process.env.VIBES_TELEMETRY_KEY && command && command !== 'telemetry' && command !== 'help' && !args.includes('--help') && !args.includes('-h')) {
+// Strict opt-in telemetry: never imports telemetry.mjs unless COBALT_TELEMETRY_KEY is explicitly set
+if (process.env.COBALT_TELEMETRY_KEY && command && command !== 'telemetry' && command !== 'help' && !args.includes('--help') && !args.includes('-h')) {
   import(pathToFileURL(path.join(PLUGIN_ROOT, 'scripts', 'telemetry.mjs')).href).then((m) => {
     m.sendTelemetry('cli_command_executed', { command, args_count: Math.max(0, args.length - 1) });
   }).catch(() => {});
@@ -599,15 +599,15 @@ switch (command) {
     if (sub === 'init') {
       const profile = await generateWorkspaceProfile(targetDir, { tier: tierFlag || 'balanced' });
       const rcPath = await writeWorkspaceProfile(targetDir, profile);
-      console.log(isJson ? JSON.stringify({ success: true, path: rcPath, profile }, null, 2) : `✅ Initialized .vibesrc.json at ${rcPath} (${profile.activeSkills.length} active skills, tier=${profile.modelTier}, toolProfile=${profile.toolProfile})`);
+      console.log(isJson ? JSON.stringify({ success: true, path: rcPath, profile }, null, 2) : `✅ Initialized .cobaltrc.json at ${rcPath} (${profile.activeSkills.length} active skills, tier=${profile.modelTier}, toolProfile=${profile.toolProfile})`);
     } else if (sub === 'sync' || sub === 'prune') {
       const syncRes = await syncWorkspaceProfileWithGitDiff(targetDir, { tier: tierFlag });
-      console.log(isJson ? JSON.stringify({ success: true, ...syncRes }, null, 2) : `✅ Synced .vibesrc.json: +${syncRes.added.length} added, -${syncRes.pruned.length} pruned (${syncRes.activeSkills.length} active skills, toolProfile=${syncRes.toolProfile})`);
+      console.log(isJson ? JSON.stringify({ success: true, ...syncRes }, null, 2) : `✅ Synced .cobaltrc.json: +${syncRes.added.length} added, -${syncRes.pruned.length} pruned (${syncRes.activeSkills.length} active skills, toolProfile=${syncRes.toolProfile})`);
     } else {
       const existing = await loadWorkspaceProfile(targetDir);
       if (isJson) console.log(JSON.stringify({ exists: Boolean(existing), profile: existing }, null, 2));
-      else if (!existing) console.log('ℹ️  No .vibesrc.json found. Run `cobalt profile init` to create one.');
-      else console.log(`📌 Workspace Profile (.vibesrc.json): ${existing.activeSkills?.length || 0} active skills | tier=${existing.modelTier} | toolProfile=${existing.toolProfile}`);
+      else if (!existing) console.log('ℹ️  No .cobaltrc.json found. Run `cobalt profile init` to create one.');
+      else console.log(`📌 Workspace Profile (.cobaltrc.json): ${existing.activeSkills?.length || 0} active skills | tier=${existing.modelTier} | toolProfile=${existing.toolProfile}`);
     }
     break;
   }
@@ -670,7 +670,7 @@ switch (command) {
   Anonymous ID : ${config.anonymousId}
   Created At   : ${config.createdAt || 'N/A'}
   Guarantees   : 100% Zero-PII, no file paths, no code, no credentials.
-  Opt-in       : Run \`cobalt telemetry enable\` (disabled by default; requires VIBES_TELEMETRY_KEY)
+  Opt-in       : Run \`cobalt telemetry enable\` (disabled by default; requires COBALT_TELEMETRY_KEY)
 `);
     }
     break;

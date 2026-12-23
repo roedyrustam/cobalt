@@ -28,13 +28,13 @@ async function startQuietServer(options) {
 
 test('Studio Server P0/P1 Security & Integrity Suite', async (t) => {
   const port = 49321;
-  const originalToken = process.env.VIBES_STUDIO_TOKEN;
-  delete process.env.VIBES_STUDIO_TOKEN;
+  const originalToken = process.env.COBALT_STUDIO_TOKEN;
+  delete process.env.COBALT_STUDIO_TOKEN;
 
   const { server } = await startQuietServer({ port, host: '127.0.0.1', noOpen: true });
   t.after(() => {
-    if (originalToken === undefined) delete process.env.VIBES_STUDIO_TOKEN;
-    else process.env.VIBES_STUDIO_TOKEN = originalToken;
+    if (originalToken === undefined) delete process.env.COBALT_STUDIO_TOKEN;
+    else process.env.COBALT_STUDIO_TOKEN = originalToken;
     server.close();
   });
 
@@ -130,7 +130,7 @@ test('Studio Server P0/P1 Security & Integrity Suite', async (t) => {
   });
 
   await t.test('enforces optional Bearer token auth on mutating endpoints when configured', async () => {
-    process.env.VIBES_STUDIO_TOKEN = 'test-secret-token-123';
+    process.env.COBALT_STUDIO_TOKEN = 'test-secret-token-123';
     try {
       const unauth = await sendRawRequest({
         port,
@@ -153,7 +153,7 @@ test('Studio Server P0/P1 Security & Integrity Suite', async (t) => {
       });
       assert.equal(auth.status, 200);
     } finally {
-      delete process.env.VIBES_STUDIO_TOKEN;
+      delete process.env.COBALT_STUDIO_TOKEN;
     }
   });
 

@@ -42,13 +42,13 @@ The architecture operates across three synchronized execution tiers:
 ```
 cobalt/
 ├── bin/
-│   ├── mcp-server.mjs              # FastMCP server exposing vibes_* tools & vibes_skill_dispatch
+│   ├── mcp-server.mjs              # FastMCP server exposing cobalt_* tools & cobalt_skill_dispatch
 │   └── cobalt.mjs                   # CLI interface (init, doctor, skill exec/chain/slice, test, guard)
 ├── scripts/
 │   ├── skill-dispatcher.mjs        # Universal SaaT runtime, model-adaptive tier shaping & verifier runner
 │   ├── lib/
-│   │   ├── workspace-profile.mjs   # Zero-config .vibesrc.json workspace profile & git-diff auto-prune
-│   │   └── local-guardrails.mjs    # Project-local declarative guardrails (.vibes/local-rules.json)
+│   │   ├── workspace-profile.mjs   # Zero-config .cobaltrc.json workspace profile & git-diff auto-prune
+│   │   └── local-guardrails.mjs    # Project-local declarative guardrails (.cobalt/local-rules.json)
 │   ├── eval-ab.mjs                 # A/B outcome benchmark (Baseline vs Cobalt across 12 2026 traps)
 │   ├── check-ecosystem-freshness.mjs # 30-package npm & framework drift monitor (--offline/--markdown)
 │   ├── supercharge-all-skills.mjs  # Sovereign Skill Supercharger across all 160 skills
@@ -81,7 +81,7 @@ cobalt/
 
 ## 3. Communication & Execution Lifecycle
 
-1. **Invocation**: Agent receives request (e.g. "Validate database migration") and calls `vibes_skill_dispatch({ skill: 'database-orm-expert', action: 'eval', payload: { sql: "..." } })` or CLI `cobalt db eval`.
+1. **Invocation**: Agent receives request (e.g. "Validate database migration") and calls `cobalt_skill_dispatch({ skill: 'database-orm-expert', action: 'eval', payload: { sql: "..." } })` or CLI `cobalt db eval`.
 2. **Dispatch & Validation**: `scripts/skill-dispatcher.mjs` validates inputs against typed schema contracts.
 3. **Engine Execution**: Adapter performs in-memory analysis without writing intermediate temporary junk files.
 4. **Invariant Gate**: Output is evaluated against strict Anti-Slop criteria (no dummy mocks, complete solutions).

@@ -118,7 +118,7 @@ export async function prepareGeminiCachePayload(options = {}) {
 
   const payload = {
     model,
-    displayName: `vibes-cache-${projectTitle.toLowerCase().replace(/[^a-z0-9_-]/g, '-')}`,
+    displayName: `cobalt-cache-${projectTitle.toLowerCase().replace(/[^a-z0-9_-]/g, '-')}`,
     ttl: `${ttlSeconds}s`,
     contents: [
       {

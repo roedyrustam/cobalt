@@ -52,7 +52,7 @@ describe('Sprint 2: Modularization, Lazy MCP Loading, Domain Unification & Tier-
       id: 3,
       method: 'tools/call',
       params: {
-        name: 'vibes_ast_query',
+        name: 'cobalt_ast_query',
         arguments: { action: 'symbols', filePath: path.join('scripts', 'lib', 'metadata.mjs') }
       }
     });
@@ -127,7 +127,7 @@ describe('Sprint 2: Modularization, Lazy MCP Loading, Domain Unification & Tier-
       id: 42,
       method: 'tools/call',
       params: {
-        name: 'vibes_get_skill',
+        name: 'cobalt_get_skill',
         arguments: { skillName: 'coderabbit', mode: 'compact' }
       }
     });

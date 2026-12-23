@@ -15,7 +15,7 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <img src="/vibes-logo.png" alt="Cobalt 3D Logo" style="width: 38px; height: 38px; border-radius: 9px; border: 1px solid rgba(6, 182, 212, 0.35); box-shadow: 0 2px 10px rgba(0,0,0,0.5);" />
+        <img src="/cobalt-logo.png" alt="Cobalt 3D Logo" style="width: 38px; height: 38px; border-radius: 9px; border: 1px solid rgba(6, 182, 212, 0.35); box-shadow: 0 2px 10px rgba(0,0,0,0.5);" />
         <div>
           <div style="display: flex; align-items: center; gap: 8px;">
             <div class="brand-title">Cobalt Pro Studio</div>
@@ -394,7 +394,7 @@ nums.map(n => n * 2).filter(n => n > 4);</textarea>
           </div>
           <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px;">
             <div style="font-family: var(--font-mono); font-size: 0.9rem; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.12); padding: 8px 14px; border-radius: 8px; color: var(--primary); display: flex; align-items: center; gap: 12px;">
-              <span>http://localhost:{{VIBES_PORT}}/sse</span>
+              <span>http://localhost:{{COBALT_PORT}}/sse</span>
               <button type="button" class="btn-action" onclick="copyMcpUrl()">Copy URL</button>
             </div>
             <div style="display: flex; gap: 6px;">
@@ -411,33 +411,33 @@ nums.map(n => n * 2).filter(n => n > 4);</textarea>
             <div class="form-group">
               <label for="mcp-tool-select">Select MCP Tool</label>
               <select id="mcp-tool-select" class="select-input" onchange="onMcpToolChange()">
-                <option value="vibes_list_skills">vibes_list_skills (Discover 160 skills)</option>
-                <option value="vibes_get_skill">vibes_get_skill (Inspect skill markdown)</option>
-                <option value="vibes_ast_query">vibes_ast_query (P3 AST symbol query)</option>
-                <option value="vibes_eval_sql">vibes_eval_sql (P2 In-memory SQL simulator)</option>
-                <option value="vibes_arbitrate_code">vibes_arbitrate_code (P4 PRM draft arbiter)</option>
-                <option value="vibes_verify_invariants">vibes_verify_invariants (P5 Invariant prover)</option>
-                <option value="vibes_compile_cache">vibes_compile_cache (P1 Cache prefix compiler)</option>
-                <option value="vibes_memory">vibes_memory (Episodic project memory)</option>
-                <option value="vibes_swarm">vibes_swarm (Autonomous multi-agent swarm)</option>
-                <option value="vibes_batch">vibes_batch (Parallel multi-tool execution)</option>
-                <option value="vibes_critic_validate">vibes_critic_validate (Critic-in-the-Loop Quality Gate)</option>
-                <option value="vibes_visual_audit">vibes_visual_audit (Pillar 7 UI visual critic)</option>
-                <option value="vibes_eval_sandbox">vibes_eval_sandbox (Ephemeral WASM/VM sandbox)</option>
-                <option value="vibes_swarm_dispatch">vibes_swarm_dispatch (Headless concurrent swarm)</option>
-                <option value="vibes_finops_report">vibes_finops_report (Local FinOps token tracker)</option>
-                <option value="vibes_graph_query">vibes_graph_query (Codebase AST symbol graph)</option>
-                <option value="vibes_pr_review">vibes_pr_review (Autonomous PR review bot)</option>
-                <option value="vibes_self_heal">vibes_self_heal (Autonomous self-healing test runner)</option>
-                <option value="vibes_registry_search">vibes_registry_search (Search skill registry hub)</option>
-                <option value="vibes_registry_install">vibes_registry_install (Install modular skill from registry)</option>
-                <option value="vibes_bridge_status">vibes_bridge_status (Universal Cross-IDE Bridge status)</option>
-                <option value="vibes_bridge_sync">vibes_bridge_sync (Synchronize Cross-IDE Bridge)</option>
-                <option value="vibes_verify_gate">vibes_verify_gate (In-memory Pre-Disk Verification Gate)</option>
-                <option value="vibes_swarm_bus">vibes_swarm_bus (Query or broadcast Swarm Event Bus)</option>
-                <option value="vibes_graph_search">vibes_graph_search (Local Hybrid GraphRAG BM25+Vector)</option>
-                <option value="vibes_package_extension">vibes_package_extension (Package companion VSIX archive)</option>
-                <option value="vibes_learn_skill">vibes_learn_skill (Autonomous skill synthesis engine)</option>
+                <option value="cobalt_list_skills">cobalt_list_skills (Discover 160 skills)</option>
+                <option value="cobalt_get_skill">cobalt_get_skill (Inspect skill markdown)</option>
+                <option value="cobalt_ast_query">cobalt_ast_query (P3 AST symbol query)</option>
+                <option value="cobalt_eval_sql">cobalt_eval_sql (P2 In-memory SQL simulator)</option>
+                <option value="cobalt_arbitrate_code">cobalt_arbitrate_code (P4 PRM draft arbiter)</option>
+                <option value="cobalt_verify_invariants">cobalt_verify_invariants (P5 Invariant prover)</option>
+                <option value="cobalt_compile_cache">cobalt_compile_cache (P1 Cache prefix compiler)</option>
+                <option value="cobalt_memory">cobalt_memory (Episodic project memory)</option>
+                <option value="cobalt_swarm">cobalt_swarm (Autonomous multi-agent swarm)</option>
+                <option value="cobalt_batch">cobalt_batch (Parallel multi-tool execution)</option>
+                <option value="cobalt_critic_validate">cobalt_critic_validate (Critic-in-the-Loop Quality Gate)</option>
+                <option value="cobalt_visual_audit">cobalt_visual_audit (Pillar 7 UI visual critic)</option>
+                <option value="cobalt_eval_sandbox">cobalt_eval_sandbox (Ephemeral WASM/VM sandbox)</option>
+                <option value="cobalt_swarm_dispatch">cobalt_swarm_dispatch (Headless concurrent swarm)</option>
+                <option value="cobalt_finops_report">cobalt_finops_report (Local FinOps token tracker)</option>
+                <option value="cobalt_graph_query">cobalt_graph_query (Codebase AST symbol graph)</option>
+                <option value="cobalt_pr_review">cobalt_pr_review (Autonomous PR review bot)</option>
+                <option value="cobalt_self_heal">cobalt_self_heal (Autonomous self-healing test runner)</option>
+                <option value="cobalt_registry_search">cobalt_registry_search (Search skill registry hub)</option>
+                <option value="cobalt_registry_install">cobalt_registry_install (Install modular skill from registry)</option>
+                <option value="cobalt_bridge_status">cobalt_bridge_status (Universal Cross-IDE Bridge status)</option>
+                <option value="cobalt_bridge_sync">cobalt_bridge_sync (Synchronize Cross-IDE Bridge)</option>
+                <option value="cobalt_verify_gate">cobalt_verify_gate (In-memory Pre-Disk Verification Gate)</option>
+                <option value="cobalt_swarm_bus">cobalt_swarm_bus (Query or broadcast Swarm Event Bus)</option>
+                <option value="cobalt_graph_search">cobalt_graph_search (Local Hybrid GraphRAG BM25+Vector)</option>
+                <option value="cobalt_package_extension">cobalt_package_extension (Package companion VSIX archive)</option>
+                <option value="cobalt_learn_skill">cobalt_learn_skill (Autonomous skill synthesis engine)</option>
               </select>
             </div>
 
@@ -471,7 +471,7 @@ nums.map(n => n * 2).filter(n => n > 4);</textarea>
               <pre style="background: rgba(0,0,0,0.5); padding: 10px; border-radius: 6px; font-family: var(--font-mono); font-size: 0.75rem; color: #94a3b8; overflow-x: auto;">{
   "mcpServers": {
     "cobalt": {
-      "url": "http://localhost:{{VIBES_PORT}}/sse"
+      "url": "http://localhost:{{COBALT_PORT}}/sse"
     }
   }
 }</pre>
@@ -566,7 +566,7 @@ nums.map(n => n * 2).filter(n => n > 4);</textarea>
             <div>
               <h4 style="font-size: 0.98rem; font-weight: 600; color: #fff;">Cross-IDE Policy Compiler &amp; Parity Gate</h4>
               <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">
-                Compile <code>.vibesrc.json</code> &amp; <code>.vibes/local-rules.json</code> into native rules for Cursor, Claude Code, Codex, and Antigravity with deterministic SHA-256 hash checks.
+                Compile <code>.cobaltrc.json</code> &amp; <code>.cobalt/local-rules.json</code> into native rules for Cursor, Claude Code, Codex, and Antigravity with deterministic SHA-256 hash checks.
               </p>
             </div>
             <div style="display: flex; gap: 10px; align-items: center;">
@@ -868,7 +868,7 @@ nums.map(n => n * 2).filter(n => n > 4);</textarea>
       </div>
       <div class="modal-body">
         <p class="auth-modal-hint">
-          Jika server dijalankan dengan <code>VIBES_STUDIO_TOKEN</code> atau <code>VIBES_MCP_TOKEN</code>, masukkan token di sini untuk mengaktifkan endpoint tulis. Token hanya disimpan di <code>sessionStorage</code> tab ini.
+          Jika server dijalankan dengan <code>COBALT_STUDIO_TOKEN</code> atau <code>COBALT_MCP_TOKEN</code>, masukkan token di sini untuk mengaktifkan endpoint tulis. Token hanya disimpan di <code>sessionStorage</code> tab ini.
         </p>
         <label for="auth-token-input" style="display: block; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 6px;">Bearer Token</label>
         <input type="password" id="auth-token-input" class="text-input" style="width: 100%;" placeholder="Masukkan token Studio..." autocomplete="off" onkeydown="if(event.key==='Enter') saveAuthToken();" />
@@ -890,7 +890,7 @@ nums.map(n => n * 2).filter(n => n > 4);</textarea>
     <p>Cobalt Pro v6.0.0 &bull; Model-Agnostic AI Swarm Architecture &bull; Roedy Rustam &bull; 160 Skills</p>
   </footer>
 
-  <script>window.__VIBES_STUDIO_PORT__ = {{VIBES_PORT}};</script>
+  <script>window.__COBALT_STUDIO_PORT__ = {{COBALT_PORT}};</script>
   <script src="/studio/js/core.js" defer></script>
   <script src="/studio/js/arsenal.js" defer></script>
   <script src="/studio/js/ops.js" defer></script>

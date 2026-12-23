@@ -33,12 +33,12 @@ test('MCP JSON-RPC Server Contract Suite', async (t) => {
     assert.ok(profileKeys.includes('full'));
   });
 
-  await t.test('executes vibes_list_skills tool call and returns structured text', async () => {
+  await t.test('executes cobalt_list_skills tool call and returns structured text', async () => {
     const res = await handleRpcRequest({
       jsonrpc: '2.0',
       id: 4,
       method: 'tools/call',
-      params: { name: 'vibes_list_skills', arguments: {} }
+      params: { name: 'cobalt_list_skills', arguments: {} }
     });
     assert.ok(!res.error, res.error?.message);
     assert.equal(res.result.content[0].type, 'text');

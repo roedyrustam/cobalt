@@ -165,7 +165,7 @@ test('Cobalt CLI Test Suite', async (t) => {
   });
 
   await t.test('cobalt init should generate concrete PRD, BLUEPRINT, and PROGRESS', async () => {
-    const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'vibes-test-'));
+    const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-test-'));
     const testProjectName = 'test-sample-app';
     try {
       await execFileAsync(process.execPath, [CLI_PATH, 'init', testProjectName], { cwd: tempDir });
@@ -182,8 +182,8 @@ test('Cobalt CLI Test Suite', async (t) => {
     }
   });
 
-  await t.test('vibes-guard reusable GitHub Action should exist with valid schema', async () => {
-    const actionYamlPath = path.resolve(__dirname, '../.github/actions/vibes-guard/action.yml');
+  await t.test('cobalt-guard reusable GitHub Action should exist with valid schema', async () => {
+    const actionYamlPath = path.resolve(__dirname, '../.github/actions/cobalt-guard/action.yml');
     const content = await fs.readFile(actionYamlPath, 'utf8');
     assert.match(content, /Cobalt Sovereign Guard/);
     assert.match(content, /using:\s*'composite'/);
@@ -300,7 +300,7 @@ test('Cobalt CLI Test Suite', async (t) => {
     const rootPkg = JSON.parse(await fs.readFile(path.join(PLUGIN_ROOT, 'package.json'), 'utf8'));
     assert.equal(pkg.version, rootPkg.version);
     assert.equal(pkg.contributes.commands.length >= 6, true);
-    assert.ok(pkg.contributes.configuration.properties['vibes.studioPort']);
+    assert.ok(pkg.contributes.configuration.properties['cobalt.studioPort']);
   });
 
   await t.test('cobalt package:vscode should build a zero-dependency .vsix package', async () => {
@@ -428,7 +428,7 @@ test('Cobalt CLI Test Suite', async (t) => {
       const mcpExecRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ tool: 'vibes_list_skills', arguments: {} })
+        body: JSON.stringify({ tool: 'cobalt_list_skills', arguments: {} })
       });
       const mcpData = await mcpExecRes.json();
       assert.equal(mcpExecRes.status, 200);
@@ -483,12 +483,12 @@ test('Cobalt CLI Test Suite', async (t) => {
       assert.equal(swarmExecData.plan.reasoningProfile, 'deep');
       assert.match(swarmExecData.logs[2], /Thinking Budget\s+:\s+DEEP/);
 
-      // Test MCP vibes_swarm with reasoningProfile
+      // Test MCP cobalt_swarm with reasoningProfile
       const mcpSwarmRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tool: 'vibes_swarm',
+          tool: 'cobalt_swarm',
           arguments: { taskDescription: 'Verify formal billing state machine invariants', reasoningProfile: 'exhaustive' }
         })
       });
@@ -496,16 +496,16 @@ test('Cobalt CLI Test Suite', async (t) => {
       assert.equal(mcpSwarmRes.status, 200);
       assert.match(mcpSwarmData.result.result.content[0].text, /EXHAUSTIVE/);
 
-      // Test MCP vibes_batch with parallel tool calls
+      // Test MCP cobalt_batch with parallel tool calls
       const mcpBatchRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tool: 'vibes_batch',
+          tool: 'cobalt_batch',
           arguments: {
             calls: [
-              { tool: 'vibes_list_skills', arguments: {} },
-              { tool: 'vibes_memory', arguments: { action: 'checkpoint' } }
+              { tool: 'cobalt_list_skills', arguments: {} },
+              { tool: 'cobalt_memory', arguments: { action: 'checkpoint' } }
             ]
           }
         })
@@ -564,12 +564,12 @@ test('Cobalt CLI Test Suite', async (t) => {
       assert.equal(criticApiData.report.verdict, 'APPROVED');
       assert.equal(criticApiData.report.score, 100);
 
-      // Test MCP vibes_critic_validate tool via /api/mcp/execute
+      // Test MCP cobalt_critic_validate tool via /api/mcp/execute
       const mcpCriticRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tool: 'vibes_critic_validate',
+          tool: 'cobalt_critic_validate',
           arguments: { target: 'cli/cobalt.mjs' }
         })
       });
@@ -599,7 +599,7 @@ test('Cobalt CLI Test Suite', async (t) => {
           jsonrpc: '2.0',
           id: 'test-res-read',
           method: 'resources/read',
-          params: { uri: 'vibes://schemas/swarm-plan' }
+          params: { uri: 'cobalt://schemas/swarm-plan' }
         })
       });
       const mcpResReadData = await mcpResReadRes.json();
@@ -633,12 +633,12 @@ test('Cobalt CLI Test Suite', async (t) => {
       assert.equal(visualApiData.report.verdict, 'APPROVED');
       assert.equal(visualApiData.report.score, 100);
 
-      // Test MCP vibes_visual_audit tool via /api/mcp/execute
+      // Test MCP cobalt_visual_audit tool via /api/mcp/execute
       const mcpVisualRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tool: 'vibes_visual_audit',
+          tool: 'cobalt_visual_audit',
           arguments: {
             target: '<button className="rounded-lg border border-border/50 px-4 py-2 hover:bg-muted font-medium tabular-nums">Pay Rp 150.000</button>'
           }
@@ -679,15 +679,15 @@ test('Cobalt CLI Test Suite', async (t) => {
       assert.equal(sandboxApiData.success, true);
       assert.equal(sandboxApiData.result, 6);
 
-      // Test MCP vibes_eval_sandbox tool via /api/mcp/execute
-      const prevSandboxEnv = process.env.VIBES_ENABLE_UNTRUSTED_SANDBOX_EVAL;
-      process.env.VIBES_ENABLE_UNTRUSTED_SANDBOX_EVAL = 'true';
+      // Test MCP cobalt_eval_sandbox tool via /api/mcp/execute
+      const prevSandboxEnv = process.env.COBALT_ENABLE_UNTRUSTED_SANDBOX_EVAL;
+      process.env.COBALT_ENABLE_UNTRUSTED_SANDBOX_EVAL = 'true';
       try {
         const mcpSandboxRes = await fetch(`${url}/api/mcp/execute`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            tool: 'vibes_eval_sandbox',
+            tool: 'cobalt_eval_sandbox',
             arguments: { code: 'const sum = (a, b) => a + b; sum(10, 32)' }
           })
         });
@@ -697,9 +697,9 @@ test('Cobalt CLI Test Suite', async (t) => {
         assert.match(mcpSandboxData.result.result.content[0].text, /"result":\s*42/);
       } finally {
         if (prevSandboxEnv === undefined) {
-          delete process.env.VIBES_ENABLE_UNTRUSTED_SANDBOX_EVAL;
+          delete process.env.COBALT_ENABLE_UNTRUSTED_SANDBOX_EVAL;
         } else {
-          process.env.VIBES_ENABLE_UNTRUSTED_SANDBOX_EVAL = prevSandboxEnv;
+          process.env.COBALT_ENABLE_UNTRUSTED_SANDBOX_EVAL = prevSandboxEnv;
         }
       }
 
@@ -737,12 +737,12 @@ test('Cobalt CLI Test Suite', async (t) => {
       assert.ok(swarmDispatchData.totalWorkers > 0);
       assert.ok(swarmDispatchData.traceLogs.length > 0);
 
-      // Test MCP vibes_swarm_dispatch tool
+      // Test MCP cobalt_swarm_dispatch tool
       const mcpDispatchRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tool: 'vibes_swarm_dispatch',
+          tool: 'cobalt_swarm_dispatch',
           arguments: { task: 'Verify formal billing state machine invariants', concurrency: 2 }
         })
       });
@@ -750,12 +750,12 @@ test('Cobalt CLI Test Suite', async (t) => {
       assert.equal(mcpDispatchRes.status, 200);
       assert.match(mcpDispatchData.result.result.content[0].text, /"success":\s*true/);
 
-      // Test MCP vibes_finops_report tool
+      // Test MCP cobalt_finops_report tool
       const mcpFinopsRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tool: 'vibes_finops_report',
+          tool: 'cobalt_finops_report',
           arguments: { action: 'status' }
         })
       });
@@ -787,12 +787,12 @@ test('Cobalt CLI Test Suite', async (t) => {
       assert.equal(prReviewData.verdict, 'APPROVED');
       assert.match(prReviewData.markdownReport, /Files Reviewed/);
 
-      // Test MCP vibes_graph_query tool
+      // Test MCP cobalt_graph_query tool
       const mcpGraphRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tool: 'vibes_graph_query',
+          tool: 'cobalt_graph_query',
           arguments: { symbolName: 'startStudioServer' }
         })
       });
@@ -814,12 +814,12 @@ test('Cobalt CLI Test Suite', async (t) => {
       assert.equal(graphSearchData.results[0].name, 'startStudioServer');
       assert.ok(graphSearchData.results[0].score > 0.5);
 
-      // Test MCP vibes_graph_search tool
+      // Test MCP cobalt_graph_search tool
       const mcpGraphSearchRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tool: 'vibes_graph_search',
+          tool: 'cobalt_graph_search',
           arguments: { query: 'startStudioServer', topK: 3 }
         })
       });
@@ -827,12 +827,12 @@ test('Cobalt CLI Test Suite', async (t) => {
       assert.equal(mcpGraphSearchRes.status, 200);
       assert.match(mcpGraphSearchData.result.result.content[0].text, /startStudioServer/);
 
-      // Test MCP vibes_pr_review tool
+      // Test MCP cobalt_pr_review tool
       const mcpPrRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tool: 'vibes_pr_review',
+          tool: 'cobalt_pr_review',
           arguments: { target: 'scripts/graphrag-indexer.mjs' }
         })
       });
@@ -905,12 +905,12 @@ test('Cobalt CLI Test Suite', async (t) => {
       assert.ok(regSearchData.count > 0);
       assert.match(regSearchData.matches[0].name, /settlement/i);
 
-      // Test MCP vibes_self_heal tool
+      // Test MCP cobalt_self_heal tool
       const mcpHealRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tool: 'vibes_self_heal',
+          tool: 'cobalt_self_heal',
           arguments: { command: 'node -v' }
         })
       });
@@ -918,12 +918,12 @@ test('Cobalt CLI Test Suite', async (t) => {
       assert.equal(mcpHealRes.status, 200);
       assert.match(mcpHealData.result.result.content[0].text, /"status":\s*"PASSED"/);
 
-      // Test MCP vibes_registry_search tool
+      // Test MCP cobalt_registry_search tool
       const mcpRegSearchRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tool: 'vibes_registry_search',
+          tool: 'cobalt_registry_search',
           arguments: { query: 'spec' }
         })
       });
@@ -931,12 +931,12 @@ test('Cobalt CLI Test Suite', async (t) => {
       assert.equal(mcpRegSearchRes.status, 200);
       assert.match(mcpRegSearchData.result.result.content[0].text, /spec-driven-development-expert/);
 
-      // Test MCP vibes_registry_install tool
+      // Test MCP cobalt_registry_install tool
       const mcpRegInstallRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tool: 'vibes_registry_install',
+          tool: 'cobalt_registry_install',
           arguments: { skillName: 'spec-driven-development-expert' }
         })
       });
@@ -975,12 +975,12 @@ test('Cobalt CLI Test Suite', async (t) => {
         await fs.rm(testBridgeDir, { recursive: true, force: true });
       }
 
-      // Test MCP vibes_bridge_status tool
+      // Test MCP cobalt_bridge_status tool
       const mcpBridgeStatusRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tool: 'vibes_bridge_status',
+          tool: 'cobalt_bridge_status',
           arguments: {}
         })
       });
@@ -1000,12 +1000,12 @@ test('Cobalt CLI Test Suite', async (t) => {
       assert.equal(learnApiData.success, true);
       assert.equal(learnApiData.skillName, 'graphql-mesh-expert');
 
-      // Test MCP vibes_learn_skill tool
+      // Test MCP cobalt_learn_skill tool
       const mcpLearnRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tool: 'vibes_learn_skill',
+          tool: 'cobalt_learn_skill',
           arguments: { name: 'duckdb-wasm-expert', dryRun: true }
         })
       });
@@ -1026,12 +1026,12 @@ test('Cobalt CLI Test Suite', async (t) => {
       assert.equal(verifyApiData.verdict, 'APPROVED');
       assert.equal(verifyApiData.canPersistToDisk, true);
 
-      // Test MCP vibes_verify_gate tool
+      // Test MCP cobalt_verify_gate tool
       const mcpVerifyRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tool: 'vibes_verify_gate',
+          tool: 'cobalt_verify_gate',
           arguments: { code: 'export const status = "READY";' }
         })
       });
@@ -1058,12 +1058,12 @@ test('Cobalt CLI Test Suite', async (t) => {
       assert.equal(swarmBcastData.event.type, 'agent:broadcast');
       assert.equal(swarmBcastData.event.message, 'Studio live beacon');
 
-      // Test MCP vibes_swarm_bus tool
+      // Test MCP cobalt_swarm_bus tool
       const mcpSwarmBusRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tool: 'vibes_swarm_bus',
+          tool: 'cobalt_swarm_bus',
           arguments: { action: 'events' }
         })
       });
@@ -1083,12 +1083,12 @@ test('Cobalt CLI Test Suite', async (t) => {
       assert.ok(extPackageData.commandsCount >= 12);
       assert.ok(extPackageData.sizeBytes > 1000);
 
-      // Test MCP vibes_package_extension tool
+      // Test MCP cobalt_package_extension tool
       const mcpExtRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tool: 'vibes_package_extension',
+          tool: 'cobalt_package_extension',
           arguments: { dryRun: true }
         })
       });
@@ -1096,12 +1096,12 @@ test('Cobalt CLI Test Suite', async (t) => {
       assert.equal(mcpExtRes.status, 200);
       assert.match(mcpExtData.result.result.content[0].text, /"commandsCount":\s*(?:12|15)/);
 
-      // Test MCP vibes_run_benchmark tool
+      // Test MCP cobalt_run_benchmark tool
       const mcpBenchRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tool: 'vibes_run_benchmark',
+          tool: 'cobalt_run_benchmark',
           arguments: { save: false }
         })
       });
@@ -1109,12 +1109,12 @@ test('Cobalt CLI Test Suite', async (t) => {
       assert.equal(mcpBenchRes.status, 200);
       assert.match(mcpBenchData.result.result.content[0].text, /"itemsTested":\s*7/);
 
-      // Test MCP vibes_git_hooks tool
+      // Test MCP cobalt_git_hooks tool
       const mcpHooksRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tool: 'vibes_git_hooks',
+          tool: 'cobalt_git_hooks',
           arguments: { action: 'status' }
         })
       });
@@ -1134,12 +1134,12 @@ test('Cobalt CLI Test Suite', async (t) => {
       assert.equal(budgetData.tier, 'MODERATE');
       assert.equal(budgetData.allocatedBudgetTokens, 8192);
 
-      // Test MCP vibes_optimize_budget tool
+      // Test MCP cobalt_optimize_budget tool
       const mcpBudgetRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tool: 'vibes_optimize_budget',
+          tool: 'cobalt_optimize_budget',
           arguments: { task: 'Fix typo in documentation' }
         })
       });
@@ -1161,12 +1161,12 @@ test('Cobalt CLI Test Suite', async (t) => {
       assert.equal(singleDriftData.skillName, 'senior-frontend');
       assert.equal(singleDriftData.score, 100);
 
-      // Test MCP vibes_skill_drift tool via /api/mcp/execute
+      // Test MCP cobalt_skill_drift tool via /api/mcp/execute
       const mcpDriftRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tool: 'vibes_skill_drift',
+          tool: 'cobalt_skill_drift',
           arguments: { skillName: 'senior-frontend' }
         })
       });
@@ -1175,12 +1175,12 @@ test('Cobalt CLI Test Suite', async (t) => {
       assert.match(mcpDriftData.result.result.content[0].text, /"skillName":\s*"senior-frontend"/);
       assert.match(mcpDriftData.result.result.content[0].text, /"score":\s*100/);
 
-      // Test MCP vibes_terminal_monitor tool via /api/mcp/execute
+      // Test MCP cobalt_terminal_monitor tool via /api/mcp/execute
       const mcpMonitorRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tool: 'vibes_terminal_monitor',
+          tool: 'cobalt_terminal_monitor',
           arguments: {}
         })
       });
@@ -1212,12 +1212,12 @@ test('Cobalt CLI Test Suite', async (t) => {
       assert.equal(studioConsensusData.winner.id, 'draft-clean');
       assert.ok(studioConsensusData.winner.score > 80);
 
-      // Test MCP vibes_speculative_consensus tool via /api/mcp/execute
+      // Test MCP cobalt_speculative_consensus tool via /api/mcp/execute
       const mcpConsensusRes = await fetch(`${url}/api/mcp/execute`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          tool: 'vibes_speculative_consensus',
+          tool: 'cobalt_speculative_consensus',
           arguments: {
             drafts: [
               {
@@ -1458,7 +1458,7 @@ test('Cobalt CLI Test Suite', async (t) => {
   });
 
   await t.test('cobalt detect should analyze workspace dependencies and recommend skills', async () => {
-    const testDir = await fs.mkdtemp(path.join(os.tmpdir(), 'vibes-detect-test-'));
+    const testDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-detect-test-'));
     try {
       await fs.writeFile(path.join(testDir, 'package.json'), JSON.stringify({
         name: 'test-app',
@@ -1575,7 +1575,7 @@ test('Cobalt CLI Test Suite', async (t) => {
       jsonrpc: '2.0',
       id: 1,
       method: 'tools/call',
-      params: { name: 'vibes_tool_profile', arguments: { action: 'set', profile: 'core' } }
+      params: { name: 'cobalt_tool_profile', arguments: { action: 'set', profile: 'core' } }
     });
     assert.strictEqual(JSON.parse(setCore.result.content[0].text).activeProfile, 'core');
 
@@ -1587,7 +1587,7 @@ test('Cobalt CLI Test Suite', async (t) => {
       jsonrpc: '2.0',
       id: 3,
       method: 'tools/call',
-      params: { name: 'vibes_eval_sql', arguments: { sql: 'CREATE TABLE items (id UUID PRIMARY KEY);' } }
+      params: { name: 'cobalt_eval_sql', arguments: { sql: 'CREATE TABLE items (id UUID PRIMARY KEY);' } }
     });
     assert.strictEqual(JSON.parse(sqlRes.result.content[0].text).valid, true);
 
@@ -1595,7 +1595,7 @@ test('Cobalt CLI Test Suite', async (t) => {
       jsonrpc: '2.0',
       id: 4,
       method: 'tools/call',
-      params: { name: 'vibes_tool_profile', arguments: { action: 'set', profile: 'full' } }
+      params: { name: 'cobalt_tool_profile', arguments: { action: 'set', profile: 'full' } }
     });
 
     // 2. Hardened Sandbox: blocks constructor escape, runs TS + WASM
@@ -1735,7 +1735,7 @@ test('Cobalt CLI Test Suite', async (t) => {
       jsonrpc: '2.0',
       id: 991,
       method: 'tools/call',
-      params: { name: 'vibes_gemini_cache', arguments: { targetDir: PLUGIN_ROOT } }
+      params: { name: 'cobalt_gemini_cache', arguments: { targetDir: PLUGIN_ROOT } }
     });
     assert.ok(mcpCacheCall.result);
     const mcpCachePayload = JSON.parse(mcpCacheCall.result.content[0].text);
@@ -1745,7 +1745,7 @@ test('Cobalt CLI Test Suite', async (t) => {
       jsonrpc: '2.0',
       id: 992,
       method: 'tools/call',
-      params: { name: 'vibes_gemini_budget', arguments: { task: 'Payment webhook checkout' } }
+      params: { name: 'cobalt_gemini_budget', arguments: { task: 'Payment webhook checkout' } }
     });
     assert.ok(mcpBudgetCall.result);
     const mcpBudgetPayload = JSON.parse(mcpBudgetCall.result.content[0].text);
@@ -1756,7 +1756,7 @@ test('Cobalt CLI Test Suite', async (t) => {
       id: 993,
       method: 'tools/call',
       params: {
-        name: 'vibes_blackboard',
+        name: 'cobalt_blackboard',
         arguments: { action: 'set', key: 'api:v1:orders', value: { endpoint: '/api/v1/orders' } }
       }
     });
@@ -1807,7 +1807,7 @@ test('Cobalt CLI Test Suite', async (t) => {
     assert.ok(diagnosis.suggestedPatch.includes('typeof'));
 
     // 3. Safe Remediation Engine with Syntax Verification & Rollback
-    const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'vibes-heal-test-'));
+    const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-heal-test-'));
     const targetJs = path.join(tempDir, 'sample.mjs');
     await fs.writeFile(targetJs, 'export function compute() {\n  return obj.missingProp;\n}\n', 'utf8');
 
@@ -1853,13 +1853,13 @@ test('Cobalt CLI Test Suite', async (t) => {
     assert.strictEqual(healReport.failuresDetected, 1);
     assert.strictEqual(healReport.diagnoses.length, 1);
 
-    // 7. MCP RPC Invocation (vibes_ci_heal alias)
+    // 7. MCP RPC Invocation (cobalt_ci_heal alias)
     const mcpHealCall = await handleRpcRequest({
       jsonrpc: '2.0',
       id: 994,
       method: 'tools/call',
       params: {
-        name: 'vibes_ci_heal',
+        name: 'cobalt_ci_heal',
         arguments: { commandOrLog: logFilePath, apply: false }
       }
     });
@@ -1921,13 +1921,13 @@ test('Cobalt CLI Test Suite', async (t) => {
     assert.strictEqual(cliData.skillName, 'duckdb-analytical-expert');
     assert.strictEqual(cliData.category, 'data');
 
-    // 5. MCP Tool Call (vibes_evolve_skill)
+    // 5. MCP Tool Call (cobalt_evolve_skill)
     const mcpEvolveCall = await handleRpcRequest({
       jsonrpc: '2.0',
       id: 995,
       method: 'tools/call',
       params: {
-        name: 'vibes_evolve_skill',
+        name: 'cobalt_evolve_skill',
         arguments: {
           target: 'tailwind-v4-theme-expert',
           category: 'frontend',
@@ -1969,7 +1969,7 @@ test('Cobalt CLI Test Suite', async (t) => {
     assert.ok(bundleRes.output);
 
     // 3. Checksum verification
-    const testHash = calculateChecksum(Buffer.from('vibes-sovereign-plug-2026'));
+    const testHash = calculateChecksum(Buffer.from('cobalt-sovereign-plug-2026'));
     assert.strictEqual(testHash.length, 64);
 
     // 4. CLI Execution (cobalt package:binary --dry-run --json)
@@ -2008,13 +2008,13 @@ test('Cobalt CLI Test Suite', async (t) => {
     assert.strictEqual(a2aData.name, 'cobalt-swarm-master');
     assert.strictEqual(a2aData.protocolVersion, '1.0.0');
 
-    // 3. MCP Tool Invocation (vibes_a2a_card)
+    // 3. MCP Tool Invocation (cobalt_a2a_card)
     const mcpA2ACall = await handleRpcRequest({
       jsonrpc: '2.0',
       id: 996,
       method: 'tools/call',
       params: {
-        name: 'vibes_a2a_card',
+        name: 'cobalt_a2a_card',
         arguments: { save: false }
       }
     });
@@ -2049,7 +2049,7 @@ test('Cobalt CLI Test Suite', async (t) => {
     assert.strictEqual(adapterAudit.rlsEnabled, true);
     assert.strictEqual(adapterAudit.rlsMissing.length, 0);
 
-    // 2. Tri-Layer Schema Drift Healer (Drizzle pgTable + Prisma model + Zod + MCP vibes_drift_heal)
+    // 2. Tri-Layer Schema Drift Healer (Drizzle pgTable + Prisma model + Zod + MCP cobalt_drift_heal)
     const drizzleSource = `export const subscriptions = pgTable('subscriptions', { id: uuid('id').primaryKey(), tenantId: uuid('tenant_id').notNull(), planTier: varchar('plan_tier').notNull(), trialEndsAt: timestamp('trial_ends_at') });`;
     const drizzleTables = parseDrizzleTables(drizzleSource);
     assert.strictEqual(drizzleTables.length, 1);
@@ -2066,7 +2066,7 @@ test('Cobalt CLI Test Suite', async (t) => {
       id: 997,
       method: 'tools/call',
       params: {
-        name: 'vibes_drift_heal',
+        name: 'cobalt_drift_heal',
         arguments: {
           sql: drizzleSource,
           ts: 'import { z } from "zod"; export const SubscriptionSchema = z.object({ id: z.string(), planTier: z.number() });'
@@ -2159,33 +2159,33 @@ test('Cobalt CLI Test Suite', async (t) => {
     assert.ok(healedUi.patchedCode.includes('href="#main-content"'));
 
     // 5. MCP Tool Invocations for all 4 new tools
-    // Tool 1: vibes_worktree_swarm
+    // Tool 1: cobalt_worktree_swarm
     const wtCall = await handleRpcRequest({
       jsonrpc: '2.0',
       id: 994,
       method: 'tools/call',
-      params: { name: 'vibes_worktree_swarm', arguments: { action: 'list' } }
+      params: { name: 'cobalt_worktree_swarm', arguments: { action: 'list' } }
     });
     assert.ok(wtCall.result);
 
-    // Tool 2: vibes_semantic_search
+    // Tool 2: cobalt_semantic_search
     const semCall = await handleRpcRequest({
       jsonrpc: '2.0',
       id: 995,
       method: 'tools/call',
-      params: { name: 'vibes_semantic_search', arguments: { query: 'audit database migration and RLS', topK: 2 } }
+      params: { name: 'cobalt_semantic_search', arguments: { query: 'audit database migration and RLS', topK: 2 } }
     });
     assert.ok(semCall.result);
     const semData = JSON.parse(semCall.result.content[0].text);
     assert.ok(Array.isArray(semData));
 
-    // Tool 3: vibes_micro_tdd
+    // Tool 3: cobalt_micro_tdd
     const tddCall = await handleRpcRequest({
       jsonrpc: '2.0',
       id: 996,
       method: 'tools/call',
       params: {
-        name: 'vibes_micro_tdd',
+        name: 'cobalt_micro_tdd',
         arguments: {
           code: 'function add(a, b) { return a + b; }',
           spec: 'assert.equal(add(10, 20), 30);'
@@ -2196,13 +2196,13 @@ test('Cobalt CLI Test Suite', async (t) => {
     const tddData = JSON.parse(tddCall.result.content[0].text);
     assert.strictEqual(tddData.passed, true);
 
-    // Tool 4: vibes_visual_heal
+    // Tool 4: cobalt_visual_heal
     const visCall = await handleRpcRequest({
       jsonrpc: '2.0',
       id: 997,
       method: 'tools/call',
       params: {
-        name: 'vibes_visual_heal',
+        name: 'cobalt_visual_heal',
         arguments: { code: '<button className="py-1 h-6 focus:outline-none">Save</button>' }
       }
     });
@@ -2340,8 +2340,8 @@ test('Cobalt CLI Test Suite', async (t) => {
     await expectClean({ filePath: 'scripts/debug-cdp.ts', code: "const args = ['--remote-debugging-address=127.0.0.1', '--remote-debugging-port=9222'];" }, 'CDP_PUBLIC_DEBUG_PORT');
     await expectViolation({ filePath: 'src/sandbox.ts', code: "import { Sandbox } from '@e2b/code-interpreter';\nconst sb = await Sandbox.create({ envs: process.env });" }, 'SANDBOX_HOST_ENV_PASSTHROUGH');
     await expectClean({ filePath: 'src/sandbox.ts', code: "import { Sandbox } from '@e2b/code-interpreter';\nconst sb = await Sandbox.create({ envs: { SANDBOX_TOKEN: scopedToken } });" }, 'SANDBOX_HOST_ENV_PASSTHROUGH');
-    await expectViolation({ filePath: 'src/mcp-app.ts', code: "const uri = 'ui://vibes/audit';\nconst html = '<script src=\"https://cdn.example.com/lib.js\"></script>';" }, 'MCP_APP_EXTERNAL_CDN_SCRIPT');
-    await expectClean({ filePath: 'src/mcp-app.ts', code: "const uri = 'ui://vibes/audit';\nconst html = '<script>console.error(\"self-contained\")</script>';" }, 'MCP_APP_EXTERNAL_CDN_SCRIPT');
+    await expectViolation({ filePath: 'src/mcp-app.ts', code: "const uri = 'ui://cobalt/audit';\nconst html = '<script src=\"https://cdn.example.com/lib.js\"></script>';" }, 'MCP_APP_EXTERNAL_CDN_SCRIPT');
+    await expectClean({ filePath: 'src/mcp-app.ts', code: "const uri = 'ui://cobalt/audit';\nconst html = '<script>console.error(\"self-contained\")</script>';" }, 'MCP_APP_EXTERNAL_CDN_SCRIPT');
     await expectViolation({ filePath: 'tests/eval.ts', code: 'export function gradeTrajectory() { return Math.random() > 0.5; }' }, 'EVAL_NONDETERMINISTIC_MATH_RANDOM');
     await expectClean({ filePath: 'tests/eval.ts', code: 'export function gradeTrajectory(score: number) { return score >= 0.95; }' }, 'EVAL_NONDETERMINISTIC_MATH_RANDOM');
     await expectViolation({ filePath: 'src/pdp.ts', code: "const ledger = 'pdp_consent_ledger';\nlogger.info({ nik: user.nik });" }, 'UUPDP_PLAINTEXT_NIK_LOGGING');
@@ -2677,7 +2677,7 @@ test('Cobalt CLI Test Suite', async (t) => {
     }
   });
 
-  await t.test('Adobe Stardust Guardrails, MCP vibes_list_skills Cache & Optimizations', async () => {
+  await t.test('Adobe Stardust Guardrails, MCP cobalt_list_skills Cache & Optimizations', async () => {
     const { evaluateContextualSkillGuards } = await import('./skill-rules-engine.mjs');
     const clonerBad = await evaluateContextualSkillGuards({
       skill: 'website-design-cloner',
@@ -2714,7 +2714,7 @@ test('Cobalt CLI Test Suite', async (t) => {
       jsonrpc: '2.0',
       id: 'list-skills-cache-1',
       method: 'tools/call',
-      params: { name: 'vibes_list_skills', arguments: {} }
+      params: { name: 'cobalt_list_skills', arguments: {} }
     };
     const res1 = await handleRpcRequest(rpcReq);
     const data1 = JSON.parse(res1.result.content[0].text);
@@ -2727,7 +2727,7 @@ test('Cobalt CLI Test Suite', async (t) => {
     const data2 = JSON.parse(res2.result.content[0].text);
     assert.equal(data2.total, data1.total);
     assert.deepEqual(data2.skills[0], data1.skills[0]);
-    assert.ok(cacheElapsedMs < 50, `Expected warm vibes_list_skills cache hit under 50ms, took ${cacheElapsedMs.toFixed(2)}ms`);
+    assert.ok(cacheElapsedMs < 50, `Expected warm cobalt_list_skills cache hit under 50ms, took ${cacheElapsedMs.toFixed(2)}ms`);
   });
 
   await t.test('Gemini 4 Carbon, Hydrogen, and Argon Frontier Routing & Fallback Guardrails', async () => {
@@ -2850,7 +2850,7 @@ test('Cobalt CLI Test Suite', async (t) => {
     assert.equal(tarballReport.passed, true);
     assert.equal(tarballReport.violations.length, 0);
 
-    const tmpSecDir = await fs.mkdtemp(path.join(os.tmpdir(), 'vibes-sec-'));
+    const tmpSecDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-sec-'));
     try {
       await fs.mkdir(path.join(tmpSecDir, 'scripts'), { recursive: true });
       await fs.writeFile(path.join(tmpSecDir, 'scripts', 'sample.mjs'), 'export const x = 1;\n', 'utf8');
@@ -2904,7 +2904,7 @@ test('Cobalt CLI Test Suite', async (t) => {
       jsonrpc: '2.0',
       id: 'eval-1',
       method: 'tools/call',
-      params: { name: 'vibes_eval_skills', arguments: {} }
+      params: { name: 'cobalt_eval_skills', arguments: {} }
     });
     const mcpEvalJson = JSON.parse(mcpEvalRes.result.content[0].text);
     assert.equal(mcpEvalJson.passed, true);
@@ -2914,7 +2914,7 @@ test('Cobalt CLI Test Suite', async (t) => {
       jsonrpc: '2.0',
       id: 'bloat-1',
       method: 'tools/call',
-      params: { name: 'vibes_audit_bloat', arguments: { top: 3 } }
+      params: { name: 'cobalt_audit_bloat', arguments: { top: 3 } }
     });
     const mcpBloatJson = JSON.parse(mcpBloatRes.result.content[0].text);
     assert.equal(mcpBloatJson.skillCount, ECOSYSTEM_META.skillCount);
@@ -2939,7 +2939,7 @@ test('Cobalt CLI Test Suite', async (t) => {
       saveMemory,
       generateCompactCheckpoint
     } = await import('./memory-daemon.mjs');
-    const tmpMemDir = await fs.mkdtemp(path.join(os.tmpdir(), 'vibes-mem-'));
+    const tmpMemDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-mem-'));
     try {
       const rec = await recordDecision('Use Drizzle ORM for edge DB', { ttlDays: 30 }, tmpMemDir);
       assert.equal(rec.ttlDays, 30);
@@ -2992,7 +2992,7 @@ test('Cobalt CLI Test Suite', async (t) => {
     assert.equal(initRes.result.capabilities.tools.listChanged, true);
     assert.equal(initRes.result.serverInfo.version, syncRes.version);
 
-    const cockpitRes = await handleRpcRequest({ jsonrpc: '2.0', id: 102, method: 'resources/read', params: { uri: 'ui://vibes/cockpit' } });
+    const cockpitRes = await handleRpcRequest({ jsonrpc: '2.0', id: 102, method: 'resources/read', params: { uri: 'ui://cobalt/cockpit' } });
     assert.equal(cockpitRes.result.contents[0].mimeType, 'text/html');
     assert.match(cockpitRes.result.contents[0].text, /Cobalt Swarm Cockpit/);
 

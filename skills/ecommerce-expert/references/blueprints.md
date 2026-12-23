@@ -103,7 +103,7 @@ export function ProductSchema({ product }: { product: any }) {
       price: (product.priceCents / 100).toFixed(2),
       priceCurrency: 'IDR',
       availability: product.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-      url: `https://vibesstore.internal/products/${product.handle}`,
+      url: `https://cobaltstore.internal/products/${product.handle}`,
     },
   };
 

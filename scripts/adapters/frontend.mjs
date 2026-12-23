@@ -49,7 +49,7 @@ export const frontendAdapter = {
         if (target) {
           const report = visualAudit(target, { viewport: payload.viewport || 'desktop' });
           return {
-            engine: 'vibes-visual-pillar7-auditor',
+            engine: 'cobalt-visual-pillar7-auditor',
             score: report.score,
             verdict: report.verdict,
             findingsCount: report.findingsCount,
@@ -64,7 +64,7 @@ export const frontendAdapter = {
           };
         }
         return {
-          engine: 'vibes-visual-pillar7-auditor',
+          engine: 'cobalt-visual-pillar7-auditor',
           score: 100,
           verdict: 'APPROVED',
           findingsCount: 0,

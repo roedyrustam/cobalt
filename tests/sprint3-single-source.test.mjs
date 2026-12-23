@@ -25,7 +25,7 @@ test('Sprint 3 single-source rules, doc versions, and tag-only publishing', asyn
   });
 
   await t.test('syncRuleFiles generates all targets from canonical source and dry-run is non-mutating', async () => {
-    const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'vibes-rule-sync-'));
+    const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-rule-sync-'));
     try {
       const canonical = '# Core Rule (test)\n\nCanonical body.\n';
       await fs.mkdir(path.join(tempDir, 'rules'), { recursive: true });
@@ -60,7 +60,7 @@ test('Sprint 3 single-source rules, doc versions, and tag-only publishing', asyn
   });
 
   await t.test('document version checks detect PRD, DOCUMENTATION, README, and SECURITY drift', async () => {
-    const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'vibes-doc-sync-'));
+    const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-doc-sync-'));
     try {
       await fs.writeFile(path.join(tempDir, 'PRD.md'), '# PRD\n**Version**: 6.0.0\n', 'utf8');
       await fs.writeFile(path.join(tempDir, 'DOCUMENTATION.md'), '# Docs\n**Release**: 6.0.0\n', 'utf8');

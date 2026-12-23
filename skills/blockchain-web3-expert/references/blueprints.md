@@ -57,7 +57,7 @@ export const wagmiConfig = createConfig({
   chains: [base, mainnet, arbitrum],
   connectors: [
     injected(),
-    coinbaseWallet({ appName: 'Vibes Web3 dApp' }),
+    coinbaseWallet({ appName: 'Cobalt Web3 dApp' }),
     walletConnect({ projectId: process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID! }),
   ],
   transports: {

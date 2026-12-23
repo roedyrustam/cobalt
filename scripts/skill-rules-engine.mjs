@@ -580,7 +580,7 @@ export function analyzeCodeAstStructure(sanitizedCode, filePath = '', cwd = '') 
 
 /**
  * Evaluates code against specific skill guardrails (or auto-matched contextual skills)
- * and project-local declarative rules in `.vibes/local-rules.json`.
+ * and project-local declarative rules in `.cobalt/local-rules.json`.
  * @param {Object} params
  * @param {string} [params.skill]
  * @param {string} [params.code]

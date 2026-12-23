@@ -24,7 +24,7 @@ CARDS = [
         "skills": "10–18 active skills\n95.8% fewer tokens",
         "color": (6, 182, 212),       # Cyan
         "hex": "#06b6d4",
-        "msg": "$ npx cobalt pack smart --install  ->  Pinned 14 stack skills (.vibesrc.json)",
+        "msg": "$ npx cobalt pack smart --install  ->  Pinned 14 stack skills (.cobaltrc.json)",
     },
     {
         "num": "02",
@@ -185,7 +185,7 @@ for frame_idx in range(NUM_FRAMES):
     # Main node box
     draw.rounded_rectangle([dir_x1, dir_y1, dir_x2, dir_y2], radius=12, fill='#111827', outline='#8b5cf6', width=2)
     # Icon and Title
-    draw.text((dir_x1 + 18, dir_y1 + 14), 'VIBESGUARD v6.0.0', fill='#f8fafc', font=font_director_title)
+    draw.text((dir_x1 + 18, dir_y1 + 14), 'COBALTGUARD v6.0.0', fill='#f8fafc', font=font_director_title)
     draw.text((dir_x1 + 18, dir_y1 + 36), 'AGY • Claude • Cursor • Codex', fill='#c084fc', font=font_director_sub)
     # Pulsing status dot with margin
     dot_col = '#10b981' if (frame_idx % 6 < 4) else '#059669'
@@ -281,7 +281,7 @@ for frame_idx in range(NUM_FRAMES):
 
 # Save as animated GIF
 PLUGIN_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-output_path = os.path.join(PLUGIN_ROOT, 'vibes-swarm-demo.gif')
+output_path = os.path.join(PLUGIN_ROOT, 'cobalt-swarm-demo.gif')
 frames[0].save(
     output_path,
     save_all=True,

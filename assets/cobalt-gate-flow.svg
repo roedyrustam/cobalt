@@ -16,8 +16,8 @@
   <!-- Step 1 -->
   <rect x="40" y="96" width="200" height="132" rx="10" fill="#111827" stroke="#334155" stroke-width="1.5"/>
   <text x="60" y="124" fill="#38bdf8" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">1. SINGLE SOURCE</text>
-  <text x="60" y="150" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="600">.vibesrc.json</text>
-  <text x="60" y="172" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">.vibes/local-rules.json</text>
+  <text x="60" y="150" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="600">.cobaltrc.json</text>
+  <text x="60" y="172" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">.cobalt/local-rules.json</text>
   <text x="60" y="196" fill="#64748b" font-family="system-ui,-apple-system,sans-serif" font-size="11">10–18 active stack modules</text>
 
   <!-- Arrow 1 -->

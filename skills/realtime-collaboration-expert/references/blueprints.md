@@ -34,7 +34,7 @@ export class CollaborativeRoomSession {
     this.ydoc = new Y.Doc({ gc: true });
 
     // 1. Hydrate immediately from browser IndexedDB for 0ms offline-first load
-    this.localPersistence = new IndexeddbPersistence(`vibes-collab-${params.roomId}`, this.ydoc);
+    this.localPersistence = new IndexeddbPersistence(`cobalt-collab-${params.roomId}`, this.ydoc);
 
     // 2. Connect to authenticated WebSocket sync cluster
     this.provider = new WebsocketProvider(params.wsEndpoint, params.roomId, this.ydoc, {

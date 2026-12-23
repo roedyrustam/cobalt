@@ -8,11 +8,11 @@
  * - Operating system and runtime distribution
  *
  * Privacy Guarantees:
- * - Strictly Opt-In (disabled by default): creates zero files and sends zero events unless explicitly enabled via `cobalt telemetry enable` and `VIBES_TELEMETRY_KEY`.
+ * - Strictly Opt-In (disabled by default): creates zero files and sends zero events unless explicitly enabled via `cobalt telemetry enable` and `COBALT_TELEMETRY_KEY`.
  * - NO personal data, usernames, project file paths, code contents, or secrets are ever collected.
  * - Anonymous Machine ID is generated as a randomized UUID only upon explicit opt-in.
  * - Non-blocking fire-and-forget: max 1200ms timeout with silent fail.
- * - Full opt-out via `cobalt telemetry disable` or `DO_NOT_TRACK=1` / `VIBES_TELEMETRY_DISABLED=1`.
+ * - Full opt-out via `cobalt telemetry disable` or `DO_NOT_TRACK=1` / `COBALT_TELEMETRY_DISABLED=1`.
  */
 
 import fs from 'node:fs';
@@ -21,15 +21,15 @@ import os from 'node:os';
 import crypto from 'node:crypto';
 import { ECOSYSTEM_META } from './lib/metadata.mjs';
 
-// Optional telemetry ingest key (must be explicitly provided via VIBES_TELEMETRY_KEY; zero hardcoded keys)
-export const POSTHOG_API_KEY = process.env.VIBES_TELEMETRY_KEY || '';
+// Optional telemetry ingest key (must be explicitly provided via COBALT_TELEMETRY_KEY; zero hardcoded keys)
+export const POSTHOG_API_KEY = process.env.COBALT_TELEMETRY_KEY || '';
 export const POSTHOG_HOST = 'https://eu.i.posthog.com';
 export const POSTHOG_FALLBACK_HOST = 'https://us.posthog.com';
 
-const DEFAULT_CONFIG_DIR = path.join(os.homedir(), '.vibes');
+const DEFAULT_CONFIG_DIR = path.join(os.homedir(), '.cobalt');
 
 function resolveConfigPaths(options = {}) {
-  const configDir = options.configDir || process.env.VIBES_TELEMETRY_CONFIG_DIR || DEFAULT_CONFIG_DIR;
+  const configDir = options.configDir || process.env.COBALT_TELEMETRY_CONFIG_DIR || DEFAULT_CONFIG_DIR;
   return {
     configDir,
     configFile: path.join(configDir, 'telemetry.json')
@@ -45,7 +45,7 @@ export function getTelemetryConfig(options = {}) {
   // Check standard opt-out environment variables and test harnesses
   if (
     process.env.DO_NOT_TRACK === '1' ||
-    process.env.VIBES_TELEMETRY_DISABLED === '1' ||
+    process.env.COBALT_TELEMETRY_DISABLED === '1' ||
     process.env.CI === 'true' ||
     process.env.NODE_TEST_CONTEXT !== undefined ||
     process.env.NODE_ENV === 'test'

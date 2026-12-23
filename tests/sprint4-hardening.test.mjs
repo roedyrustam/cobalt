@@ -20,7 +20,7 @@ test('Sprint 4 sandbox isolation and sidecar asset integrity', async (t) => {
     assert.ok(readFlag.endsWith(path.join('scripts', 'sandbox-worker.mjs')));
     assert.ok(invocation.args.includes('--max-old-space-size=64'));
     assert.equal(invocation.options.env.NODE_OPTIONS, undefined);
-    assert.equal(invocation.options.env.VIBES_ENABLE_UNTRUSTED_SANDBOX_EVAL, undefined);
+    assert.equal(invocation.options.env.COBALT_ENABLE_UNTRUSTED_SANDBOX_EVAL, undefined);
     assert.equal(invocation.options.killSignal, 'SIGKILL');
 
     const mainSource = fsSync.readFileSync(path.join(PLUGIN_ROOT, 'scripts', 'wasm-sandbox.mjs'), 'utf8');
@@ -59,7 +59,7 @@ test('Sprint 4 sandbox isolation and sidecar asset integrity', async (t) => {
   });
 
   await t.test('sidecar asset validator catches missing, escaping, and unpacked references', async () => {
-    const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'vibes-sidecar-assets-'));
+    const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-sidecar-assets-'));
     try {
       await fs.mkdir(path.join(tempDir, 'assets'), { recursive: true });
       await fs.mkdir(path.join(tempDir, 'sidecars', 'demo'), { recursive: true });

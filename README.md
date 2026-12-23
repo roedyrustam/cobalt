@@ -28,7 +28,7 @@ npx cobalt pack smart --install
 
 # 2. Run deterministic guardrails & Anti-Slop strict gate (or emit SARIF v2.1.0)
 npx cobalt guard
-npx cobalt guard --format=sarif --sarif-out=reports/vibes-guard.sarif
+npx cobalt guard --format=sarif --sarif-out=reports/cobalt-guard.sarif
 
 # 3. Preview safe auto-fixes as a unified diff before writing to disk
 npx cobalt fix src/app.css
@@ -40,14 +40,14 @@ npx cobalt fix src/app.css
 - uses: roedyrustam/cobalt@main
   with:
     strict: 'true'
-    sarif-out: 'reports/vibes-guard.sarif'
+    sarif-out: 'reports/cobalt-guard.sarif'
 ```
 
 <details>
 <summary><b>More setup options (Cross-IDE dry-run, shell installers & benchmarks)</b></summary>
 
 ```bash
-npx cobalt profile init      # pin .vibesrc.json profile
+npx cobalt profile init      # pin .cobaltrc.json profile
 npx cobalt doctor            # verify local setup
 npx cobalt --all --dry-run   # preview IDE rule targets without writing
 npx cobalt --claude --project .
@@ -64,14 +64,14 @@ npx cobalt --claude --project .
 ### 🎬 Deterministic Cross-IDE PR Gate in Action
 
 <div align="center">
-  <img src="./assets/vibes-gate-flow.svg" alt="Cobalt Deterministic Cross-IDE PR Gate Flow" width="95%" />
+  <img src="./assets/cobalt-gate-flow.svg" alt="Cobalt Deterministic Cross-IDE PR Gate Flow" width="95%" />
 </div>
 
 ---
 
 ### 🔒 Security & Transparency
 
-- **Strictly Opt-In Telemetry**: Disabled by default (`enabled: false`), zero silent writes, zero events unless explicitly enabled via `cobalt telemetry enable` and `VIBES_TELEMETRY_KEY`.
+- **Strictly Opt-In Telemetry**: Disabled by default (`enabled: false`), zero silent writes, zero events unless explicitly enabled via `cobalt telemetry enable` and `COBALT_TELEMETRY_KEY`.
 - **Zero npm Lifecycle Scripts**: No `preinstall` / `postinstall` scripts; continuously audited by `npm run audit:tarball`.
 - **Least-Privilege Local Services**: MCP SSE and Studio Cockpit bind to loopback (`127.0.0.1`) by default with Origin/Host checks, default-deny write handling, and per-session bearer tokens automatically generated if a non-loopback host is configured. Full policy in [`SECURITY.md`](SECURITY.md).
 
@@ -86,7 +86,7 @@ npx cobalt --claude --project .
 | **Cross-IDE Policy Parity** | ❌ Locked to one session | ⚠️ Manual copy & drift | 🧭 **`cobalt bridge policy [compile\|check]` (SHA-256 Hash Gate)** |
 | **Agent Coordination** | ❌ 1 confused LLM doing everything | ⚠️ Static rules without orchestration | 🤖 **Swarm Director & Focused Working Sets (10–18 active)** |
 | **Full-Stack Lifecycle** | ❌ Fragmented & prone to regressions | ⚠️ Ad-hoc guidance | 🚀 **Autonomous 8-Phase Zero-To-Prod** |
-| **Self-Evolving Rules** | ❌ Stale chat history | ❌ Manual rule authoring | 🧬 **`cobalt guard:promote` → `.vibes/local-rules.json` → All IDEs** |
+| **Self-Evolving Rules** | ❌ Stale chat history | ❌ Manual rule authoring | 🧬 **`cobalt guard:promote` → `.cobalt/local-rules.json` → All IDEs** |
 | **CI Resilience** | ❌ Breaks on node version mismatches | ❌ No auto-remediation | 🩺 **Autonomous CI Auto-Healer (`cobalt ci:heal`)** |
 | **Tech Stack** | ⚠️ Often outputs legacy 2022 patterns | ⚠️ Stale prompts | ⚡ **React 19, Next.js 16+, Tailwind v4, Bun 1.2+** |
 | **Code Gardening & QA** | ❌ Hallucinated dead code & slop | ❌ No automated debt check | 🧹 **Tech-Debt Auditor & Defensive Verification** |
@@ -157,12 +157,12 @@ Cobalt embeds 8 local CLI/MCP verification and context-compression engines along
 ### ⚡ Executable Skill Engine & Contextual Auto-Router (`skill-rules-engine`)
 Every skill in Cobalt is backed by deterministic execution and active guardrails rather than passive prose:
 - **Per-Skill AST & Regex Guardrails (`rules` / `verify`)**: Enforces framework-specific invariants (e.g., Next.js 16 async `params`, React 19 Compiler & `useEffect` fetch bans, Tailwind v4 `@theme` CSS-first tokens, Vue 3.5 `<script setup>` & Pinia, Svelte 5 Runes, Rust `// SAFETY:` comments & `.unwrap()` bans, Go error handling, Python Pydantic v2 `.model_dump()`, PostgreSQL RLS, DOKU/SNAP BI constant-time `timingSafeEqual` HMAC & integer minor-unit currency, Docker `:latest` tag bans, and MCP stdio `stdout` protection).
-- **Contextual File & Intent Auto-Router (`cobalt skill exec auto verify --file=<path>`)**: Automatically matches file extensions (`.rs`, `.go`, `.py`, `.vue`, `.svelte`, `.tsx`, `Dockerfile`, `.sql`, `.wgsl`) and import signatures to the appropriate domain skills and executes their guardrails inside `vibes_verify_gate`.
+- **Contextual File & Intent Auto-Router (`cobalt skill exec auto verify --file=<path>`)**: Automatically matches file extensions (`.rs`, `.go`, `.py`, `.vue`, `.svelte`, `.tsx`, `Dockerfile`, `.sql`, `.wgsl`) and import signatures to the appropriate domain skills and executes their guardrails inside `cobalt_verify_gate`.
 - **Language-Segmented Skill Loading (`--lang=en|id`)**: Loads only the English or Bahasa Indonesia section of any `SKILL.md` (with optional boilerplate stripping), cutting context window consumption by **45–55%** with zero loss of technical blueprints.
 - **Smart AST-Aware Blueprint Slicing**: Extracts complete function/component signatures and indexes all 1,004 code blocks by Markdown section headings (`--query=<keyword>`).
-- **Model-Adaptive Skill Shaping (`--tier=reasoning|balanced|fast`)**: Tailors `vibes_get_skill` & `cobalt skill slice` payloads to the active model tier (~220t Micro-Delta Invariants for reasoning models vs compact slice + primary blueprint + checklist for fast/edge models).
+- **Model-Adaptive Skill Shaping (`--tier=reasoning|balanced|fast`)**: Tailors `cobalt_get_skill` & `cobalt skill slice` payloads to the active model tier (~220t Micro-Delta Invariants for reasoning models vs compact slice + primary blueprint + checklist for fast/edge models).
 - **30 Standalone Executable Domain Verifiers & Comment-Aware Guards**: `stripCodeComments()` eliminates false positives in comments/URLs, while `cobalt skill exec <skill> verify --file=<path>` executes standalone `skills/*/scripts/*audit.mjs` verifiers across 30 critical stacks.
-- **Dynamic Workspace Profile (`.vibesrc.json`), Local Guardrails & Dynamic MCP Switching**: Pin 10–18 active skills via `cobalt profile init|sync`, install focused domain packs (`cobalt pack list|smart|install <pack>`) instead of all 160 skills, promote repo bugs into `.vibes/local-rules.json` via `cobalt guard:promote`, catch per-table SQL RLS and unawaited async handler bugs via structural AST checks, benchmark pass@1 lift via `npm run eval:ab`, verify 30-framework freshness via `npm run freshness`, and auto-switch MCP tool profiles (`vibes_tool_profile(action="auto")` emitting `notifications/tools/list_changed`).
+- **Dynamic Workspace Profile (`.cobaltrc.json`), Local Guardrails & Dynamic MCP Switching**: Pin 10–18 active skills via `cobalt profile init|sync`, install focused domain packs (`cobalt pack list|smart|install <pack>`) instead of all 160 skills, promote repo bugs into `.cobalt/local-rules.json` via `cobalt guard:promote`, catch per-table SQL RLS and unawaited async handler bugs via structural AST checks, benchmark pass@1 lift via `npm run eval:ab`, verify 30-framework freshness via `npm run freshness`, and auto-switch MCP tool profiles (`cobalt_tool_profile(action="auto")` emitting `notifications/tools/list_changed`).
 
 ### 🔬 Reverse Engineering & Binary Analysis (REA Unified Skill)
 Cobalt integrates the unified **REA (`reverse-engineer-anything`)** suite for evidence-backed binary, firmware, managed/Electron, and runtime inspection:
@@ -180,57 +180,57 @@ cobalt mcp
 ```
 
 ### Registered Frontier MCP Tools:
-1. `vibes_ast_query` — Query AST symbols, inspect function bodies, or compute refactoring blast radius.
-2. `vibes_eval_sql` — Evaluate DDL schemas and audit PostgreSQL RLS policies in an in-memory sandbox.
-3. `vibes_arbitrate_code` — Score and arbitrate competing code solutions via Process Reward Model (PRM).
-4. `vibes_verify_invariants` — Formally prove state machine invariants and generate SMT-LIB 2.0 formulas.
-5. `vibes_get_skill` — Fetch instructions and contracts from any of the 160 specialized skills (supports `mode: "compact"` micro-slices and `lang: "en"|"id"` language-segmented loading for 45–85% token savings).
-6. `vibes_list_skills` — Discover all 160 skills with domain categories, summaries, and tags.
-7. `vibes_inject_skill` — Directly inject one or more skills into `.agents/skills/<name>`.
-8. `vibes_compile_cache` — Compile and lock deterministic prompt prefix for KV-Cache optimization.
-9. `vibes_memory` — Read and write cross-session architectural decisions and emit compact checkpoints.
-10. `vibes_swarm` — Generate multi-agent execution plans (Fan-Out/Fan-In, Saga, Critic-Validator).
-11. `vibes_eval_sandbox` — Safely execute and verify ephemeral JavaScript/TypeScript code snippets in an isolated micro-sandbox.
-12. `vibes_critic_validate` — Autonomous Critic-in-the-Loop review gate verifying code quality and AST invariants.
-13. `vibes_visual_audit` — Multimodal visual UI compliance audit for Anti-Slop Pillar 7 rubrics.
-14. `vibes_swarm_dispatch` — Concurrently dispatch parallel multi-agent workers with automated skill binding, sandbox verification, and Critic-in-the-Loop auditing.
-15. `vibes_finops_report` — Query local FinOps token consumption metrics and estimated prompt caching (KV-Cache) cost savings.
-16. `vibes_graph_query` — Query indexed AST symbols and dependency blast radius in `.agents/graph/symbol_graph.json`.
-17. `vibes_graph_search` — High-precision local Hybrid GraphRAG search combining BM25, TF-IDF vector, and AST boost.
-18. `vibes_pr_review` — Autonomous GitHub PR review bot auditing git diffs against Sovereign Anti-Slop rubrics.
-19. `vibes_self_heal` — Autonomous test runner and self-healing failure diagnoser with proposed patch generation.
-20. `vibes_registry_search` — Search decentralized community skills registry by keyword or category.
-21. `vibes_registry_install` — Install gold-standard verified skills directly from registry into `.agents/skills/`.
-22. `vibes_bridge_status` — Inspect Universal Cross-IDE Bridge status across Antigravity, Claude, Cursor, and Codex.
-23. `vibes_bridge_sync` — Synchronize rules, skills, and context bundles across all detected AI platforms.
-24. `vibes_verify_gate` — Atomic in-memory pre-commit verification gate evaluating candidate code before writing to disk.
-25. `vibes_swarm_bus` — Query active swarms, telemetry events, or emit inter-agent broadcast coordination signals.
-26. `vibes_package_extension` — Build zero-dependency `.vsix` companion extension archive for VS Code and Cursor.
-27. `vibes_learn_skill` — Synthesize complete gold-standard bilingual skills from raw project codebases or repository patterns.
-28. `vibes_skill_dispatch` — Universal Skill-as-a-Tool (SaaT) Dispatcher executing any of the 160 skills or `skill: "auto"` (`blueprint`, `slice`, `extract-code`, `rules`, `read`, `audit`, `eval`, `verify`, `generate`, `fuzz`, `chain` for multi-skill DAG workflows such as `saas-launch-gate`, `ai-agent-hardening`, `fintech-settlement-gate`, `zero-debt-release`).
-29. `vibes_batch` — Execute multiple MCP tools concurrently in a single JSON-RPC round-trip (`Promise.allSettled`).
-30. `vibes_run_benchmark` — Run performance, KV-Cache, and latency benchmark suite across all engines.
-31. `vibes_git_hooks` — Install, inspect, or remove Sovereign Guard Git pre-commit hooks.
-32. `vibes_optimize_budget` — Compute dynamic token budget allocations and context window slices.
-33. `vibes_skill_drift` — Audit all 160 skills for structural drift, frontmatter compliance, and health scores (`100/100`).
-34. `vibes_terminal_monitor` — Real-time system health, memory, and swarm telemetry monitor.
-35. `vibes_speculative_consensus` — Parallel multi-draft speculative execution with AST-aware consensus arbitration.
-36. `vibes_detect_stack` — Auto-detect project tech stack (`package.json`, `Cargo.toml`, `go.mod`, `pyproject.toml`) and recommend matching skills.
-37. `vibes_tool_profile` — Dynamically switch active MCP tool exposure profiles (`full`, `core`, `frontend`, `backend`, `security`, `ai-mcp`) to cut schema token overhead by up to 75%.
-38. `vibes_gemini_cache` — Prepare repository context caching payloads and estimate tokens for Gemini 4 Pro / 3.8 Flash Context Caching API (>32k tokens, 75–90% discount).
-39. `vibes_gemini_budget` — Dynamic System-2 thinking budget controller generating calibrated `thinkingConfig` (`2K–64K` tokens) for Gemini 4 Pro / 3.8 Flash.
-40. `vibes_sentinel_audit` — Fast in-memory Sentinel Gate auditing candidate or workspace files against Anti-Slop Pillars 1–7, 5-state UI contracts, and SQL RLS before persistence.
-41. `vibes_blackboard` — Swarm A2A Shared Blackboard to read, write, or list shared schemas, API DTOs, and architectural decisions across concurrent subagents.
-42. `vibes_evolve_skill` — Autonomous Skill & Codex Evolver inspecting codebases, detecting framework drift, and synthesizing Gold-Standard skills and cross-IDE rules.
-43. `vibes_a2a_card` — Generate or export RFC-A2A Protocol Agent Card (`/.well-known/agent.json`) for federated multi-agent discovery and handshakes.
-44. `vibes_drift_heal` — P8 Tri-Layer Schema Drift Healer detecting structural drift across PostgreSQL DDL, Drizzle ORM, Prisma, and TypeScript/Zod/OpenAPI contracts.
-45. `vibes_worktree_swarm` — Ephemeral Git worktree isolation (`create`, `merge`, `remove`, `cleanup`) under `.agents/worktrees` to prevent subagent file collisions.
-46. `vibes_semantic_search` — Zero-cost local semantic code and skill search via in-process TF-IDF n-gram vectors with zero API tokens.
-47. `vibes_micro_tdd` — In-memory hot-loop micro-TDD compiler transpiling and running code assertions in `<15ms` isolated VM without disk I/O.
-48. `vibes_visual_heal` — Multimodal Vision UI and layout self-healing auditing WCAG 2.2 44px touch targets, focus rings, overflow, and synthesizing drop-in patches.
-49. `vibes_audit_tarball` — Supply-chain npm tarball and lifecycle hook auditor verifying zero forbidden files, secrets, or dangerous install scripts.
-50. `vibes_audit_bloat` — Zero-bloat skill compression and pairwise Jaccard overlap analyzer identifying oversized skills and redundancy candidates.
-51. `vibes_eval_skills` — Deterministic skill routing and token-compression eval harness measuring Top-8 recall, Precision@3, MRR, and negative routing rejection.
+1. `cobalt_ast_query` — Query AST symbols, inspect function bodies, or compute refactoring blast radius.
+2. `cobalt_eval_sql` — Evaluate DDL schemas and audit PostgreSQL RLS policies in an in-memory sandbox.
+3. `cobalt_arbitrate_code` — Score and arbitrate competing code solutions via Process Reward Model (PRM).
+4. `cobalt_verify_invariants` — Formally prove state machine invariants and generate SMT-LIB 2.0 formulas.
+5. `cobalt_get_skill` — Fetch instructions and contracts from any of the 160 specialized skills (supports `mode: "compact"` micro-slices and `lang: "en"|"id"` language-segmented loading for 45–85% token savings).
+6. `cobalt_list_skills` — Discover all 160 skills with domain categories, summaries, and tags.
+7. `cobalt_inject_skill` — Directly inject one or more skills into `.agents/skills/<name>`.
+8. `cobalt_compile_cache` — Compile and lock deterministic prompt prefix for KV-Cache optimization.
+9. `cobalt_memory` — Read and write cross-session architectural decisions and emit compact checkpoints.
+10. `cobalt_swarm` — Generate multi-agent execution plans (Fan-Out/Fan-In, Saga, Critic-Validator).
+11. `cobalt_eval_sandbox` — Safely execute and verify ephemeral JavaScript/TypeScript code snippets in an isolated micro-sandbox.
+12. `cobalt_critic_validate` — Autonomous Critic-in-the-Loop review gate verifying code quality and AST invariants.
+13. `cobalt_visual_audit` — Multimodal visual UI compliance audit for Anti-Slop Pillar 7 rubrics.
+14. `cobalt_swarm_dispatch` — Concurrently dispatch parallel multi-agent workers with automated skill binding, sandbox verification, and Critic-in-the-Loop auditing.
+15. `cobalt_finops_report` — Query local FinOps token consumption metrics and estimated prompt caching (KV-Cache) cost savings.
+16. `cobalt_graph_query` — Query indexed AST symbols and dependency blast radius in `.agents/graph/symbol_graph.json`.
+17. `cobalt_graph_search` — High-precision local Hybrid GraphRAG search combining BM25, TF-IDF vector, and AST boost.
+18. `cobalt_pr_review` — Autonomous GitHub PR review bot auditing git diffs against Sovereign Anti-Slop rubrics.
+19. `cobalt_self_heal` — Autonomous test runner and self-healing failure diagnoser with proposed patch generation.
+20. `cobalt_registry_search` — Search decentralized community skills registry by keyword or category.
+21. `cobalt_registry_install` — Install gold-standard verified skills directly from registry into `.agents/skills/`.
+22. `cobalt_bridge_status` — Inspect Universal Cross-IDE Bridge status across Antigravity, Claude, Cursor, and Codex.
+23. `cobalt_bridge_sync` — Synchronize rules, skills, and context bundles across all detected AI platforms.
+24. `cobalt_verify_gate` — Atomic in-memory pre-commit verification gate evaluating candidate code before writing to disk.
+25. `cobalt_swarm_bus` — Query active swarms, telemetry events, or emit inter-agent broadcast coordination signals.
+26. `cobalt_package_extension` — Build zero-dependency `.vsix` companion extension archive for VS Code and Cursor.
+27. `cobalt_learn_skill` — Synthesize complete gold-standard bilingual skills from raw project codebases or repository patterns.
+28. `cobalt_skill_dispatch` — Universal Skill-as-a-Tool (SaaT) Dispatcher executing any of the 160 skills or `skill: "auto"` (`blueprint`, `slice`, `extract-code`, `rules`, `read`, `audit`, `eval`, `verify`, `generate`, `fuzz`, `chain` for multi-skill DAG workflows such as `saas-launch-gate`, `ai-agent-hardening`, `fintech-settlement-gate`, `zero-debt-release`).
+29. `cobalt_batch` — Execute multiple MCP tools concurrently in a single JSON-RPC round-trip (`Promise.allSettled`).
+30. `cobalt_run_benchmark` — Run performance, KV-Cache, and latency benchmark suite across all engines.
+31. `cobalt_git_hooks` — Install, inspect, or remove Sovereign Guard Git pre-commit hooks.
+32. `cobalt_optimize_budget` — Compute dynamic token budget allocations and context window slices.
+33. `cobalt_skill_drift` — Audit all 160 skills for structural drift, frontmatter compliance, and health scores (`100/100`).
+34. `cobalt_terminal_monitor` — Real-time system health, memory, and swarm telemetry monitor.
+35. `cobalt_speculative_consensus` — Parallel multi-draft speculative execution with AST-aware consensus arbitration.
+36. `cobalt_detect_stack` — Auto-detect project tech stack (`package.json`, `Cargo.toml`, `go.mod`, `pyproject.toml`) and recommend matching skills.
+37. `cobalt_tool_profile` — Dynamically switch active MCP tool exposure profiles (`full`, `core`, `frontend`, `backend`, `security`, `ai-mcp`) to cut schema token overhead by up to 75%.
+38. `cobalt_gemini_cache` — Prepare repository context caching payloads and estimate tokens for Gemini 4 Pro / 3.8 Flash Context Caching API (>32k tokens, 75–90% discount).
+39. `cobalt_gemini_budget` — Dynamic System-2 thinking budget controller generating calibrated `thinkingConfig` (`2K–64K` tokens) for Gemini 4 Pro / 3.8 Flash.
+40. `cobalt_sentinel_audit` — Fast in-memory Sentinel Gate auditing candidate or workspace files against Anti-Slop Pillars 1–7, 5-state UI contracts, and SQL RLS before persistence.
+41. `cobalt_blackboard` — Swarm A2A Shared Blackboard to read, write, or list shared schemas, API DTOs, and architectural decisions across concurrent subagents.
+42. `cobalt_evolve_skill` — Autonomous Skill & Codex Evolver inspecting codebases, detecting framework drift, and synthesizing Gold-Standard skills and cross-IDE rules.
+43. `cobalt_a2a_card` — Generate or export RFC-A2A Protocol Agent Card (`/.well-known/agent.json`) for federated multi-agent discovery and handshakes.
+44. `cobalt_drift_heal` — P8 Tri-Layer Schema Drift Healer detecting structural drift across PostgreSQL DDL, Drizzle ORM, Prisma, and TypeScript/Zod/OpenAPI contracts.
+45. `cobalt_worktree_swarm` — Ephemeral Git worktree isolation (`create`, `merge`, `remove`, `cleanup`) under `.agents/worktrees` to prevent subagent file collisions.
+46. `cobalt_semantic_search` — Zero-cost local semantic code and skill search via in-process TF-IDF n-gram vectors with zero API tokens.
+47. `cobalt_micro_tdd` — In-memory hot-loop micro-TDD compiler transpiling and running code assertions in `<15ms` isolated VM without disk I/O.
+48. `cobalt_visual_heal` — Multimodal Vision UI and layout self-healing auditing WCAG 2.2 44px touch targets, focus rings, overflow, and synthesizing drop-in patches.
+49. `cobalt_audit_tarball` — Supply-chain npm tarball and lifecycle hook auditor verifying zero forbidden files, secrets, or dangerous install scripts.
+50. `cobalt_audit_bloat` — Zero-bloat skill compression and pairwise Jaccard overlap analyzer identifying oversized skills and redundancy candidates.
+51. `cobalt_eval_skills` — Deterministic skill routing and token-compression eval harness measuring Top-8 recall, Precision@3, MRR, and negative routing rejection.
 
 ### ⚡ Cobalt Studio Cockpit & Remote MCP (Visual Dashboard)
 Cobalt features a zero-dependency local web cockpit with interactive panels, topological DAG workflow designer, and Server-Sent Events (SSE) remote transport:
@@ -455,7 +455,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: roedyrustam/cobalt/.github/actions/vibes-guard@main
+      - uses: roedyrustam/cobalt/.github/actions/cobalt-guard@main
         with:
           strict: 'true'
 ```
@@ -608,7 +608,7 @@ cobalt hooks install              # Memasang Git pre-commit hook untuk menegakka
 ### ⚡ Mesin Eksekusi Skill & Auto-Router Kontekstual (`skill-rules-engine`)
 Setiap skill dari 160 skill dilengkapi dengan eksekusi deterministik dan guardrail aktif:
 - **Guardrail AST & Regex Spesifik per Skill (`rules` / `verify`)**: Menegakkan invarian spesifik framework secara otomatis (Next.js 16 async `params`, React 19 Compiler & larangan `fetch` di dalam `useEffect`, Tailwind v4 `@theme`, Vue 3.5 `<script setup>` & Pinia, Svelte 5 Runes, komentar wajib `// SAFETY:` & larangan `.unwrap()` pada Rust, penanganan error Go, Pydantic v2 `.model_dump()`, PostgreSQL RLS, verifikasi tanda tangan HMAC `timingSafeEqual` & tipe mata uang integer pada DOKU/SNAP BI, larangan tag `:latest` Docker, serta proteksi `stdout` MCP stdio).
-- **Auto-Router File & Intent Kontekstual (`cobalt skill exec auto verify --file=<path>`)**: Mencocokkan ekstensi file (`.rs`, `.go`, `.py`, `.vue`, `.svelte`, `.tsx`, `Dockerfile`, `.sql`, `.wgsl`) dan *import signature* secara otomatis ke skill terkait serta memvalidasinya di dalam `vibes_verify_gate`.
+- **Auto-Router File & Intent Kontekstual (`cobalt skill exec auto verify --file=<path>`)**: Mencocokkan ekstensi file (`.rs`, `.go`, `.py`, `.vue`, `.svelte`, `.tsx`, `Dockerfile`, `.sql`, `.wgsl`) dan *import signature* secara otomatis ke skill terkait serta memvalidasinya di dalam `cobalt_verify_gate`.
 - **Pemuatan Skill Terpilah Bahasa (`--lang=en|id`)**: Memuat hanya seksi Bahasa Inggris atau Bahasa Indonesia dari `SKILL.md` (dengan opsi pemangkasan tabel statis), menghemat **45–55% token *context window*** tanpa kehilangan satu pun blueprint kode.
 - **Pemotongan Blueprint Cerdas Sadar-AST**: Mengekstrak tanda tangan fungsi/komponen secara utuh dan mengindeks seluruh 1.081 blok kode berdasarkan judul sub-bab Markdown (`--query=<kata-kunci>`).
 
@@ -688,7 +688,7 @@ npm test
 - `cobalt init <project-name>` — 初始化 8 阶段端到端项目架构。
 - `cobalt ui` — 终端交互式 TUI 界面，可视化选择与安装技能。
 - `cobalt studio [--port <n>]` — 启动本地 Web Studio 驾驶舱仪表板 (策略一致性门禁、模块探索与 P1-P8 引擎)。
-- `cobalt bridge policy [compile|check]` — 将 `.vibesrc.json` 与 `.vibes/local-rules.json` 编译为多 IDE 原生规则并校验 SHA-256 哈希一致性。
+- `cobalt bridge policy [compile|check]` — 将 `.cobaltrc.json` 与 `.cobalt/local-rules.json` 编译为多 IDE 原生规则并校验 SHA-256 哈希一致性。
 - `cobalt recipe list` — 列出预置技能配方套件 (ai-stack, fullstack-pro, fintech-core, spec-driven-api)。
 - `cobalt docs [markdown|json]` — 导出可选模块目录至终端、`CATALOG.md` 或 `CATALOG.json`。
 - `cobalt guard` — 运行完整的 20 个核心验证器与 Sovereign Guard CI 门禁流水线 (支持 SARIF v2.1.0)。
@@ -778,7 +778,7 @@ npm test
 - `cobalt init <project-name>` — Initialisiert die 8-Phasen-Zero-To-Prod-Architektur.
 - `cobalt ui` — Interaktives Terminal-TUI zur visuellen Auswahl und Installation von Skills.
 - `cobalt studio [--port <n>]` — Startet das lokale Web-Studio-Dashboard (Policy-Paritäts-Gate, Modul-Explorer und P1–P8 Cockpit).
-- `cobalt bridge policy [compile|check]` — Kompiliert `.vibesrc.json` und `.vibes/local-rules.json` in native IDE-Regeln mit SHA-256-Drift-Prüfung.
+- `cobalt bridge policy [compile|check]` — Kompiliert `.cobaltrc.json` und `.cobalt/local-rules.json` in native IDE-Regeln mit SHA-256-Drift-Prüfung.
 - `cobalt recipe list` — Listet kuratierte Skill-Pakete auf (ai-stack, fullstack-pro, fintech-core, spec-driven-api).
 - `cobalt docs [markdown|json]` — Exportiert den optionalen Modulkatalog ins Terminal, als `CATALOG.md` oder `CATALOG.json`.
 - `cobalt guard` — Führt alle 20 Kern-Verifizierer und das Sovereign Guard CI-Gate aus (inkl. SARIF v2.1.0).
@@ -868,7 +868,7 @@ npm test
 - `cobalt init <project-name>` — 8フェーズ Zero-To-Prod 開発プロジェクトを初期化。
 - `cobalt ui` — スキルを視覚的に選択してインストールするインタラクティブなターミナル TUI。
 - `cobalt studio [--port <n>]` — ローカル Web Studio コックピットを起動 (ポリシー整合性ゲート、モジュール探索、P1–P8 エンジン)。
-- `cobalt bridge policy [compile|check]` — `.vibesrc.json` と `.vibes/local-rules.json` を各 IDE ネイティブ形式へコンパイルし、SHA-256 ハッシュで整合性を検証。
+- `cobalt bridge policy [compile|check]` — `.cobaltrc.json` と `.cobalt/local-rules.json` を各 IDE ネイティブ形式へコンパイルし、SHA-256 ハッシュで整合性を検証。
 - `cobalt recipe list` — キュレーションされたスキルレシピ一覧 (ai-stack, fullstack-pro, fintech-core, spec-driven-api)。
 - `cobalt docs [markdown|json]` — 任意モジュールカタログをターミナル、`CATALOG.md`、または `CATALOG.json` に出力。
 - `cobalt guard` — 20 のコアベリファイアおよび Sovereign Guard CI ゲートを実行 (SARIF v2.1.0 出力対応)。

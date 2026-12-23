@@ -68,7 +68,7 @@ MODEL EMITS MULTIPLE TOOL CALLS
               │
               ▼
 ┌───────────────────────────────┐
-│ MCP BATCH DISPATCHER          │  vibes_batch wrapper
+│ MCP BATCH DISPATCHER          │  cobalt_batch wrapper
 └─────────────┬─────────────────┘
               │
     ┌─────────┼─────────┐

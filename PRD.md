@@ -12,7 +12,7 @@
 2. Non-deterministic execution and hallucinated command flags.
 3. Inability to run automated verification loops, TDD self-healing, or AST inspections without manual intervention.
 
-The **Skill-as-a-Tool (SaaT) Engine** bridges declarative skill knowledge with deterministic runtime execution. Every skill domain is endowed with executable actions accessible via CLI (`cobalt skill exec`) and FastMCP protocol (`vibes_skill_dispatch`).
+The **Skill-as-a-Tool (SaaT) Engine** bridges declarative skill knowledge with deterministic runtime execution. Every skill domain is endowed with executable actions accessible via CLI (`cobalt skill exec`) and FastMCP protocol (`cobalt_skill_dispatch`).
 
 ---
 
@@ -26,7 +26,7 @@ The **Skill-as-a-Tool (SaaT) Engine** bridges declarative skill knowledge with d
   - Supports `--format=json|table|pretty`.
   - Exit code `0` on success, non-zero with structured error payload on failure.
 
-### FR-02: Native MCP Skill Bridge (`vibes_skill_dispatch`)
+### FR-02: Native MCP Skill Bridge (`cobalt_skill_dispatch`)
 - **User Story**: As an AI coding agent or Frontier LLM (Gemini 2.5 Pro, Claude Sonnet 4 / Opus 4, GPT-4.1 / o3), I want to invoke skill actions directly via FastMCP with strict JSON schema validation.
 - **Acceptance Criteria**:
   - Exposed via `cli/mcp-server.mjs`.
@@ -53,10 +53,10 @@ The **Skill-as-a-Tool (SaaT) Engine** bridges declarative skill knowledge with d
 
 ## 3. API Contract Specification
 
-### Endpoint / MCP Tool: `vibes_skill_dispatch`
+### Endpoint / MCP Tool: `cobalt_skill_dispatch`
 ```json
 {
-  "name": "vibes_skill_dispatch",
+  "name": "cobalt_skill_dispatch",
   "description": "Executes a deterministic tool action provided by a specialized cobalt skill.",
   "parameters": {
     "type": "object",

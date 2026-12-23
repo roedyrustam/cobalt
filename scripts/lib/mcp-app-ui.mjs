@@ -1,6 +1,6 @@
 /**
  * Cobalt Native MCP App UI Renderer (Zero-Dependency Interactive HTML + MCP Apps Bridge)
- * Produces interactive HTML views for MCP `ui://vibes/*` resources rendered inside
+ * Produces interactive HTML views for MCP `ui://cobalt/*` resources rendered inside
  * Antigravity, Claude Desktop, and Cursor inline/side-pane MCP App hosts.
  */
 
@@ -56,9 +56,9 @@ const MCP_BRIDGE_CLIENT_SCRIPT = `<script>
     }).then((r) => r.json()).catch((err) => ({ error: { message: err.message } }));
   }
 
-  window.vibesMcpBridge = {
+  window.cobaltMcpBridge = {
     initialize() {
-      return postToHost('ui/initialize', { clientInfo: { name: 'vibes-cockpit-ui', version: '${ECOSYSTEM_META.version}' } });
+      return postToHost('ui/initialize', { clientInfo: { name: 'cobalt-cockpit-ui', version: '${ECOSYSTEM_META.version}' } });
     },
     callTool(name, args) {
       setOutput('Executing ' + name + '...');
@@ -69,7 +69,7 @@ const MCP_BRIDGE_CLIENT_SCRIPT = `<script>
     }
   };
 
-  window.vibesMcpBridge.initialize();
+  window.cobaltMcpBridge.initialize();
 })();
 </script>`;
 
@@ -134,9 +134,9 @@ export function renderMcpAppCockpitHtml(state = {}) {
   <div class="panel">
     <h2>Live Host Actions (MCP tools/call)</h2>
     <div class="btn-group">
-      <button type="button" onclick="window.vibesMcpBridge.callTool('vibes_detect_stack', {})">Detect Stack</button>
-      <button type="button" onclick="window.vibesMcpBridge.callTool('vibes_eval_skills', {})">Run Skill Eval</button>
-      <button type="button" onclick="window.vibesMcpBridge.callTool('vibes_swarm_bus', { action: 'status' })">Refresh Bus</button>
+      <button type="button" onclick="window.cobaltMcpBridge.callTool('cobalt_detect_stack', {})">Detect Stack</button>
+      <button type="button" onclick="window.cobaltMcpBridge.callTool('cobalt_eval_skills', {})">Run Skill Eval</button>
+      <button type="button" onclick="window.cobaltMcpBridge.callTool('cobalt_swarm_bus', { action: 'status' })">Refresh Bus</button>
     </div>
     <pre id="mcp-action-output">Ready for interactive MCP host actions.</pre>
   </div>
@@ -154,7 +154,7 @@ export function renderMcpAppCockpitHtml(state = {}) {
       });
       const badge = document.getElementById('active-profile-badge');
       if (badge) badge.textContent = 'v${escapeHtml(ECOSYSTEM_META.version)} • Profile: ' + profile;
-      window.vibesMcpBridge.callTool('vibes_tool_profile', { action: 'set', profile: profile });
+      window.cobaltMcpBridge.callTool('cobalt_tool_profile', { action: 'set', profile: profile });
     };
   </script>
 </body>
@@ -192,7 +192,7 @@ export function renderMcpAppAuditHtml(summary = {}) {
   <div class="card">
     <div class="top">
       <div class="score">${score}/100</div>
-      <button type="button" onclick="window.vibesMcpBridge.callTool('vibes_verify_gate', { target: 'index.js' })">Re-run Verify Gate</button>
+      <button type="button" onclick="window.cobaltMcpBridge.callTool('cobalt_verify_gate', { target: 'index.js' })">Re-run Verify Gate</button>
     </div>
     <div class="sub">Cobalt v${escapeHtml(ECOSYSTEM_META.version)} • Anti-Slop &amp; Guardrail Report</div>
     <div class="controls">

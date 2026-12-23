@@ -299,7 +299,7 @@ export async function safeFetch(url: string) {
 });
 
 test('pdp-audit: passes compliant project with legal trio and zero raw PII logs', async () => {
-  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'vibes-pdp-clean-'));
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-pdp-clean-'));
   try {
     await fs.mkdir(path.join(tmpDir, 'app', 'privacy'), { recursive: true });
     await fs.mkdir(path.join(tmpDir, 'app', 'terms'), { recursive: true });

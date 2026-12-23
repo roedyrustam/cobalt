@@ -120,7 +120,7 @@ Production code templates offloaded via Progressive Disclosure from `SKILL.md`.
     <div class="expanded-leading">
       <div class="app-icon-badge">⚡</div>
       <div class="expanded-meta">
-        <span class="text-caption font-medium text-secondary">Vibes Task</span>
+        <span class="text-caption font-medium text-secondary">Cobalt Task</span>
         <span class="text-headline font-semibold">Running Benchmark</span>
       </div>
     </div>

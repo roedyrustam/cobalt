@@ -209,7 +209,7 @@ export async function runHooks(action) {
       console.log('\n🪝 Cobalt Git Pre-Commit Hook Status:');
       console.log(`  Git Repository   : ${status.isGitRepo ? 'Yes' : 'No'}`);
       console.log(`  Hook Installed   : ${status.installed ? 'Yes' : 'No'}`);
-      console.log(`  Managed by Cobalt : ${status.managedByVibes ? 'Yes' : 'No'}`);
+      console.log(`  Managed by Cobalt : ${status.managedByCobalt ? 'Yes' : 'No'}`);
       if (status.hookPath) console.log(`  Hook Location    : ${status.hookPath}`);
       console.log(`  Status Message   : ${status.message}\n`);
     } else {

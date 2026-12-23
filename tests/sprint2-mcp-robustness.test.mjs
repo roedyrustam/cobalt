@@ -29,7 +29,7 @@ test('Sprint 2 MCP conformance & robustness', async (t) => {
   });
 
   await t.test('validates arguments against tool inputSchema at runtime', async () => {
-    const getSkill = TOOLS.find((tool) => tool.name === 'vibes_get_skill');
+    const getSkill = TOOLS.find((tool) => tool.name === 'cobalt_get_skill');
     assert.equal(validateToolArguments(getSkill, { skillName: 'anti-slop' }).valid, true);
     assert.equal(validateToolArguments(getSkill, {}).valid, false);
     assert.equal(validateToolArguments(getSkill, { skillName: 123 }).valid, false);
@@ -40,7 +40,7 @@ test('Sprint 2 MCP conformance & robustness', async (t) => {
       jsonrpc: '2.0',
       id: 11,
       method: 'tools/call',
-      params: { name: 'vibes_get_skill', arguments: {} }
+      params: { name: 'cobalt_get_skill', arguments: {} }
     });
     assert.equal(missing.error.code, -32602);
     assert.match(missing.error.message, /skillName/);
@@ -49,7 +49,7 @@ test('Sprint 2 MCP conformance & robustness', async (t) => {
       jsonrpc: '2.0',
       id: 12,
       method: 'tools/call',
-      params: { name: 'vibes_get_skill', arguments: { skillName: 'anti-slop', tier: 'turbo' } }
+      params: { name: 'cobalt_get_skill', arguments: { skillName: 'anti-slop', tier: 'turbo' } }
     });
     assert.equal(wrongEnum.error.code, -32602);
     assert.match(wrongEnum.error.message, /reasoning/);
@@ -60,7 +60,7 @@ test('Sprint 2 MCP conformance & robustness', async (t) => {
       jsonrpc: '2.0',
       id: 13,
       method: 'tools/call',
-      params: { name: 'vibes_eval_sandbox', arguments: {} }
+      params: { name: 'cobalt_eval_sandbox', arguments: {} }
     });
     assert.equal(failed.error, undefined);
     assert.equal(failed.result.isError, true);
@@ -78,7 +78,7 @@ test('Sprint 2 MCP conformance & robustness', async (t) => {
       jsonrpc: '2.0',
       id: 17,
       method: 'tools/call',
-      params: { name: 'vibes_ci_heal', arguments: { commandOrLog: 'noop', apply: false } }
+      params: { name: 'cobalt_ci_heal', arguments: { commandOrLog: 'noop', apply: false } }
     });
     assert.ok(!legacyAlias.error, legacyAlias.error?.message);
     assert.ok(legacyAlias.result || legacyAlias.result?.isError !== undefined);
@@ -96,7 +96,7 @@ test('Sprint 2 MCP conformance & robustness', async (t) => {
     assert.deepEqual(order, ['slow', 'fast', 'after-error']);
   });
 
-  await t.test('vibes_batch serializes mutating tools and preserves result order', async () => {
+  await t.test('cobalt_batch serializes mutating tools and preserves result order', async () => {
     const originalProfile = getActiveProfile();
     try {
       const batchRes = await handleRpcRequest({
@@ -104,12 +104,12 @@ test('Sprint 2 MCP conformance & robustness', async (t) => {
         id: 15,
         method: 'tools/call',
         params: {
-          name: 'vibes_batch',
+          name: 'cobalt_batch',
           arguments: {
             calls: [
-              { tool: 'vibes_tool_profile', arguments: { action: 'set', profile: 'core' } },
-              { tool: 'vibes_tool_profile', arguments: { action: 'set', profile: 'full' } },
-              { tool: 'vibes_list_skills', arguments: { domain: 'frontend' } }
+              { tool: 'cobalt_tool_profile', arguments: { action: 'set', profile: 'core' } },
+              { tool: 'cobalt_tool_profile', arguments: { action: 'set', profile: 'full' } },
+              { tool: 'cobalt_list_skills', arguments: { domain: 'frontend' } }
             ]
           }
         }
@@ -120,9 +120,9 @@ test('Sprint 2 MCP conformance & robustness', async (t) => {
       assert.equal(payload.batchSize, 3);
       assert.equal(payload.successful, 3);
       assert.deepEqual(payload.results.map((r) => r.tool), [
-        'vibes_tool_profile',
-        'vibes_tool_profile',
-        'vibes_list_skills'
+        'cobalt_tool_profile',
+        'cobalt_tool_profile',
+        'cobalt_list_skills'
       ]);
       assert.equal(getActiveProfile(), 'full');
 
@@ -131,10 +131,10 @@ test('Sprint 2 MCP conformance & robustness', async (t) => {
         id: 16,
         method: 'tools/call',
         params: {
-          name: 'vibes_batch',
+          name: 'cobalt_batch',
           arguments: {
             calls: [
-              { tool: 'vibes_batch', arguments: { calls: [] } }
+              { tool: 'cobalt_batch', arguments: { calls: [] } }
             ]
           }
         }

@@ -10,10 +10,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PLUGIN_ROOT = path.resolve(__dirname, '..');
 const INSTALL_BIN = path.join(PLUGIN_ROOT, 'scripts', 'install.js');
-const VIBES_BIN = path.join(PLUGIN_ROOT, 'cli', 'cobalt.mjs');
+const COBALT_BIN = path.join(PLUGIN_ROOT, 'cli', 'cobalt.mjs');
 
 test('npx cobalt (install.js) forwards guard subcommand to consumer repo and emits SARIF 2.1.0', async () => {
-  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'vibes-consumer-dirty-'));
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-consumer-dirty-'));
   try {
     await fs.mkdir(path.join(tmpDir, 'app', 'posts', '[id]'), { recursive: true });
     await fs.writeFile(
@@ -49,7 +49,7 @@ test('npx cobalt (install.js) forwards guard subcommand to consumer repo and emi
 });
 
 test('cobalt guard passes clean consumer repo in consumer mode', async () => {
-  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'vibes-consumer-clean-'));
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-consumer-clean-'));
   try {
     await fs.mkdir(path.join(tmpDir, 'app', 'posts', '[id]'), { recursive: true });
     await fs.writeFile(
@@ -63,7 +63,7 @@ test('cobalt guard passes clean consumer repo in consumer mode', async () => {
       'utf8'
     );
 
-    const result = spawnSync(process.execPath, [VIBES_BIN, 'guard', '--json'], {
+    const result = spawnSync(process.execPath, [COBALT_BIN, 'guard', '--json'], {
       cwd: tmpDir,
       encoding: 'utf8'
     });
@@ -79,7 +79,7 @@ test('cobalt guard passes clean consumer repo in consumer mode', async () => {
 });
 
 test('npx cobalt (install.js) forwards fix subcommand to consumer repo', async () => {
-  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'vibes-consumer-fix-'));
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-consumer-fix-'));
   try {
     const cssPath = path.join(tmpDir, 'app.css');
     await fs.writeFile(cssPath, '@tailwind base;\n@tailwind components;\n@tailwind utilities;\n', 'utf8');

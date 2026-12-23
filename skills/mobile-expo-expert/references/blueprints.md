@@ -40,7 +40,7 @@ export function AppThemeProvider({ children }: { children: React.ReactNode }) {
 import * as SecureStore from 'expo-secure-store';
 import * as LocalAuthentication from 'expo-local-authentication';
 
-const REFRESH_TOKEN_KEY = 'vibes.auth.refresh_token';
+const REFRESH_TOKEN_KEY = 'cobalt.auth.refresh_token';
 
 export async function saveHardwareProtectedToken(token: string): Promise<void> {
   await SecureStore.setItemAsync(REFRESH_TOKEN_KEY, token, {

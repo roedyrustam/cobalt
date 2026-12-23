@@ -137,7 +137,7 @@ jobs:
       - name: Build and Push Immutable Digest Image
         id: build_image
         run: |
-          IMAGE_URI="123456789012.dkr.ecr.ap-southeast-1.amazonaws.com/vibes-api:${GITHUB_SHA}"
+          IMAGE_URI="123456789012.dkr.ecr.ap-southeast-1.amazonaws.com/cobalt-api:${GITHUB_SHA}"
           docker build --pull -t "${IMAGE_URI}" .
           docker push "${IMAGE_URI}"
 

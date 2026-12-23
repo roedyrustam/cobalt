@@ -1,8 +1,8 @@
 {
-  "schema": "vibes-skill-slices/v6.0.0",
+  "schema": "cobalt-skill-slices/v6.0.0",
   "version": "6.0.0",
-  "compiledAt": "2026-12-23T20:52:48.372Z",
-  "contentDigest": "46cdd780d8aa9ccb8e965feb8f6df830946df558a1c9af67a2bc0dcf8ae6747d",
+  "compiledAt": "2026-12-23T21:00:41.909Z",
+  "contentDigest": "29f5618e20edfe16d5d8900d927bc47d39da960621dc0803b01233a6c7a9a35c",
   "totalSkills": 160,
   "totalCodeBlueprints": 889,
   "domains": {
@@ -210,8 +210,8 @@
     }
   },
   "metrics": {
-    "fullRegistryTokensApprox": 264354,
-    "compiledSlicesTokensApprox": 52607,
+    "fullRegistryTokensApprox": 264355,
+    "compiledSlicesTokensApprox": 52608,
     "avgTokensPerSlice": 329,
     "tokenReductionPercent": "80%"
   },
@@ -2166,7 +2166,7 @@
       "cli": "cobalt skill exec browser-extension-mv3-pro verify",
       "snippet": {
         "lang": "json",
-        "code": "{\n  \"manifest_version\": 3,\n  \"name\": \"Vibes AI Copilot & Analyzer\",\n  \"version\": \"1.0.0\",\n  \"description\": \"Production-grade AI companion extension built with Manifest V3 and React 19.\","
+        "code": "{\n  \"manifest_version\": 3,\n  \"name\": \"Cobalt AI Copilot & Analyzer\",\n  \"version\": \"1.0.0\",\n  \"description\": \"Production-grade AI companion extension built with Manifest V3 and React 19.\","
       }
     },
     "bun-runtime-expert": {
@@ -6680,7 +6680,7 @@
       "cli": "cobalt skill exec passkeys-webauthn-identity-expert verify",
       "snippet": {
         "lang": "json",
-        "code": "{\n  \"origins\": [\n    \"https://app.vibes-platform.io\",\n    \"https://id.vibes-platform.io\",\n    \"https://eu.vibes-platform.io\""
+        "code": "{\n  \"origins\": [\n    \"https://app.cobalt-platform.io\",\n    \"https://id.cobalt-platform.io\",\n    \"https://eu.cobalt-platform.io\""
       }
     },
     "payment-gateway-expert": {

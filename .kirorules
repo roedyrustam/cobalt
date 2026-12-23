@@ -45,4 +45,4 @@ Analyze constraints, critique assumptions, and validate NFRs before editing file
 3. **Surgical Subagent Slicing**: Pass only target file paths, types, and `CONTEXT_MAP.md` slices — never full transcripts.
 4. **Adaptive Model Cascading**: Match task complexity to Fast / Balanced / Deep Reasoning tiers.
 5. **Compact Checkpoints**: Compress sessions >25 turns into `<300` token YAML in `CHECKPOINT.md`.
-6. **High Information Density**: Read targeted line ranges (`StartLine`/`EndLine`) and prefer compact skill slices (`vibes_get_skill` with `mode: "compact"`).
+6. **High Information Density**: Read targeted line ranges (`StartLine`/`EndLine`) and prefer compact skill slices (`cobalt_get_skill` with `mode: "compact"`).

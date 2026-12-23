@@ -66,7 +66,7 @@ export function createSlidingWindowRateLimiter({ maxRequests = 120, windowMs = 6
 }
 
 function getAllowedOriginsSet() {
-  const raw = process.env.VIBES_ALLOWED_ORIGINS || '';
+  const raw = process.env.COBALT_ALLOWED_ORIGINS || '';
   const origins = raw.split(',').map((s) => s.trim()).filter(Boolean);
   return new Set(origins);
 }
@@ -116,7 +116,7 @@ function readJsonBodyWithLimit(req, maxBytes = 1048576) {
  */
 export function createSseServer({
   port = 3333,
-  host = process.env.VIBES_HOST || '127.0.0.1',
+  host = process.env.COBALT_HOST || '127.0.0.1',
   options = {},
   handleRpcRequest,
   getActiveProfile,
@@ -129,10 +129,10 @@ export function createSseServer({
   const limiter = createSlidingWindowRateLimiter({ maxRequests: rateLimitPerMin, windowMs: 60_000 });
   const allowedOriginsSet = getAllowedOriginsSet();
 
-  let authToken = options.token || process.env.VIBES_MCP_TOKEN || null;
+  let authToken = options.token || process.env.COBALT_MCP_TOKEN || null;
   if (!isLoopbackHost(host) && !authToken && !options.allowUnauthenticated) {
     authToken = crypto.randomBytes(32).toString('hex');
-    process.stderr.write(`[Cobalt MCP Security] Non-loopback host (${host}) detected without VIBES_MCP_TOKEN. Auto-generated bearer token: ${authToken}\n`);
+    process.stderr.write(`[Cobalt MCP Security] Non-loopback host (${host}) detected without COBALT_MCP_TOKEN. Auto-generated bearer token: ${authToken}\n`);
   }
 
   const keepaliveTimer = setInterval(() => {

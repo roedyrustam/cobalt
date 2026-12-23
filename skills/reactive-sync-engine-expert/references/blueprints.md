@@ -296,7 +296,7 @@ export class LocalOpfsReplica {
   private db: PGlite | null = null;
 
   public async initialize(schemaVersion = 1): Promise<void> {
-    this.db = await PGlite.create(`opfs-ahp://vibes-replica-v${schemaVersion}`);
+    this.db = await PGlite.create(`opfs-ahp://cobalt-replica-v${schemaVersion}`);
     await this.db.exec(`
       CREATE TABLE IF NOT EXISTS local_issues (
         id TEXT PRIMARY KEY,
@@ -370,5 +370,5 @@ CREATE POLICY tenant_isolation_mutation_dedup ON public.client_mutation_dedup
 CREATE INDEX idx_mutation_dedup_tenant_created
     ON public.client_mutation_dedup (tenant_id, created_at);
 
-CREATE PUBLICATION vibes_reactive_sync_pub FOR TABLE public.issues;
+CREATE PUBLICATION cobalt_reactive_sync_pub FOR TABLE public.issues;
 ```

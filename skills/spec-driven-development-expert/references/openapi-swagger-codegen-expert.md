@@ -32,7 +32,7 @@ Dedicated expert guide for API contract-first development using OpenAPI 3.1 (wit
 # specs/openapi.yaml
 openapi: 3.1.0
 info:
-  title: Vibes Core Service API
+  title: Cobalt Core Service API
   version: 1.0.0
   description: High-scale contract-first API with strict schema validation.
 servers:

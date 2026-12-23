@@ -228,8 +228,8 @@ jobs:
 ```json
 {
   "@context": "https://openvex.dev/ns/v0.2.0",
-  "@id": "https://vibes-platform.io/vex/2026-01-release",
-  "author": "Vibes Security Engineering <security@vibes-platform.io>",
+  "@id": "https://cobalt-platform.io/vex/2026-01-release",
+  "author": "Cobalt Security Engineering <security@cobalt-platform.io>",
   "timestamp": "2026-11-11T00:00:00Z",
   "version": 1,
   "statements": [
@@ -240,7 +240,7 @@ jobs:
       },
       "products": [
         {
-          "@id": "pkg:oci/vibes-api@sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+          "@id": "pkg:oci/cobalt-api@sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
           "subcomponents": [
             {
               "@id": "pkg:npm/xml-parser-lib@3.2.1"

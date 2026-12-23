@@ -321,7 +321,7 @@ SELECT
     date_trunc('day', recorded_at) AS day_bucket,
     count(*) AS total_events,
     sum(cost_micros) / 1000000.0 AS cost_usd
-FROM iceberg_scan('s3://vibes-lakehouse/iceberg/telemetry_events', allow_moved_paths = true)
+FROM iceberg_scan('s3://cobalt-lakehouse/iceberg/telemetry_events', allow_moved_paths = true)
 WHERE recorded_at >= current_date - INTERVAL '30 days'
 GROUP BY tenant_id, day_bucket
 ORDER BY day_bucket DESC

@@ -28,7 +28,7 @@ const SHOWCASE_MIME_TYPES = {
   '.gif': 'image/gif'
 };
 
-const ROOT_SHOWCASE_ASSETS = new Set(['/styles.css', '/app.js', '/skills-data.js', '/vibes-logo.png']);
+const ROOT_SHOWCASE_ASSETS = new Set(['/styles.css', '/app.js', '/skills-data.js', '/cobalt-logo.png']);
 
 export async function handleCoreRoutes({ req, res, pathname, port, allowedOrigin, readOnly, sendJson, sendError }) {
   if (req.method !== 'GET') return false;

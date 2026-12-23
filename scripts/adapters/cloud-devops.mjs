@@ -47,7 +47,7 @@ export const cloudDevopsAdapter = {
           }
         }
         return {
-          engine: 'vibes-cloud-sre-auditor',
+          engine: 'cobalt-cloud-sre-auditor',
           standards: ['SLSA Level 3', 'Distroless Rootless Containers', 'OpenTelemetry W3C TraceContext'],
           passed: findings.filter(f => f.severity === 'HIGH' || f.severity === 'CRITICAL').length === 0,
           findingsCount: findings.length,

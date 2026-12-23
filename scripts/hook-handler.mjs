@@ -41,8 +41,8 @@ function ensureDir(dir) {
  * Falls back to a deterministic per-workspace temp directory when the workspace is read-only.
  */
 export function resolveRuntimeMemoryDir(cwd = process.cwd()) {
-  if (process.env.VIBES_MEMORY_DIR) {
-    const customDir = path.resolve(process.env.VIBES_MEMORY_DIR);
+  if (process.env.COBALT_MEMORY_DIR) {
+    const customDir = path.resolve(process.env.COBALT_MEMORY_DIR);
     ensureDir(customDir);
     return customDir;
   }
@@ -222,7 +222,7 @@ export function matchPromptSkills(promptText = '', options = {}) {
     }
   }
 
-  // Tie-breaker boost for active skills pinned in `.vibesrc.json`
+  // Tie-breaker boost for active skills pinned in `.cobaltrc.json`
   for (const [skillName, score] of scores.entries()) {
     if (score > 0 && workspaceSkills.has(skillName)) {
       scores.set(skillName, score + 3);
@@ -314,7 +314,7 @@ async function run() {
     const cwd = payload.cwd || process.cwd();
     const promptText = String(payload.prompt || payload.userMessage || payload.message || '');
     const workspaceProfile = loadWorkspaceProfileSync(cwd);
-    const rawTier = process.env.VIBES_MODEL_TIER || workspaceProfile?.modelTier || 'balanced';
+    const rawTier = process.env.COBALT_MODEL_TIER || workspaceProfile?.modelTier || 'balanced';
     const modelTier = ['reasoning', 'balanced', 'fast'].includes(rawTier) ? rawTier : 'balanced';
     const skills = matchPromptSkills(promptText, {
       cwd,
@@ -323,13 +323,13 @@ async function run() {
     const profileHint = recommendProfileHint({ prompt: promptText });
     if (skills.length > 0) {
       const profileSuffix = profileHint
-        ? ` MCP profile hint: vibes_tool_profile(action="set", profile="${profileHint}").`
+        ? ` MCP profile hint: cobalt_tool_profile(action="set", profile="${profileHint}").`
         : '';
       process.stdout.write(JSON.stringify({
         injectSteps: [
           {
             systemMessage: {
-              systemMessage: `[Cobalt Router] Matched domain skills for this turn: ${skills.join(', ')}. Use vibes_get_skill (mode="compact", tier="${modelTier}") or vibes_skill_dispatch for surgical rules.${profileSuffix}`
+              systemMessage: `[Cobalt Router] Matched domain skills for this turn: ${skills.join(', ')}. Use cobalt_get_skill (mode="compact", tier="${modelTier}") or cobalt_skill_dispatch for surgical rules.${profileSuffix}`
             }
           }
         ]

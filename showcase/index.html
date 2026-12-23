@@ -16,11 +16,11 @@
   <meta property="og:description"
     content="160 verified skills, 6 IDE bridges, deterministic KV-caching, sub-millisecond local tools, and zero AI slop.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="vibes-logo.png">
+  <meta property="og:image" content="cobalt-logo.png">
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="styles.css">
-  <link rel="icon" type="image/png" href="vibes-logo.png">
+  <link rel="icon" type="image/png" href="cobalt-logo.png">
 
   <!-- LLMO & GEO (Generative Engine Optimization) Links -->
   <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM-friendly Project Specification">
@@ -89,11 +89,11 @@
     (function () {
       var optedIn = false;
       try {
-        optedIn = window.localStorage.getItem('vibes_telemetry_opt_in') === '1';
+        optedIn = window.localStorage.getItem('cobalt_telemetry_opt_in') === '1';
       } catch (_err) {
         optedIn = false;
       }
-      var telemetryKey = typeof window.VIBES_TELEMETRY_KEY === 'string' ? window.VIBES_TELEMETRY_KEY.trim() : '';
+      var telemetryKey = typeof window.COBALT_TELEMETRY_KEY === 'string' ? window.COBALT_TELEMETRY_KEY.trim() : '';
       if (!optedIn || !telemetryKey) return;
       !function (t, e) { var o, n, p, r; e.__SV || (window.posthog = e, e._i = [], e.init = function (i, s, a) { function g(t, e) { var o = e.split("."); 2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } } (p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r); var u = e; for (void 0 !== a ? u = e[a] = [] : a = "posthog", u.people = u.people || [], u.toString = function (t) { var e = "posthog"; return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e }, u.people.toString = function () { return u.toString(1) + ".people (stub)" }, o = "init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "), n = 0; n < o.length; n++)g(u, o[n]); e._i.push([i, s, a]) }, e.__SV = 1) }(document, window.posthog || []);
       window.posthog.init(telemetryKey, {
@@ -116,7 +116,7 @@
       <!-- Left: Brand Group -->
       <a href="#hero" class="brand-group" id="brandLogo" aria-label="Cobalt Homepage">
         <div class="brand-logo-frame">
-          <img src="vibes-logo.png" alt="Cobalt 3D Logo" class="brand-logo-3d" width="36" height="36">
+          <img src="cobalt-logo.png" alt="Cobalt 3D Logo" class="brand-logo-3d" width="36" height="36">
           <div class="brand-logo-glow" aria-hidden="true"></div>
         </div>
         <div class="brand-text">
@@ -211,7 +211,7 @@
     <div class="mobile-nav-panel">
       <div class="mobile-nav-header">
         <div class="brand-group">
-          <img src="vibes-logo.png" alt="Cobalt Logo" width="30" height="30">
+          <img src="cobalt-logo.png" alt="Cobalt Logo" width="30" height="30">
           <div class="brand-text">
             <span class="brand-name">Co<span class="brand-name-accent">balt</span></span>
             <span class="brand-tag">v6.0.0 Pro</span>
@@ -294,19 +294,19 @@
           <span>160 Skills Verified • Universal Multi-IDE Swarm Orchestration</span>
         </div>
 
-        <!-- 3D Sovereign Emblem & Interactive 3D Neural Swarm Stage -->
+        <!-- Cobalt Hexagonal Emblem & Interactive 3D Swarm Stage -->
         <div class="hero-3d-stage" id="hero3dStage">
           <div class="hero-3d-emblem-card" id="hero3dCard"
-            title="Interactive 3D Sovereign Emblem — Move cursor to tilt in 3D">
-            <img src="vibes-logo.png" alt="Cobalt 3D Crystalline Neural Brain & Titanium Plug Emblem"
+            title="Interactive Cobalt Emblem - Move cursor to tilt in 3D">
+            <img src="cobalt-logo.png" alt="Cobalt Faceted Hexagonal C & Crystal Core Emblem"
               class="hero-3d-logo-img" width="168" height="168">
             <canvas id="hero3dSwarmCanvas" class="hero-3d-canvas" width="220" height="220"
               aria-label="Interactive 3D Orbital Swarm Lattice"></canvas>
           </div>
-          <div class="philosophy-pills" aria-label="3D Logo Philosophical Pillars">
-            <span class="philo-pill"><strong style="color: var(--accent-cyan);">Titanium Plug:</strong> Universal 6-IDE
-              &amp; MCP Connector</span>
-            <span class="philo-pill"><strong style="color: var(--accent-emerald);">Obsidian Crystal Brain:</strong>
+          <div class="philosophy-pills" aria-label="Cobalt Logo Philosophical Pillars">
+            <span class="philo-pill"><strong style="color: var(--accent-cyan);">Cobalt Hexagonal C:</strong> Universal
+              6-IDE &amp; MCP Connector</span>
+            <span class="philo-pill"><strong style="color: var(--accent-emerald);">Faceted Crystal Core:</strong>
               Deterministic Zero-Slop Reasoning</span>
             <span class="philo-pill"><strong style="color: var(--accent-amber);">9 Orbital Nodes:</strong> 9 Autonomous
               Subagents &amp; 160 Skills</span>
@@ -686,7 +686,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="brand-group">
-            <img src="vibes-logo.png" alt="Cobalt 3D Logo" class="brand-logo-3d" width="36" height="36">
+            <img src="cobalt-logo.png" alt="Cobalt 3D Logo" class="brand-logo-3d" width="36" height="36">
             <span class="brand-name">Cobalt Pro</span>
           </div>
           <p>

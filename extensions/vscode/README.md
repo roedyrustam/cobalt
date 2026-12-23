@@ -47,6 +47,6 @@ cursor --install-extension cobalt-companion-5.2.0.vsix
 
 | Setting | Default | Description |
 | :--- | :--- | :--- |
-| `vibes.studioPort` | `3888` | Port for local Cobalt Studio Cockpit web dashboard. |
-| `vibes.antiSlopStrictMode` | `true` | Treat all Anti-Slop warnings as fatal errors in CI/local runs. |
-| `vibes.defaultReasoningProfile` | `"balanced"` | Default thinking budget profile (`speed`, `balanced`, `deep`, `exhaustive`). |
+| `cobalt.studioPort` | `3888` | Port for local Cobalt Studio Cockpit web dashboard. |
+| `cobalt.antiSlopStrictMode` | `true` | Treat all Anti-Slop warnings as fatal errors in CI/local runs. |
+| `cobalt.defaultReasoningProfile` | `"balanced"` | Default thinking budget profile (`speed`, `balanced`, `deep`, `exhaustive`). |

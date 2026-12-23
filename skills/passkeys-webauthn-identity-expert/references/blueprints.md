@@ -21,7 +21,7 @@ const redis = new Redis({
   token: process.env.UPSTASH_REDIS_REST_TOKEN!,
 });
 
-const RP_NAME = 'Vibes Sovereign Platform';
+const RP_NAME = 'Cobalt Sovereign Platform';
 const RP_ID = process.env.WEBAUTHN_RP_ID ?? 'localhost';
 const EXPECTED_ORIGIN = process.env.WEBAUTHN_ORIGIN ?? 'http://localhost:3000';
 

@@ -6,11 +6,11 @@ Production code templates offloaded via Progressive Disclosure from `SKILL.md`.
 ## Blueprint 1: Core Blueprint: Registering a `ui://` Resource & Tool Metadata
 
 ```typescript
-export const AUDIT_UI_URI = 'ui://vibes/audit-dashboard';
+export const AUDIT_UI_URI = 'ui://cobalt/audit-dashboard';
 
 export function buildAuditToolDescriptor() {
   return {
-    name: 'vibes_audit_dashboard',
+    name: 'cobalt_audit_dashboard',
     description: 'Run workspace audit and render interactive findings dashboard.',
     inputSchema: { type: 'object', properties: { target: { type: 'string' } } },
     _meta: {

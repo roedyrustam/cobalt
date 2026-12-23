@@ -19,7 +19,7 @@ This repository contains 160 specialized skills in `skills/` (mirrored to `.curs
 
 **Cursor AI Workflow:**
 1. **Discover & Identify**: Match task intent against the 160-skill registry.
-2. **Load Lean Slice**: Prefer `vibes_get_skill` (`mode: "compact"`, `~329` tokens/slice, or `tier: "reasoning"` delta invariants) or read `skills/<skill-name>/SKILL.md` (deep blueprints live in `references/`).
+2. **Load Lean Slice**: Prefer `cobalt_get_skill` (`mode: "compact"`, `~329` tokens/slice, or `tier: "reasoning"` delta invariants) or read `skills/<skill-name>/SKILL.md` (deep blueprints live in `references/`).
 3. **Model Routing & Fallback**: Fast (`Gemini 2.5 Flash`, `Claude Haiku`, `GPT-4.1 mini`), Balanced (`Gemini 2.5 Pro`, `Claude Sonnet 4`, `GPT-4.1`), Deep Reasoning (`Gemini 2.5 Pro thinking`, `Claude Opus 4`, `o3`). Fall back cleanly across available providers.
 4. **Execute Invariants**: Strictly follow patterns, contracts, and guardrails specified in the skill.
 

@@ -259,7 +259,7 @@ Pin Lean 4 package dependencies in `lakefile.toml` and mirror the proved Lean th
 
 ```toml
 # lakefile.toml
-name = "vibes-formal-proofs"
+name = "cobalt-formal-proofs"
 version = "0.1.0"
 defaultTargets = ["FintechVerification"]
 

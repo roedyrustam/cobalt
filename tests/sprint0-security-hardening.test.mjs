@@ -51,20 +51,20 @@ test('Sprint 0 hardening: Studio default-deny mutations, loopback bind, IP rate 
     }
   });
 
-  await t.test('client IP resolution ignores X-Forwarded-For unless VIBES_TRUST_PROXY=1', () => {
+  await t.test('client IP resolution ignores X-Forwarded-For unless COBALT_TRUST_PROXY=1', () => {
     const req = {
       headers: { 'x-forwarded-for': '203.0.113.9, 10.0.0.1' },
       socket: { remoteAddress: '127.0.0.1' }
     };
-    const previous = process.env.VIBES_TRUST_PROXY;
-    delete process.env.VIBES_TRUST_PROXY;
+    const previous = process.env.COBALT_TRUST_PROXY;
+    delete process.env.COBALT_TRUST_PROXY;
     try {
       assert.equal(resolveClientIp(req), '127.0.0.1');
-      process.env.VIBES_TRUST_PROXY = '1';
+      process.env.COBALT_TRUST_PROXY = '1';
       assert.equal(resolveClientIp(req), '203.0.113.9');
     } finally {
-      if (previous === undefined) delete process.env.VIBES_TRUST_PROXY;
-      else process.env.VIBES_TRUST_PROXY = previous;
+      if (previous === undefined) delete process.env.COBALT_TRUST_PROXY;
+      else process.env.COBALT_TRUST_PROXY = previous;
     }
   });
 
@@ -72,8 +72,8 @@ test('Sprint 0 hardening: Studio default-deny mutations, loopback bind, IP rate 
     assert.equal(isLoopbackStudioHost('127.0.0.1'), true);
     assert.equal(isLoopbackStudioHost('0.0.0.0'), false);
 
-    const prevHost = process.env.VIBES_HOST;
-    delete process.env.VIBES_HOST;
+    const prevHost = process.env.COBALT_HOST;
+    delete process.env.COBALT_HOST;
     const studio = await startQuietStudio({ port: 49401, noOpen: true });
     try {
       const address = studio.server.address();
@@ -82,7 +82,7 @@ test('Sprint 0 hardening: Studio default-deny mutations, loopback bind, IP rate 
       assert.equal(studio.studioToken, null);
     } finally {
       studio.server.close();
-      if (prevHost !== undefined) process.env.VIBES_HOST = prevHost;
+      if (prevHost !== undefined) process.env.COBALT_HOST = prevHost;
     }
   });
 

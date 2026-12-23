@@ -47,7 +47,7 @@ describe('Sprint 4: Frontier Platform Optimization (Adaptive Shaping, Verifiers,
   const originalProfile = getActiveProfile();
   const tempDirs = [];
 
-  async function makeTempDir(prefix = 'vibes-s4-') {
+  async function makeTempDir(prefix = 'cobalt-s4-') {
     const dir = await fs.mkdtemp(path.join(os.tmpdir(), prefix));
     tempDirs.push(dir);
     return dir;
@@ -79,12 +79,12 @@ describe('Sprint 4: Frontier Platform Optimization (Adaptive Shaping, Verifiers,
     assert.ok(fast.primaryBlueprint && typeof fast.primaryBlueprint.code === 'string');
     assert.ok(Array.isArray(fast.checklist) && fast.checklist.length > 0);
 
-    // MCP vibes_get_skill with tier + alias resolution
+    // MCP cobalt_get_skill with tier + alias resolution
     const rpcRes = await handleRpcRequest({
       jsonrpc: '2.0',
       id: 101,
       method: 'tools/call',
-      params: { name: 'vibes_get_skill', arguments: { skillName: 'coderabbit', tier: 'reasoning' } }
+      params: { name: 'cobalt_get_skill', arguments: { skillName: 'coderabbit', tier: 'reasoning' } }
     });
     const parsed = JSON.parse(rpcRes.result.content[0].text);
     assert.equal(parsed.skill, 'ai-code-review-autonomous');
@@ -156,7 +156,7 @@ describe('Sprint 4: Frontier Platform Optimization (Adaptive Shaping, Verifiers,
     assert.equal(discoverSkillVerifierScript('tailwind-expert'), 'skills/tailwind-expert/scripts/tailwind-v4-audit.mjs');
 
     // Verify dispatchSkillAction executes standalone verifier automatically on filePath
-    const tmpDir = await makeTempDir('vibes-verify-');
+    const tmpDir = await makeTempDir('cobalt-verify-');
     const badPage = path.join(tmpDir, 'page.tsx');
     await fs.writeFile(badPage, 'export default function Page({ params }) { return params.id; }', 'utf8');
     const dispatchRes = await dispatchSkillAction({
@@ -173,26 +173,26 @@ describe('Sprint 4: Frontier Platform Optimization (Adaptive Shaping, Verifiers,
   it('Feature 3: A/B Outcome Benchmark proves positive pass@1 lift offline and supports live executor mode', async () => {
     const offlineReport = await runAbBenchmark({ mode: 'offline', tier: 'reasoning' });
     assert.equal(offlineReport.totalScenarios, 12);
-    assert.equal(offlineReport.vibesPassed, 12);
-    assert.equal(offlineReport.vibesPassRate, 100);
+    assert.equal(offlineReport.cobaltPassed, 12);
+    assert.equal(offlineReport.cobaltPassRate, 100);
     assert.ok(offlineReport.passAt1LiftPct >= 80, `Expected >=80% lift, got ${offlineReport.passAt1LiftPct}%`);
 
     const liveReport = await runAbBenchmark({
       mode: 'live',
       scenarios: ['next16-async-params', 'tailwind-v4-theme'],
       executor: async ({ scenario, arm }) => (
-        arm === 'baseline' ? scenario.baselineDraft : scenario.vibesGuidedDraft
+        arm === 'baseline' ? scenario.baselineDraft : scenario.cobaltGuidedDraft
       )
     });
     assert.equal(liveReport.mode, 'live');
     assert.equal(liveReport.totalScenarios, 2);
     assert.equal(liveReport.baselinePassed, 0);
-    assert.equal(liveReport.vibesPassed, 2);
+    assert.equal(liveReport.cobaltPassed, 2);
     assert.equal(liveReport.passAt1LiftPct, 100);
   });
 
-  it('Feature 4: Dynamic Workspace Profile (.vibesrc.json) generates, syncs with git diff, prunes, and boosts hooks', async () => {
-    const tmpDir = await makeTempDir('vibes-rc-');
+  it('Feature 4: Dynamic Workspace Profile (.cobaltrc.json) generates, syncs with git diff, prunes, and boosts hooks', async () => {
+    const tmpDir = await makeTempDir('cobalt-rc-');
     await fs.writeFile(
       path.join(tmpDir, 'package.json'),
       JSON.stringify({
@@ -242,7 +242,7 @@ describe('Sprint 4: Frontier Platform Optimization (Adaptive Shaping, Verifiers,
         id: 202,
         method: 'tools/call',
         params: {
-          name: 'vibes_tool_profile',
+          name: 'cobalt_tool_profile',
           arguments: { action: 'auto', filePath: 'migrations/001_rls.sql', apply: true }
         }
       },
@@ -278,7 +278,7 @@ describe('Sprint 4: Frontier Platform Optimization (Adaptive Shaping, Verifiers,
   it('Feature 7: Project-Local Guardrails promote declarative rules safely, enforce in engine & hook, and remove cleanly', async () => {
     assert.throws(() => validateLocalRuleInput({ id: 'BAD', name: 'Bad regex', pattern: '[unclosed' }));
 
-    const tmpDir = await makeTempDir('vibes-local-guard-');
+    const tmpDir = await makeTempDir('cobalt-local-guard-');
     const promoted = await promoteLocalGuardRule(
       {
         id: 'NO_RAW_CONSOLE_DEBUG',
@@ -317,10 +317,10 @@ describe('Sprint 4: Frontier Platform Optimization (Adaptive Shaping, Verifiers,
   });
 
   it('Trust & Security Hardening: Opt-in telemetry, safe installers, defensive skill scope & anti-hype verification', async () => {
-    const tmpDir = await makeTempDir('vibes-trust-');
+    const tmpDir = await makeTempDir('cobalt-trust-');
     const savedEnv = {
       DO_NOT_TRACK: process.env.DO_NOT_TRACK,
-      VIBES_TELEMETRY_DISABLED: process.env.VIBES_TELEMETRY_DISABLED,
+      COBALT_TELEMETRY_DISABLED: process.env.COBALT_TELEMETRY_DISABLED,
       CI: process.env.CI,
       NODE_TEST_CONTEXT: process.env.NODE_TEST_CONTEXT,
       NODE_ENV: process.env.NODE_ENV
@@ -328,7 +328,7 @@ describe('Sprint 4: Frontier Platform Optimization (Adaptive Shaping, Verifiers,
 
     try {
       delete process.env.DO_NOT_TRACK;
-      delete process.env.VIBES_TELEMETRY_DISABLED;
+      delete process.env.COBALT_TELEMETRY_DISABLED;
       delete process.env.CI;
       delete process.env.NODE_TEST_CONTEXT;
       delete process.env.NODE_ENV;
@@ -430,7 +430,7 @@ describe('Sprint 4: Frontier Platform Optimization (Adaptive Shaping, Verifiers,
         jsonrpc: '2.0',
         id: 3,
         method: 'tools/call',
-        params: { name: 'vibes_tool_profile', arguments: { action: 'auto', filePath: 'db/001.sql', apply: true } }
+        params: { name: 'cobalt_tool_profile', arguments: { action: 'auto', filePath: 'db/001.sql', apply: true } }
       }) + '\n');
       await waitForCount(4);
       child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 4, method: 'tools/list', params: {} }) + '\n');
@@ -444,7 +444,7 @@ describe('Sprint 4: Frontier Platform Optimization (Adaptive Shaping, Verifiers,
       assert.equal(messages[3].method, 'notifications/tools/list_changed');
       assert.equal(messages[4].id, 4);
       assert.equal(messages[4].result._meta.activeProfile, 'backend');
-      assert.ok(messages[4].result.tools.some((t) => t.name === 'vibes_eval_sql'));
+      assert.ok(messages[4].result.tools.some((t) => t.name === 'cobalt_eval_sql'));
     } finally {
       child.kill();
     }
@@ -477,8 +477,8 @@ describe('Sprint 4: Frontier Platform Optimization (Adaptive Shaping, Verifiers,
     assert.ok(analyzeCodeAstStructure(badSql, 'src/repo.ts').findings.some((f) => f.ruleId === 'AST_RAW_SQL_INTERPOLATION'));
     assert.equal(analyzeCodeAstStructure(safeTaggedSql, 'src/repo.ts').findings.some((f) => f.ruleId === 'AST_RAW_SQL_INTERPOLATION'), false);
 
-    // 4. Team guardrail presets (.vibes/local-rules.json)
-    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'vibes-team-preset-'));
+    // 4. Team guardrail presets (.cobalt/local-rules.json)
+    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-team-preset-'));
     try {
       const presetRes = await initTeamGuardrails('fintech', tmpDir);
       assert.equal(presetRes.success, true);
@@ -497,7 +497,7 @@ describe('Sprint 4: Frontier Platform Optimization (Adaptive Shaping, Verifiers,
 
     // 5. Reusable GitHub Action & workflow files exist and are properly configured
     const actionYaml = await fs.readFile(path.join(process.cwd(), 'action.yml'), 'utf8');
-    const workflowYaml = await fs.readFile(path.join(process.cwd(), '.github', 'workflows', 'vibes-guard.yml'), 'utf8');
+    const workflowYaml = await fs.readFile(path.join(process.cwd(), '.github', 'workflows', 'cobalt-guard.yml'), 'utf8');
     assert.match(actionYaml, /using:\s*'composite'/);
     assert.match(actionYaml, /check-anti-slop\.js/);
     assert.match(actionYaml, /evaluateContextualSkillGuards/);

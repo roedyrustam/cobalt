@@ -8,7 +8,7 @@
  *      Synchronizes deterministic artifacts and runs the internal Cobalt verification gates.
  *   2. Consumer mode (default outside PLUGIN_ROOT or via `--target=<dir>`):
  *      Audits a target application repo with Anti-Slop, contextual skill AST checks,
- *      and team `.vibes/local-rules.json` guardrails, with SARIF v2.1.0 & GitHub annotations.
+ *      and team `.cobalt/local-rules.json` guardrails, with SARIF v2.1.0 & GitHub annotations.
  *
  * Usage:
  *   node scripts/run-guard.mjs [--self] [--target=<dir>] [--fast] [--no-strict] [--json] [--format=text|json|sarif|github] [--sarif-out=<path>]

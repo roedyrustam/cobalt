@@ -106,7 +106,7 @@ const cursorLines = [
   '',
   `# Cobalt ${skills.length}-Skill Domain Registry`,
   '',
-  'When addressing specific technical domains in Cursor, look up and read the corresponding skill instruction file in `skills/<skill-name>/SKILL.md` (or `.cursor/skills/<skill-name>/SKILL.md` or `.agents/skills/<skill-name>/SKILL.md`), or fetch `<350`-token micro-slices via `vibes_get_skill` (`mode: "compact"`).',
+  'When addressing specific technical domains in Cursor, look up and read the corresponding skill instruction file in `skills/<skill-name>/SKILL.md` (or `.cursor/skills/<skill-name>/SKILL.md` or `.agents/skills/<skill-name>/SKILL.md`), or fetch `<350`-token micro-slices via `cobalt_get_skill` (`mode: "compact"`).',
   ''
 ];
 

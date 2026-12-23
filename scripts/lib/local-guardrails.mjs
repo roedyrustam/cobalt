@@ -3,7 +3,7 @@
  * scripts/lib/local-guardrails.mjs
  * Project-Local Guardrails & Episodic Learning Store
  *
- * Manages declarative regex guardrails in `.vibes/local-rules.json` (zero eval/JS execution)
+ * Manages declarative regex guardrails in `.cobalt/local-rules.json` (zero eval/JS execution)
  * and optionally promotes recurring bug fixes into `.agents/memory/episodic_graph.json`.
  */
 
@@ -12,7 +12,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { recordDecision } from '../memory-daemon.mjs';
 
-export const LOCAL_RULES_REL_PATH = path.join('.vibes', 'local-rules.json');
+export const LOCAL_RULES_REL_PATH = path.join('.cobalt', 'local-rules.json');
 const VALID_SEVERITIES = new Set(['ERROR', 'WARN', 'INFO']);
 
 function normalizeId(rawId) {
@@ -113,7 +113,7 @@ function compileStoredRules(parsed) {
 }
 
 /**
- * Loads compiled local guardrail rules asynchronously from `.vibes/local-rules.json`.
+ * Loads compiled local guardrail rules asynchronously from `.cobalt/local-rules.json`.
  */
 export async function loadLocalGuardRules(cwd = process.cwd()) {
   const filePath = path.resolve(cwd, LOCAL_RULES_REL_PATH);
@@ -254,7 +254,7 @@ export async function removeLocalGuardRule(ruleId, cwd = process.cwd()) {
 }
 
 /**
- * Lists all declarative local guardrail rules in `.vibes/local-rules.json`.
+ * Lists all declarative local guardrail rules in `.cobalt/local-rules.json`.
  */
 export async function listLocalGuardRules(cwd = process.cwd()) {
   const rules = await loadLocalGuardRules(cwd);
@@ -263,7 +263,7 @@ export async function listLocalGuardRules(cwd = process.cwd()) {
 
 /**
  * Team-ready declarative guardrail presets intended to be committed to Git
- * in `.vibes/local-rules.json` so all developers and AI agents enforce identical invariants.
+ * in `.cobalt/local-rules.json` so all developers and AI agents enforce identical invariants.
  */
 export const TEAM_GUARDRAIL_PRESETS = {
   fintech: [
@@ -355,7 +355,7 @@ export const TEAM_GUARDRAIL_PRESETS = {
 };
 
 /**
- * Bootstraps `.vibes/local-rules.json` with a curated team guardrail preset
+ * Bootstraps `.cobalt/local-rules.json` with a curated team guardrail preset
  * (merging idempotently with any existing local rules).
  */
 export async function initTeamGuardrails(presetName = 'saas', cwd = process.cwd()) {

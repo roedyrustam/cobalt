@@ -45,7 +45,7 @@ function sendRawHttpRequest({ port, method = 'GET', reqPath = '/', headers = {},
 
 describe('Sprint 1: Hook Runtime, Remote MCP Security & Sync Gate', () => {
   it('resolveRuntimeMemoryDir scopes state to workspace and writeJsonAtomicSync writes valid JSON', async () => {
-    const tmpWorkspace = await fs.mkdtemp(path.join(os.tmpdir(), 'vibes-s1-ws-'));
+    const tmpWorkspace = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-s1-ws-'));
     try {
       const memDir = resolveRuntimeMemoryDir(tmpWorkspace);
       assert.equal(memDir, path.join(tmpWorkspace, '.agents', 'memory'));
@@ -80,7 +80,7 @@ describe('Sprint 1: Hook Runtime, Remote MCP Security & Sync Gate', () => {
   });
 
   it('fastAuditEditedFile catches Anti-Slop and RLS/XSS hazards and passes clean files', async () => {
-    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'vibes-s1-audit-'));
+    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-s1-audit-'));
     try {
       const badTsx = path.join(tmpDir, 'Unsafe.tsx');
       const emptyCatchStub = 'catch (e) {' + '}';

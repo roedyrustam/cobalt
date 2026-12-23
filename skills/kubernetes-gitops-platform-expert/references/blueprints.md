@@ -10,11 +10,11 @@ Production code templates offloaded via Progressive Disclosure from `SKILL.md`.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: vibes-api
+  name: cobalt-api
   namespace: production
   labels:
-    app.kubernetes.io/name: vibes-api
-    app.kubernetes.io/part-of: vibes-platform
+    app.kubernetes.io/name: cobalt-api
+    app.kubernetes.io/part-of: cobalt-platform
 spec:
   replicas: 3
   revisionHistoryLimit: 5
@@ -25,11 +25,11 @@ spec:
       maxUnavailable: 0
   selector:
     matchLabels:
-      app.kubernetes.io/name: vibes-api
+      app.kubernetes.io/name: cobalt-api
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: vibes-api
+        app.kubernetes.io/name: cobalt-api
     spec:
       automountServiceAccountToken: false
       securityContext:
@@ -45,10 +45,10 @@ spec:
           whenUnsatisfiable: DoNotSchedule
           labelSelector:
             matchLabels:
-              app.kubernetes.io/name: vibes-api
+              app.kubernetes.io/name: cobalt-api
       containers:
         - name: api
-          image: ghcr.io/org/vibes-api@sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+          image: ghcr.io/org/cobalt-api@sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
           ports:
             - name: http
               containerPort: 8080
@@ -81,11 +81,11 @@ spec:
 apiVersion: keda.sh/v1alpha1
 kind: ScaledObject
 metadata:
-  name: vibes-api-scaler
+  name: cobalt-api-scaler
   namespace: production
 spec:
   scaleTargetRef:
-    name: vibes-api
+    name: cobalt-api
   minReplicaCount: 3
   maxReplicaCount: 25
   cooldownPeriod: 120
@@ -95,7 +95,7 @@ spec:
         serverAddress: http://prometheus-operated.monitoring.svc:9090
         metricName: http_requests_per_second
         threshold: "200"
-        query: sum(rate(http_server_requests_seconds_count{service="vibes-api"}[1m]))
+        query: sum(rate(http_server_requests_seconds_count{service="cobalt-api"}[1m]))
 ```
 
 <a name="blueprint-2"></a>
@@ -106,12 +106,12 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: vibes-api-zero-trust
+  name: cobalt-api-zero-trust
   namespace: production
 spec:
   endpointSelector:
     matchLabels:
-      app.kubernetes.io/name: vibes-api
+      app.kubernetes.io/name: cobalt-api
   ingress:
     - fromEndpoints:
         - matchLabels:
@@ -187,18 +187,18 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Rollout
 metadata:
-  name: vibes-api
+  name: cobalt-api
   namespace: production
 spec:
   replicas: 6
   revisionHistoryLimit: 3
   selector:
     matchLabels:
-      app.kubernetes.io/name: vibes-api
+      app.kubernetes.io/name: cobalt-api
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: vibes-api
+        app.kubernetes.io/name: cobalt-api
     spec:
       securityContext:
         runAsNonRoot: true
@@ -207,7 +207,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: api
-          image: ghcr.io/org/vibes-api:1.8.0@sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+          image: ghcr.io/org/cobalt-api:1.8.0@sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
@@ -222,8 +222,8 @@ spec:
               memory: "512Mi"
   strategy:
     canary:
-      canaryService: vibes-api-canary
-      stableService: vibes-api-primary
+      canaryService: cobalt-api-canary
+      stableService: cobalt-api-primary
       steps:
         - setWeight: 10
         - pause: { duration: 2m }
@@ -252,9 +252,9 @@ spec:
         prometheus:
           address: http://prometheus-operated.monitoring.svc:9090
           query: |
-            sum(rate(http_server_requests_seconds_count{service="vibes-api-canary",status!~"5.."}[1m]))
+            sum(rate(http_server_requests_seconds_count{service="cobalt-api-canary",status!~"5.."}[1m]))
             /
-            sum(rate(http_server_requests_seconds_count{service="vibes-api-canary"}[1m]))
+            sum(rate(http_server_requests_seconds_count{service="cobalt-api-canary"}[1m]))
 ```
 
 <a name="blueprint-5"></a>
@@ -265,7 +265,7 @@ spec:
 apiVersion: external-secrets.io/v1beta1
 kind: ExternalSecret
 metadata:
-  name: vibes-api-runtime-secrets
+  name: cobalt-api-runtime-secrets
   namespace: production
 spec:
   refreshInterval: 15m
@@ -273,7 +273,7 @@ spec:
     name: infisical-cluster-store
     kind: ClusterSecretStore
   target:
-    name: vibes-api-env
+    name: cobalt-api-env
     creationPolicy: Owner
   data:
     - secretKey: DATABASE_URL
@@ -286,13 +286,13 @@ spec:
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: vibes-api-pdb
+  name: cobalt-api-pdb
   namespace: production
 spec:
   minAvailable: "75%"
   selector:
     matchLabels:
-      app.kubernetes.io/name: vibes-api
+      app.kubernetes.io/name: cobalt-api
 ```
 
 <a name="blueprint-6"></a>
@@ -303,24 +303,24 @@ spec:
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: vibes-api-traffic-split
+  name: cobalt-api-traffic-split
   namespace: production
 spec:
   parentRefs:
-    - name: vibes-production-gateway
+    - name: cobalt-production-gateway
       namespace: gateway-system
   hostnames:
-    - "api.vibes-platform.io"
+    - "api.cobalt-platform.io"
   rules:
     - matches:
         - path:
             type: PathPrefix
             value: /v1
       backendRefs:
-        - name: vibes-api-primary
+        - name: cobalt-api-primary
           port: 8080
           weight: 90
-        - name: vibes-api-canary
+        - name: cobalt-api-canary
           port: 8080
           weight: 10
 ```

@@ -172,7 +172,7 @@ export function compileAndVerifyMicroTdd(sourceCode = '', specCode = '', options
   };
 
   const context = vm.createContext(sandbox, {
-    name: 'vibes-micro-tdd-sandbox',
+    name: 'cobalt-micro-tdd-sandbox',
     codeGeneration: { strings: false, wasm: false }
   });
 

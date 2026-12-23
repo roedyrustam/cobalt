@@ -39,7 +39,7 @@ export function SystemInfoCard() {
   }, []);
 
   const handleNotify = () => {
-    window.desktopAPI.sendNotification('Vibes Desktop', 'Pembaruan aplikasi siap dipasang.');
+    window.desktopAPI.sendNotification('Cobalt Desktop', 'Pembaruan aplikasi siap dipasang.');
   };
 
   return (

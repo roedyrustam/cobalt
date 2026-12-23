@@ -1,6 +1,6 @@
 # Cobalt Skills Catalog (160 Skills)
 
-*Universal AI Agent Swarm Architecture (v5.2.0)*
+*Universal AI Agent Swarm Architecture (v6.0.0)*
 
 | Skill Name | Version | Description |
 | :--- | :---: | :--- |
@@ -32,7 +32,7 @@
 | `autonomous-tdd-debugger` | `5.2.0` | Autonomous TDD test runner, stack trace analysis, and code self-heal / Runner tes TDD otonom, analisis stack trace, dan self-healing kode. |
 | `biome-linter-formatter-expert` | `5.2.0` | Biome Rust linter & formatter, ESLint/Prettier migration, and tooling / Linter & formatter Biome Rust, migrasi ESLint/Prettier, dan tooling. |
 | `blockchain-web3-expert` | `5.2.0` | Web3 and dApp integration: viem, wagmi v2, ethers.js, and contracts / Integrasi Web3 dan dApp: viem, wagmi v2, ethers.js, dan smart contracts. |
-| `brainstorming` | `5.2.0` | Master ideation protocol & architectural matrix before coding begins / Protokol ideasi utama & matriks arsitektur sebelum coding dimulai. |
+| `brainstorming` | `5.2.1` | Master ideation protocol & architectural matrix before coding begins / Protokol ideasi utama & matriks arsitektur sebelum coding dimulai. |
 | `browser-automation-expert` | `5.2.0` | Authorized browser automation (Stagehand, Browser-Use, Playwright), structured web extraction (Crawl4AI, Firecrawl), and visual QA / Otomasi browser resmi (Stagehand, Browser-Use, Playwright), ekstraksi data web terstruktur, dan visual QA. |
 | `browser-extension-mv3-pro` | `5.2.0` | Manifest V3 browser extensions, SidePanel API, and service workers / Pengembangan ekstensi browser Manifest V3, SidePanel, dan workers. |
 | `bun-runtime-expert` | `5.2.0` | Bun 1.2+ runtime: native Bun.sql, Bun.s3, multi-core HTTP, bun:test / Runtime Bun 1.2+: native Bun.sql, Bun.s3, HTTP multi-core, bun:test. |
@@ -162,5 +162,5 @@
 | `webxr-ar-vr-expert` | `5.2.0` | WebXR spatial computing, WebVR, AR, and Mixed Reality in Babylon.js / Komputasi spasial WebXR, WebVR, AR, dan MR menggunakan Babylon.js. |
 | `xerj-search-expert` | `5.2.0` | XERJ search engine: vector DB, memory store, and 13 embedded MCP tools / Mesin pencari XERJ: vector DB, memory store, dan 13 tool MCP. |
 | `zero-tech-debt-auditor` | `5.2.0` | Autonomous scanner and refactorer to eliminate technical debt / Scanner otonom dan refaktor kode untuk menghapus utang teknis. |
-| `zero-to-prod-orchestrator` | `5.2.0` | Master orchestrator to build apps from zero to production readiness / Master orkestrator membangun aplikasi dari nol hingga siap produksi. |
+| `zero-to-prod-orchestrator` | `5.2.1` | Master orchestrator to build apps from zero to production readiness / Master orkestrator membangun aplikasi dari nol hingga siap produksi. |
 | `zero-trust-secret-vault` | `5.2.0` | Zero-trust secret management (Infisical, Vault) and key rotation / Manajemen rahasia zero-trust (Infisical, Vault) dan rotasi API key. |

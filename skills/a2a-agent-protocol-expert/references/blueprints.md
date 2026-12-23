@@ -33,7 +33,7 @@ export interface A2AAgentCard {
 }
 
 export const FINTECH_AUDITOR_AGENT_CARD: A2AAgentCard = {
-  name: 'vibes-fintech-auditor',
+  name: 'cobalt-fintech-auditor',
   description: 'Autonomous SNAP BI payment reconciliation and Z3 invariant verifier agent',
   url: 'https://agents.internal.example.com/a2a/fintech-auditor',
   version: '4.4.2',

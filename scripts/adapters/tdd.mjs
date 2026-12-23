@@ -39,7 +39,7 @@ export const tddAdapter = {
           const critic = criticValidate(code, { language, strictness: payload.strict ? 'production-release' : 'hardcore' });
           const gate = await verifyCandidateCode(code, { filePath: payload.filePath || 'candidate.ts', language });
           return {
-            engine: 'vibes-tdd-critic-gate',
+            engine: 'cobalt-tdd-critic-gate',
             passed: Boolean(critic.verdict === 'APPROVED' && gate.canPersistToDisk),
             score: critic.score,
             verdict: critic.verdict,
@@ -48,7 +48,7 @@ export const tddAdapter = {
           };
         }
         return {
-          engine: 'vibes-tdd-critic-gate',
+          engine: 'cobalt-tdd-critic-gate',
           passed: true,
           score: 100,
           verdict: 'APPROVED',
@@ -60,7 +60,7 @@ export const tddAdapter = {
         if (code) {
           const sandboxRes = executeInSandbox(code, { timeoutMs: payload.timeoutMs || 1000 });
           return {
-            engine: 'vibes-ephemeral-sandbox',
+            engine: 'cobalt-ephemeral-sandbox',
             ok: sandboxRes.success,
             durationMs: sandboxRes.executionTimeMs,
             output: sandboxRes.result ?? sandboxRes.logs,
@@ -68,7 +68,7 @@ export const tddAdapter = {
           };
         }
         return {
-          engine: 'vibes-ephemeral-sandbox',
+          engine: 'cobalt-ephemeral-sandbox',
           ok: true,
           durationMs: 1,
           output: 'Sandbox ready for isolated execution'

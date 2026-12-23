@@ -91,11 +91,11 @@ describe('Sprint 3: Real Execution Engines, Interactive MCP App UI & Empirical E
   });
 
   it('dispatchSwarm isolates and cleans up ephemeral Git worktrees when isolateWorktrees=true', async () => {
-    const tmpRepo = await fs.mkdtemp(path.join(os.tmpdir(), 'vibes-s3-wt-'));
+    const tmpRepo = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-s3-wt-'));
     try {
       await execFileAsync('git', ['init'], { cwd: tmpRepo });
-      await execFileAsync('git', ['config', 'user.email', 'test@vibes.local'], { cwd: tmpRepo });
-      await execFileAsync('git', ['config', 'user.name', 'VibesTest'], { cwd: tmpRepo });
+      await execFileAsync('git', ['config', 'user.email', 'test@cobalt.local'], { cwd: tmpRepo });
+      await execFileAsync('git', ['config', 'user.name', 'CobaltTest'], { cwd: tmpRepo });
       await fs.writeFile(path.join(tmpRepo, 'README.md'), '# Temp Test Repo\n', 'utf8');
       await execFileAsync('git', ['add', '.'], { cwd: tmpRepo });
       await execFileAsync('git', ['commit', '-m', 'chore: initial commit'], { cwd: tmpRepo });
@@ -115,7 +115,7 @@ describe('Sprint 3: Real Execution Engines, Interactive MCP App UI & Empirical E
       assert.ok(res.workers.every((w) => w.worktree && w.worktree.isolated === true));
 
       const { stdout: wtList } = await execFileAsync('git', ['worktree', 'list', '--porcelain'], { cwd: tmpRepo });
-      assert.equal(wtList.includes('vibes-worker'), false, 'Expected all ephemeral worker worktrees to be cleaned up');
+      assert.equal(wtList.includes('cobalt-worker'), false, 'Expected all ephemeral worker worktrees to be cleaned up');
     } finally {
       await fs.rm(tmpRepo, { recursive: true, force: true });
     }
@@ -139,7 +139,7 @@ describe('Sprint 3: Real Execution Engines, Interactive MCP App UI & Empirical E
       violations: ['Warning: <script>xss()</script> detected']
     });
     assert.match(auditHtml, /filterAuditItems/);
-    assert.match(auditHtml, /vibes_verify_gate/);
+    assert.match(auditHtml, /cobalt_verify_gate/);
     assert.equal(auditHtml.includes('<script>xss()</script>'), false);
   });
 
@@ -156,7 +156,7 @@ describe('Sprint 3: Real Execution Engines, Interactive MCP App UI & Empirical E
   });
 
   it('Cross-IDE bridge auto-detect mode syncs only installed IDE platforms without cluttering workspace', async () => {
-    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'vibes-s3-bridge-'));
+    const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-s3-bridge-'));
     try {
       await fs.mkdir(path.join(tmpDir, '.cursor'), { recursive: true });
       await fs.writeFile(path.join(tmpDir, 'CLAUDE.md'), '# Existing Claude Rules\n', 'utf8');

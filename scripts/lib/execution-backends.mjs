@@ -38,7 +38,7 @@ export function resolveExecutionBackend(options = {}) {
   if (typeof options.executor === 'function') return 'custom';
   if (typeof options.samplingCallback === 'function' || options.backend === 'mcp-sampling') return 'mcp-sampling';
 
-  const explicit = String(options.backend || process.env.VIBES_LLM_BACKEND || '').toLowerCase().trim();
+  const explicit = String(options.backend || process.env.COBALT_LLM_BACKEND || '').toLowerCase().trim();
   if (explicit && explicit !== 'auto' && EXECUTION_BACKENDS.includes(explicit)) {
     return explicit;
   }

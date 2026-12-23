@@ -46,7 +46,7 @@ export async function checkHookStatus(targetDir = process.cwd()) {
     return {
       isGitRepo: false,
       installed: false,
-      managedByVibes: false,
+      managedByCobalt: false,
       hookPath: null,
       message: 'Not a git repository (missing .git directory).'
     };
@@ -54,12 +54,12 @@ export async function checkHookStatus(targetDir = process.cwd()) {
 
   const hookPath = path.join(gitDir, 'hooks', 'pre-commit');
   let installed = false;
-  let managedByVibes = false;
+  let managedByCobalt = false;
 
   try {
     const content = await fs.readFile(hookPath, 'utf8');
     installed = true;
-    managedByVibes = content.includes('cobalt') || content.includes(HOOK_MARKER);
+    managedByCobalt = content.includes('cobalt') || content.includes(HOOK_MARKER);
   } catch {
     installed = false;
   }
@@ -67,10 +67,10 @@ export async function checkHookStatus(targetDir = process.cwd()) {
   return {
     isGitRepo: true,
     installed,
-    managedByVibes,
+    managedByCobalt,
     hookPath,
     message: installed
-      ? (managedByVibes ? 'Cobalt pre-commit hook is ACTIVE and managed.' : 'Custom pre-commit hook exists (not managed by cobalt).')
+      ? (managedByCobalt ? 'Cobalt pre-commit hook is ACTIVE and managed.' : 'Custom pre-commit hook exists (not managed by cobalt).')
       : 'No pre-commit hook currently installed.'
   };
 }
@@ -132,7 +132,7 @@ export async function removeGitHook(targetDir = process.cwd()) {
     };
   }
 
-  if (!status.managedByVibes) {
+  if (!status.managedByCobalt) {
     return {
       success: false,
       removed: false,
@@ -289,7 +289,7 @@ if (isDirectExecution) {
       console.log('\n🪝 Cobalt Git Pre-Commit Hook Status:');
       console.log(`  Git Repository   : ${status.isGitRepo ? 'Yes' : 'No'}`);
       console.log(`  Hook Installed   : ${status.installed ? 'Yes' : 'No'}`);
-      console.log(`  Managed by Cobalt : ${status.managedByVibes ? 'Yes' : 'No'}`);
+      console.log(`  Managed by Cobalt : ${status.managedByCobalt ? 'Yes' : 'No'}`);
       if (status.hookPath) {
         console.log(`  Hook Location    : ${status.hookPath}`);
       }
