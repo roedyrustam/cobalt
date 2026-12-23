@@ -19,7 +19,7 @@ Fitur berikut sudah/akan tersedia langsung di Cursor, Antigravity, dan Claude Co
 
 | Moat | Masalah yang Tidak Diselesaikan IDE Native | Aset Nyata di `cobalt` |
 | :--- | :--- | :--- |
-| **1. Cross-IDE Policy Parity (Zero Vendor Lock-In)** | Tim hybrid memakai Cursor, Claude Code, Antigravity, dan Codex bersamaan. Rule cepat pecah dan *drift*. | `scripts/lib/policy-compiler.mjs` + `cobalt bridge policy [compile\|check]` mengompilasi `.cobaltrc.json` & `.cobalt/local-rules.json` ke semua IDE dengan **SHA-256 policy hash** dan blok aman pada `AGENTS.md`. |
+| **1. Cross-IDE Policy Parity (Zero Vendor Lock-In)** | Tim hybrid memakai Cursor, Claude Code, Antigravity, Codex, Kiro, dan OpenCode bersamaan. Rule cepat pecah dan *drift*. | `scripts/lib/policy-compiler.mjs` + `cobalt bridge policy [compile\|check]` mengompilasi `.cobaltrc.json` & `.cobalt/local-rules.json` ke semua IDE dengan **SHA-256 policy hash** dan blok aman pada `AGENTS.md`. |
 | **2. Deterministic Enforcement Gate (Bukan Saran Prompt)** | Prompt hanya *meminta* LLM disiplin; CI/CD tetap bisa menerima *AI slop* atau bug keamanan. | `cobalt guard` (AST + Anti-Slop + local rules) + output **SARIF v2.1.0** + `cobalt fix` diff aman + GitHub Action PR gate. |
 | **3. Compounding Team Memory → Executable Rules** | Saat bug terjadi ulang di IDE berbeda, pelajaran hanya terkubur di chat history. | `cobalt guard:promote` mengubah perbaikan bug berulang menjadi rule deklaratif di `.cobalt/local-rules.json`, lalu dikompilasi ke semua IDE lewat Policy Compiler. |
 | **4. Vertical & Regional Compliance Depth** | IDE global jarang fokus pada regulasi & ekosistem pembayaran lokal/spesifik. | Skill + verifier khusus **DOKU Checkout / SNAP BI HMAC-SHA512**, **UU PDP No. 27/2022**, **Double-Entry Ledger**, **Supabase RLS**, dan **Multi-Tenant SaaS**. |
@@ -31,7 +31,7 @@ Fitur berikut sudah/akan tersedia langsung di Cursor, Antigravity, dan Claude Co
 | Dimensi | Fitur Native IDE (Cursor / Claude / Antigravity) | Cobalt (Positioning Baru) |
 | :--- | :--- | :--- |
 | Sifat aturan | Saran berbasis teks (*probabilistic*) | Kontrak + verifier (*deterministic*) |
-| Lingkup | Terikat 1 vendor/IDE | Netral vendor (Cursor, Claude, Codex, Antigravity) |
+| Lingkup | Terikat 1 vendor/IDE | Netral vendor (Cursor, Claude, Codex, Antigravity, Kiro, OpenCode) |
 | Tempat eksekusi | Di dalam sesi chat IDE | Chat IDE **+** Pre-commit **+** GitHub Actions CI (SARIF) |
 | Siklus belajar tim | Hilang saat ganti sesi/IDE | Bug → `.cobalt/local-rules.json` → terkompilasi ke semua IDE |
 | Bukti kepatuhan | Tidak terukur | Hash paritas kebijakan (`policyHash`), laporan SARIF, benchmark A/B |

@@ -53,7 +53,7 @@ npx @rudyrustam/cobalt --all --dry-run   # preview IDE rule targets without writ
 npx @rudyrustam/cobalt --claude --project .
 ```
 
-- **Local verification:** `npm test` (`120/120` tests + `63/63` CLI checks + `1,123` files Anti-Slop strict at `0.0%` false positives) • `npm run doctor` (`6/6`) • `npm run eval:ab` (`12/12`) • `npm run bench:skills` (`100%` recall, `95.9%` token savings) • `npm run audit:tarball` (`2.21 MB`, `0` lifecycle hooks)
+- **Local verification:** `npm test` (`126/126` tests + `63/63` CLI checks + `1,145` files Anti-Slop strict at `0.0%` false positives) • `npm run doctor` (`6/6`) • `npm run eval:ab` (`12/12`) • `npm run bench:skills` (`100%` recall, `95.9%` token savings) • `npm run audit:tarball` (`2.27 MB`, `0` lifecycle hooks)
 - **Full reports:** [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) • [`docs/DIFFERENTIATION_STRATEGY.md`](docs/DIFFERENTIATION_STRATEGY.md) • [`docs/CASE_STUDIES.md`](docs/CASE_STUDIES.md) • [`SECURITY.md`](SECURITY.md)
 - **Optional shell installers:** [`install.sh`](install.sh) (Linux/macOS/WSL) • [`install.ps1`](install.ps1) (Windows PowerShell)
 
@@ -171,7 +171,7 @@ Cobalt integrates the unified **REA (`reverse-engineer-anything`)** suite for ev
 
 ## 🔌 Native Model Context Protocol (MCP v1.x) Server
 
-Cobalt provides a native standalone MCP server running over standard I/O (JSON-RPC 2.0) and Server-Sent Events (SSE). Connect it to Claude Desktop, Cursor, Antigravity, or Codex via `mcp_config.json`:
+Cobalt provides a native standalone MCP server running over standard I/O (JSON-RPC 2.0) and Server-Sent Events (SSE). Connect it to Claude Desktop, Cursor, Antigravity, Codex, Kiro, or OpenCode via `mcp_config.json` (or run `cobalt mcp:setup --client kiro|opencode`):
 
 ```bash
 # Start the MCP server manually or via cobalt CLI
@@ -201,7 +201,7 @@ cobalt mcp
 19. `cobalt_self_heal` — Autonomous test runner and self-healing failure diagnoser with proposed patch generation.
 20. `cobalt_registry_search` — Search decentralized community skills registry by keyword or category.
 21. `cobalt_registry_install` — Install gold-standard verified skills directly from registry into `.agents/skills/`.
-22. `cobalt_bridge_status` — Inspect Universal Cross-IDE Bridge status across Antigravity, Claude, Cursor, and Codex.
+22. `cobalt_bridge_status` — Inspect Universal Cross-IDE Bridge status across Antigravity, Claude, Cursor, Codex, Kiro, and OpenCode.
 23. `cobalt_bridge_sync` — Synchronize rules, skills, and context bundles across all detected AI platforms.
 24. `cobalt_verify_gate` — Atomic in-memory pre-commit verification gate evaluating candidate code before writing to disk.
 25. `cobalt_swarm_bus` — Query active swarms, telemetry events, or emit inter-agent broadcast coordination signals.
@@ -238,7 +238,7 @@ Cobalt features a zero-dependency local web cockpit with interactive panels, top
 # Launch visual web cockpit (opens http://localhost:3888) with 11 interactive tabs & Remote MCP
 cobalt studio
 
-# Universal Cross-IDE State Bridge: synchronize rules & 160 skills across Antigravity, Claude, Cursor, Codex
+# Universal Cross-IDE State Bridge: synchronize rules & 160 skills across Antigravity, Claude, Cursor, Codex, Kiro, OpenCode
 cobalt bridge [status|sync|bundle]
 
 # Autonomous Skill Synthesizer: synthesize gold-standard bilingual skills from raw codebase patterns
@@ -286,7 +286,7 @@ cobalt ci:heal [command|logPath] [--dry-run|--apply]
 # Standalone Single-Binary Compiler: package zero-dependency executable
 cobalt package:binary [--platform <os>] [--arch <arch>]
 
-# Run the complete Sovereign Quality & Anti-Slop Guard (1,123 files + 120 tests + 63 CLI checks)
+# Run the complete Sovereign Quality & Anti-Slop Guard (1,145 files + 126 tests + 63 CLI checks)
 cobalt guard
 ```
 
@@ -301,7 +301,7 @@ Cobalt includes a native extension package in [`extensions/vscode/`](extensions/
 <a name="english"></a>
 ## 🇬🇧 English Version
 
-Welcome to **Cobalt** — **20 Core Deterministic Verifiers — < 2% False Positive, UU PDP Ready, Vendor-Agnostic PR Gate.** Rather than competing on raw prompt count, Cobalt enforces deterministic AST checks, **UU PDP No. 27/2022** & **DOKU SNAP BI** compliance, and SHA-256 cross-IDE policy parity across Cursor, Claude Code, Codex, and Antigravity. When you need domain context, it loads only the **10–18 active modules** matching your stack (from an optional library of 160).
+Welcome to **Cobalt** — **20 Core Deterministic Verifiers — < 2% False Positive, UU PDP Ready, Vendor-Agnostic PR Gate.** Rather than competing on raw prompt count, Cobalt enforces deterministic AST checks, **UU PDP No. 27/2022** & **DOKU SNAP BI** compliance, and SHA-256 cross-IDE policy parity across Cursor, Claude Code, Codex, Antigravity, Kiro, and OpenCode. When you need domain context, it loads only the **10–18 active modules** matching your stack (from an optional library of 160).
 
 ### 🚀 Universal Installation Guide (All IDEs & LLMs)
 *Supported Platforms: Google Antigravity (AGY), Claude Code, Cursor IDE, OpenAI Codex CLI, Windsurf, Trae, VSCode (Cline / Roo Code), Kimi, Kiro (Power / IDE / CLI), and OpenCode.*
@@ -427,7 +427,7 @@ cobalt docs [markdown|json]       # Exports full 160-skill catalog to terminal, 
 cobalt skill auto-diff [--staged] # Injects <350-token compact skill slices from git diff
 cobalt bridge check [--json]      # Verifies multi-IDE rule parity against rules/AGENTS.md
 cobalt create-skill <name>        # Scaffolds a new skill following the standard specification
-cobalt create-agent --name <n>    # Generates a custom subagent across Antigravity, Cursor, and Claude
+cobalt create-agent --name <n>    # Generates a custom subagent across Antigravity, Cursor, Claude, Kiro, and OpenCode
 cobalt create-mcp <server-name>   # Scaffolds a new Model Context Protocol server
 
 # Verification & MCP Engines
@@ -440,6 +440,7 @@ cobalt verify-invariants [file]   # Formally proves state machine invariants & g
 cobalt swarm "<task>"             # Executes Autonomous Swarm Director (Fan-Out/Fan-In, Saga, Critic-Validator)
 cobalt memory <record|query|cp>   # Local episodic project memory & ultra-compact checkpointing (<150 tokens)
 cobalt mcp                        # Starts native stdio Model Context Protocol (MCP v1.x) server
+cobalt mcp:setup --client <name>  # Auto-configures MCP clients (claude|cursor|windsurf|zed|kiro|opencode)
 
 # Quality Gates & Diagnostics
 cobalt anti-slop                  # Runs Sovereign Anti-Slop scanner (detects placeholders & empty stubs)
@@ -473,7 +474,7 @@ jobs:
 <a name="bahasa-indonesia"></a>
 ## 🇮🇩 Versi Bahasa Indonesia
 
-Selamat datang di **Cobalt** — **20 Core Deterministic Verifiers — < 2% False Positive, UU PDP Ready, Vendor-Agnostic PR Gate.** Cobalt tidak lagi berfokus pada kuantitas prompt, melainkan pada keandalan verifikasi deterministik (AST, Anti-Slop, SARIF PR gate), kepatuhan **UU PDP No. 27/2022** & **DOKU SNAP BI**, serta paritas kebijakan SHA-256 lintas Cursor, Claude Code, Codex, dan Antigravity. Saat butuh konteks domain, sistem hanya memuat **10–18 modul aktif** sesuai stack proyek Anda (dari pustaka opsional 160 modul).
+Selamat datang di **Cobalt** — **20 Core Deterministic Verifiers — < 2% False Positive, UU PDP Ready, Vendor-Agnostic PR Gate.** Cobalt tidak lagi berfokus pada kuantitas prompt, melainkan pada keandalan verifikasi deterministik (AST, Anti-Slop, SARIF PR gate), kepatuhan **UU PDP No. 27/2022** & **DOKU SNAP BI**, serta paritas kebijakan SHA-256 lintas Cursor, Claude Code, Codex, Antigravity, Kiro, dan OpenCode. Saat butuh konteks domain, sistem hanya memuat **10–18 modul aktif** sesuai stack proyek Anda (dari pustaka opsional 160 modul).
 
 ### 🚀 Panduan Instalasi Universal (Semua IDE & LLM)
 *Platform Didukung: Google Antigravity (AGY), Claude Code, Cursor IDE, OpenAI Codex CLI, Windsurf, Trae, VSCode (Cline / Roo Code), Kimi, Kiro (Power / IDE / CLI), dan OpenCode.*
@@ -592,7 +593,7 @@ cobalt docs [markdown|json]       # Mengekspor katalog 160 skill ke terminal, CA
 cobalt skill auto-diff [--staged] # Menyuntikkan slice skill ringkas (<350 token) dari git diff
 cobalt bridge check [--json]      # Memverifikasi sinkronisasi rule multi-IDE terhadap rules/AGENTS.md
 cobalt create-skill <name>        # Membuat boilerplate skill baru sesuai standar spesifikasi
-cobalt create-agent --name <n>    # Menghasilkan custom subagent lintas Antigravity, Cursor, dan Claude
+cobalt create-agent --name <n>    # Menghasilkan custom subagent lintas Antigravity, Cursor, Claude, Kiro, dan OpenCode
 cobalt create-mcp <server-name>   # Men-scaffold server Model Context Protocol baru
 
 # Engine Verifikasi & MCP Formal
@@ -605,6 +606,7 @@ cobalt verify-invariants [file]   # Membuktikan formal invarian state machine & 
 cobalt swarm "<task>"             # Menjalankan Swarm Director otonom (Fan-Out/Fan-In, Saga, Critic-Validator)
 cobalt memory <record|query|cp>   # Memori episodik proyek & pembuatan checkpoint ultra-ringkas (<150 token)
 cobalt mcp                        # Memulai server native Model Context Protocol (MCP v1.x) melalui stdio
+cobalt mcp:setup --client <name>  # Mengonfigurasi klien MCP otomatis (claude|cursor|windsurf|zed|kiro|opencode)
 
 # Gerbang Kualitas & Diagnostik
 cobalt anti-slop                  # Menjalankan scanner Sovereign Anti-Slop (deteksi placeholder & stub kosong)
@@ -627,7 +629,7 @@ Setiap skill dari 160 skill dilengkapi dengan eksekusi deterministik dan guardra
 <a name="mandarin"></a>
 ## 🇨🇳 中文版 (Mandarin)
 
-欢迎使用 **Cobalt** — **20 个核心确定性验证器 — 误报率 < 2%、支持 UU PDP 第 27/2022 号法规合规、厂商无关 PR 门禁。** Cobalt 不再堆砌静态提示词，而是通过确定性 AST 检查、**UU PDP / DOKU SNAP BI** 合规验证以及跨 Cursor、Claude Code、Codex 与 Antigravity 的 SHA-256 策略一致性门禁保障代码质量。按需仅加载与当前技术栈匹配的 **10–18 个活跃模块**（来自可选的 160 模块库），详情见 [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)。
+欢迎使用 **Cobalt** — **20 个核心确定性验证器 — 误报率 < 2%、支持 UU PDP 第 27/2022 号法规合规、厂商无关 PR 门禁。** Cobalt 不再堆砌静态提示词，而是通过确定性 AST 检查、**UU PDP / DOKU SNAP BI** 合规验证以及跨 Cursor、Claude Code、Codex、Antigravity、Kiro 与 OpenCode 的 SHA-256 策略一致性门禁保障代码质量。按需仅加载与当前技术栈匹配的 **10–18 个活跃模块**（来自可选的 160 模块库），详情见 [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)。
 
 ### 🚀 通用安装指南 (所有 IDE 和 LLM)
 *支持的平台: Google Antigravity, Claude Code, Cursor IDE, OpenAI Codex CLI, Windsurf, Trae, VSCode (Cline), Kimi, Kiro, OpenCode。*
@@ -678,6 +680,12 @@ node scripts/install.js --cursor --project /path/to/project
 
 # OpenAI Codex:
 node scripts/install.js --codex --project /path/to/project
+
+# Kiro (Power / IDE / CLI):
+node scripts/install.js --kiro --project /path/to/project
+
+# OpenCode:
+node scripts/install.js --opencode --project /path/to/project
 ```
 
 **选项 E: 通过 GitHub 保持最新**
@@ -693,6 +701,7 @@ npm test
 - **Cursor IDE:** 运行 `cobalt --cursor --project .` 或将 `.cursorrules` 与 `.cursor/rules/` 复制到项目根目录。
 - **OpenAI Codex:** 运行 `cobalt --codex` 或将 `CODEX.md` 与 `.codex/rules/` 复制到项目根目录。
 - **Windsurf / Trae / VSCode (Cline):** 复制对应的 `.windsurfrules`、`.traerules` 或 `.clinerules` 到项目根目录。
+- **Kiro / OpenCode:** 配置 Kiro Power (`plugin.json` + `dev.kiro/` + `mcp.json` + `skills/`) 或运行 `cobalt --kiro --project .` 生成 `.kiro/`；OpenCode 运行 `cobalt --opencode --project .` 生成 `opencode.json` + `.opencode/` 插件。
 
 ### 💻 核心 CLI 命令
 - `cobalt init <project-name>` — 初始化 8 阶段端到端项目架构。
@@ -709,7 +718,7 @@ npm test
 - `cobalt verify-invariants` — 形式化验证状态机并生成用于 Z3 的 SMT-LIB 2.0 规格。
 - `cobalt swarm "<task>"` — 启动自主多代理集群协同 (Fan-Out/Fan-In, Saga, Critic-Validator)。
 - `cobalt memory` — 本地跨会话情节记忆与超紧凑检查点 (<150 tokens)。
-- `cobalt mcp` — 在 stdio 上启动原生 Model Context Protocol (MCP v1.x) 8 项前沿工具服务。
+- `cobalt mcp` — 在 stdio 上启动原生 Model Context Protocol (MCP v1.x) 51 项前沿工具服务。
 - `cobalt anti-slop` — 运行零废话代码扫描器，消除未实现的代码桩与占位符。
 
 ---
@@ -717,7 +726,7 @@ npm test
 <a name="german"></a>
 ## 🇩🇪 Deutsche Version (German)
 
-Willkommen bei **Cobalt** — **20 deterministische Kern-Verifizierer — < 2 % Fehlalarme, UU-PDP-bereit, herstellerunabhängiges PR-Gate.** Statt reiner Prompt-Sammlungen setzt Cobalt deterministische AST-Prüfungen, **UU PDP Nr. 27/2022**- & **DOKU SNAP BI**-Compliance sowie SHA-256-Policy-Parität über Cursor, Claude Code, Codex und Antigravity hinweg durch. Bei Bedarf werden nur **10–18 aktive Module** passend zum Stack geladen (aus einer optionalen Bibliothek mit 160 Modulen); Details in [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md).
+Willkommen bei **Cobalt** — **20 deterministische Kern-Verifizierer — < 2 % Fehlalarme, UU-PDP-bereit, herstellerunabhängiges PR-Gate.** Statt reiner Prompt-Sammlungen setzt Cobalt deterministische AST-Prüfungen, **UU PDP Nr. 27/2022**- & **DOKU SNAP BI**-Compliance sowie SHA-256-Policy-Parität über Cursor, Claude Code, Codex, Antigravity, Kiro und OpenCode hinweg durch. Bei Bedarf werden nur **10–18 aktive Module** passend zum Stack geladen (aus einer optionalen Bibliothek mit 160 Modulen); Details in [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md).
 
 ### 🚀 Universelle Installationsanleitung (Alle IDEs & LLMs)
 *Unterstützte Plattformen: Antigravity, Claude Code, Cursor, OpenAI Codex, Windsurf, Trae, VSCode (Cline), Kimi, Kiro, OpenCode.*
@@ -768,6 +777,12 @@ node scripts/install.js --cursor --project /pfad/zum/projekt
 
 # OpenAI Codex:
 node scripts/install.js --codex --project /pfad/zum/projekt
+
+# Kiro (Power / IDE / CLI):
+node scripts/install.js --kiro --project /pfad/zum/projekt
+
+# OpenCode:
+node scripts/install.js --opencode --project /pfad/zum/projekt
 ```
 
 **Option E: Aktualisierung via GitHub**
@@ -783,6 +798,7 @@ npm test
 - **Cursor IDE:** `cobalt --cursor --project .` ausführen oder `.cursorrules` & `.cursor/rules/` kopieren.
 - **OpenAI Codex:** `cobalt --codex` ausführen oder `CODEX.md` & `.codex/rules/` kopieren.
 - **Windsurf / Trae / Cline:** Entsprechende `.windsurfrules`, `.traerules` oder `.clinerules` in das Stammverzeichnis kopieren.
+- **Kiro / OpenCode:** Kiro als Power installieren (`plugin.json` + `dev.kiro/` + `mcp.json` + `skills/`) oder `cobalt --kiro --project .` für `.kiro/` ausführen; OpenCode mit `cobalt --opencode --project .` für `opencode.json` + `.opencode/` Plugin installieren.
 
 ### 💻 Wichtigste CLI-Befehle
 - `cobalt init <project-name>` — Initialisiert die 8-Phasen-Zero-To-Prod-Architektur.
@@ -807,7 +823,7 @@ npm test
 <a name="japanese"></a>
 ## 🇯🇵 日本語版 (Japanese)
 
-**Cobalt** へようこそ — **20 のコア決定論的ベリファイア — 誤検知率 < 2%、UU PDP 対応、ベンダー非依存 PR ゲート。** 単なるプロンプト集ではなく、決定論的 AST チェック、**UU PDP No. 27/2022**・**DOKU SNAP BI** コンプライアンス、Cursor / Claude Code / Codex / Antigravity 間の SHA-256 ポリシー整合性ゲートを提供します。必要に応じてスタックに合致する **10–18 のアクティブモジュール**のみを読み込みます（全160モジュールの任意ライブラリより選定）。詳細は [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) をご覧ください。
+**Cobalt** へようこそ — **20 のコア決定論的ベリファイア — 誤検知率 < 2%、UU PDP 対応、ベンダー非依存 PR ゲート。** 単なるプロンプト集ではなく、決定論的 AST チェック、**UU PDP No. 27/2022**・**DOKU SNAP BI** コンプライアンス、Cursor / Claude Code / Codex / Antigravity / Kiro / OpenCode 間の SHA-256 ポリシー整合性ゲートを提供します。必要に応じてスタックに合致する **10–18 のアクティブモジュール**のみを読み込みます（全160モジュールの任意ライブラリより選定）。詳細は [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) をご覧ください。
 
 ### 🚀 ユニバーサルインストールガイド (すべての IDE と LLM)
 *サポートされているプラットフォーム: Google Antigravity, Claude Code, Cursor, OpenAI Codex, Windsurf, Trae, VSCode (Cline), Kimi, Kiro, OpenCode。*
@@ -858,6 +874,12 @@ node scripts/install.js --cursor --project /path/to/project
 
 # OpenAI Codex:
 node scripts/install.js --codex --project /path/to/project
+
+# Kiro (Power / IDE / CLI):
+node scripts/install.js --kiro --project /path/to/project
+
+# OpenCode:
+node scripts/install.js --opencode --project /path/to/project
 ```
 
 **オプション E: GitHub 経由での最新版への更新**
@@ -873,6 +895,7 @@ npm test
 - **Cursor IDE:** `cobalt --cursor --project .` を実行、または `.cursorrules` と `.cursor/rules/` をプロジェクトルートにコピー。
 - **OpenAI Codex:** `cobalt --codex` を実行、または `CODEX.md` と `.codex/rules/` をプロジェクトルートにコピー。
 - **Windsurf / Trae / Cline:** それぞれのルールファイルをプロジェクトルートにコピー。
+- **Kiro / OpenCode:** Kiro は Power (`plugin.json` + `dev.kiro/` + `mcp.json` + `skills/`) をインストールするか `cobalt --kiro --project .` で `.kiro/` を生成。OpenCode は `cobalt --opencode --project .` で `opencode.json` + `.opencode/` プラグインを生成。
 
 ### 💻 主な CLI コマンド
 - `cobalt init <project-name>` — 8フェーズ Zero-To-Prod 開発プロジェクトを初期化。
@@ -889,7 +912,7 @@ npm test
 - `cobalt verify-invariants` — 状態遷移の不変条件を形式的に証明し、Z3 用の SMT-LIB 2.0 仕様を生成。
 - `cobalt swarm "<task>"` — 自律型スウォームディレクターを実行 (Fan-Out/Fan-In, Saga, Critic-Validator)。
 - `cobalt memory` — クロスセッションのエピソード記憶と超コンパクトなチェックポイント (<150 トークン)。
-- `cobalt mcp` — stdio 経由で 8 つの高度なツールを備えたネイティブ MCP (v1.x) サーバーを起動。
+- `cobalt mcp` — stdio 経由で 51 つの高度なツールを備えたネイティブ MCP (v1.x) サーバーを起動。
 - `cobalt anti-slop` — 未完成のコード、不要なコメント、プレースホルダーを検出・排除。
 
 ---
@@ -917,7 +940,10 @@ Contributions are warmly welcome! Whether you are:
 Check out our [Contributing Guide](CONTRIBUTING.md) to get started.
 
 ### 🏷️ GitHub Topics & Ecosystem Taxonomy
-`ai-agents` • `multi-agent-swarm` • `mcp-server` • `model-context-protocol` • `skill-as-a-tool` • `claude-code` • `cursor-rules` • `antigravity` • `openai-codex` • `vibe-coding` • `agentic-ai` • `reverse-engineering` • `ghidra` • `binary-analysis` • `rea` • `fullstack` • `nextjs15` • `react19` • `tailwindcss-v4` • `zero-to-prod`
+`ai-agents` • `multi-agent-systems` • `coding-agent` • `ai-coding-assistant` • `agent-skills` • `agent-plugins` • `claude-code` • `cursor-rules` • `openai-codex` • `kiro` • `opencode` • `mcp` • `model-context-protocol` • `developer-tools` • `static-analysis` • `guardrails` • `code-quality` • `code-review` • `reverse-engineering` • `fullstack`
+
+Repository description, homepage, and topics are versioned in [`.github/repo-metadata.json`](.github/repo-metadata.json) and synced automatically via `npm run repo:optimize`.
+
 
 ## 📄 License
 

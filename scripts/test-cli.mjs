@@ -1877,7 +1877,7 @@ test('Cobalt CLI Test Suite', async (t) => {
 
     // 1. Codebase Evolution Analysis
     const analysis = await analyzeCodebaseEvolution(PLUGIN_ROOT);
-    assert.strictEqual(analysis.name, 'cobalt');
+    assert.strictEqual(analysis.name, '@rudyrustam/cobalt');
     assert.ok(analysis.inferredCategory);
     assert.ok(Array.isArray(analysis.frameworks));
 

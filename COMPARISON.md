@@ -148,8 +148,8 @@
 |:---|:---:|:---:|:---:|:---:|
 | **Domain Skills** | **160** | ~5 | ~10 | 1 file |
 | **Native Subagents** | **9** | 0 | ~3 | 0 |
-| **CLI Scripts** | **38** | ~3 | ~5 | 0 |
-| **IDE Platforms** | **8** | 1 | 3 | 1 |
+| **CLI Scripts** | **61** | ~3 | ~5 | 0 |
+| **IDE Platforms** | **10** | 1 | 3 | 1 |
 | **Anti-Slop Rules** | **40** | 0 | 0 | ~5 |
 | **Bilingual Docs** | ✅ EN + ID | ❌ | ❌ | ❌ |
 | **MCP Server** | ✅ Built-in | ❌ | ❌ | ❌ |
@@ -160,7 +160,7 @@
 
 ### Choose Cobalt Pro When:
 - You want a **complete AI-powered development studio** with 160 domain specialists
-- You need **multi-IDE portability** (Antigravity, Cursor, Claude Code, Codex, Windsurf, Trae)
+- You need **multi-IDE portability** (Antigravity, Cursor, Claude Code, Codex, Windsurf, Trae, Kimi, Kiro, OpenCode, Cline)
 - You want **zero AI slop** — the only tool with a 38-rule anti-slop enforcement engine
 - You're building **SaaS, FinTech, or AI products** and need deep domain expertise
 - You want an **autonomous Zero-to-Prod pipeline** that takes you from PRD to production

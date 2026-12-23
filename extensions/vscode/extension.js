@@ -61,7 +61,7 @@ export function activate(context) {
     const port = config.get('studioPort') || 3888;
     const url = `http://localhost:${port}`;
     vscode.env.openExternal(vscode.Uri.parse(url));
-    runInTerminal(`npx cobalt studio --port ${port}`, 'Cobalt Swarm Cockpit');
+    runInTerminal(`npx @rudyrustam/cobalt studio --port ${port}`, 'Cobalt Swarm Cockpit');
   });
   context.subscriptions.push(openStudioCmd);
 
@@ -78,20 +78,20 @@ export function activate(context) {
 
   // 6. Ensure Auto-Swarm Mode Command
   const enableAutoSwarmCmd = vscode.commands.registerCommand('cobalt.enableAutoSwarm', () => {
-    runInTerminal('npx cobalt swarm:auto --enable', 'Cobalt Swarm Auto');
+    runInTerminal('npx @rudyrustam/cobalt swarm:auto --enable', 'Cobalt Swarm Auto');
     vscode.window.showInformationMessage('⚡ Cobalt: Automatic Swarm Mode confirmed ACTIVE across all workflows.');
   });
   context.subscriptions.push(enableAutoSwarmCmd);
 
   // 3. Project Scaffolding Wizard
   const wizardCmd = vscode.commands.registerCommand('cobalt.wizard', () => {
-    runInTerminal('npx cobalt wizard', 'Cobalt Wizard');
+    runInTerminal('npx @rudyrustam/cobalt wizard', 'Cobalt Wizard');
   });
   context.subscriptions.push(wizardCmd);
 
   // 4. Run Sovereign Anti-Slop Guard
   const guardCmd = vscode.commands.registerCommand('cobalt.runGuard', () => {
-    runInTerminal('npx cobalt guard', 'Cobalt Guard');
+    runInTerminal('npx @rudyrustam/cobalt guard', 'Cobalt Guard');
   });
   context.subscriptions.push(guardCmd);
 
@@ -103,25 +103,25 @@ export function activate(context) {
       return;
     }
     const filePath = editor.document.uri.fsPath;
-    runInTerminal(`npx cobalt critic "${filePath}"`, 'Cobalt Critic');
+    runInTerminal(`npx @rudyrustam/cobalt critic "${filePath}"`, 'Cobalt Critic');
   });
   context.subscriptions.push(criticCmd);
 
   // 6. FinOps Token Savings Report
   const finopsCmd = vscode.commands.registerCommand('cobalt.finopsStatus', () => {
-    runInTerminal('npx cobalt finops status', 'Cobalt FinOps');
+    runInTerminal('npx @rudyrustam/cobalt finops status', 'Cobalt FinOps');
   });
   context.subscriptions.push(finopsCmd);
 
   // 7. Master Synchronize
   const syncCmd = vscode.commands.registerCommand('cobalt.sync', () => {
-    runInTerminal('npx cobalt sync', 'Cobalt Sync');
+    runInTerminal('npx @rudyrustam/cobalt sync', 'Cobalt Sync');
   });
   context.subscriptions.push(syncCmd);
 
   // 8. Cross-IDE Multi-Platform Rule Sync
   const bridgeSyncCmd = vscode.commands.registerCommand('cobalt.bridgeSync', () => {
-    runInTerminal('npx cobalt bridge sync --target all', 'Cobalt Bridge');
+    runInTerminal('npx @rudyrustam/cobalt bridge sync --target all', 'Cobalt Bridge');
   });
   context.subscriptions.push(bridgeSyncCmd);
 
@@ -132,7 +132,7 @@ export function activate(context) {
       placeHolder: 'custom-tool-expert'
     });
     if (skillName) {
-      runInTerminal(`npx cobalt learn "${skillName.trim()}"`, 'Cobalt Learn');
+      runInTerminal(`npx @rudyrustam/cobalt learn "${skillName.trim()}"`, 'Cobalt Learn');
     }
   });
   context.subscriptions.push(learnCmd);
@@ -145,7 +145,7 @@ export function activate(context) {
       return;
     }
     const filePath = editor.document.uri.fsPath;
-    runInTerminal(`npx cobalt verify-gate "${filePath}"`, 'Cobalt Verify Gate');
+    runInTerminal(`npx @rudyrustam/cobalt verify-gate "${filePath}"`, 'Cobalt Verify Gate');
   });
   context.subscriptions.push(verifyGateCmd);
 
@@ -156,7 +156,7 @@ export function activate(context) {
       placeHolder: 'Build multi-tenant SaaS with DOKU payment checkout'
     });
     if (task) {
-      runInTerminal(`npx cobalt swarm:dispatch "${task.trim()}"`, 'Cobalt Swarm');
+      runInTerminal(`npx @rudyrustam/cobalt swarm:dispatch "${task.trim()}"`, 'Cobalt Swarm');
     }
   });
   context.subscriptions.push(swarmDispatchCmd);
@@ -168,14 +168,14 @@ export function activate(context) {
       placeHolder: 'payment checkout'
     });
     if (query) {
-      runInTerminal(`npx cobalt graph:search "${query.trim()}"`, 'Cobalt GraphRAG');
+      runInTerminal(`npx @rudyrustam/cobalt graph:search "${query.trim()}"`, 'Cobalt GraphRAG');
     }
   });
   context.subscriptions.push(graphSearchCmd);
 
   // 13. Smart Project Stack Detector
   const detectCmd = vscode.commands.registerCommand('cobalt.detect', () => {
-    runInTerminal('npx cobalt detect', 'Cobalt Detect');
+    runInTerminal('npx @rudyrustam/cobalt detect', 'Cobalt Detect');
   });
   context.subscriptions.push(detectCmd);
 }

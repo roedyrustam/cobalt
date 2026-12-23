@@ -9,7 +9,7 @@
 [![SLA Compliance](https://img.shields.io/badge/SLA%20Compliance-100%25%20(7%2F7)-brightgreen.svg)](#the-7-sovereign-engine-benchmark-results)
 [![Anti-Slop](https://img.shields.io/badge/Anti--Slop%20Strict-0%20Violations%20(1%2C123%20Files)-blue.svg)](#anti-slop-directive-compliance--code-quality)
 [![Prompt Caching](https://img.shields.io/badge/KV--Cache%20Hit%20Rate-90%25%2B%20Cost%20Reduction-blueviolet.svg)](#token-economics--finops-empirical-analysis)
-[![Test Suite](https://img.shields.io/badge/CI%20Test%20Suite-120%2F120%20Passed-success.svg)](#test-suite-and-reliability)
+[![Test Suite](https://img.shields.io/badge/CI%20Test%20Suite-126%2F126%20Passed-success.svg)](#test-suite-and-reliability)
 
 </div>
 
@@ -24,7 +24,7 @@ The **Cobalt** architecture was evaluated against rigorous developer experience,
 - **~266 ms Pre-Disk Gate**: Enforces AST syntax checks in the isolated worker, 5-state UI contracts, and Anti-Slop verification before any file touches disk.
 - **~1,949 Symbols/sec AST Indexing**: Real-time project graph updates without developer lag.
 - **75%–90% Prompt Caching Cost Reduction**: Deterministic KV-cache prefixing delivers verifiable token savings across repeated agent turns.
-- **Zero-Tolerance Quality Standard**: 0 placeholders (`// TODO`, `// ...`), 0 mock stubs, and 100% complete implementations across 1,123 scanned repository files.
+- **Zero-Tolerance Quality Standard**: 0 placeholders (`// TODO`, `// ...`), 0 mock stubs, and 100% complete implementations across 1,145 scanned repository files.
 
 ---
 
@@ -77,7 +77,7 @@ AI agent degradation occurs when code contains superficial placeholders, omitted
 +-------------------------------------------------------------------------+
 |                  Cobalt Anti-Slop Scan Summary                      |
 +-------------------------------------------------------------------------+
-|  Total Files Scanned      : 1,123 files                                 |
+|  Total Files Scanned      : 1,145 files                                 |
 |  Strict Slop Errors       : 0 (Zero Tolerance)                          |
 |  Strict Slop Warnings     : 0 (Clean Code Invariant)                    |
 |  Ecosystem Health Score   : 100 / 100 PRISTINE                          |
@@ -102,7 +102,7 @@ How does Cobalt Pro compare against other market alternatives?
 | **Domain Skills Catalog** | **160 skills** | ~5 skills | ~10 skills | Framework only | 1 file |
 | **Process-Isolated Pre-Disk Gate** | **~266 ms** | ❌ None | ❌ None | ❌ None | ❌ None |
 | **Deterministic KV-Cache Prefix** | ✅ **Locked (>1024t)** | ❌ | ❌ | ❌ | ❌ |
-| **Multi-IDE Rule Synchronization** | ✅ **8 IDEs** | 1 IDE | 3 IDEs | ❌ | 1 IDE |
+| **Multi-IDE Rule Synchronization** | ✅ **10 platforms** | 1 IDE | 3 IDEs | ❌ | 1 IDE |
 | **Zero-Placeholder Anti-Slop Gate** | ✅ **21 Core Rules** | ❌ | ❌ | ❌ | ~5 rules |
 | **Visual Studio Code / Cursor Extension** | ✅ **Native .vsix** | ❌ | ❌ | ❌ | ❌ |
 | **Built-in Model Context Protocol (MCP)** | ✅ **Stdio + SSE** | ❌ | ❌ | ✅ | ❌ |
@@ -116,15 +116,15 @@ All benchmark experiments in this report are 100% reproducible on local develope
 
 ```bash
 # 1. Run the 7-engine SLA benchmark suite
-npx cobalt bench --json
+npx @rudyrustam/cobalt bench --json
 
 # 2. Verify Prompt Cache prefix and token economics
-npx cobalt cache status
+npx @rudyrustam/cobalt cache status
 
-# 3. Execute strict Anti-Slop audit across 1,123 files
+# 3. Execute strict Anti-Slop audit across 1,145 files
 node scripts/check-anti-slop.js --strict
 
-# 4. Run the full ecosystem and CLI test suites (120 tests + 63 CLI checks)
+# 4. Run the full ecosystem and CLI test suites (126 tests + 63 CLI checks)
 npm test
 npm run test:cli
 ```

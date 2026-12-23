@@ -1,6 +1,7 @@
 # Privacy Policy / Kebijakan Privasi
 
-**cobalt** — Universal AI Agent Swarm & MCP Plugin  
+**cobalt** — Universal AI Agent Swarm & MCP Plugin
+**NPM Package**: `@rudyrustam/cobalt`
 Version 6.0.0 | Effective: 2026-12-24
 
 ---
@@ -19,7 +20,7 @@ cobalt runs **entirely locally** on your machine. No telemetry, analytics, or pe
 
 The optional telemetry feature (`cobalt telemetry --enable`) only records:
 - Anonymized skill invocation counts (no content)
-- Platform identifier (cursor, antigravity, claude-code)
+- Platform identifier (cursor, antigravity, claude-code, codex, kiro, opencode)
 - cobalt version
 
 Telemetry can be disabled at any time: `cobalt telemetry --disable`

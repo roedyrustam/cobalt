@@ -11,7 +11,7 @@ Turn Visual Studio Code, Cursor IDE, or Windsurf into an autonomous 160-agent so
 - **Status Bar Indicator**: Live status displaying `$(zap) Cobalt: 160 Skills Active`.
 - **1-Click Studio Cockpit**: Open the visual web dashboard and Visual DAG Canvas directly from your status bar or Command Palette.
 - **Project Scaffolding Wizard**: Launch `cobalt wizard` in the integrated terminal to scaffold projects and select custom AI skill bundles.
-- **Sovereign Anti-Slop Guard**: Run the complete 294-file Anti-Slop audit and test suite with one keystroke.
+- **Sovereign Anti-Slop Guard**: Run the complete Anti-Slop audit and test suite with one keystroke.
 - **Active Document Critic**: Right-click any active file to trigger `cobalt critic` and inspect Anti-Slop Pillar compliance.
 - **Token Economics & FinOps**: View real-time prompt cache savings (KV-Cache 75–90% off) directly in your editor.
 

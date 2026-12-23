@@ -53,7 +53,7 @@ Global foundation models frequently default to generic US/EU payment idioms: com
 
 ---
 
-## Case Study 3: Cross-IDE Team Governance (Antigravity + Cursor + Claude Code + Codex)
+## Case Study 3: Cross-IDE Team Governance (Antigravity + Cursor + Claude Code + Codex + Kiro + OpenCode)
 
 ### The Problem
 In real engineering teams, developers use different AI IDEs and switch between reasoning models (Opus, Gemini Pro, o3) and fast models (Flash, Haiku, GPT-4.1 mini). Maintaining separate `.cursorrules`, `CLAUDE.md`, `AGENTS.md`, and `CODEX.md` files leads to immediate rule drift.

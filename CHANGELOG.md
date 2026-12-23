@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Documentation & README Refresh
+- **Synchronized Docs (`README.md`, `DOCUMENTATION.md`, `PRD.md`, `COMPARISON.md`, `CONTRIBUTING.md`, `SECURITY.md`, `PRIVACY.md`, `TERMS.md`, `BENCHMARKS.md`, `docs/*`, `PRODUCT_HUNT.md`, `extensions/vscode/README.md`)**: Updated Kiro Power/IDE/CLI and OpenCode integration paths, scoped npm commands (`npx @rudyrustam/cobalt`), `mcp:setup --client kiro|opencode`, platform lists across all five README languages, current verification counters (`126/126` tests, `63/63` CLI checks, `1,145` scanned files, `830` packed files), repository topics taxonomy, and `dev.kiro`/`.kiro` steering sync automation.
+
 ### NPM Package Scope
 - **Scoped Package Name (`package.json`, `package-lock.json`, docs, showcase)**: The unscoped `cobalt` npm name is owned by an unrelated 2012 package, so the package is now published as `@rudyrustam/cobalt` with public access; CLI docs, badges, generated LLM docs, and publish workflow updated accordingly. The `cobalt` binary name remains unchanged.
 

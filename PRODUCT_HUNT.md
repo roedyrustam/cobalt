@@ -16,7 +16,7 @@ A complete, high-converting launch asset package for launching Cobalt Pro on Pro
 ---
 
 ## 📝 Short Description (Max 260 characters)
-Turn Antigravity, Cursor & Claude Code into an autonomous 160-skill software engineering studio. Zero AI Code Slop, 100% verified cross-skill graph, deterministic KV-cache token savings (75%+), and real-time swarm orchestration.
+Turn Antigravity, Cursor, Claude Code, Codex, Kiro & OpenCode into an autonomous 160-skill software engineering studio. Zero AI Code Slop, 100% verified cross-skill graph, deterministic KV-cache token savings (75%+), and real-time swarm orchestration.
 
 ---
 
@@ -38,11 +38,11 @@ Here is what makes it unique:
 1. 🤖 **Swarm Director Pattern**: Dynamically decomposes your prompt and coordinates cooperating skills (e.g. Next.js 16 + Prisma + DOKU/Stripe + Z3 formal verification).
 2. 🛡️ **Sovereign Anti-Slop Directive**: Enforces an automated pre-disk scanner (`cobalt verify-gate`) that rejects placeholder code, syntax narration, and fake mocks before files touch disk.
 3. ⚡ **Deterministic KV-Cache Locking**: Pinning the static prompt prefix slashes API token billing by 75-90% and gives sub-second Time-To-First-Token.
-4. 🌐 **Universal Portability**: Natively supports Google Antigravity, Anthropic Claude Code, Cursor IDE, Windsurf, OpenAI Codex, and Trae.
+4. 🌐 **Universal Portability**: Natively supports Google Antigravity, Anthropic Claude Code, Cursor IDE, Windsurf, OpenAI Codex, Trae, Kiro Power, and OpenCode.
 5. 📊 **Interactive Web Showcase & Studio**: Test commands, inspect all 160 skills, and simulate swarms directly in your browser.
 
 Try it in 1 command:
-$ npx cobalt init
+$ npx @rudyrustam/cobalt init
 
 Or explore our live showcase:
 👉 https://cobalt.vercel.app/
@@ -58,8 +58,8 @@ Everything is 100% open source under the MIT license. I'd love your feedback, fe
 2. **Hero Gallery Images (1270x760)**:
    - Slide 1: Swarm Director in action (`cobalt-swarm-demo.gif`).
    - Slide 2: Interactive Web Showcase & Skill Explorer (`showcase/index.html` / https://cobalt.vercel.app/).
-   - Slide 3: 20 Core Verifiers & Benchmark Scorecard (120/120 tests pass).
-   - Slide 4: Multi-IDE Universal Bridge (Antigravity, Cursor, Claude Code, Codex, Windsurf, Trae).
+   - Slide 3: 20 Core Verifiers & Benchmark Scorecard (126/126 tests pass).
+   - Slide 4: Multi-IDE Universal Bridge (Antigravity, Cursor, Claude Code, Codex, Windsurf, Trae, Kiro, OpenCode).
    - Slide 5: Anti-Slop Quality Gate scorecard (`verify-gate`).
 3. **Demo Video**: 60-second video walkthrough showing terminal scaffolding, live Studio Cockpit, and multi-agent code generation.
 
@@ -74,4 +74,4 @@ A: No! Cobalt Pro is 100% free and open-source under the MIT license. You only u
 A: No. Unlike heavy local python agents, Cobalt uses deterministic KV-cache prefixing, which actually speeds up LLM responses by up to 10x via prompt caching.
 
 **Q: How do I install it in Cursor or Claude Code?**  
-A: Run `npx cobalt --all` in your terminal. It automatically places `.cursorrules`, `CLAUDE.md`, and `AGENTS.md` into your project.
+A: Run `npx @rudyrustam/cobalt --all` in your terminal. It automatically configures detected IDEs including Antigravity, Claude Code, Cursor, Codex, Kiro, and OpenCode.

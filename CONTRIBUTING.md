@@ -12,6 +12,16 @@ Thank you for contributing to **Cobalt**! This guide is designed to make it easy
 ### Repository Metadata & Topics
 Repository description, homepage, and GitHub topics are defined in `.github/repo-metadata.json` and must stay aligned with `package.json` keywords. Preview changes with `node scripts/optimize-repo-metadata.mjs --dry-run`, then apply with `npm run repo:optimize` (requires the GitHub CLI and an authenticated account with admin access to the repository).
 
+### Platform Smoke Checks
+When touching platform integration files, verify native layouts for the newer IDE targets:
+```bash
+node scripts/install.js --kiro --project ./tmp-project
+node scripts/install.js --opencode --project ./tmp-project
+cobalt mcp:setup --client kiro --dry-run
+cobalt mcp:setup --client opencode --dry-run
+```
+Skills added under `skills/` are discovered automatically by Antigravity, Claude Code, Cursor, Codex, Windsurf, Trae, Cline, Kimi, Kiro, and OpenCode; keep `dev.kiro/steering/cobalt-core.md` synchronized with `rules/AGENTS.md` after rule edits.
+
 ### Contribution Flow (Step-by-Step)
 
 #### 1. Sync Your Local Repository
@@ -200,11 +210,21 @@ Jalankan perintah berikut sebelum melakukan commit:
 # 1. Update dan standarisasi format skill
 node scripts/update_skills.mjs
 
-# 2. Jalankan validasi ekosistem, audit ketat anti-slop, dan test suite CLI
+# 2. Jalankan validasi ekosistem, audit ketat anti-slop, test suite, dan cek kontrak CLI
 npm test
+npm run test:cli
 ```
 
-Pastikan seluruh pengujian lulus 100% (semua centang hijau, 0 error, 0 warning).
+Pastikan seluruh pengujian lulus 100% (semua centang hijau, 0 error, 0 warning). Untuk perubahan integrasi platform, uji juga:
+
+```bash
+node scripts/install.js --kiro --project ./tmp-project
+node scripts/install.js --opencode --project ./tmp-project
+cobalt mcp:setup --client kiro --dry-run
+cobalt mcp:setup --client opencode --dry-run
+```
+
+Setelah mengubah `rules/AGENTS.md`, jalankan `npm run sync:rules` agar seluruh entrypoint rule termasuk `dev.kiro/steering/cobalt-core.md` tetap sinkron.
 
 #### 6. Commit dan Push Perubahan
 Setelah semuanya rapi dan tervalidasi, commit perubahan Anda:

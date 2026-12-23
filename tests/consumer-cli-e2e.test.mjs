@@ -12,7 +12,7 @@ const PLUGIN_ROOT = path.resolve(__dirname, '..');
 const INSTALL_BIN = path.join(PLUGIN_ROOT, 'scripts', 'install.js');
 const COBALT_BIN = path.join(PLUGIN_ROOT, 'cli', 'cobalt.mjs');
 
-test('npx cobalt (install.js) forwards guard subcommand to consumer repo and emits SARIF 2.1.0', async () => {
+test('npx @rudyrustam/cobalt (install.js) forwards guard subcommand to consumer repo and emits SARIF 2.1.0', async () => {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-consumer-dirty-'));
   try {
     await fs.mkdir(path.join(tmpDir, 'app', 'posts', '[id]'), { recursive: true });
@@ -78,7 +78,7 @@ test('cobalt guard passes clean consumer repo in consumer mode', async () => {
   }
 });
 
-test('npx cobalt (install.js) forwards fix subcommand to consumer repo', async () => {
+test('npx @rudyrustam/cobalt (install.js) forwards fix subcommand to consumer repo', async () => {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-consumer-fix-'));
   try {
     const cssPath = path.join(tmpDir, 'app.css');

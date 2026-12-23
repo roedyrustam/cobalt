@@ -1,6 +1,7 @@
-# 📚 System Architecture & Component Documentation
-**System**: `cobalt` Skill-as-a-Tool (SaaT) Engine  
-**Release**: 6.0.0  
+# Cobalt System Architecture & Component Documentation
+**System**: `cobalt` Skill-as-a-Tool (SaaT) Engine & Multi-IDE Plugin
+**Package**: `@rudyrustam/cobalt`
+**Release**: 6.0.0
 
 ---
 
@@ -8,81 +9,127 @@
 
 The architecture operates across three synchronized execution tiers:
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                        IDE & AGENT CLIENTS                             │
-│   (Antigravity AGY / Claude Code / Cursor / Windsurf / Codex / Trae / Kiro / OpenCode)   │
-└───────────────────────────────────┬────────────────────────────────────┘
+```text
+┌──────────────────────────────────────────────────────────────────────────┐
+│                          IDE & AGENT CLIENTS                             │
+│ Antigravity · Claude Code · Cursor · Windsurf · Codex · Trae · Cline    │
+│ Kimi · Kiro Power/IDE/CLI · OpenCode                                     │
+└──────────────────────────────────────────────────────────────────────────┘
                                     │
                   ┌─────────────────┴─────────────────┐
                   ▼                                   ▼
-        [1. FastMCP Interface]              [2. CLI Tool Engine]
-         (cli/mcp-server.mjs)                 (cli/cobalt.mjs)
+        [1. MCP Interface]                  [2. CLI Tool Engine]
+         (cli/mcp-server.mjs,                (cli/cobalt.mjs)
+          stdio / SSE / Streamable HTTP)
                   │                                   │
                   └─────────────────┬─────────────────┘
                                     ▼
-       ┌─────────────────────────────────────────────────────────┐
-       │             Universal Skill Action Dispatcher           │
-       │              (scripts/skill-dispatcher.mjs)             │
-       └────────────────────────────┬────────────────────────────┘
+       ┌──────────────────────────────────────────────────────────┐
+       │             Universal Skill Action Dispatcher            │
+       │              (scripts/skill-dispatcher.mjs)              │
+       └──────────────────────────────────────────────────────────┘
                                     │
-      ┌─────────────────────────────┼────────────────────────────┐
-      ▼                             ▼                            ▼
+      ┌─────────────────────────────┼─────────────────────────────┐
+      ▼                             ▼                             ▼
 [Core Engines P1-P5]      [Domain Tool Adapters]       [Verification Loops]
-• ast-query.mjs           • db-adapter.mjs (Prisma/RLS) • check-anti-slop.js
-• eval-migration.mjs      • ui-adapter.mjs (Tokens/CSS) • verify-invariants.mjs
-• speculative-arbiter.mjs • api-adapter.mjs (OpenAPI)   • test-runner (TDD)
-• memory-daemon.mjs       • sec-adapter.mjs (OWASP)     • benchmark-suite.mjs
+ ast-query.mjs             database.mjs                 check-anti-slop.js
+ eval-migration.mjs        frontend.mjs                 verify-invariants.mjs
+ speculative-arbiter.mjs   api.mjs                      verify-skill-snippets.mjs
+ memory-daemon.mjs         security.mjs                 benchmark-suite.mjs
+                           tdd.mjs / ai-mcp.mjs         portable-hook.mjs
+                           cloud-devops.mjs             kiro-hook-bridge.mjs
+                           mobile-spatial.mjs
 ```
 
 ---
 
-## 2. Directory Layout & Module Responsibilities
+## 2. Platform Distribution Surfaces
 
-```
+| Platform | Native Entry & Integration Files |
+| :--- | :--- |
+| **Antigravity (AGY)** | `plugin.json`, `AGENTS.md`, `rules/AGENTS.md`, `mcp.json`, `skills/` |
+| **Claude Code** | `CLAUDE.md`, `.claude/rules/`, `.claude-plugin/plugin.json`, `hooks/hooks.json`, `skills/` |
+| **Cursor IDE** | `.cursorrules`, `.cursor/rules/`, `.cursor/mcp.json`, `.cursor-plugin/plugin.json` |
+| **OpenAI Codex** | `CODEX.md`, `.codex/rules/`, `.codex-plugin/plugin.json` |
+| **Windsurf / Trae / Cline** | `.windsurfrules`, `.traerules`, `.clinerules` |
+| **Kimi** | `.kimirules` |
+| **Kiro Power / IDE / CLI** | Agent Plugins 1.1 manifest `plugin.json`, `mcp.json`, portable `hooks.json`, `dev.kiro/INSTRUCTIONS.md`, `dev.kiro/steering/cobalt-core.md`; `--kiro` generates `.kiro/steering/`, `.kiro/skills/`, `.kiro/agents/*.json`, `.kiro/hooks/cobalt-guard.json`, `.kiro/settings/mcp.json` |
+| **OpenCode** | Root `opencode.json`, native `.opencode/plugins/cobalt/` MCP registration plugin, `.opencode/agents/*.md` (9 subagents); installer writes `.opencode/opencode.json`, `.opencode/plugins/cobalt/`, `.opencode/agents/` |
+| **Universal Bridge** | `scripts/cross-ide-bridge.mjs`, `scripts/lib/rule-files.mjs`, `scripts/lib/policy-compiler.mjs` |
+
+### Portable Hook Contracts
+- **Agent Plugins 1.1 (`hooks.json`)**: `SessionStart`, `UserPromptSubmit`, and `PostToolUse` handlers delegate to `scripts/portable-hook.mjs` and return schema-compliant JSON payloads.
+- **Kiro native hooks (`.kiro/hooks/cobalt-guard.json`)**: generated by `--kiro` and routed through `scripts/kiro-hook-bridge.mjs`.
+- **Claude lifecycle hooks (`hooks/hooks.json`)**: routed through `scripts/hook-handler.mjs`.
+
+---
+
+## 3. Directory Layout & Module Responsibilities
+
+```text
 cobalt/
-├── bin/
-│   ├── mcp-server.mjs              # FastMCP server exposing cobalt_* tools & cobalt_skill_dispatch
-│   └── cobalt.mjs                   # CLI interface (init, doctor, skill exec/chain/slice, test, guard)
+├── cli/
+│   ├── mcp-server.mjs                 # MCP JSON-RPC server (stdio, SSE, Streamable HTTP)
+│   └── cobalt.mjs                     # CLI entrypoint and command router
 ├── scripts/
-│   ├── skill-dispatcher.mjs        # Universal SaaT runtime, model-adaptive tier shaping & verifier runner
+│   ├── skill-dispatcher.mjs           # Universal SaaT runtime, adaptive shaping & verifiers
+│   ├── install.js                     # Cross-platform installer (Kiro, OpenCode, Claude, Cursor, Codex, ...)
+│   ├── cross-ide-bridge.mjs           # Rule/policy parity and platform detection
+│   ├── portable-hook.mjs              # Agent Plugins 1.1 portable hook handlers
+│   ├── kiro-hook-bridge.mjs           # Kiro native hook adapter
+│   ├── optimize-repo-metadata.mjs     # GitHub description/homepage/topics sync
+│   ├── sync-rule-files.mjs            # Regenerates 9 canonical root rule entrypoints
 │   ├── lib/
-│   │   ├── workspace-profile.mjs   # Zero-config .cobaltrc.json workspace profile & git-diff auto-prune
-│   │   └── local-guardrails.mjs    # Project-local declarative guardrails (.cobalt/local-rules.json)
-│   ├── eval-ab.mjs                 # A/B outcome benchmark (Baseline vs Cobalt across 12 2026 traps)
-│   ├── check-ecosystem-freshness.mjs # 30-package npm & framework drift monitor (--offline/--markdown)
-│   ├── supercharge-all-skills.mjs  # Sovereign Skill Supercharger across all 160 skills
-│   ├── compile-skill-slices.mjs    # Pre-compiles <350-token micro-slices to .skill-slices.json
-│   ├── verify-skill-snippets.mjs   # Executable code-block smoke tester across 1,000+ blueprints
-│   ├── ast-query.mjs               # Surgical symbol extraction & blast-radius calculation
-│   ├── eval-migration.mjs          # In-memory SQL DDL, RLS, and index verification
-│   ├── speculative-arbiter.mjs     # PRM multi-draft candidate scoring engine
-│   ├── verify-invariants.mjs       # Neuro-symbolic state machine invariant checker
-│   ├── memory-daemon.mjs           # Episodic session checkpoint and retrieval store
-│   ├── check-anti-slop.js          # 7-Pillar Anti-Slop AST & visual syntax auditor
-│   └── adapters/                   # 8 Specialized Domain Adapters (1:1 with native subagents)
-│       ├── database.mjs            # Schema generators, migration evaluators, RLS audits
-│       ├── frontend.mjs            # OKLCH tokens, @theme generators, WCAG a11y & Pillar 7 linter
-│       ├── api.mjs                 # OpenAPI 3.1, TypeSpec, Hono RPC, & RFC 9457 verification
-│       ├── security.mjs            # OWASP Top 10 fuzzing, secret entropy, REA binary audit & SNAP BI checks
-│       ├── tdd.mjs                 # Ephemeral micro-sandbox & Critic-in-the-Loop quality gate
-│       ├── ai-mcp.mjs              # FastMCP schemas, A2A Agent Cards, & KV-cache prefix checks
-│       ├── cloud-devops.mjs        # Rootless/distroless Dockerfiles, K8s GitOps, & CycloneDX SBOM
-│       └── mobile-spatial.mjs      # Expo SDK 53, Tauri v2 capabilities, & Zero-GC 60fps loops
-├── .skill-slices.json              # Pre-compiled <350-token skill slices (93% fan-out token savings)
-├── skills/                         # 160 Specialized Skill behavioral specifications (SKILL.md)
-├── PRD.md                          # Product Requirements Document
-├── ERD.md                          # Database Entity Schemas & RLS DDL
-├── DOCUMENTATION.md                # Topology, component boundaries & module guide
-└── CONTEXT_MAP.md                  # Subagent downstream contract slice
+│   │   ├── rule-files.mjs             # Canonical rules/AGENTS.md sync helpers
+│   │   ├── policy-compiler.mjs        # SHA-256 cross-IDE policy compiler
+│   │   ├── workspace-profile.mjs      # .cobaltrc.json profile and git-diff pruning
+│   │   ├── local-guardrails.mjs       # .cobalt/local-rules.json guardrails
+│   │   └── domain-catalog.mjs         # 160-skill domain map and 9 subagents
+│   ├── adapters/                      # 8 domain adapters aligned with native subagents
+│   ├── rules/                         # Modular guardrail rule data
+│   ├── eval-ab.mjs                    # Baseline vs Cobalt A/B benchmark harness
+│   ├── check-ecosystem-freshness.mjs  # 30-package framework drift monitor
+│   ├── verify-sync.mjs                # Version/count/manifest SSOT gate
+│   └── studio/                        # Local Studio Cockpit server routes and UI
+├── skills/                            # 160 specialized skills (SKILL.md + references/scripts)
+├── agents/                            # 9 specialist subagent definitions
+├── dev.kiro/                          # Kiro Power instructions and steering files
+├── .opencode/                         # OpenCode plugin package and subagent definitions
+├── .claude-plugin/ .codex-plugin/ .cursor-plugin/  # Client-specific plugin manifests
+├── hooks.json / hooks/hooks.json      # Portable Agent Plugins and Claude lifecycle hooks
+├── plugin.json / mcp.json / opencode.json
+├── .github/repo-metadata.json         # Versioned GitHub description, homepage, and topics
+├── tests/                             # 126 Node test cases + 63 CLI contract checks
+├── CATALOG.md / CATALOG.json          # Generated machine-readable skill catalog
+├── PRD.md / ERD.md / DOCUMENTATION.md # Product, data, and architecture specifications
+└── CONTEXT_MAP.md                     # Compact downstream subagent contract slice
 ```
 
 ---
 
-## 3. Communication & Execution Lifecycle
+## 4. Communication & Execution Lifecycle
 
-1. **Invocation**: Agent receives request (e.g. "Validate database migration") and calls `cobalt_skill_dispatch({ skill: 'database-orm-expert', action: 'eval', payload: { sql: "..." } })` or CLI `cobalt db eval`.
-2. **Dispatch & Validation**: `scripts/skill-dispatcher.mjs` validates inputs against typed schema contracts.
-3. **Engine Execution**: Adapter performs in-memory analysis without writing intermediate temporary junk files.
-4. **Invariant Gate**: Output is evaluated against strict Anti-Slop criteria (no dummy mocks, complete solutions).
-5. **Output**: Ultra-compact JSON returned to the agent or formatted table to user terminal.
+1. **Invocation**: An agent calls an MCP tool such as `cobalt_skill_dispatch({ skill: 'database-orm-expert', action: 'eval', payload: { sql } })` or a CLI command such as `cobalt db:eval`.
+2. **Dispatch & Validation**: `scripts/skill-dispatcher.mjs` validates inputs against typed action contracts.
+3. **Engine Execution**: Domain adapters perform deterministic in-memory analysis with zero network dependencies.
+4. **Invariant Gate**: Output is evaluated against Anti-Slop rules, AST checks, and project-local guardrails.
+5. **Output**: Compact structured JSON is returned to the agent or rendered as a CLI table.
+
+---
+
+## 5. Integration & Verification Commands
+
+```bash
+# Install platform integrations
+node scripts/install.js --kiro --project .
+node scripts/install.js --opencode --project .
+cobalt mcp:setup --client kiro
+cobalt mcp:setup --client opencode
+
+# Verify repository integrity
+npm test                 # 126 ecosystem tests + strict Anti-Slop gate
+npm run test:cli         # 63 CLI contract checks
+npm run verify:sync      # version, skill count, subagent count, rule parity
+npm run audit:tarball    # npm package supply-chain audit
+npm run repo:optimize    # sync GitHub description, homepage, and 20 topics
+```

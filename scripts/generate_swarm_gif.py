@@ -24,7 +24,7 @@ CARDS = [
         "skills": "10–18 active skills\n95.8% fewer tokens",
         "color": (6, 182, 212),       # Cyan
         "hex": "#06b6d4",
-        "msg": "$ npx cobalt pack smart --install  ->  Pinned 14 stack skills (.cobaltrc.json)",
+        "msg": "$ npx @rudyrustam/cobalt pack smart --install  ->  Pinned 14 stack skills (.cobaltrc.json)",
     },
     {
         "num": "02",
@@ -53,7 +53,7 @@ CARDS = [
     {
         "num": "05",
         "title": "PR Gate & CI",
-        "skills": "SARIF v2.1.0 output\n120/120 tests pass",
+        "skills": "SARIF v2.1.0 output\n126/126 tests pass",
         "color": (16, 185, 129),     # Emerald Green
         "hex": "#10b981",
         "msg": "$ cobalt guard --format=sarif  ->  0 errors • 0 anti-slop • 2.31 MB clean tarball",

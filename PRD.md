@@ -1,5 +1,6 @@
 # 📋 Product Requirements Document (PRD): Skill-as-a-Tool (SaaT) Engine
 **Product**: `cobalt` Skill Supercharger & Tool Execution Engine  
+**NPM Package**: `@rudyrustam/cobalt`  
 **Version**: 6.0.0  
 **Status**: APPROVED ARCHITECTURE  
 **Target Release**: Q4 2026  
@@ -48,6 +49,25 @@ The **Skill-as-a-Tool (SaaT) Engine** bridges declarative skill knowledge with d
 | **Availability Fallback** | 100% Graceful Degradation | Configured provider fallback across Fast / Balanced / Deep Reasoning tiers without stubs |
 | **Quality Gate** | 100% Anti-Slop Compliance | Enforces 7 Pillars: no `// TODO`, no fake stubs, no syntax narration |
 | **Test Coverage** | Ratcheting gate: >=60% lines / >=55% branches | `npm run test:coverage` (Node test runner built-in coverage); raise thresholds as suites expand |
+
+### FR-05: Multi-IDE & Agent Platform Distribution
+- **User Story**: As a developer using Antigravity, Claude Code, Cursor, Codex, Windsurf, Trae, Cline, Kimi, Kiro, or OpenCode, I want one plugin package to install natively without manual rule copying.
+- **Acceptance Criteria**:
+  - `plugin.json`, `mcp.json`, and `hooks.json` conform to the Agent Plugins 1.1 specification so Cobalt loads as a Kiro Power with skills, MCP tools, steering, and portable hooks.
+  - `dev.kiro/INSTRUCTIONS.md` and `dev.kiro/steering/cobalt-core.md` provide Kiro power activation context and canonical rules.
+  - Root `opencode.json` and `.opencode/plugins/cobalt/` provide native OpenCode configuration, MCP server registration, and 9 subagents under `.opencode/agents/`.
+  - `node scripts/install.js --kiro --project <dir>` generates `.kiro/steering/`, `.kiro/skills/`, `.kiro/agents/*.json`, `.kiro/hooks/cobalt-guard.json`, and `.kiro/settings/mcp.json`.
+  - `node scripts/install.js --opencode --project <dir>` generates `.opencode/opencode.json`, `.opencode/plugins/cobalt/`, and `.opencode/agents/` without overwriting existing user config.
+  - `cobalt mcp:setup --client kiro|opencode` writes native MCP client configuration shapes.
+  - Cross-IDE bridge detects and syncs `.kiro` and OpenCode workspaces alongside existing platforms.
+
+### FR-06: Repository Discovery & Metadata Automation
+- **User Story**: As a maintainer, I want repository description, homepage, and GitHub topics kept in sync with package keywords automatically.
+- **Acceptance Criteria**:
+  - `.github/repo-metadata.json` is the single source for repository description, homepage, and up to 20 valid GitHub topics.
+  - `scripts/optimize-repo-metadata.mjs` validates topic format, GitHub limits, and `package.json` keyword parity, supports `--dry-run`, and applies changes through the GitHub CLI.
+  - `.github/workflows/repo-metadata.yml` runs the sync on metadata changes when `REPO_METADATA_TOKEN` is configured.
+  - Package metadata is published as `@rudyrustam/cobalt` with public access because the unscoped `cobalt` name belongs to an unrelated package.
 
 ---
 

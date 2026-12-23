@@ -24,6 +24,12 @@ Only the latest minor release series of **Cobalt** receives active security patc
   - Removed all hardcoded/split telemetry keys from `scripts/telemetry.mjs` (outbound telemetry only runs when `COBALT_TELEMETRY_KEY` is explicitly provided by the user).
   - Releases are published via GitHub Actions with OIDC npm provenance (`id-token: write`).
 
+## Platform Integration Hardening (`v6.0.0`)
+- **Scoped npm Package**: Published as `@rudyrustam/cobalt` (the unscoped `cobalt` name is owned by an unrelated package) with zero lifecycle scripts and provenance-ready publishing.
+- **Kiro Power & Hooks**: Root `plugin.json`, `mcp.json`, and `hooks.json` follow the closed Agent Plugins 1.1 schema. Portable hook handlers (`scripts/portable-hook.mjs`) and generated Kiro native hooks (`scripts/kiro-hook-bridge.mjs`) run locally with argument arrays, never remote code, and return bounded JSON payloads.
+- **OpenCode Plugin**: `.opencode/plugins/cobalt/server.js` only registers the local Cobalt MCP server via `ctx.mcp.transform` and resolves the plugin root from a local marker or `COBALT_ROOT`; it performs no network calls and does not override user-configured servers.
+- **Installer Containment**: `--kiro` and `--opencode` writes are confined to the selected project directory (or user config directory for global installs) and merge existing MCP/OpenCode configuration non-destructively.
+
 ## Security Scope
 
 Cobalt enforces strict local execution boundaries across:
