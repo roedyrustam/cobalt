@@ -1,5 +1,5 @@
 {
-  "display_name": "Vibes Swarm Cockpit",
+  "display_name": "Cobalt Swarm Cockpit",
   "description": "Autonomous AI Agent Swarm Orchestrator & Studio Cockpit",
   "command": "node",
   "args": ["server.mjs"],
@@ -8,11 +8,11 @@
   "icon": "../../assets/icon.png",
   "logo": "../../assets/logo.svg",
   "ui_config": {
-    "display_name": "Vibes Swarm Cockpit",
+    "display_name": "Cobalt Swarm Cockpit",
     "icon": "../../assets/icon.png",
     "views": [
       {
-        "title": "Vibes Swarm",
+        "title": "Cobalt Swarm",
         "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
         "path": "/"
       }

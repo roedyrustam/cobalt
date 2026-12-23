@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug VS Code & Cursor Extension Packager (2026 Edition)
+ * Cobalt VS Code & Cursor Extension Packager (2026 Edition)
  * 
  * Part of Pillar 6: High-Performance Native VSIX Packaging for VS Code & Cursor Marketplaces.
  * Audits extension manifest, registers 178-skill companion commands, and packages
@@ -180,7 +180,7 @@ export async function packageVsix(options = {}) {
   <Metadata>
     <Identity Id="${pkg.name}" Version="${pkg.version}" Publisher="${pkg.publisher}" Language="en-US"/>
     <DisplayName>${pkg.displayName || pkg.name}</DisplayName>
-    <Description xml:space="preserve">${pkg.description || 'Vibes-Plug Companion'}</Description>
+    <Description xml:space="preserve">${pkg.description || 'Cobalt Companion'}</Description>
     <Tags>${(pkg.keywords || []).join(',')}</Tags>
     <Categories>${(pkg.categories || ['Other']).join(',')}</Categories>
     <GalleryFlags>Public</GalleryFlags>
@@ -237,7 +237,7 @@ async function main() {
 
   console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║    📦 Vibes-Plug VS Code & Cursor Extension Packager     ║
+║    📦 Cobalt VS Code & Cursor Extension Packager     ║
 ║    Pillar 6: Zero-Dependency Native VSIX Builder         ║
 ╚══════════════════════════════════════════════════════════╝
 `);

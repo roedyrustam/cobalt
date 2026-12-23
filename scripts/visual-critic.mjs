@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Visual UI Critic & Multimodal Vision Auditor (Pillar 6)
+ * Cobalt Visual UI Critic & Multimodal Vision Auditor (Pillar 6)
  * 
  * Enforces Anti-Slop Directive Pillar 7 (UI & Visual Sanitation) and provides
  * multimodal vision analysis schemas for Gemini 4 Pro / Flash Vision, Claude 5.1 / 3.7 Vision,
@@ -226,7 +226,7 @@ function auditImageFile(imagePath, options = {}) {
     { rule: 'Interactive Affordance', criteria: 'Controls have clear visible borders, active feedback, and accessible contrast.' }
   ];
 
-  const visionPrompt = `You are the Sovereign Visual UI Auditor for Vibes-Plug (2026 Edition).
+  const visionPrompt = `You are the Sovereign Visual UI Auditor for Cobalt (2026 Edition).
 Perform a strict, pixel-level visual audit of this UI screenshot against Anti-Slop Pillar 7:
 1. Examine all action buttons: ensure they do NOT use generic 'rounded-full' pill shapes on rectangular buttons.
 2. Examine cards & containers: verify crisp 1px borders (1px solid / border-border/50) rather than heavy floating neon drop-shadows.
@@ -261,7 +261,7 @@ Perform a strict, pixel-level visual audit of this UI screenshot against Anti-Sl
 export function formatVisionPrompt({ targetFile, score, verdict, findings = [] }) {
   const findingsSummary = findings.map(f => `- [${f.severity}] ${f.ruleName}: ${f.message}`).join('\n') || '- Zero visual violations detected.';
 
-  return `=== VIBES-PLUG VISUAL AUDIT PROMPT (MULTIMODAL VISION) ===
+  return `=== COBALT VISUAL AUDIT PROMPT (MULTIMODAL VISION) ===
 Target: ${targetFile}
 Static UI Score: ${score}/100 (${verdict})
 
@@ -359,7 +359,7 @@ export function formatMultimodalGeminiPayload(target, options = {}) {
     }
   }
 
-  const systemInstructions = `You are the Sovereign Visual UI Auditor for Vibes-Plug (2026 Edition).
+  const systemInstructions = `You are the Sovereign Visual UI Auditor for Cobalt (2026 Edition).
 Perform a strict, pixel-level visual audit of this UI asset against Anti-Slop Pillar 7:
 1. Examine all action buttons: ensure they do NOT use generic 'rounded-full' pill shapes on rectangular buttons.
 2. Examine cards & containers: verify crisp 1px borders (1px solid / border-border/50) rather than heavy floating neon drop-shadows.

@@ -1,5 +1,5 @@
 /**
- * Vibes-Plug Community Skill Registry & Modular Hub
+ * Cobalt Community Skill Registry & Modular Hub
  * 
  * Manages modular skill discovery, searching, packaging, and project-local installation.
  * Enforces the 178 Skill Gold Standard and Anti-Slop Directive on any custom skill package.
@@ -373,7 +373,7 @@ if (isDirectExecution) {
   if (command === 'list') {
     const category = args[1] && !args[1].startsWith('--') ? args[1] : null;
     const skills = await listRegistrySkills({ category });
-    console.log(`\n📦 Vibes-Plug Skill Registry Catalog (${skills.length} skills found)\n`);
+    console.log(`\n📦 Cobalt Skill Registry Catalog (${skills.length} skills found)\n`);
     for (const s of skills) {
       const installBadge = s.installed ? '\x1b[32m[INSTALLED]\x1b[0m' : '[REGISTRY]';
       console.log(`  • \x1b[1m${s.name}\x1b[0m (v${s.version}) ${installBadge}`);
@@ -383,7 +383,7 @@ if (isDirectExecution) {
   } else if (command === 'search') {
     const query = args[1];
     if (!query) {
-      console.error('❌ Query term is required (e.g. vibes registry search payment)');
+      console.error('❌ Query term is required (e.g. cobalt registry search payment)');
       process.exit(1);
     }
     const matches = await searchRegistry(query);
@@ -395,7 +395,7 @@ if (isDirectExecution) {
   } else if (command === 'install') {
     const skillName = args[1];
     if (!skillName) {
-      console.error('❌ Skill name is required (e.g. vibes registry install spec-driven-development-expert)');
+      console.error('❌ Skill name is required (e.g. cobalt registry install spec-driven-development-expert)');
       process.exit(1);
     }
     const res = await installSkill(skillName);
@@ -408,7 +408,7 @@ if (isDirectExecution) {
   } else if (command === 'pack') {
     const skillDir = args[1];
     if (!skillDir) {
-      console.error('❌ Skill path is required (e.g. vibes registry pack skills/my-custom-skill)');
+      console.error('❌ Skill path is required (e.g. cobalt registry pack skills/my-custom-skill)');
       process.exit(1);
     }
     const res = await packageSkill(skillDir, { writeManifest: true });

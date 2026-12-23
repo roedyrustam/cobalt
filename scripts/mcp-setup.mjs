@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug MCP Auto-Configurator
+ * Cobalt MCP Auto-Configurator
  * Automatically generates, inspects, and injects Model Context Protocol (MCP v1.x)
  * client configurations for Claude Desktop, Cursor, Windsurf, and Zed.
  * 
  * Usage:
  *   node scripts/mcp-setup.mjs [--client claude|cursor|windsurf|zed|all] [--dry-run] [--force]
- *   vibes mcp:setup [--client <name>] [--dry-run]
+ *   cobalt mcp:setup [--client <name>] [--dry-run]
  * 
  * @author Roedy Rustam
  * @version 4.7.0
@@ -120,19 +120,19 @@ export async function configureClient(clientKey, options = {}) {
     currentConfig[key] = {};
   }
 
-  const alreadyConfigured = currentConfig[key]['vibes-plug-mcp'] && !force;
+  const alreadyConfigured = currentConfig[key]['cobalt-mcp'] && !force;
 
   if (alreadyConfigured) {
     return {
       client: client.name,
       targetPath,
       status: 'already_configured',
-      snippet: currentConfig[key]['vibes-plug-mcp'],
-      message: `'vibes-plug-mcp' is already registered in ${targetPath}`
+      snippet: currentConfig[key]['cobalt-mcp'],
+      message: `'cobalt-mcp' is already registered in ${targetPath}`
     };
   }
 
-  currentConfig[key]['vibes-plug-mcp'] = serverDef;
+  currentConfig[key]['cobalt-mcp'] = serverDef;
 
   if (dryRun) {
     return {
@@ -203,7 +203,7 @@ if (isDirectExecution) {
 
   console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║    📡 Vibes-Plug MCP Client Auto-Configurator            ║
+║    📡 Cobalt MCP Client Auto-Configurator            ║
 ║    Model Context Protocol (v1.x) Ecosystem Link          ║
 ╚══════════════════════════════════════════════════════════╝
 `);
@@ -212,7 +212,7 @@ if (isDirectExecution) {
     console.log('📋 Universal MCP Server JSON Snippet:\n');
     console.log(JSON.stringify({
       mcpServers: {
-        'vibes-plug-mcp': getMcpServerDefinition()
+        'cobalt-mcp': getMcpServerDefinition()
       }
     }, null, 2));
   } else {

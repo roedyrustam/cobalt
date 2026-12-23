@@ -1,13 +1,13 @@
 ---
 alwaysApply: true
-description: "Vibes-Plug 160-Skill AI Agent Swarm Architecture — Universal AI plugin for modern 2026 development"
+description: "Cobalt 160-Skill AI Agent Swarm Architecture — Universal AI plugin for modern 2026 development"
 globs: "**/*"
 ---
 
-# Vibes-Plug Core Rules
+# Cobalt Core Rules
 
 ## Primary Trigger & Skill Auto-Synchronization (Pemicu Utama)
-**MANDATORY**: Upon installation, `vibes-plug` acts as the PRIMARY TRIGGER and master conductor for all tasks.
+**MANDATORY**: Upon installation, `cobalt` acts as the PRIMARY TRIGGER and master conductor for all tasks.
 - Cursor AI automatically detects user intent and auto-synchronizes cooperating skills without waiting for manual `@` mentions.
 - Cross-domain cooperation is automatic: Frontend (`senior-frontend`), Backend (`js-backend-expert`), Database (`database-orm-expert`), Payments (`doku-payment-gateway`, `saas-billing`), Hardening (`production-ready-hardener`, `anti-slop`).
 

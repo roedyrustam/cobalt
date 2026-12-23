@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Real-Time Swarm Concurrency Bus (2026 Edition)
+ * Cobalt Real-Time Swarm Concurrency Bus (2026 Edition)
  * 
  * Provides an event-driven pub/sub substrate, persistent cross-process A2A Blackboard,
  * and real-time SSE streaming bus for concurrent multi-agent worker coordination,
@@ -410,7 +410,7 @@ async function main() {
 
     console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║    ⚡ Vibes-Plug Real-Time Swarm Concurrency Bus         ║
+║    ⚡ Cobalt Real-Time Swarm Concurrency Bus         ║
 ║    Multi-Agent Event Stream & Persistent A2A Blackboard  ║
 ╚══════════════════════════════════════════════════════════╝
 `);
@@ -420,7 +420,7 @@ async function main() {
     console.log('\nRecent Swarm Events:');
 
     if (events.length === 0) {
-      console.log('  (No swarm events recorded yet. Run "vibes swarm:dispatch" to trigger live execution.)');
+      console.log('  (No swarm events recorded yet. Run "cobalt swarm:dispatch" to trigger live execution.)');
     } else {
       for (const ev of events) {
         console.log(`  [${ev.timestamp.slice(11, 19)}] [${ev.type}] ${ev.task || ev.domain || ev.message || JSON.stringify(ev)}`);
@@ -436,7 +436,7 @@ async function main() {
     return;
   }
 
-  console.log('Usage: vibes swarm:bus [status|events|broadcast <message>] [--limit <n>]');
+  console.log('Usage: cobalt swarm:bus [status|events|broadcast <message>] [--limit <n>]');
 }
 
 if (process.argv[1] && process.argv[1].endsWith('swarm-bus.mjs')) {

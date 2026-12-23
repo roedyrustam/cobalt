@@ -6,7 +6,7 @@ version: "5.2.0"
 
 ---
 
-# autonomous-api-drift-healer — vibes-plug Skill
+# autonomous-api-drift-healer — cobalt Skill
 
 [English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
 

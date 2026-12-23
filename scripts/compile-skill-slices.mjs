@@ -101,7 +101,7 @@ export async function compileSkillSlices() {
         codeBlueprints: codeBlocks.slice(0, 4),
         connectedSkillsCount: allConnectedSkills.length,
         connectedSkills,
-        cli: `vibes skill exec ${skillName} verify`,
+        cli: `cobalt skill exec ${skillName} verify`,
         snippet: primarySnippet
       };
 

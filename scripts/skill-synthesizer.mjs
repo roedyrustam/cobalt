@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Autonomous Skill Synthesizer (2026 Edition)
+ * Cobalt Autonomous Skill Synthesizer (2026 Edition)
  * 
  * Synthesizes 100% complete, fully working, bilingual Gold-Standard AI skills
  * from local repositories, TypeScript definitions, OpenAPI schemas, or documentation.
@@ -9,7 +9,7 @@
  * 
  * Usage:
  *   node scripts/skill-synthesizer.mjs <skill-name> [--from-repo <dir>] [--from-docs <path>] [--dest project|core]
- *   vibes learn <skill-name> [--from-repo <dir>] [--category <domain>]
+ *   cobalt learn <skill-name> [--from-repo <dir>] [--category <domain>]
  * 
  * @author Roedy Rustam
  * @version 5.2.0
@@ -313,7 +313,7 @@ author: "Roedy Rustam"
 version: "${ECOSYSTEM_META.version}"
 ---
 
-# ${humanTitle} Expert — vibes-plug Sovereign Skill
+# ${humanTitle} Expert — cobalt Sovereign Skill
 
 [English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
 
@@ -323,7 +323,7 @@ version: "${ECOSYSTEM_META.version}"
 ## English
 
 ### Orchestration & Integration
-This skill acts as an autonomous domain authority within the vibes-plug swarm ecosystem.
+This skill acts as an autonomous domain authority within the cobalt swarm ecosystem.
 - **Cooperating Skills:** ${cooperating}
 - **Lifecycle Integration:** Invoked during Phase 2 (Foundation), Phase 4 (APIs/Backend), or Phase 5 (Frontend UI) by \`zero-to-prod-orchestrator\`.
 - **Quality Gate:** Hardened against regressions via \`autonomous-tdd-debugger\` and \`anti-slop\` directive validation.
@@ -362,7 +362,7 @@ ${sampleImplementation}
 ## Bahasa Indonesia
 
 ### Integrasi Orkestrasi
-Skill ini berfungsi sebagai otoritas domain mandiri di dalam arsitektur swarm vibes-plug.
+Skill ini berfungsi sebagai otoritas domain mandiri di dalam arsitektur swarm cobalt.
 - **Skill Terintegrasi:** ${cooperating}
 - **Integrasi Siklus Hidup:** Dipanggil pada Fase 2 (Pondasi), Fase 4 (Backend), atau Fase 5 (Frontend) oleh \`zero-to-prod-orchestrator\`.
 - **Standar Kualitas:** Terverifikasi bebas dari AI slop dan divalidasi oleh \`anti-slop\`.
@@ -440,7 +440,7 @@ export async function registerInMasterOrchestrators(skillName, category = 'backe
 export async function synthesizeSkill(options = {}) {
   const rawName = options.name || options._?.[0];
   if (!rawName) {
-    throw new Error('Skill name is required. Example: vibes learn trpc-v11');
+    throw new Error('Skill name is required. Example: cobalt learn trpc-v11');
   }
 
   const skillName = sanitizeSkillSlug(rawName);
@@ -491,18 +491,18 @@ async function main() {
   if (args.length === 0 || args[0] === '--help' || args[0] === '-h') {
     console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║    🧠 Vibes-Plug Autonomous Skill Synthesizer            ║
+║    🧠 Cobalt Autonomous Skill Synthesizer            ║
 ║    Gold-Standard Self-Learning & Codebase Extraction     ║
 ╚══════════════════════════════════════════════════════════╝
 
 Usage:
-  vibes learn <skill-name> [options]
+  cobalt learn <skill-name> [options]
   node scripts/skill-synthesizer.mjs <skill-name> [options]
 
 Options:
   --from-repo <dir>     Inspect local codebase or package to extract APIs and types
   --category <cat>      Domain category: frontend | backend | ai | saas | security | data
-  --dest <project|core> Target destination: project (.agents/skills) or core (vibes-plug/skills)
+  --dest <project|core> Target destination: project (.agents/skills) or core (cobalt/skills)
   --dry-run             Preview generated Gold-Standard SKILL.md without writing to disk
   --description <desc>  Custom skill summary description
 `);
@@ -522,7 +522,7 @@ Options:
 
   console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║    🧠 Vibes-Plug Autonomous Skill Synthesizer            ║
+║    🧠 Cobalt Autonomous Skill Synthesizer            ║
 ║    Gold-Standard Self-Learning & Codebase Extraction     ║
 ╚══════════════════════════════════════════════════════════╝
 `);

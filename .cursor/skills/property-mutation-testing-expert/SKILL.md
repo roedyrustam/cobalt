@@ -6,7 +6,7 @@ version: "5.2.0"
 
 ---
 
-# property-mutation-testing-expert — vibes-plug Skill
+# property-mutation-testing-expert — cobalt Skill
 
 [English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
 

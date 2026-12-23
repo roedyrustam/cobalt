@@ -9,7 +9,7 @@ async function loadMemoryView() {
       const decisions = data.memory.decisions || [];
       badge.textContent = `${decisions.length} decisions logged`;
       if (decisions.length === 0) {
-        term.textContent = '// No decisions logged yet. Use the form above or "vibes memory record" to persist decisions.';
+        term.textContent = '// No decisions logged yet. Use the form above or "cobalt memory record" to persist decisions.';
       } else {
         term.textContent = decisions.map(d => `[${d.timestamp.slice(0, 10)}] (${d.category}) ${d.decision} [Skills: ${d.skillsInvolved.join(', ') || 'core'}]`).join('\n\n');
       }
@@ -81,7 +81,7 @@ function renderRecipes(recipes) {
 }
 
 function applyRecipe(key) {
-  const cmd = `vibes recipe apply ${key}`;
+  const cmd = `cobalt recipe apply ${key}`;
   navigator.clipboard.writeText(cmd);
   showToast(`Copied command: "${cmd}" to clipboard!`);
 }
@@ -96,7 +96,7 @@ function copyMcpUrl() {
 function copyIdeConfig() {
   const cfg = JSON.stringify({
     mcpServers: {
-      "vibes-plug": {
+      "cobalt": {
         url: `http://localhost:${studioPort}/sse`
       }
     }
@@ -114,7 +114,7 @@ function copyMcpOutput() {
 const TOOL_SAMPLES = {
   vibes_list_skills: '{}',
   vibes_get_skill: '{\n  "skillName": "senior-frontend"\n}',
-  vibes_ast_query: '{\n  "action": "symbols",\n  "filePath": "cli/vibes.mjs"\n}',
+  vibes_ast_query: '{\n  "action": "symbols",\n  "filePath": "cli/cobalt.mjs"\n}',
   vibes_eval_sql: '{\n  "sql": "CREATE TABLE users (id UUID PRIMARY KEY, email TEXT NOT NULL);"\n}',
   vibes_arbitrate_code: '{\n  "candidates": [\n    { "id": "A", "label": "Draft A", "code": "export const add = (a: number, b: number): number => a + b;" }\n  ]\n}',
   vibes_verify_invariants: '{\n  "typeScriptCode": "type Status = \"idle\" | \"running\" | \"done\";"\n}',

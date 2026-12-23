@@ -25,7 +25,7 @@ test('Sprint 2 MCP conformance & robustness', async (t) => {
       params: { protocolVersion: '2025-06-18' }
     });
     assert.equal(res.result.protocolVersion, '2025-06-18');
-    assert.equal(res.result.serverInfo.name, 'vibes-plug-mcp');
+    assert.equal(res.result.serverInfo.name, 'cobalt-mcp');
   });
 
   await t.test('validates arguments against tool inputSchema at runtime', async () => {

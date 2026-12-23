@@ -1,5 +1,5 @@
 /**
- * Vibes Plug - Universal AI Plugin with 160 Specialized Skills & 9 Autonomous Subagents
+ * Cobalt - Universal AI Plugin with 160 Specialized Skills & 9 Autonomous Subagents
  * Platform support: Antigravity (AGY), Claude Code, Cursor IDE, Windsurf, Trae, and OpenAI Codex
  */
 
@@ -12,7 +12,7 @@ module.exports = {
   description: pluginJson.description,
   author: pluginJson.author,
   license: pluginJson.license,
-  platforms: pluginJson.platforms || pluginJson.extensions?.['org.vibesplug.platforms'],
+  platforms: pluginJson.platforms || pluginJson.extensions?.['org.cobalt.platforms'],
   pluginRoot: path.resolve(__dirname),
   skillsPath: path.resolve(__dirname, 'skills'),
   agentsPath: path.resolve(__dirname, 'agents'),

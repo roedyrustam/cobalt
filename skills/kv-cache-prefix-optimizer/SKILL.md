@@ -6,7 +6,7 @@ version: "5.2.0"
 
 ---
 
-# kv-cache-prefix-optimizer — vibes-plug Skill
+# kv-cache-prefix-optimizer — cobalt Skill
 
 [English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
 

@@ -6,7 +6,7 @@ version: "5.2.0"
 
 ---
 
-# llm-observability-expert — vibes-plug Skill
+# llm-observability-expert — cobalt Skill
 
 [English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
  * scripts/lib/sarif-reporter.mjs
- * SARIF v2.1.0 & GitHub Actions Annotation Formatter for Vibes-Plug Guardrails.
+ * SARIF v2.1.0 & GitHub Actions Annotation Formatter for Cobalt Guardrails.
  *
- * Converts Vibes-Plug findings (from `run-guard.mjs` or `evaluateContextualSkillGuards()`)
+ * Converts Cobalt findings (from `run-guard.mjs` or `evaluateContextualSkillGuards()`)
  * into spec-compliant SARIF 2.1.0 JSON for GitHub Code Scanning / PR inline annotations,
  * or lightweight GitHub Actions workflow commands (`::error`, `::warning`).
  */
@@ -44,19 +44,19 @@ function normalizeArtifactUri(filePath = '') {
 }
 
 /**
- * Converts an array of Vibes-Plug findings into a SARIF v2.1.0 report object.
+ * Converts an array of Cobalt findings into a SARIF v2.1.0 report object.
  * @param {Array<Object>} findings
  * @param {Object} [options]
- * @param {string} [options.toolName='Vibes-Plug Guard']
+ * @param {string} [options.toolName='Cobalt Guard']
  * @param {string} [options.toolVersion='5.2.0']
- * @param {string} [options.informationUri='https://github.com/roedyrustam/vibes-plug']
+ * @param {string} [options.informationUri='https://github.com/roedyrustam/cobalt']
  * @param {string} [options.defaultUri='workspace']
  * @returns {Object}
  */
 export function toSarifReport(findings = [], options = {}) {
-  const toolName = options.toolName || 'Vibes-Plug Guard';
+  const toolName = options.toolName || 'Cobalt Guard';
   const toolVersion = options.toolVersion || '5.2.0';
-  const informationUri = options.informationUri || 'https://github.com/roedyrustam/vibes-plug';
+  const informationUri = options.informationUri || 'https://github.com/roedyrustam/cobalt';
   const defaultUri = options.defaultUri || 'workspace';
 
   const rulesMap = new Map();
@@ -79,7 +79,7 @@ export function toSarifReport(findings = [], options = {}) {
         defaultConfiguration: { level },
         properties: {
           tags: [
-            'vibes-plug',
+            'cobalt',
             ...(item.skill ? [String(item.skill)] : []),
             ...(item.source ? [String(item.source)] : [])
           ]
@@ -228,7 +228,7 @@ export function toGithubAnnotations(findings = []) {
     const file = item.file || item.filePath;
     if (file) props.push(`file=${escapeGithubProperty(normalizeArtifactUri(file))}`);
     if (Number.isInteger(item.line) && item.line > 0) props.push(`line=${item.line}`);
-    const title = item.ruleId || item.id || 'vibes-plug';
+    const title = item.ruleId || item.id || 'cobalt';
     props.push(`title=${escapeGithubProperty(title)}`);
     const message = item.remediation
       ? `${item.name || title}: ${item.remediation}`

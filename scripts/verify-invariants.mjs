@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Neuro-Symbolic Invariant Verifier (2026 Edition)
+ * Cobalt Neuro-Symbolic Invariant Verifier (2026 Edition)
  * 
  * Part of P5: Formal Methods & SMT Constraint Verification
  * Proves mathematical correctness of:
@@ -345,7 +345,7 @@ export function verifyStateMachine(definition) {
   };
 
   // 6. Generate Full SMT-LIB 2.0 Formal Specification
-  let smtLib = `; SMT-LIB 2.0 Formal Specification (Vibes-Plug P5 Neuro-Symbolic Engine)\n`;
+  let smtLib = `; SMT-LIB 2.0 Formal Specification (Cobalt P5 Neuro-Symbolic Engine)\n`;
   smtLib += `(set-logic QF_UF)\n\n`;
   smtLib += `; State Propositions at step t and step t+1\n`;
   states.forEach(s => {
@@ -410,7 +410,7 @@ async function main() {
 
   console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║    Vibes-Plug Neuro-Symbolic Verifier (P5 Engine)        ║
+║    Cobalt Neuro-Symbolic Verifier (P5 Engine)        ║
 ╚══════════════════════════════════════════════════════════╝
 `);
 

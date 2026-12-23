@@ -1,8 +1,8 @@
 {
-  "name": "vibes-plug",
+  "name": "cobalt",
   "version": "6.0.0",
   "description": "Universal AI Agent Swarm & MCP plugin with 160 specialized skills and 9 autonomous subagents for Antigravity, Claude Code, Cursor, and OpenAI Codex.",
-  "homepage": "https://github.com/roedyrustam/vibes-plug",
+  "homepage": "https://github.com/roedyrustam/cobalt",
   "keywords": [
     "ai-agents",
     "multi-agent-swarm",
@@ -29,7 +29,7 @@
     "url": "https://github.com/roedyrustam"
   },
   "license": "MIT",
-  "repository": "https://github.com/roedyrustam/vibes-plug.git",
+  "repository": "https://github.com/roedyrustam/cobalt.git",
   "platforms": {
     "antigravity": {
       "entry": "AGENTS.md",

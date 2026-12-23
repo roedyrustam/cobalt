@@ -15,7 +15,7 @@ export const runtime = 'edge';
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const title = searchParams.get('title') || 'Next-Gen AI Workspace';
-  const subtitle = searchParams.get('subtitle') || 'Built with VibesPlug Swarm Architecture';
+  const subtitle = searchParams.get('subtitle') || 'Built with Cobalt Swarm Architecture';
   const tag = searchParams.get('tag') || 'v3.0 Production Ready';
 
   return new ImageResponse(

@@ -6,7 +6,7 @@ version: "5.2.0"
 
 ---
 
-# frontier-ai-models-expert — vibes-plug Skill
+# frontier-ai-models-expert — cobalt Skill
 
 [English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
 

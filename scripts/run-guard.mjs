@@ -1,18 +1,18 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Cross-Platform Sovereign Guard Orchestrator (scripts/run-guard.mjs)
+ * Cobalt Cross-Platform Sovereign Guard Orchestrator (scripts/run-guard.mjs)
  *
  * Supports two modes:
  *   1. Self-check mode (default inside PLUGIN_ROOT or via `--self`):
- *      Synchronizes deterministic artifacts and runs the internal Vibes-Plug verification gates.
+ *      Synchronizes deterministic artifacts and runs the internal Cobalt verification gates.
  *   2. Consumer mode (default outside PLUGIN_ROOT or via `--target=<dir>`):
  *      Audits a target application repo with Anti-Slop, contextual skill AST checks,
  *      and team `.vibes/local-rules.json` guardrails, with SARIF v2.1.0 & GitHub annotations.
  *
  * Usage:
  *   node scripts/run-guard.mjs [--self] [--target=<dir>] [--fast] [--no-strict] [--json] [--format=text|json|sarif|github] [--sarif-out=<path>]
- *   vibes guard [--self] [--target=<dir>] [--fast] [--no-strict] [--json] [--format=text|json|sarif|github] [--sarif-out=<path>]
+ *   cobalt guard [--self] [--target=<dir>] [--fast] [--no-strict] [--json] [--format=text|json|sarif|github] [--sarif-out=<path>]
  */
 
 import fs from 'node:fs/promises';
@@ -252,10 +252,10 @@ async function main() {
     if (annotations) {
       console.log(annotations);
     } else {
-      console.log(`::notice title=Vibes-Plug Guard::All ${report.passedCount}/${report.totalGates} guard gates passed in ${(report.totalDurationMs / 1000).toFixed(2)}s`);
+      console.log(`::notice title=Cobalt Guard::All ${report.passedCount}/${report.totalGates} guard gates passed in ${(report.totalDurationMs / 1000).toFixed(2)}s`);
     }
   } else {
-    console.log(`\n🛡️  Vibes-Plug Sovereign Guard (${report.mode.toUpperCase()} MODE)`);
+    console.log(`\n🛡️  Cobalt Sovereign Guard (${report.mode.toUpperCase()} MODE)`);
     console.log('------------------------------------------------------------');
     for (const s of report.stages) {
       const icon = s.passed ? '✅' : '❌';

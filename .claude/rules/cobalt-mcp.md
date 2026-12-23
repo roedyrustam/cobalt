@@ -1,6 +1,6 @@
-# Vibes-Plug & XERJ MCP Tools Guide for Codex
+# Cobalt & XERJ MCP Tools Guide for Claude
 
-Codex connects to the MCP servers configured in `.codex/mcp.json`.
+Claude natively connects to the MCP servers configured in `.claude/mcp.json` (or claude.desktop_config.json).
 
 ## Active MCP Tools
 - `vibes_critic_validate`: Run deep Critic-in-the-Loop audits on files against anti-slop rules before committing.

@@ -1,15 +1,15 @@
 # Privacy Policy / Kebijakan Privasi
 
-**vibes-plug** — Universal AI Agent Swarm & MCP Plugin  
+**cobalt** — Universal AI Agent Swarm & MCP Plugin  
 Version 4.8.0 | Effective: 2026-11-01
 
 ---
 
 ## Data Collection / Pengumpulan Data
 
-vibes-plug runs **entirely locally** on your machine. No telemetry, analytics, or personal data is transmitted to external servers by default.
+cobalt runs **entirely locally** on your machine. No telemetry, analytics, or personal data is transmitted to external servers by default.
 
-**Data vibes-plug does NOT collect:**
+**Data cobalt does NOT collect:**
 - Personal identifiable information (PII)
 - Code or file contents sent to external servers
 - Usage analytics or crash reports (without explicit opt-in)
@@ -17,12 +17,12 @@ vibes-plug runs **entirely locally** on your machine. No telemetry, analytics, o
 
 ## Telemetry (Opt-In Only)
 
-The optional telemetry feature (`vibes telemetry --enable`) only records:
+The optional telemetry feature (`cobalt telemetry --enable`) only records:
 - Anonymized skill invocation counts (no content)
 - Platform identifier (cursor, antigravity, claude-code)
-- vibes-plug version
+- cobalt version
 
-Telemetry can be disabled at any time: `vibes telemetry --disable`
+Telemetry can be disabled at any time: `cobalt telemetry --disable`
 
 ## Third-Party Services
 
@@ -31,5 +31,5 @@ When using MCP tools that connect to external APIs (e.g., Supabase, GitHub), dat
 ## Contact / Kontak
 
 For privacy concerns: roedyrustam.id@gmail.com  
-GitHub Issues: https://github.com/roedyrustam/vibes-plug/issues
+GitHub Issues: https://github.com/roedyrustam/cobalt/issues
 

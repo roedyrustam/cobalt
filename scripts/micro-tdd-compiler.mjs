@@ -207,7 +207,7 @@ export function compileAndVerifyMicroTdd(sourceCode = '', specCode = '', options
 async function main() {
   const args = process.argv.slice(2);
   if (args.length === 0) {
-    console.log('Usage: vibes tdd:micro <file.ts|file.js> [--spec <specCode>]');
+    console.log('Usage: cobalt tdd:micro <file.ts|file.js> [--spec <specCode>]');
     return;
   }
 
@@ -220,7 +220,7 @@ async function main() {
     const raw = await fs.readFile(safeTargetFile, 'utf8');
     const result = compileAndVerifyMicroTdd(raw, specCode);
 
-    console.log(`\n⚡ Vibes-Plug In-Memory Micro-TDD Results (${result.durationMs}ms):\n`);
+    console.log(`\n⚡ Cobalt In-Memory Micro-TDD Results (${result.durationMs}ms):\n`);
     console.log(`  • Status       : ${result.passed ? '✅ PASSED' : '❌ FAILED'}`);
     console.log(`  • Syntax Valid : ${result.syntaxValid}`);
     console.log(`  • Tests Count  : ${result.testsCount}`);

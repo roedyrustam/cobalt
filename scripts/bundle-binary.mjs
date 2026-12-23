@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Standalone Single-Binary Compiler & Packager (2026 Edition)
+ * Cobalt Standalone Single-Binary Compiler & Packager (2026 Edition)
  * 
- * Compiles and packages Vibes-Plug into a self-contained, zero-dependency
+ * Compiles and packages Cobalt into a self-contained, zero-dependency
  * standalone binary using Bun Compile or Node.js Single Executable Application (SEA)
  * architecture for instant one-click distribution on Linux, macOS, and Windows.
  * 
@@ -25,7 +25,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PLUGIN_ROOT = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(PLUGIN_ROOT, 'dist');
-const ENTRY_FILE = path.join(PLUGIN_ROOT, 'cli', 'vibes.mjs');
+const ENTRY_FILE = path.join(PLUGIN_ROOT, 'cli', 'cobalt.mjs');
 
 /**
  * Calculates SHA-256 checksum of a buffer or file
@@ -49,7 +49,7 @@ export async function compileStandaloneBinary(options = {}) {
   const outDir = options.outDir ? path.resolve(options.outDir) : DIST_DIR;
   const dryRun = options.dryRun === true;
 
-  const binaryName = targetPlatform === 'win32' ? 'vibes.exe' : 'vibes';
+  const binaryName = targetPlatform === 'win32' ? 'cobalt.exe' : 'cobalt';
   const outPath = path.join(outDir, binaryName);
 
   // Check if Bun runtime is available for instant compilation
@@ -62,7 +62,7 @@ export async function compileStandaloneBinary(options = {}) {
   }
 
   const manifest = {
-    name: 'vibes',
+    name: 'cobalt',
     version: ECOSYSTEM_META.version,
     platform: targetPlatform,
     arch: targetArch,
@@ -140,12 +140,12 @@ async function main() {
   if (args.includes('--help') || args.includes('-h')) {
     console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║    📦 Vibes-Plug Single-Binary Packager (2026 Edition)   ║
+║    📦 Cobalt Single-Binary Packager (2026 Edition)   ║
 ╚══════════════════════════════════════════════════════════╝
 
 Usage:
   node scripts/bundle-binary.mjs [options]
-  vibes package:binary [options]
+  cobalt package:binary [options]
 
 Options:
   --platform <os>    Target OS: win32 | linux | darwin (default: current)
@@ -165,7 +165,7 @@ Options:
 
   console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║    📦 Vibes-Plug Single-Binary Packager (2026 Edition)   ║
+║    📦 Cobalt Single-Binary Packager (2026 Edition)   ║
 ╚══════════════════════════════════════════════════════════╝
 `);
   console.log(`✓ Binary compiled successfully!`);

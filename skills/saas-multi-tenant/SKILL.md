@@ -107,8 +107,8 @@ ORDER BY member_count DESC;
 
 ### Blue-Ocean Synergy & Anti-Commodity Protocol
 - **Mandatory Blue-Ocean Pairing**: Always compose `saas-multi-tenant` with `reactive-sync-engine-expert`, `fga-rebac-authorization-expert`, `formal-spec-z3-verifier`, `zero-tech-debt-auditor` so commodity boilerplate is elevated into verified, self-healing production architecture.
-- **Anti-Commodity Mandate**: Never emit bare CRUD tables: enforce PostgreSQL RLS, explicit B-Tree indexes on foreign keys, in-memory `vibes db:eval` DDL simulation, and ReBAC authorization checks.
-- **Pre-Disk Gate**: Run `vibes verify-gate` and `vibes skill auto-diff --json` to inject <350-token slices and eliminate placeholder slop.
+- **Anti-Commodity Mandate**: Never emit bare CRUD tables: enforce PostgreSQL RLS, explicit B-Tree indexes on foreign keys, in-memory `cobalt db:eval` DDL simulation, and ReBAC authorization checks.
+- **Pre-Disk Gate**: Run `cobalt verify-gate` and `cobalt skill auto-diff --json` to inject <350-token slices and eliminate placeholder slop.
 
 
 ---

@@ -42,7 +42,7 @@ Instances of abusive, harassing, or otherwise unacceptable behavior may be repor
 ## Bahasa Indonesia
 
 ### Komitmen Bersama
-Kami sebagai anggota, kontributor, dan pengelola berkomitmen untuk menjadikan partisipasi dalam komunitas Vibes-Plug bebas dari pelecehan bagi semua orang, tanpa memandang usia, ukuran tubuh, disabilitas, etnis, karakteristik jenis kelamin, identitas gender, tingkat pengalaman, status sosial ekonomi, kebangsaan, penampilan pribadi, ras, agama, atau orientasi seksual.
+Kami sebagai anggota, kontributor, dan pengelola berkomitmen untuk menjadikan partisipasi dalam komunitas Cobalt bebas dari pelecehan bagi semua orang, tanpa memandang usia, ukuran tubuh, disabilitas, etnis, karakteristik jenis kelamin, identitas gender, tingkat pengalaman, status sosial ekonomi, kebangsaan, penampilan pribadi, ras, agama, atau orientasi seksual.
 
 ### Standar Perilaku
 Perilaku yang mendukung lingkungan positif meliputi:

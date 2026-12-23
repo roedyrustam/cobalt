@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug In-Memory Database Migration & DDL Evaluator (2026 Edition)
+ * Cobalt In-Memory Database Migration & DDL Evaluator (2026 Edition)
  * 
  * Part of P2: Grounded Ephemeral SQL & Migration Sandbox
  * Simulates and validates SQL DDL migrations in-memory before applying to real databases.
@@ -250,7 +250,7 @@ async function main() {
     // Demo self-test mode
     console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║    Vibes-Plug In-Memory Database Evaluator (P2 Engine)   ║
+║    Cobalt In-Memory Database Evaluator (P2 Engine)   ║
 ╚══════════════════════════════════════════════════════════╝
 
 Usage:

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 🌊 Vibes-Plug Interactive Terminal Cockpit & Live Monitor (2026 Edition)
+ * 🌊 Cobalt Interactive Terminal Cockpit & Live Monitor (2026 Edition)
  *
  * Provides a high-density, real-time terminal dashboard displaying:
  * 1. Ecosystem Health & Framework Drift Index (178 skills)
@@ -129,7 +129,7 @@ export function formatMonitorDashboard(data) {
   const thinBar = '─'.repeat(W);
 
   lines.push(`\n╔${bar}╗`);
-  lines.push(`║      🌊 VIBES-PLUG SOVEREIGN COCKPIT & LIVE MONITOR (2026 UNIFIED EDITION)       ║`);
+  lines.push(`║      🌊 COBALT SOVEREIGN COCKPIT & LIVE MONITOR (2026 UNIFIED EDITION)       ║`);
   lines.push(`╚${bar}╝`);
 
   // Top Status Bar
@@ -257,7 +257,7 @@ export async function runTerminalMonitor(options = {}) {
         process.stdin.setRawMode(false);
       }
       process.stdin.pause();
-      process.stdout.write('\n👋 Vibes-Plug Terminal Monitor detached.\n');
+      process.stdout.write('\n👋 Cobalt Terminal Monitor detached.\n');
       process.exit(0);
     } else if (key.name === 'r') {
       await renderFrame();

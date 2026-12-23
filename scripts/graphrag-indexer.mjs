@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Codebase AST Symbol Knowledge Graph Indexer (2026 Edition)
+ * Cobalt Codebase AST Symbol Knowledge Graph Indexer (2026 Edition)
  * 
  * Part of Pillar 1: Living Codebase AST Graph & High-Performance Surgical Context Slicing.
  * Recursively scans project source code, indexes exported functions, classes, interfaces,
@@ -11,8 +11,8 @@
  * Usage:
  *   node scripts/graphrag-indexer.mjs build [rootDir]
  *   node scripts/graphrag-indexer.mjs query <symbolName>
- *   vibes graph:build [rootDir]
- *   vibes graph:query <symbolName>
+ *   cobalt graph:build [rootDir]
+ *   cobalt graph:query <symbolName>
  */
 
 import fs from 'node:fs/promises';

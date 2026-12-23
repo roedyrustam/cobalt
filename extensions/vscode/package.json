@@ -1,6 +1,6 @@
 {
-  "name": "vibes-plug-companion",
-  "displayName": "VibesPlug Pro: 160-Skill AI Swarm Companion",
+  "name": "cobalt-companion",
+  "displayName": "Cobalt Pro: 160-Skill AI Swarm Companion",
   "description": "Turn VSCode and Cursor into an autonomous 160-agent AI software studio. Zero AI Slop, Sovereign Anti-Slop Directive, Studio Cockpit, and MCP v1.x integration.",
   "version": "6.0.0",
   "icon": "icon.png",
@@ -11,7 +11,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/roedyrustam/vibes-plug"
+    "url": "https://github.com/roedyrustam/cobalt"
   },
   "engines": {
     "vscode": "^1.85.0"
@@ -42,78 +42,78 @@
     "commands": [
       {
         "command": "vibes.openSwarmCockpit",
-        "title": "VibesPlug: Open Autonomous Swarm Cockpit",
-        "category": "VibesPlug"
+        "title": "Cobalt: Open Autonomous Swarm Cockpit",
+        "category": "Cobalt"
       },
       {
         "command": "vibes.swarmStatus",
-        "title": "VibesPlug: Check Auto-Swarm Status & Roster",
-        "category": "VibesPlug"
+        "title": "Cobalt: Check Auto-Swarm Status & Roster",
+        "category": "Cobalt"
       },
       {
         "command": "vibes.enableAutoSwarm",
-        "title": "VibesPlug: Enable Automatic Swarm Mode",
-        "category": "VibesPlug"
+        "title": "Cobalt: Enable Automatic Swarm Mode",
+        "category": "Cobalt"
       },
       {
         "command": "vibes.openStudio",
-        "title": "VibesPlug: Open Studio Cockpit",
-        "category": "VibesPlug"
+        "title": "Cobalt: Open Studio Cockpit",
+        "category": "Cobalt"
       },
       {
         "command": "vibes.wizard",
-        "title": "VibesPlug: Project Scaffolding Wizard",
-        "category": "VibesPlug"
+        "title": "Cobalt: Project Scaffolding Wizard",
+        "category": "Cobalt"
       },
       {
         "command": "vibes.runGuard",
-        "title": "VibesPlug: Run Sovereign Anti-Slop Guard",
-        "category": "VibesPlug"
+        "title": "Cobalt: Run Sovereign Anti-Slop Guard",
+        "category": "Cobalt"
       },
       {
         "command": "vibes.criticValidate",
-        "title": "VibesPlug: Critic Validate Active File",
-        "category": "VibesPlug"
+        "title": "Cobalt: Critic Validate Active File",
+        "category": "Cobalt"
       },
       {
         "command": "vibes.finopsStatus",
-        "title": "VibesPlug: View Token Savings & FinOps Report",
-        "category": "VibesPlug"
+        "title": "Cobalt: View Token Savings & FinOps Report",
+        "category": "Cobalt"
       },
       {
         "command": "vibes.sync",
-        "title": "VibesPlug: Synchronize Primary Trigger & 160 Skills",
-        "category": "VibesPlug"
+        "title": "Cobalt: Synchronize Primary Trigger & 160 Skills",
+        "category": "Cobalt"
       },
       {
         "command": "vibes.bridgeSync",
-        "title": "VibesPlug: Synchronize Cross-IDE Rules & Bridge",
-        "category": "VibesPlug"
+        "title": "Cobalt: Synchronize Cross-IDE Rules & Bridge",
+        "category": "Cobalt"
       },
       {
         "command": "vibes.learnSkill",
-        "title": "VibesPlug: Synthesize Gold-Standard AI Skill",
-        "category": "VibesPlug"
+        "title": "Cobalt: Synthesize Gold-Standard AI Skill",
+        "category": "Cobalt"
       },
       {
         "command": "vibes.verifyGate",
-        "title": "VibesPlug: Pre-Disk Verification Gate on Active File",
-        "category": "VibesPlug"
+        "title": "Cobalt: Pre-Disk Verification Gate on Active File",
+        "category": "Cobalt"
       },
       {
         "command": "vibes.swarmDispatch",
-        "title": "VibesPlug: Dispatch Concurrent Multi-Agent Swarm",
-        "category": "VibesPlug"
+        "title": "Cobalt: Dispatch Concurrent Multi-Agent Swarm",
+        "category": "Cobalt"
       },
       {
         "command": "vibes.graphSearch",
-        "title": "VibesPlug: Local Hybrid GraphRAG Search",
-        "category": "VibesPlug"
+        "title": "Cobalt: Local Hybrid GraphRAG Search",
+        "category": "Cobalt"
       },
       {
         "command": "vibes.detect",
-        "title": "VibesPlug: Detect Project Stack & Recommend Skills",
-        "category": "VibesPlug"
+        "title": "Cobalt: Detect Project Stack & Recommend Skills",
+        "category": "Cobalt"
       }
     ],
     "menus": {
@@ -166,12 +166,12 @@
       ]
     },
     "configuration": {
-      "title": "VibesPlug Pro",
+      "title": "Cobalt Pro",
       "properties": {
         "vibes.studioPort": {
           "type": "number",
           "default": 3888,
-          "description": "Port number for the local Vibes Studio Cockpit web dashboard."
+          "description": "Port number for the local Cobalt Studio Cockpit web dashboard."
         },
         "vibes.antiSlopStrictMode": {
           "type": "boolean",

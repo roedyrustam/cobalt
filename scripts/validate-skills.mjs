@@ -49,7 +49,7 @@ const DEPRECATED_REFS = [
 ];
 
 async function validateSkills() {
-  console.log('🔍 Starting Vibes-Plug Ecosystem Validation...\n');
+  console.log('🔍 Starting Cobalt Ecosystem Validation...\n');
   
   try {
     const entries = await fs.readdir(SKILLS_DIR, { withFileTypes: true });

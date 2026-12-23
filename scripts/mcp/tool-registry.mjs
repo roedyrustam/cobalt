@@ -88,7 +88,7 @@ export const TOOLS = [
   },
   {
     name: 'vibes_get_skill',
-    description: 'Retrieve domain instructions, production patterns, and templates for any specialized skills in the vibes-plug registry. Supports compact micro-slice mode (<350 tokens) and language-segmented loading (lang: en|id) for 45-85% token savings.',
+    description: 'Retrieve domain instructions, production patterns, and templates for any specialized skills in the cobalt registry. Supports compact micro-slice mode (<350 tokens) and language-segmented loading (lang: en|id) for 45-85% token savings.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -121,7 +121,7 @@ export const TOOLS = [
   },
   {
     name: 'vibes_list_skills',
-    description: 'List all AI domain skills in the Vibes-Plug ecosystem with domain categories, descriptions, and metadata.',
+    description: 'List all AI domain skills in the Cobalt ecosystem with domain categories, descriptions, and metadata.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -214,7 +214,7 @@ export const TOOLS = [
   },
   {
     name: 'vibes_batch',
-    description: 'Parallel Tool Execution: execute multiple vibes-plug tools concurrently in a single turn and return aggregated results.',
+    description: 'Parallel Tool Execution: execute multiple cobalt tools concurrently in a single turn and return aggregated results.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -490,7 +490,7 @@ export const TOOLS = [
         dest: {
           type: 'string',
           enum: ['project', 'core'],
-          description: 'Destination: project (.agents/skills) or core (vibes-plug/skills). Default: project.'
+          description: 'Destination: project (.agents/skills) or core (cobalt/skills). Default: project.'
         },
         dryRun: {
           type: 'boolean',
@@ -630,7 +630,7 @@ export const TOOLS = [
   },
   {
     name: 'vibes_skill_drift',
-    description: 'Automated Skill Health & Framework Drift Monitor: audits all registered skills across the Vibes-Plug catalog or deep dives into a specific skill. Verifies 2026 framework alignment (React 19, Next 15, Tailwind v4, Node 24), cross-skill dependency graph integrity (in/out-degree centrality, 0 dead links), master orchestrator registration, and Anti-Slop Directive compliance.',
+    description: 'Automated Skill Health & Framework Drift Monitor: audits all registered skills across the Cobalt catalog or deep dives into a specific skill. Verifies 2026 framework alignment (React 19, Next 15, Tailwind v4, Node 24), cross-skill dependency graph integrity (in/out-degree centrality, 0 dead links), master orchestrator registration, and Anti-Slop Directive compliance.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -684,7 +684,7 @@ export const TOOLS = [
   },
   {
     name: 'vibes_detect_stack',
-    description: 'Smart Project & Stack Detector: inspects target workspace files (package.json, Cargo.toml, go.mod, pubspec.yaml, wrangler.toml, etc.) to detect frameworks and recommend a tailored bundle of specialized Vibes-Plug skills.',
+    description: 'Smart Project & Stack Detector: inspects target workspace files (package.json, Cargo.toml, go.mod, pubspec.yaml, wrangler.toml, etc.) to detect frameworks and recommend a tailored bundle of specialized Cobalt skills.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -1288,13 +1288,13 @@ export const MCP_RESOURCES = [
   },
   {
     uri: 'ui://vibes/cockpit',
-    name: 'Vibes-Plug Native MCP App Cockpit',
+    name: 'Cobalt Native MCP App Cockpit',
     description: 'Interactive Swarm Cockpit HTML UI rendered inside MCP App hosts',
     mimeType: 'text/html'
   },
   {
     uri: 'ui://vibes/audit-report',
-    name: 'Vibes-Plug Verification Gate UI',
+    name: 'Cobalt Verification Gate UI',
     description: 'Interactive Anti-Slop & Guardrail Audit report UI for MCP App hosts',
     mimeType: 'text/html'
   }

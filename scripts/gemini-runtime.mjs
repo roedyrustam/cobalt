@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Native Gemini 4.x / 3.8 Flash Accelerator Runtime
+ * Cobalt Native Gemini 4.x / 3.8 Flash Accelerator Runtime
  *
  * Implements:
  * 1. Monolithic Repository Context Ingestion (1M-2M+ tokens)
@@ -227,7 +227,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
       if (args.includes('--json')) {
         console.log(JSON.stringify(result, null, 2));
       } else {
-        console.log('\n🚀 === Vibes-Plug Gemini Dynamic Thinking Config ===');
+        console.log('\n🚀 === Cobalt Gemini Dynamic Thinking Config ===');
         console.log(`Task        : ${result.task}`);
         console.log(`Score       : ${result.complexityScore}/100 (${result.tier})`);
         console.log(`Mode        : ${result.mode}`);
@@ -245,7 +245,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
       if (args.includes('--json')) {
         console.log(JSON.stringify(res, null, 2));
       } else {
-        console.log('\n⚡ === Vibes-Plug Gemini Context Cache Accelerator ===');
+        console.log('\n⚡ === Cobalt Gemini Context Cache Accelerator ===');
         console.log(`Target Dir  : ${res.rootDir}`);
         console.log(`Scanned     : ${res.fileCount} files (${(res.totalBytes / 1024).toFixed(1)} KB)`);
         console.log(`Est. Tokens : ~${res.estimatedTokens.toLocaleString()} tokens`);

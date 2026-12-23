@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Pre-Publish Tarball Audit & Supply-Chain Integrity Verifier
+ * Cobalt Pre-Publish Tarball Audit & Supply-Chain Integrity Verifier
  *
  * Ensures published npm tarballs contain zero unexpected binaries, shell installers,
  * secret files, or lifecycle hooks, and optionally generates/verifies SHA-256
@@ -263,7 +263,7 @@ async function main() {
   if (isJson) {
     console.log(JSON.stringify(report, null, 2));
   } else {
-    console.log(`\n🛡️  Vibes-Plug Pre-Publish Tarball Audit (${report.packageName}@${report.version})`);
+    console.log(`\n🛡️  Cobalt Pre-Publish Tarball Audit (${report.packageName}@${report.version})`);
     console.log('------------------------------------------------------------');
     console.log(`Packed Files   : ${report.entryCount}`);
     console.log(`Tarball Size   : ${(report.packedSizeBytes / 1024).toFixed(1)} KB`);

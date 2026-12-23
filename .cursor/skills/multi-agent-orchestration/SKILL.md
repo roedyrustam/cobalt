@@ -49,7 +49,7 @@ Production systems should favor explicit **Workflows** over unbounded autonomous
 
 
 ### Bridging Internal Swarm Patterns
-vibes-plug's internal Swarm Director patterns (from `AGENTS.md`) map directly to these external frameworks:
+cobalt's internal Swarm Director patterns (from `AGENTS.md`) map directly to these external frameworks:
 - **Fan-Out / Fan-In topology**: Mapped via LangGraph parallel node execution + reducer functions, or Google ADK sub-agent arrays.
 - **Pipeline Saga topology**: Mapped via OpenAI Agents SDK sequential handoffs or Mastra.ai sequential chains.
 - **Critic-Validator Loop topology**: Mapped via LangGraph conditional edges routing back to generator nodes.

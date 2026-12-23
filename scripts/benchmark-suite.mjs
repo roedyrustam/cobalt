@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Performance Benchmark Suite & Regression Fuzzer
+ * Cobalt Performance Benchmark Suite & Regression Fuzzer
  * Measures deterministic latency, throughput, and memory efficiency across the 6 Core Engines:
  * 1. Ephemeral Micro-Sandbox Execution
  * 2. Pre-Disk Verification Gate
@@ -13,7 +13,7 @@
  *
  * Usage:
  *   node scripts/benchmark-suite.mjs [--json] [--save]
- *   vibes bench [--json] [--save]
+ *   cobalt bench [--json] [--save]
  */
 
 import fs from 'node:fs/promises';
@@ -251,7 +251,7 @@ export async function runBenchmarkSuite(options = {}) {
 
   // Pretty ANSI Terminal Table Output
   console.log('\n╔═══════════════════════════════════════════════════════════════════════════════════════╗');
-  console.log('║            ⚡ Vibes-Plug Performance Benchmark Suite & Regression Fuzzer              ║');
+  console.log('║            ⚡ Cobalt Performance Benchmark Suite & Regression Fuzzer              ║');
   console.log('║            Sovereign Engine Throughput, Micro-Latency & Invariant Verification        ║');
   console.log('╚═══════════════════════════════════════════════════════════════════════════════════════╝\n');
 

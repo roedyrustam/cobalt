@@ -11,7 +11,7 @@ const HOME = os.homedir();
 const platforms = {
     antigravity: {
         name: 'Antigravity (AGY)',
-        globalDir: path.join(HOME, '.gemini', 'config', 'plugins', 'vibes-plug'),
+        globalDir: path.join(HOME, '.gemini', 'config', 'plugins', 'cobalt'),
         detect: () => fs.existsSync(path.join(HOME, '.gemini')),
     },
     claude: {
@@ -56,7 +56,7 @@ const platforms = {
     },
 };
 
-const DEFAULT_EXCLUDES = new Set(['.git', 'node_modules', 'vibes-plug']);
+const DEFAULT_EXCLUDES = new Set(['.git', 'node_modules', 'cobalt']);
 
 function copyRecursiveSync(src, dest, excludes = DEFAULT_EXCLUDES) {
     const stat = fs.lstatSync(src);
@@ -164,7 +164,7 @@ function installForCursor(projectDir) {
     if (!fs.existsSync(cursorMcpDir)) fs.mkdirSync(cursorMcpDir, { recursive: true });
     const cursorMcpDest = path.join(cursorMcpDir, 'mcp.json');
     const mcpServers = {
-        "vibes-plug-tools": {
+        "cobalt-tools": {
             command: process.execPath,
             args: [path.join(PLUGIN_ROOT, 'cli', 'mcp-server.mjs')]
         },
@@ -253,7 +253,7 @@ function installForWindsurf(projectDir) {
     if (fs.existsSync(globalWindsurfDir)) {
         const mcpDest = path.join(globalWindsurfDir, 'mcp_config.json');
         const mcpServers = {
-            "vibes-plug-tools": {
+            "cobalt-tools": {
                 command: process.execPath,
                 args: [path.join(PLUGIN_ROOT, 'cli', 'mcp-server.mjs')]
             },
@@ -313,13 +313,13 @@ function main() {
     const args = process.argv.slice(2);
     if (args.length > 0 && !args[0].startsWith('-')) {
         const { spawnSync } = require('child_process');
-        const vibesCli = path.join(PLUGIN_ROOT, 'cli', 'vibes.mjs');
-        const result = spawnSync(process.execPath, [vibesCli, ...args], {
+        const cobaltCli = path.join(PLUGIN_ROOT, 'cli', 'cobalt.mjs');
+        const result = spawnSync(process.execPath, [cobaltCli, ...args], {
             stdio: 'inherit',
             cwd: process.cwd()
         });
         if (result.error) {
-            console.error(`❌ Failed to invoke vibes CLI: ${result.error.message}`);
+            console.error(`❌ Failed to invoke cobalt CLI: ${result.error.message}`);
             process.exit(1);
         }
         process.exit(typeof result.status === 'number' ? result.status : 0);
@@ -359,11 +359,11 @@ function main() {
     if (helpFlag || args.length === 0) {
         console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║       vibes-plug installer v${version.padEnd(6)} (2026 Edition)        ║
+║       cobalt installer v${version.padEnd(6)} (2026 Edition)        ║
 ║   Universal AI Plugin for All Major AI IDE Platforms     ║
 ╚══════════════════════════════════════════════════════════╝
 
-Usage: npx vibes-plug [options] or node install.js [options]
+Usage: npx cobalt [options] or node install.js [options]
 
 Options:
   --all                   Install for all detected platforms
@@ -381,17 +381,17 @@ Options:
   --help, -h              Show this help message
 
 Examples:
-  npx vibes-plug --all
-  npx vibes-plug --claude
-  npx vibes-plug --codex
-  npx vibes-plug --cursor --project ./my-app
-  npx vibes-plug --windsurf --project ./my-app
+  npx cobalt --all
+  npx cobalt --claude
+  npx cobalt --codex
+  npx cobalt --cursor --project ./my-app
+  npx cobalt --windsurf --project ./my-app
   node scripts/install.js --all
 `);
         return;
     }
 
-    console.log(`\n🚀 vibes-plug installer v${version}\n`);
+    console.log(`\n🚀 cobalt installer v${version}\n`);
 
     console.log('📡 Detecting platforms...');
     Object.entries(platforms).forEach(([key, p]) => {
@@ -471,7 +471,7 @@ Examples:
     }
 
     console.log('✨ Installation complete!');
-    console.log('⚡ Vibes-Plug configuration synchronized for selected IDE platform(s).');
+    console.log('⚡ Cobalt configuration synchronized for selected IDE platform(s).');
     console.log(`🔗 All ${skillCount} skills are ready across configured IDE targets.\n`);
 }
 

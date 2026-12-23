@@ -105,7 +105,7 @@ ALTER TABLE wallets VALIDATE CONSTRAINT fk_wallets_ledger_account;
 - [ ] Every foreign key column has a corresponding B-Tree index (`idx_<table>_<fk>`).
 - [ ] Financial balances and monetary quantities use `BIGINT` minor units (cents/sen) or `NUMERIC(19,4)`, never `FLOAT`/`REAL`.
 - [ ] Multi-tenant tables enforce Row-Level Security (`ALTER TABLE ... ENABLE ROW LEVEL SECURITY`) and tenant ID predicates.
-- [ ] Production migrations never run `prisma db push` or `drizzle-kit push`; versioned SQL files are audited via `vibes db:eval`.
+- [ ] Production migrations never run `prisma db push` or `drizzle-kit push`; versioned SQL files are audited via `cobalt db:eval`.
 - [ ] High-concurrency state transitions use `SELECT ... FOR UPDATE` or optimistic version increments.
 
 ### Hard Guardrails (Declarative Invariants)
@@ -120,8 +120,8 @@ ALTER TABLE wallets VALIDATE CONSTRAINT fk_wallets_ledger_account;
 
 ### Blue-Ocean Synergy & Anti-Commodity Protocol
 - **Mandatory Blue-Ocean Pairing**: Always compose `database-orm-expert` with `reactive-sync-engine-expert`, `fga-rebac-authorization-expert`, `formal-spec-z3-verifier`, `zero-tech-debt-auditor` so commodity boilerplate is elevated into verified, self-healing production architecture.
-- **Anti-Commodity Mandate**: Never emit bare CRUD tables: enforce PostgreSQL RLS, explicit B-Tree indexes on foreign keys, in-memory `vibes db:eval` DDL simulation, and ReBAC authorization checks.
-- **Pre-Disk Gate**: Run `vibes verify-gate` and `vibes skill auto-diff --json` to inject <350-token slices and eliminate placeholder slop.
+- **Anti-Commodity Mandate**: Never emit bare CRUD tables: enforce PostgreSQL RLS, explicit B-Tree indexes on foreign keys, in-memory `cobalt db:eval` DDL simulation, and ReBAC authorization checks.
+- **Pre-Disk Gate**: Run `cobalt verify-gate` and `cobalt skill auto-diff --json` to inject <350-token slices and eliminate placeholder slop.
 
 
 ---

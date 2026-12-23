@@ -1,5 +1,5 @@
 /**
- * Pluggable Execution Backends for Vibes-Plug Swarm Dispatcher
+ * Pluggable Execution Backends for Cobalt Swarm Dispatcher
  * Supports custom callbacks, MCP sampling/createMessage, live HTTP LLM providers
  * (Gemini API, Anthropic API, OpenAI API, local Ollama) with automatic availability
  * fallback, and deterministic offline heuristic contracts.

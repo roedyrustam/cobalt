@@ -178,8 +178,8 @@ const Modal = React.lazy(() => import('./Modal'));
 
 ### Blue-Ocean Synergy & Anti-Commodity Protocol
 - **Mandatory Blue-Ocean Pairing**: Always compose `performance-web-vitals` with `ephemeral-generative-ui-architect`, `visual-ui-auditor`, `website-design-cloner`, `anti-slop` so commodity boilerplate is elevated into verified, self-healing production architecture.
-- **Anti-Commodity Mandate**: Reject generic AI UI templates: enforce 5-state interactive contracts, `tabular-nums`, crisp 1px borders, and multimodal `vibes visual-audit` verification before disk write.
-- **Pre-Disk Gate**: Run `vibes verify-gate` and `vibes skill auto-diff --json` to inject <350-token slices and eliminate placeholder slop.
+- **Anti-Commodity Mandate**: Reject generic AI UI templates: enforce 5-state interactive contracts, `tabular-nums`, crisp 1px borders, and multimodal `cobalt visual-audit` verification before disk write.
+- **Pre-Disk Gate**: Run `cobalt verify-gate` and `cobalt skill auto-diff --json` to inject <350-token slices and eliminate placeholder slop.
 
 
 ---

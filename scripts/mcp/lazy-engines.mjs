@@ -1,5 +1,5 @@
 /**
- * Lazy Engine Loader for Vibes-Plug MCP Server
+ * Lazy Engine Loader for Cobalt MCP Server
  * Defers importing heavy domain engines until a corresponding MCP tool or resource is invoked,
  * eliminating cold-start overhead for initialize / tools/list / core-profile sessions.
  */

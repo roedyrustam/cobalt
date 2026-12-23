@@ -1,6 +1,6 @@
-# Vibes-Plug Backend & Systems Engineering (Claude Edition)
+# Cobalt Backend & Systems Engineering (Codex Edition)
 
-When editing backend APIs, server routes, database schemas, or microservices, Claude MUST enforce these standards:
+When editing backend APIs, server routes, database schemas, or microservices, Codex MUST enforce these standards:
 
 ## 1. Schema & Database Invariants
 - **PostgreSQL DDL**: Every table MUST have `id UUID PRIMARY KEY DEFAULT gen_random_uuid()`, `created_at TIMESTAMPTZ NOT NULL DEFAULT now()`, `updated_at TIMESTAMPTZ NOT NULL DEFAULT now()`.

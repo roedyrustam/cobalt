@@ -126,7 +126,7 @@ function exportSelectedJson() {
 
 function copySelectedCli() {
   const skillList = Array.from(selectedSkills).join(' ');
-  const cmd = `vibes add ${skillList}`;
+  const cmd = `cobalt add ${skillList}`;
   navigator.clipboard.writeText(cmd);
   showToast(`Copied CLI command: "${cmd}"`);
 }

@@ -1,4 +1,4 @@
-name: 'Vibes-Plug Deterministic Guardrails Gate'
+name: 'Cobalt Deterministic Guardrails Gate'
 description: 'Run deterministic Anti-Slop, structural AST, 30 domain verifiers, and team .vibes/local-rules.json PR checks.'
 author: 'Roedy Rustam'
 branding:
@@ -31,7 +31,7 @@ inputs:
     required: false
     default: ''
   node-version:
-    description: 'Node.js version to use when running Vibes-Plug checks'
+    description: 'Node.js version to use when running Cobalt checks'
     required: false
     default: '22'
 
@@ -123,10 +123,10 @@ runs:
           const resolvedSarif = path.resolve(process.cwd(), sarifOut);
           await fs.mkdir(path.dirname(resolvedSarif), { recursive: true });
           await fs.writeFile(resolvedSarif, `${JSON.stringify(toSarifReport(allFindings), null, 2)}\n`, 'utf8');
-          console.log(`Vibes-Plug SARIF v2.1.0 report written to ${sarifOut}`);
+          console.log(`Cobalt SARIF v2.1.0 report written to ${sarifOut}`);
         }
 
-        console.log(`Vibes-Plug AST & Local Guardrails: ${files.length} changed file(s) scanned | ${errorCount} error(s) | ${warnCount} warning(s)`);
+        console.log(`Cobalt AST & Local Guardrails: ${files.length} changed file(s) scanned | ${errorCount} error(s) | ${warnCount} warning(s)`);
         if (errorCount > 0 || (strictMode && warnCount > 0)) {
           process.exit(1);
         }

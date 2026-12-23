@@ -1,4 +1,4 @@
-# Vibes-Plug Core Rules (OpenAI Codex • v5.2.0 • 160 Skills • 9 Subagents)
+# Cobalt Core Rules (OpenAI Codex • v5.2.0 • 160 Skills • 9 Subagents)
 
 ## Skill Routing & Domain Synchronization
 Evaluate user intent against the 160 skills in `skills/` and coordinate cooperating domains cleanly:

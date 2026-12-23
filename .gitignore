@@ -3,7 +3,7 @@ node_modules/
 package-lock.json.bak
 
 # Worktrees & Ephemeral Test Stores
-/vibes-plug/
+/cobalt/
 .agents/worktrees/
 .agents/cache/
 .agents/graph/

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Self-Balancing Dynamic Token Budget Optimizer & Complexity Scorer
+ * Cobalt Self-Balancing Dynamic Token Budget Optimizer & Complexity Scorer
  *
  * Evaluates multi-dimensional task signals across:
  * 1. Domain Breadth (Frontend, Backend, Database, Security, FinTech, AI/MCP)
@@ -18,7 +18,7 @@
  *
  * Usage:
  *   node scripts/token-budget-optimizer.mjs "Task description or path to file" [--json]
- *   vibes budget "Task description or path to file" [--json]
+ *   cobalt budget "Task description or path to file" [--json]
  */
 
 import fs from 'node:fs/promises';
@@ -414,13 +414,13 @@ if (isDirectExecution) {
   if (!taskArg || taskArg === '--help' || taskArg === '-h') {
     console.log(`
 ╔═══════════════════════════════════════════════════════════════════════════════════════╗
-║     ⚡ Vibes-Plug Dynamic Token Budget Optimizer & Task Complexity Scorer             ║
+║     ⚡ Cobalt Dynamic Token Budget Optimizer & Task Complexity Scorer             ║
 ║     Sovereign Cognitive Allocation across Frontier Models (Gemini, Claude, OpenAI)    ║
 ╚═══════════════════════════════════════════════════════════════════════════════════════╝
 
 Usage:
   node scripts/token-budget-optimizer.mjs "<task-description-or-file-path>" [--json]
-  vibes budget "<task-description-or-file-path>" [--json]
+  cobalt budget "<task-description-or-file-path>" [--json]
 
 Examples:
   node scripts/token-budget-optimizer.mjs "Fix typo in readme documentation"
@@ -437,7 +437,7 @@ Examples:
     }
 
     console.log('\n╔═══════════════════════════════════════════════════════════════════════════════════════╗');
-    console.log('║            ⚡ Vibes-Plug Dynamic Token Budget & Complexity Optimizer                  ║');
+    console.log('║            ⚡ Cobalt Dynamic Token Budget & Complexity Optimizer                  ║');
     console.log('╚═══════════════════════════════════════════════════════════════════════════════════════╝\n');
 
     console.log(`🎯 Task Target     : ${res.taskSnippet}`);

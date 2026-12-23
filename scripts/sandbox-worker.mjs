@@ -1,5 +1,5 @@
 /**
- * Permission-restricted child worker for the Vibes-Plug ephemeral sandbox.
+ * Permission-restricted child worker for the Cobalt ephemeral sandbox.
  * Runs in a dedicated Node.js process with `--permission` and an allowlist
  * limited to this worker file itself (no fs writes, no child processes,
  * no worker threads, no addons). Receives one JSON payload on stdin and

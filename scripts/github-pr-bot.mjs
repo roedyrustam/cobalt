@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Autonomous GitHub PR Review Critic Bot (2026 Edition)
+ * Cobalt Autonomous GitHub PR Review Critic Bot (2026 Edition)
  * 
  * Part of Pillar 2: Critic-in-the-Loop Quality Gate & Self-Healing CI/CD.
  * Analyzes Git diffs, PR commit ranges, or changed source files, runs Sovereign Anti-Slop
@@ -10,7 +10,7 @@
  * 
  * Usage:
  *   node scripts/github-pr-bot.mjs [diffRange|file] [--output pr-review.md]
- *   vibes pr:review [diffRange|file]
+ *   cobalt pr:review [diffRange|file]
  */
 
 import fs from 'node:fs/promises';
@@ -180,7 +180,7 @@ function generatePrMarkdownReport(data) {
   const badgeColor = isApproved ? 'success' : 'critical';
   const icon = isApproved ? '✅' : '🚨';
 
-  let md = `## ${icon} Vibes-Plug Sovereign PR Review Gate\n\n`;
+  let md = `## ${icon} Cobalt Sovereign PR Review Gate\n\n`;
   md += `| Verdict | Score | Files Reviewed | Errors | Warnings |\n`;
   md += `| :---: | :---: | :---: | :---: | :---: |\n`;
   md += `| **${data.overallVerdict}** | **${data.overallScore}/100** | ${data.reviewedCount} | ${data.totalViolations} | ${data.totalWarnings} |\n\n`;
@@ -223,7 +223,7 @@ function generatePrMarkdownReport(data) {
     }
   }
 
-  md += `---\n*Automated by [Vibes-Plug Pro v4.7.0](https://github.com/roedyrustam/vibes-plug) • Sovereign Anti-Slop Quality Gate*\n`;
+  md += `---\n*Automated by [Cobalt Pro v4.7.0](https://github.com/roedyrustam/cobalt) • Sovereign Anti-Slop Quality Gate*\n`;
   return md;
 }
 
@@ -240,7 +240,7 @@ if (isDirectExecution) {
   const outputFile = outIdx !== -1 ? args[outIdx + 1] : null;
 
   reviewPullRequest(target, { outputFile }).then(res => {
-    console.log(`\n🛡️  === Vibes-Plug PR Review Report ===`);
+    console.log(`\n🛡️  === Cobalt PR Review Report ===`);
     console.log(`Target      : ${target}`);
     console.log(`Verdict     : ${res.verdict === 'APPROVED' ? '\x1b[32mAPPROVED\x1b[0m' : '\x1b[31mCHANGES REQUESTED\x1b[0m'}`);
     console.log(`Score       : ${res.score}/100`);

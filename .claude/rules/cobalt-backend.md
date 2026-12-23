@@ -1,12 +1,6 @@
----
-alwaysApply: false
-description: "Vibes-Plug Backend & Systems Engineering — Node 24, Bun 1.2, Hono, Fastify, Prisma 6, Drizzle, PostgreSQL DDL with RLS, and RFC 9457 errors"
-globs: "**/*.{sql,prisma,go,rs,py,route.ts,controller.ts,model.ts,service.ts,entity.ts}"
----
+# Cobalt Backend & Systems Engineering (Claude Edition)
 
-# Vibes-Plug Backend & Systems Engineering (2026 Edition)
-
-When editing backend APIs, server routes, database schemas, or microservices, Cursor AI MUST enforce these standards:
+When editing backend APIs, server routes, database schemas, or microservices, Claude MUST enforce these standards:
 
 ## 1. Schema & Database Invariants
 - **PostgreSQL DDL**: Every table MUST have `id UUID PRIMARY KEY DEFAULT gen_random_uuid()`, `created_at TIMESTAMPTZ NOT NULL DEFAULT now()`, `updated_at TIMESTAMPTZ NOT NULL DEFAULT now()`.

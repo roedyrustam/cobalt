@@ -284,7 +284,7 @@ function scanDir(dir) {
 
 // Execution
 if (!isJson) {
-  console.log(`\n🛡️  [Vibes-Plug] Sovereign Anti-Slop Validator (2026 Edition)`);
+  console.log(`\n🛡️  [Cobalt] Sovereign Anti-Slop Validator (2026 Edition)`);
   console.log(`📁 Scanning: ${rootDir}`);
   console.log(`⚙️  Mode: ${isStrict ? 'STRICT (All warnings treated as errors)' : 'STANDARD'}${isFix ? ' | AUTO-FIX ENABLED' : ''}\n`);
 }

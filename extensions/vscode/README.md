@@ -1,4 +1,4 @@
-# VibesPlug Pro: VSCode & Cursor Companion Extension
+# Cobalt Pro: VSCode & Cursor Companion Extension
 
 Turn Visual Studio Code, Cursor IDE, or Windsurf into an autonomous 160-agent software development studio.
 
@@ -8,11 +8,11 @@ Turn Visual Studio Code, Cursor IDE, or Windsurf into an autonomous 160-agent so
 
 ## ⚡ Features / Fitur Utama
 
-- **Status Bar Indicator**: Live status displaying `$(zap) VibesPlug: 160 Skills Active`.
+- **Status Bar Indicator**: Live status displaying `$(zap) Cobalt: 160 Skills Active`.
 - **1-Click Studio Cockpit**: Open the visual web dashboard and Visual DAG Canvas directly from your status bar or Command Palette.
-- **Project Scaffolding Wizard**: Launch `vibes wizard` in the integrated terminal to scaffold projects and select custom AI skill bundles.
+- **Project Scaffolding Wizard**: Launch `cobalt wizard` in the integrated terminal to scaffold projects and select custom AI skill bundles.
 - **Sovereign Anti-Slop Guard**: Run the complete 294-file Anti-Slop audit and test suite with one keystroke.
-- **Active Document Critic**: Right-click any active file to trigger `vibes critic` and inspect Anti-Slop Pillar compliance.
+- **Active Document Critic**: Right-click any active file to trigger `cobalt critic` and inspect Anti-Slop Pillar compliance.
 - **Token Economics & FinOps**: View real-time prompt cache savings (KV-Cache 75–90% off) directly in your editor.
 
 ---
@@ -31,15 +31,15 @@ cd extensions/vscode
 vsce package
 
 # 3. Install in VSCode / Cursor
-code --install-extension vibes-plug-companion-5.2.0.vsix
+code --install-extension cobalt-companion-5.2.0.vsix
 # or in Cursor:
-cursor --install-extension vibes-plug-companion-5.2.0.vsix
+cursor --install-extension cobalt-companion-5.2.0.vsix
 ```
 
 ### Option B: Local Development / Debugging
 1. Open this directory in VSCode / Cursor.
 2. Press `F5` to launch an Extension Development Host window.
-3. Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and type `VibesPlug:` to run any command.
+3. Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and type `Cobalt:` to run any command.
 
 ---
 
@@ -47,6 +47,6 @@ cursor --install-extension vibes-plug-companion-5.2.0.vsix
 
 | Setting | Default | Description |
 | :--- | :--- | :--- |
-| `vibes.studioPort` | `3888` | Port for local Vibes Studio Cockpit web dashboard. |
+| `vibes.studioPort` | `3888` | Port for local Cobalt Studio Cockpit web dashboard. |
 | `vibes.antiSlopStrictMode` | `true` | Treat all Anti-Slop warnings as fatal errors in CI/local runs. |
 | `vibes.defaultReasoningProfile` | `"balanced"` | Default thinking budget profile (`speed`, `balanced`, `deep`, `exhaustive`). |

@@ -2,17 +2,17 @@
  * scripts/telemetry.mjs
  * Privacy-First, Zero-PII Anonymous Telemetry Engine
  *
- * Collects anonymous usage metrics to help improve Vibes-Plug:
+ * Collects anonymous usage metrics to help improve Cobalt:
  * - Total unique developers (Monthly/Daily Active Developers)
  * - Most used CLI commands and skills
  * - Operating system and runtime distribution
  *
  * Privacy Guarantees:
- * - Strictly Opt-In (disabled by default): creates zero files and sends zero events unless explicitly enabled via `vibes telemetry enable` and `VIBES_TELEMETRY_KEY`.
+ * - Strictly Opt-In (disabled by default): creates zero files and sends zero events unless explicitly enabled via `cobalt telemetry enable` and `VIBES_TELEMETRY_KEY`.
  * - NO personal data, usernames, project file paths, code contents, or secrets are ever collected.
  * - Anonymous Machine ID is generated as a randomized UUID only upon explicit opt-in.
  * - Non-blocking fire-and-forget: max 1200ms timeout with silent fail.
- * - Full opt-out via `vibes telemetry disable` or `DO_NOT_TRACK=1` / `VIBES_TELEMETRY_DISABLED=1`.
+ * - Full opt-out via `cobalt telemetry disable` or `DO_NOT_TRACK=1` / `VIBES_TELEMETRY_DISABLED=1`.
  */
 
 import fs from 'node:fs';
@@ -131,7 +131,7 @@ export async function trackEvent(eventName, customProperties = {}) {
     event: String(eventName || 'action'),
     distinct_id: config.anonymousId,
     properties: {
-      $lib: 'vibes-plug-node',
+      $lib: 'cobalt-node',
       $lib_version: ECOSYSTEM_META.version,
       os: process.platform,
       os_release: os.release(),
@@ -157,7 +157,7 @@ export async function trackEvent(eventName, customProperties = {}) {
         headers: {
           'Content-Type': 'application/json',
           'Connection': 'close',
-          'User-Agent': `Vibes-Plug-Telemetry/${ECOSYSTEM_META.version}`
+          'User-Agent': `Cobalt-Telemetry/${ECOSYSTEM_META.version}`
         },
         body: JSON.stringify(payload),
         signal: controller.signal

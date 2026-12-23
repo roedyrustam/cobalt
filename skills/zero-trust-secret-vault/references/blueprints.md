@@ -195,7 +195,7 @@ export class ZeroTrustLeaseManager {
 
 ```toml
 # .gitleaks.toml
-title = "Vibes-Plug Zero-Trust Gitleaks Configuration"
+title = "Cobalt Zero-Trust Gitleaks Configuration"
 
 [extend]
 useDefault = true

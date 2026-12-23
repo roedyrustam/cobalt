@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Active Lifecycle Hook Handler
+ * Cobalt Active Lifecycle Hook Handler
  * Integrates with Antigravity 2.0 / Claude Code / Cursor lifecycle hooks:
  * - session-start: activates swarm blackboard & reports dynamic ecosystem metadata
  * - prompt-submit (UserPromptSubmit): fast (<25ms) intent-to-skill micro-slice routing
@@ -54,9 +54,9 @@ export function resolveRuntimeMemoryDir(cwd = process.cwd()) {
     fs.accessSync(workspaceMemDir, fs.constants.W_OK);
     return workspaceMemDir;
   } catch (err) {
-    process.stderr.write(`[Vibes-Plug] Workspace memory fallback (${err.code || err.message})\n`);
+    process.stderr.write(`[Cobalt] Workspace memory fallback (${err.code || err.message})\n`);
     const workspaceHash = crypto.createHash('sha256').update(resolvedCwd).digest('hex').slice(0, 12);
-    const fallbackDir = path.join(os.tmpdir(), 'vibes-plug-memory', workspaceHash);
+    const fallbackDir = path.join(os.tmpdir(), 'cobalt-memory', workspaceHash);
     ensureDir(fallbackDir);
     return fallbackDir;
   }
@@ -155,7 +155,7 @@ export function buildSkillCatalogIndex(forceRefresh = false) {
       }
     }
   } catch (err) {
-    process.stderr.write(`[Vibes-Plug] Catalog index fallback: ${err.message}\n`);
+    process.stderr.write(`[Cobalt] Catalog index fallback: ${err.message}\n`);
   }
 
   cachedCatalogIndex = index;
@@ -286,7 +286,7 @@ async function run() {
         blackboard = JSON.parse(fs.readFileSync(bbPath, 'utf8'));
       }
     } catch (readErr) {
-      process.stderr.write(`[Vibes-Plug] Resetting corrupt blackboard (${readErr.message})\n`);
+      process.stderr.write(`[Cobalt] Resetting corrupt blackboard (${readErr.message})\n`);
       blackboard = { entries: {}, auto_swarm: true, updatedAt: new Date().toISOString() };
     }
     blackboard.auto_swarm = true;
@@ -294,14 +294,14 @@ async function run() {
     try {
       writeJsonAtomicSync(bbPath, blackboard);
     } catch (writeErr) {
-      process.stderr.write(`[Vibes-Plug] Hook handler blackboard write error: ${writeErr.message}\n`);
+      process.stderr.write(`[Cobalt] Hook handler blackboard write error: ${writeErr.message}\n`);
     }
 
     const response = {
       injectSteps: [
         {
           systemMessage: {
-            systemMessage: `[Vibes-Plug v${ECOSYSTEM_META.version}] Workspace context ready: ${ECOSYSTEM_META.skillCount} domain skills and ${ECOSYSTEM_META.subagentCount} specialist subagents available (Fullstack Craftsman, Quality Guardian, Swarm Architect, Data RAG Architect, FinTech Payment Sentinel, Cloud DevOps SRE, AI MCP Engineer, Mobile Spatial Craftsman, Reverse Security Auditor).${profileSuffix}`
+            systemMessage: `[Cobalt v${ECOSYSTEM_META.version}] Workspace context ready: ${ECOSYSTEM_META.skillCount} domain skills and ${ECOSYSTEM_META.subagentCount} specialist subagents available (Fullstack Craftsman, Quality Guardian, Swarm Architect, Data RAG Architect, FinTech Payment Sentinel, Cloud DevOps SRE, AI MCP Engineer, Mobile Spatial Craftsman, Reverse Security Auditor).${profileSuffix}`
           }
         }
       ]
@@ -329,7 +329,7 @@ async function run() {
         injectSteps: [
           {
             systemMessage: {
-              systemMessage: `[Vibes-Plug Router] Matched domain skills for this turn: ${skills.join(', ')}. Use vibes_get_skill (mode="compact", tier="${modelTier}") or vibes_skill_dispatch for surgical rules.${profileSuffix}`
+              systemMessage: `[Cobalt Router] Matched domain skills for this turn: ${skills.join(', ')}. Use vibes_get_skill (mode="compact", tier="${modelTier}") or vibes_skill_dispatch for surgical rules.${profileSuffix}`
             }
           }
         ]
@@ -354,7 +354,7 @@ async function run() {
           injectSteps: [
             {
               systemMessage: {
-                systemMessage: `[Vibes-Plug Guardrail] ${path.basename(filePath)} flagged ${violations.length} issue(s): ${violations.join('; ')}. Fix before continuing.${hintSuffix}`
+                systemMessage: `[Cobalt Guardrail] ${path.basename(filePath)} flagged ${violations.length} issue(s): ${violations.join('; ')}. Fix before continuing.${hintSuffix}`
               }
             }
           ]

@@ -7,14 +7,14 @@
 <a name="english"></a>
 ## English
 
-Thank you for contributing to **Vibes-Plug**. This Contributor License Agreement ("Agreement") clarifies the intellectual property license granted with Contributions from any person or entity, and protects both you and the project. It does **not** change your rights to use your own Contributions for any other purpose.
+Thank you for contributing to **Cobalt**. This Contributor License Agreement ("Agreement") clarifies the intellectual property license granted with Contributions from any person or entity, and protects both you and the project. It does **not** change your rights to use your own Contributions for any other purpose.
 
 You retain copyright ownership in everything you contribute. This Agreement gives the Project Owner permission to use, distribute, and integrate it.
 
 ### 1. Definitions
 
 - **"You"** means the copyright owner, or the legal entity authorized by the copyright owner, entering into this Agreement.
-- **"Contribution"** means any original work of authorship, including any modification of or addition to an existing work, that is intentionally submitted by You to the Project Owner for inclusion in, or documentation of, the Vibes-Plug repository.
+- **"Contribution"** means any original work of authorship, including any modification of or addition to an existing work, that is intentionally submitted by You to the Project Owner for inclusion in, or documentation of, the Cobalt repository.
 - **"Submitted"** means any form of electronic, verbal, or written communication sent to the Project Owner or its representatives, including but not limited to pull requests, issues, and commit histories on GitHub.
 
 ### 2. Grant of Copyright License
@@ -58,14 +58,14 @@ Signing is a **one-time act per contributor**, not per pull request:
 <a name="bahasa-indonesia"></a>
 ## Bahasa Indonesia
 
-Terima kasih atas kontribusi Anda pada proyek **Vibes-Plug**. Perjanjian Lisensi Kontributor (*Contributor License Agreement* atau "Perjanjian") ini memperjelas lisensi kekayaan intelektual yang diberikan atas Kontribusi dari individu atau entitas mana pun, sekaligus melindungi Anda dan keberlanjutan proyek ini. Perjanjian ini **tidak** mengubah hak kepemilikan Anda untuk menggunakan Kontribusi Anda sendiri untuk tujuan lain.
+Terima kasih atas kontribusi Anda pada proyek **Cobalt**. Perjanjian Lisensi Kontributor (*Contributor License Agreement* atau "Perjanjian") ini memperjelas lisensi kekayaan intelektual yang diberikan atas Kontribusi dari individu atau entitas mana pun, sekaligus melindungi Anda dan keberlanjutan proyek ini. Perjanjian ini **tidak** mengubah hak kepemilikan Anda untuk menggunakan Kontribusi Anda sendiri untuk tujuan lain.
 
 Anda tetap memegang hak cipta atas seluruh karya yang Anda kontribusikan. Perjanjian ini memberikan izin kepada Pengelola Proyek (*Project Owner*) untuk menggunakan, mendistribusikan, dan mengintegrasikan kontribusi tersebut.
 
 ### 1. Definisi
 
 - **"Anda"** berarti pemilik hak cipta atau entitas hukum yang diberi wewenang oleh pemilik hak cipta yang menyetujui Perjanjian ini.
-- **"Kontribusi"** berarti setiap karya asli, termasuk modifikasi atau penambahan pada karya yang sudah ada, yang sengaja Anda kirimkan kepada Pengelola Proyek untuk dimasukkan ke dalam kode atau dokumentasi Vibes-Plug.
+- **"Kontribusi"** berarti setiap karya asli, termasuk modifikasi atau penambahan pada karya yang sudah ada, yang sengaja Anda kirimkan kepada Pengelola Proyek untuk dimasukkan ke dalam kode atau dokumentasi Cobalt.
 - **"Diajukan / Submitted"** berarti setiap bentuk komunikasi elektronik atau tertulis, termasuk *pull request*, *issue*, atau riwayat *commit* di GitHub.
 
 ### 2. Pemberian Lisensi Hak Cipta

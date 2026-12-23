@@ -29,7 +29,7 @@ export async function runVersion(pluginRoot, action, type) {
   const pkgPath = path.join(pluginRoot, 'package.json');
   const pluginJsonPath = path.join(pluginRoot, 'plugin.json');
   const changelogPath = path.join(pluginRoot, 'CHANGELOG.md');
-  const vivesMjsPath = path.join(pluginRoot, 'cli', 'vibes.mjs');
+  const vivesMjsPath = path.join(pluginRoot, 'cli', 'cobalt.mjs');
 
   try {
     const pkg = JSON.parse(await fs.readFile(pkgPath, 'utf8'));
@@ -41,7 +41,7 @@ export async function runVersion(pluginRoot, action, type) {
       return;
     }
     if (action !== 'bump') {
-      console.error('❌ Usage: vibes version current  OR  vibes version bump <major|minor|patch>');
+      console.error('❌ Usage: cobalt version current  OR  cobalt version bump <major|minor|patch>');
       process.exit(1);
     }
 
@@ -87,7 +87,7 @@ export async function runVersion(pluginRoot, action, type) {
 }
 
 export async function runDoctor(pluginRoot, autoFix = false) {
-  console.log(`\n🧬 Vibes-Plug Doctor — Running diagnostics${autoFix ? ' (with auto-fix enabled)' : ''}...\n`);
+  console.log(`\n🧬 Cobalt Doctor — Running diagnostics${autoFix ? ' (with auto-fix enabled)' : ''}...\n`);
   const checks = [];
   const nodeVersion = process.versions.node;
   const nodeMajor = parseInt(nodeVersion.split('.')[0], 10);
@@ -140,7 +140,7 @@ export async function runDoctor(pluginRoot, autoFix = false) {
     ]);
     checks.push('🛠️  [FIXED] Scaffolded .agents/ directory');
   } else {
-    checks.push('ℹ️  No local .agents/skills/ found (run vibes doctor --fix or vibes pack fullstack)');
+    checks.push('ℹ️  No local .agents/skills/ found (run cobalt doctor --fix or cobalt pack fullstack)');
   }
 
   const skillCount = skillsEntries ? skillsEntries.filter((d) => d.isDirectory()).length : 0;
@@ -152,7 +152,7 @@ export async function runDoctor(pluginRoot, autoFix = false) {
       );
       checks.push(domainsSorted && cacheData.totalSkills === skillCount
         ? `✅ Prompt cache prefix locked (${cacheData.totalSkills} skills)`
-        : '⚠️  .cache-prefix.json drifted (run vibes doctor --fix)');
+        : '⚠️  .cache-prefix.json drifted (run cobalt doctor --fix)');
     } catch {
       checks.push('⚠️  .cache-prefix.json unreadable');
     }
@@ -171,7 +171,7 @@ export async function runDoctor(pluginRoot, autoFix = false) {
 
   try {
     const mcpCfg = JSON.parse(await fs.readFile(path.join(pluginRoot, 'mcp.json'), 'utf8'));
-    const serverArgs = mcpCfg?.mcpServers?.['vibes-plug-tools']?.args || [];
+    const serverArgs = mcpCfg?.mcpServers?.['cobalt-tools']?.args || [];
     const idx = serverArgs.indexOf('--profile');
     const configuredProfile = idx !== -1 && serverArgs[idx + 1] ? serverArgs[idx + 1] : 'full';
     checks.push(`✅ MCP server profile: '${configuredProfile}'`);
@@ -189,7 +189,7 @@ export async function runDoctor(pluginRoot, autoFix = false) {
     void err;
   }
 
-  checks.push(`📦 vibes-plug version: v${JSON.parse(pkgRaw).version}`);
+  checks.push(`📦 cobalt version: v${JSON.parse(pkgRaw).version}`);
   checks.forEach((c) => console.log('  ' + c));
   const failed = checks.filter((c) => c.startsWith('❌')).length;
   console.log(failed > 0 ? `\n🚨 ${failed} issue(s) found.` : '\n🎉 All checks passed!');
@@ -206,14 +206,14 @@ export async function runHooks(action) {
       console.log(`\n✅ ${res.message}`);
     } else if (action === 'status') {
       const status = await checkHookStatus(process.cwd());
-      console.log('\n🪝 Vibes-Plug Git Pre-Commit Hook Status:');
+      console.log('\n🪝 Cobalt Git Pre-Commit Hook Status:');
       console.log(`  Git Repository   : ${status.isGitRepo ? 'Yes' : 'No'}`);
       console.log(`  Hook Installed   : ${status.installed ? 'Yes' : 'No'}`);
-      console.log(`  Managed by Vibes : ${status.managedByVibes ? 'Yes' : 'No'}`);
+      console.log(`  Managed by Cobalt : ${status.managedByVibes ? 'Yes' : 'No'}`);
       if (status.hookPath) console.log(`  Hook Location    : ${status.hookPath}`);
       console.log(`  Status Message   : ${status.message}\n`);
     } else {
-      console.error('❌ Usage: vibes hooks [install|remove|status]');
+      console.error('❌ Usage: cobalt hooks [install|remove|status]');
       process.exit(1);
     }
   } catch (err) {
@@ -223,7 +223,7 @@ export async function runHooks(action) {
 }
 
 export async function runSync(pluginRoot) {
-  console.log('\n🔄 Vibes-Plug Cross-IDE Rule Synchronizer Check...\n');
+  console.log('\n🔄 Cobalt Cross-IDE Rule Synchronizer Check...\n');
   const skillsDir = path.join(pluginRoot, 'skills');
   const entries = await fs.readdir(skillsDir, { withFileTypes: true }).catch(() => []);
   console.log(`  ✅ Global Registry: ${entries.filter((e) => e.isDirectory()).length} skills detected.`);
@@ -233,9 +233,9 @@ export async function runSync(pluginRoot) {
     { name: 'Claude Code (CLAUDE.md)', file: path.join(pluginRoot, 'CLAUDE.md') },
     { name: 'Cursor IDE (.cursorrules)', file: path.join(pluginRoot, '.cursorrules') },
     { name: 'OpenAI Codex (CODEX.md)', file: path.join(pluginRoot, 'CODEX.md') },
-    { name: 'Cursor Rules (.cursor/rules/vibes-plug-core.mdc)', file: path.join(pluginRoot, '.cursor', 'rules', 'vibes-plug-core.mdc') },
-    { name: 'Claude Rules (.claude/rules/vibes-plug-core.md)', file: path.join(pluginRoot, '.claude', 'rules', 'vibes-plug-core.md') },
-    { name: 'Codex Rules (.codex/rules/vibes-plug-core.md)', file: path.join(pluginRoot, '.codex', 'rules', 'vibes-plug-core.md') }
+    { name: 'Cursor Rules (.cursor/rules/cobalt-core.mdc)', file: path.join(pluginRoot, '.cursor', 'rules', 'cobalt-core.mdc') },
+    { name: 'Claude Rules (.claude/rules/cobalt-core.md)', file: path.join(pluginRoot, '.claude', 'rules', 'cobalt-core.md') },
+    { name: 'Codex Rules (.codex/rules/cobalt-core.md)', file: path.join(pluginRoot, '.codex', 'rules', 'cobalt-core.md') }
   ];
 
   for (const item of checkFiles) {
@@ -290,7 +290,7 @@ export async function runDocs(pluginRoot, format = 'markdown', outputFile) {
       return;
     }
 
-    let md = `# Vibes-Plug Skills Catalog (${catalog.length} Skills)\n\n*Cross-IDE Engineering Skills & Guardrails (v${ECOSYSTEM_META.version})*\n\n| Skill Name | Version | Description |\n| :--- | :---: | :--- |\n`;
+    let md = `# Cobalt Skills Catalog (${catalog.length} Skills)\n\n*Cross-IDE Engineering Skills & Guardrails (v${ECOSYSTEM_META.version})*\n\n| Skill Name | Version | Description |\n| :--- | :---: | :--- |\n`;
     for (const item of catalog) {
       md += `| \`${item.name}\` | \`${item.version}\` | ${item.description.replace(/\\/g, '\\\\').replace(/\|/g, '\\|')} |\n`;
     }
@@ -298,7 +298,7 @@ export async function runDocs(pluginRoot, format = 'markdown', outputFile) {
       await fs.writeFile(outputFile, md, 'utf8');
       console.log(`\n📄 Exported Markdown catalog of ${catalog.length} skills to: ${outputFile}`);
     } else {
-      console.log(`\n🌊 Vibes-Plug Skills Catalog (${catalog.length} Skills)\n`);
+      console.log(`\n🌊 Cobalt Skills Catalog (${catalog.length} Skills)\n`);
       console.log('| Skill Name | Version | Description |\n| :--- | :---: | :--- |');
       catalog.slice(0, 15).forEach((item) => console.log(`| \`${item.name}\` | \`${item.version}\` | ${item.description.slice(0, 70)}... |`));
       console.log(`\n... and ${catalog.length - 15} more skills.`);

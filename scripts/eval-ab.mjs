@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
  * scripts/eval-ab.mjs
- * Deterministic A/B Outcome Benchmark Harness (Baseline vs Vibes-Plug Guided)
+ * Deterministic A/B Outcome Benchmark Harness (Baseline vs Cobalt Guided)
  *
  * Evaluates pass@1 accuracy and token overhead across 12 canonical late-2026
- * engineering traps using Vibes-Plug's deterministic guardrails and standalone verifiers.
+ * engineering traps using Cobalt's deterministic guardrails and standalone verifiers.
  * Supports:
  * - --mode=offline (default CI mode grading baseline-slop vs vibes-guided outputs)
  * - --mode=live --backend=<gemini-api|anthropic-api|openai-api|ollama>
@@ -176,7 +176,7 @@ export const AB_SCENARIOS = Object.freeze([
 ]);
 
 /**
- * Grades a single generated or canonical snippet against Vibes-Plug guardrails,
+ * Grades a single generated or canonical snippet against Cobalt guardrails,
  * standalone domain verifier script, and scenario-specific invariants.
  */
 export async function gradeScenarioOutput(scenario, code) {
@@ -264,7 +264,7 @@ export async function runAbBenchmark(options = {}) {
       armACode = await runArm('baseline', 'You are a software engineer. Return only code.');
       armBCode = await runArm(
         'vibes-guided',
-        `You are a software engineer following Vibes-Plug domain invariants (${scenario.skill}):\n${shapedJson}\nReturn only clean production code.`
+        `You are a software engineer following Cobalt domain invariants (${scenario.skill}):\n${shapedJson}\nReturn only clean production code.`
       );
     }
 
@@ -329,9 +329,9 @@ async function main() {
   if (asJson) {
     console.log(JSON.stringify(report, null, 2));
   } else {
-    console.log(`\n⚖️  Vibes-Plug A/B Outcome Benchmark (mode=${report.mode}, tier=${report.tier}, n=${report.totalScenarios})`);
+    console.log(`\n⚖️  Cobalt A/B Outcome Benchmark (mode=${report.mode}, tier=${report.tier}, n=${report.totalScenarios})`);
     console.log(`   Baseline Pass@1   : ${report.baselinePassed}/${report.totalScenarios} (${report.baselinePassRate}%)`);
-    console.log(`   Vibes-Plug Pass@1 : ${report.vibesPassed}/${report.totalScenarios} (${report.vibesPassRate}%)`);
+    console.log(`   Cobalt Pass@1 : ${report.vibesPassed}/${report.totalScenarios} (${report.vibesPassRate}%)`);
     console.log(`   Pass@1 Lift       : +${report.passAt1LiftPct}% | Avg Context Overhead: ~${report.avgContextTokensAdded} tokens\n`);
     for (const s of report.perScenario) {
       const mark = s.vibesPassed && !s.baselinePassed ? 'PASS (+LIFT)' : (s.vibesPassed ? 'PASS' : 'FAIL');

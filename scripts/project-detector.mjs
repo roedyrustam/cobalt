@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Smart Project & Stack Detector (2026 Edition)
+ * Cobalt Smart Project & Stack Detector (2026 Edition)
  * 
  * Inspects a project directory (package.json, Cargo.toml, go.mod, pubspec.yaml,
  * pyproject.toml, wrangler.toml, Dockerfile, etc.) to automatically identify the
- * tech stack and recommend or install the optimal bundle of Vibes-Plug skills.
+ * tech stack and recommend or install the optimal bundle of Cobalt skills.
  * 
  * Usage:
  *   node scripts/project-detector.mjs [targetDir] [--apply] [--json]
- *   vibes detect [targetDir] [--apply] [--json]
+ *   cobalt detect [targetDir] [--apply] [--json]
  * 
  * @author Roedy Rustam
  * @version 5.2.0
@@ -324,7 +324,7 @@ async function main() {
 
   console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║    🔍 Vibes-Plug Smart Project & Stack Detector          ║
+║    🔍 Cobalt Smart Project & Stack Detector          ║
 ╚══════════════════════════════════════════════════════════╝
 `);
   console.log(`📁 Target Directory : ${result.targetDir}`);
@@ -349,7 +349,7 @@ async function main() {
     console.log(`\n🎉 Successfully installed ${result.installation.installedCount} skills to .agents/skills/`);
   } else {
     console.log('\n💡 To automatically install this tailored bundle to .agents/skills/:');
-    console.log('   vibes detect --apply');
+    console.log('   cobalt detect --apply');
   }
   console.log('');
 }

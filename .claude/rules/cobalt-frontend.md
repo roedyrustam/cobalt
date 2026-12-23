@@ -1,4 +1,4 @@
-# Vibes-Plug Frontend & UI Craftsmanship (Claude Edition)
+# Cobalt Frontend & UI Craftsmanship (Claude Edition)
 
 When editing frontend components, user interfaces, or styling files, Claude MUST enforce these standards:
 

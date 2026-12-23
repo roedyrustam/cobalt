@@ -1,15 +1,15 @@
 # Terms of Use / Syarat Penggunaan
 
-**vibes-plug** — Universal AI Agent Swarm & MCP Plugin  
+**cobalt** — Universal AI Agent Swarm & MCP Plugin  
 Version 4.8.0 | Effective: 2026-11-01
 
 ---
 
 ## License / Lisensi
 
-vibes-plug is released under the **MIT License**. You are free to use, modify, and distribute this software subject to the terms of that license.
+cobalt is released under the **MIT License**. You are free to use, modify, and distribute this software subject to the terms of that license.
 
-Full license: https://github.com/roedyrustam/vibes-plug/blob/main/LICENSE
+Full license: https://github.com/roedyrustam/cobalt/blob/main/LICENSE
 
 ## Permitted Use / Penggunaan yang Diizinkan
 
@@ -19,16 +19,16 @@ Full license: https://github.com/roedyrustam/vibes-plug/blob/main/LICENSE
 
 ## Prohibited Use / Penggunaan yang Dilarang
 
-- Using vibes-plug to generate or distribute malware, spyware, or harmful content
+- Using cobalt to generate or distribute malware, spyware, or harmful content
 - Circumventing security controls or access restrictions
 - Misrepresenting the origin of this software
 
 ## Disclaimer / Penafian
 
-vibes-plug is provided "as is" without warranty of any kind. The authors are not liable for any damages arising from use of this software.
+cobalt is provided "as is" without warranty of any kind. The authors are not liable for any damages arising from use of this software.
 
 ## Contact / Kontak
 
 roedyrustam.id@gmail.com  
-https://github.com/roedyrustam/vibes-plug/issues
+https://github.com/roedyrustam/cobalt/issues
 

@@ -6,7 +6,7 @@ version: "5.2.0"
 
 ---
 
-# test-time-compute-optimizer — vibes-plug Skill
+# test-time-compute-optimizer — cobalt Skill
 
 [English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
 

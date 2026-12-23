@@ -1,5 +1,5 @@
 # 📋 Product Requirements Document (PRD): Skill-as-a-Tool (SaaT) Engine
-**Product**: `vibes-plug` Skill Supercharger & Tool Execution Engine  
+**Product**: `cobalt` Skill Supercharger & Tool Execution Engine  
 **Version**: 6.0.0  
 **Status**: APPROVED ARCHITECTURE  
 **Target Release**: Q4 2026  
@@ -7,12 +7,12 @@
 ---
 
 ## 1. Executive Summary & Problem Definition
-`vibes-plug` maintains 160 high-caliber skills (including the 5-skill REA Reverse Engineering suite, MCP Apps UI, Agent Evals, Cloud MicroVM Sandboxes, and CDP Browser Debugging). To ensure skills do not remain only passive markdown documentation relying solely on LLM context ingestion, the Universal Skill-as-a-Tool (SaaT) engine turns all 160 skills and 1,004 smoke-tested code blueprints into deterministic runtime tools, eliminating:
+`cobalt` maintains 160 high-caliber skills (including the 5-skill REA Reverse Engineering suite, MCP Apps UI, Agent Evals, Cloud MicroVM Sandboxes, and CDP Browser Debugging). To ensure skills do not remain only passive markdown documentation relying solely on LLM context ingestion, the Universal Skill-as-a-Tool (SaaT) engine turns all 160 skills and 1,004 smoke-tested code blueprints into deterministic runtime tools, eliminating:
 1. Context window bloat (~5k–15k tokens per loaded skill).
 2. Non-deterministic execution and hallucinated command flags.
 3. Inability to run automated verification loops, TDD self-healing, or AST inspections without manual intervention.
 
-The **Skill-as-a-Tool (SaaT) Engine** bridges declarative skill knowledge with deterministic runtime execution. Every skill domain is endowed with executable actions accessible via CLI (`vibes skill exec`) and FastMCP protocol (`vibes_skill_dispatch`).
+The **Skill-as-a-Tool (SaaT) Engine** bridges declarative skill knowledge with deterministic runtime execution. Every skill domain is endowed with executable actions accessible via CLI (`cobalt skill exec`) and FastMCP protocol (`vibes_skill_dispatch`).
 
 ---
 
@@ -21,7 +21,7 @@ The **Skill-as-a-Tool (SaaT) Engine** bridges declarative skill knowledge with d
 ### FR-01: Universal Skill Action Dispatcher
 - **User Story**: As an AI Agent or Developer, I want to execute domain-specific skill operations directly through a typed command interface without manually writing temporary scripts.
 - **Acceptance Criteria**:
-  - `vibes skill exec <skill-name> <action> [flags]` parses and executes registered domain actions.
+  - `cobalt skill exec <skill-name> <action> [flags]` parses and executes registered domain actions.
   - Returns structured JSON to stdout for agent consumption.
   - Supports `--format=json|table|pretty`.
   - Exit code `0` on success, non-zero with structured error payload on failure.
@@ -57,7 +57,7 @@ The **Skill-as-a-Tool (SaaT) Engine** bridges declarative skill knowledge with d
 ```json
 {
   "name": "vibes_skill_dispatch",
-  "description": "Executes a deterministic tool action provided by a specialized vibes-plug skill.",
+  "description": "Executes a deterministic tool action provided by a specialized cobalt skill.",
   "parameters": {
     "type": "object",
     "properties": {

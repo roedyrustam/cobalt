@@ -94,7 +94,7 @@ test('Cross-IDE Policy Compiler & Parity Gate Suite', async (t) => {
     assert.equal(written.written.length, 4);
 
     const cursorMdc = await fs.readFile(path.join(tempDir, '.cursor/rules/vibes-project-policy.mdc'), 'utf8');
-    assert.match(cursorMdc, /^---\ndescription: Vibes-Plug managed project policy/);
+    assert.match(cursorMdc, /^---\ndescription: Cobalt managed project policy/);
     assert.match(cursorMdc, /alwaysApply: true/);
     assert.match(cursorMdc, /LOCAL_NO_RAW_FLOAT_MONEY/);
 

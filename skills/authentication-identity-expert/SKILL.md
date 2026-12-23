@@ -163,8 +163,8 @@ export async function getPasskeyRegistrationOptions(userId: string, userEmail: s
 
 ### Blue-Ocean Synergy & Anti-Commodity Protocol
 - **Mandatory Blue-Ocean Pairing**: Always compose `authentication-identity-expert` with `autonomous-tdd-debugger`, `autonomous-red-teamer`, `wasm-edge-computing-expert`, `prompt-injection-firewall`, `anti-slop` so commodity boilerplate is elevated into verified, self-healing production architecture.
-- **Anti-Commodity Mandate**: Elevate routine tests into continuous self-healing: validate candidate patches in `vibes sandbox --verify`, fuzz OWASP/injection vectors, and gate commits via `vibes skill auto-diff`.
-- **Pre-Disk Gate**: Run `vibes verify-gate` and `vibes skill auto-diff --json` to inject <350-token slices and eliminate placeholder slop.
+- **Anti-Commodity Mandate**: Elevate routine tests into continuous self-healing: validate candidate patches in `cobalt sandbox --verify`, fuzz OWASP/injection vectors, and gate commits via `cobalt skill auto-diff`.
+- **Pre-Disk Gate**: Run `cobalt verify-gate` and `cobalt skill auto-diff --json` to inject <350-token slices and eliminate placeholder slop.
 
 
 ---

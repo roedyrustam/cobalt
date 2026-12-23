@@ -143,4 +143,4 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 - **WPGraphQL Smart Cache & Persisted Queries**: Enable `wp-graphql-smart-cache` with CDN surrogate keys (`X-GraphQL-Keys`) and persisted query allowlists to block arbitrary nested GraphQL DoS attacks.
 - **ACF Pro & Gutenberg Block Serialization**: Expose ACF Flexible Content via `wp-graphql-acf` with `show_in_graphql => true`, and parse Gutenberg blocks deterministically using `@faustwp/blocks` or typed AST renderers.
 - **PHP Backend Perimeter**: Disable `xmlrpc.php` and public `/wp-json/wp/v2/users` enumeration; authenticate previews via short-lived JWT or Application Passwords stored exclusively in server-only secrets.
-- **Verification**: `vibes skill exec wordpress-headless-expert audit` and `node scripts/check-anti-slop.js --strict`.
+- **Verification**: `cobalt skill exec wordpress-headless-expert audit` and `node scripts/check-anti-slop.js --strict`.

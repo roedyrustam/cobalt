@@ -1,13 +1,13 @@
 {
-  "name": "vibes-plug",
+  "name": "cobalt",
   "version": "6.0.0",
   "description": "Cross-IDE engineering skills, deterministic guardrails, executable verifiers, and MCP server with 160 specialized skills and 9 specialist subagents for Antigravity, Cursor, Claude Code, Windsurf, and OpenAI Codex.",
   "author": {
     "name": "Roedy Rustam",
     "url": "https://github.com/roedyrustam"
   },
-  "homepage": "https://github.com/roedyrustam/vibes-plug",
-  "repository": "https://github.com/roedyrustam/vibes-plug.git",
+  "homepage": "https://github.com/roedyrustam/cobalt",
+  "repository": "https://github.com/roedyrustam/cobalt.git",
   "license": "MIT",
   "keywords": [
     "ai-agents",

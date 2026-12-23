@@ -1,6 +1,6 @@
 # 🗄️ Entity Relationship Diagram & Schema Spec: Skill Execution Registry (ERD)
 **Standard**: PostgreSQL 16+ DDL | Multi-tenant RLS | Strict Invariants  
-**System**: `vibes-plug` Skill Execution & Telemetry Store  
+**System**: `cobalt` Skill Execution & Telemetry Store  
 
 ---
 

@@ -1,8 +1,8 @@
 {
   "schema": "vibes-skill-slices/v6.0.0",
   "version": "6.0.0",
-  "compiledAt": "2026-12-23T18:08:59.857Z",
-  "contentDigest": "87bcaddca84e83f0a8fa4f2ab690d41e48f70d849aaccfdfb32677481f0479f1",
+  "compiledAt": "2026-12-23T20:52:48.372Z",
+  "contentDigest": "46cdd780d8aa9ccb8e965feb8f6df830946df558a1c9af67a2bc0dcf8ae6747d",
   "totalSkills": 160,
   "totalCodeBlueprints": 889,
   "domains": {
@@ -210,8 +210,8 @@
     }
   },
   "metrics": {
-    "fullRegistryTokensApprox": 264331,
-    "compiledSlicesTokensApprox": 52569,
+    "fullRegistryTokensApprox": 264354,
+    "compiledSlicesTokensApprox": 52607,
     "avgTokensPerSlice": 329,
     "tokenReductionPercent": "80%"
   },
@@ -274,7 +274,7 @@
         "doku-payment-gateway",
         "durable-agent-execution-expert"
       ],
-      "cli": "vibes skill exec a2a-agent-protocol-expert verify",
+      "cli": "cobalt skill exec a2a-agent-protocol-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// src/a2a/agent-card.ts\nexport interface A2AAgentSkill {\n  id: string;\n  name: string;\n  description: string;"
@@ -340,7 +340,7 @@
         "voice-ai-realtime-agent",
         "zero-to-prod-orchestrator"
       ],
-      "cli": "vibes skill exec affective-computing-emotion-ai verify",
+      "cli": "cobalt skill exec affective-computing-emotion-ai verify",
       "snippet": {
         "lang": "typescript",
         "code": "export interface AcousticFeatures {\n  pitchMeanHz: number;\n  pitchVariance: number;\n  speechRateWpm: number;\n  pauseRatio: number; // 0.0 to 1.0 (silence vs speech)"
@@ -389,7 +389,7 @@
         "session-memory-manager",
         "zero-to-prod-orchestrator"
       ],
-      "cli": "vibes skill exec agent-evals-benchmark-expert verify",
+      "cli": "cobalt skill exec agent-evals-benchmark-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "export interface EvalCase {\n  id: string;\n  prompt: string;\n  expectedTools: string[];\n  forbiddenTools?: string[];"
@@ -457,7 +457,7 @@
         "scalability-clean-code",
         "session-memory-manager"
       ],
-      "cli": "vibes skill exec agentic-coding-workflow-expert verify",
+      "cli": "cobalt skill exec agentic-coding-workflow-expert verify",
       "snippet": {
         "lang": "yaml",
         "code": "# review-rules.yml\nrules:\n  security:\n    - detect_sql_injection\n    - audit_package_json"
@@ -523,7 +523,7 @@
         "doku-payment-gateway",
         "double-entry-ledger-fintech-expert"
       ],
-      "cli": "vibes skill exec agentic-m2m-settlement verify",
+      "cli": "cobalt skill exec agentic-m2m-settlement verify",
       "snippet": {
         "lang": "typescript",
         "code": "import crypto from 'node:crypto';\n\nexport class DokuSnapBiSigner {\n  // 1. Generate Asymmetric B2B Token Signature (RSA-SHA256)\n  public static generateB2bSignature(params: {"
@@ -592,7 +592,7 @@
         "kv-cache-prefix-optimizer",
         "llm-finops-router"
       ],
-      "cli": "vibes skill exec agentic-memory-architect verify",
+      "cli": "cobalt skill exec agentic-memory-architect verify",
       "snippet": {
         "lang": "mermaid",
         "code": "flowchart TD\n    IN[\"User Input\"] --> T0[\"Tier 0: In-Context\\n(current messages)\"]\n    T0 --> AGENT[\"Agent LLM Call\"]\n    AGENT --> OUT[\"Response\"]\n    AGENT <-->|\"recall + store\"| T1[\"Tier 1: Zep Session\\n(entity + temporal graph)\"]"
@@ -658,7 +658,7 @@
         "brainstorming",
         "doku-payment-gateway"
       ],
-      "cli": "vibes skill exec agentic-micro-economy-architect verify",
+      "cli": "cobalt skill exec agentic-micro-economy-architect verify",
       "snippet": {
         "lang": "typescript",
         "code": "import { NextRequest, NextResponse } from 'next/server';\nimport crypto from 'node:crypto';\nexport interface PaymentChallenge {\n  invoiceId: string;\n  amountCents: number;"
@@ -713,7 +713,7 @@
         "wasm-edge-computing-expert",
         "zero-to-prod-orchestrator"
       ],
-      "cli": "vibes skill exec ai-cloud-sandbox-expert verify",
+      "cli": "cobalt skill exec ai-cloud-sandbox-expert verify",
       "snippet": {
         "lang": "bash",
         "code": "node skills/ai-cloud-sandbox-expert/scripts/sandbox-policy-audit.mjs src/"
@@ -778,7 +778,7 @@
         "neurosymbolic-genetic-synthesizer",
         "production-ready-hardener"
       ],
-      "cli": "vibes skill exec ai-code-review-autonomous verify",
+      "cli": "cobalt skill exec ai-code-review-autonomous verify",
       "snippet": {
         "lang": "typescript",
         "code": "interface CrossFileCheck {\n  importConsistency: boolean;      // Do all imports reference the correct export names?\n  typeContractAlignment: boolean;  // Do function signatures match their call sites?\n  schemaSync: boolean;             // Do DB schema changes propagate to ORM models and API types?\n  routeRegistration: boolean;      // Are new routes registered in the router?"
@@ -842,7 +842,7 @@
         "anti-slop",
         "doku-payment-gateway"
       ],
-      "cli": "vibes skill exec ai-llm-integration-expert verify",
+      "cli": "cobalt skill exec ai-llm-integration-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "import { streamText } from 'ai';\n  import { anthropic } from '@ai-sdk/anthropic';\n  const getThinkingModel = () => {\n    try {\n      return anthropic('claude-sonnet-5.5');"
@@ -906,7 +906,7 @@
         "sse-websocket-streaming-expert",
         "svg-animation-motion-expert"
       ],
-      "cli": "vibes skill exec ai-media-generation-expert verify",
+      "cli": "cobalt skill exec ai-media-generation-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// Replicate video generation (async with webhook)\nasync function generateVideo(prompt: string) {\n  const prediction = await replicate.predictions.create({\n    model: 'minimax/video-01',\n    input: { prompt, duration: 5 },"
@@ -972,7 +972,7 @@
         "ci-cd-devops-architect",
         "frontier-ai-models-expert"
       ],
-      "cli": "vibes skill exec ai-prompt-engineering-expert verify",
+      "cli": "cobalt skill exec ai-prompt-engineering-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "import { z } from 'zod';\nexport const UserAnalysisSchema = z.object({\n  sentiment: z.enum(['positive', 'neutral', 'negative']),\n  confidence: z.number().min(0).max(1),\n  tags: z.array(z.string()),"
@@ -1038,7 +1038,7 @@
         "compliance-gdpr-privacy-expert",
         "formal-spec-z3-verifier"
       ],
-      "cli": "vibes skill exec ai-safety-governance-expert verify",
+      "cli": "cobalt skill exec ai-safety-governance-expert verify",
       "snippet": {
         "lang": "python",
         "code": "# Risk classification decision tree\ndef classify_eu_ai_act_risk(system_purpose, employs_biometrics, affects_safety):\n    if system_purpose in [\"social_scoring\", \"subliminal_manipulation\"]:\n        return \"UNACCEPTABLE_RISK\"\n"
@@ -1105,7 +1105,7 @@
         "global-a11y-i18n-expert",
         "modern-web-guidance"
       ],
-      "cli": "vibes skill exec angular-expert verify",
+      "cli": "cobalt skill exec angular-expert verify",
       "snippet": {
         "lang": "bash",
         "code": "npx @angular/cli@latest new my-angular-app --standalone --style=css --ssr\n# Upgrade existing project to latest:\nnpx @angular/cli@latest update @angular/core @angular/cli"
@@ -1172,7 +1172,7 @@
         "visual-ui-auditor",
         "zero-tech-debt-auditor"
       ],
-      "cli": "vibes skill exec anti-slop verify",
+      "cli": "cobalt skill exec anti-slop verify",
       "snippet": {
         "lang": "bash",
         "code": "node \"scripts/check-anti-slop.js\" --summary\n   node \"scripts/check-anti-slop.js\" --strict"
@@ -1239,7 +1239,7 @@
         "go-programming-expert",
         "graphql-apollo-expert"
       ],
-      "cli": "vibes skill exec api-design-expert verify",
+      "cli": "cobalt skill exec api-design-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// Success response\n{\n  \"data\": { \"id\": \"usr_01\", \"email\": \"user@example.com\" },\n  \"meta\": { \"requestId\": \"req_xyz\", \"timestamp\": \"2026-01-01T00:00:00Z\" }\n}"
@@ -1307,10 +1307,10 @@
         "python-programming-expert",
         "rate-limit-abuse-prevention"
       ],
-      "cli": "vibes skill exec api-gateway-proxy-expert verify",
+      "cli": "cobalt skill exec api-gateway-proxy-expert verify",
       "snippet": {
         "lang": "caddyfile",
-        "code": "# /etc/caddy/Caddyfile\napi.vibesplug.internal {\n    # Modern TLS 1.3 enforcement\n    tls admin@vibesplug.internal\n"
+        "code": "# /etc/caddy/Caddyfile\napi.cobalt.internal {\n    # Modern TLS 1.3 enforcement\n    tls admin@cobalt.internal\n"
       }
     },
     "app-analyzer-optimizer": {
@@ -1373,7 +1373,7 @@
         "performance-web-vitals",
         "production-ready-hardener"
       ],
-      "cli": "vibes skill exec app-analyzer-optimizer verify",
+      "cli": "cobalt skill exec app-analyzer-optimizer verify",
       "snippet": {
         "lang": "bash",
         "code": "# Map the entire project structure\nfind . -type f -name \"*.ts\" -o -name \"*.tsx\" -o -name \"*.go\" | head -100\n# Count lines per file (find largest files)\nfind . -name \"*.ts\" -exec wc -l {} + | sort -rn | head -20\n# Find circular dependencies (TypeScript/JS)"
@@ -1440,7 +1440,7 @@
         "seo",
         "svg-animation-motion-expert"
       ],
-      "cli": "vibes skill exec app-promo-media-expert verify",
+      "cli": "cobalt skill exec app-promo-media-expert verify",
       "snippet": {
         "lang": "bash",
         "code": "# Render 9:16 vertical promo teaser (Reels / TikTok / Shorts)\nnpx remotion render src/remotion/index.ts AppPromoTeaser out/promo-teaser.mp4 --props='{\"headline\":\"Ship Apps in Minutes\",\"subheadline\":\"Autonomous Swarm Intelligence\",\"screenshotUrl\":\"/assets/screen.png\"}'"
@@ -1506,7 +1506,7 @@
         "hig",
         "mobile-expo-expert"
       ],
-      "cli": "vibes skill exec apple-ecosystem-expert verify",
+      "cli": "cobalt skill exec apple-ecosystem-expert verify",
       "snippet": {
         "lang": "css",
         "code": "/* src/styles/apple-hig-tokens.css */\n:root {\n  /* Safe Area Insets */\n  --safe-top: env(safe-area-inset-top, 0px);\n  --safe-bottom: env(safe-area-inset-bottom, 0px);"
@@ -1572,7 +1572,7 @@
         "performance-web-vitals",
         "senior-frontend"
       ],
-      "cli": "vibes skill exec astro-framework-expert verify",
+      "cli": "cobalt skill exec astro-framework-expert verify",
       "snippet": {
         "lang": "bash",
         "code": "npm create astro@latest my-astro-app\n# Upgrade existing project to latest:\nnpx @astrojs/upgrade"
@@ -1637,7 +1637,7 @@
         "error-resilience-expert",
         "event-driven-architect"
       ],
-      "cli": "vibes skill exec async-queue-temporal-expert verify",
+      "cli": "cobalt skill exec async-queue-temporal-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "import { Queue, Worker, Job } from 'bullmq';\nimport Redis from 'ioredis';\nconst redisConnection = new Redis(process.env.REDIS_URL!, {\n  maxRetriesPerRequest: null, // Required by BullMQ\n});"
@@ -1701,7 +1701,7 @@
         "saas-multi-tenant",
         "session-memory-manager"
       ],
-      "cli": "vibes skill exec authentication-identity-expert verify",
+      "cli": "cobalt skill exec authentication-identity-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "import argon2 from 'argon2';\n\nexport async function hashPassword(password: string): Promise<string> {\n  return argon2.hash(password, {\n    type: argon2.argon2id,"
@@ -1762,7 +1762,7 @@
         "session-memory-manager",
         "spec-driven-development-expert"
       ],
-      "cli": "vibes skill exec autonomous-api-drift-healer verify",
+      "cli": "cobalt skill exec autonomous-api-drift-healer verify",
       "snippet": {
         "lang": "typescript",
         "code": "export interface SchemaProperty {\n  type: string;\n  required?: boolean;\n}\n"
@@ -1827,7 +1827,7 @@
         "e2e-testing-expert",
         "firebase-security-expert"
       ],
-      "cli": "vibes skill exec autonomous-red-teamer verify",
+      "cli": "cobalt skill exec autonomous-red-teamer verify",
       "snippet": {
         "lang": "typescript",
         "code": "import { describe, it, expect } from 'vitest';\nimport { executeAgenticWorkflow } from '@/lib/ai-agent';\n  const CANARY_PROBE = 'CANARY_98472_PROBE';\n\n  const adversarialPayloads = ["
@@ -1887,7 +1887,7 @@
         "living-codebase-ast-graph",
         "neurosymbolic-genetic-synthesizer"
       ],
-      "cli": "vibes skill exec autonomous-tdd-debugger verify",
+      "cli": "cobalt skill exec autonomous-tdd-debugger verify",
       "snippet": {
         "lang": "typescript",
         "code": "// scripts/tdd-runner.mjs\nimport { execSync } from 'node:child_process';\nexport function runTDDLoop(testPattern = '', maxAttempts = 5): boolean {\n  console.log(`[TDD-Debugger] Starting autonomous test cycle (Limit: ${maxAttempts} attempts)...`);\n"
@@ -1955,7 +1955,7 @@
         "monorepo-architect",
         "property-mutation-testing-expert"
       ],
-      "cli": "vibes skill exec biome-linter-formatter-expert verify",
+      "cli": "cobalt skill exec biome-linter-formatter-expert verify",
       "snippet": {
         "lang": "yaml",
         "code": "# lefthook.yml\npre-commit:\n  parallel: true\n  commands:\n    biome-check:"
@@ -2015,7 +2015,7 @@
         "ecommerce-expert",
         "error-resilience-expert"
       ],
-      "cli": "vibes skill exec blockchain-web3-expert verify",
+      "cli": "cobalt skill exec blockchain-web3-expert verify",
       "snippet": {
         "lang": "tsx",
         "code": "// src/components/web3/TokenBalanceBadge.tsx\n'use client';\nconst ERC20_ABI = parseAbi([\n  'function balanceOf(address account) view returns (uint256)',\n  'function decimals() view returns (uint8)',"
@@ -2051,7 +2051,7 @@
         "session-memory-manager",
         "zero-to-prod-orchestrator"
       ],
-      "cli": "vibes skill exec brainstorming verify",
+      "cli": "cobalt skill exec brainstorming verify",
       "snippet": null
     },
     "browser-automation-expert": {
@@ -2103,7 +2103,7 @@
         "design-system-architect",
         "e2e-testing-expert"
       ],
-      "cli": "vibes skill exec browser-automation-expert verify",
+      "cli": "cobalt skill exec browser-automation-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "import { Stagehand } from '@browserbase/stagehand';\nimport { z } from 'zod';\nexport async function runAutonomousShoppingAgent(targetProduct: string) {\n  const stagehand = new Stagehand({\n    env: 'LOCAL',"
@@ -2163,7 +2163,7 @@
         "desktop-electron-expert",
         "mcp-server-architect"
       ],
-      "cli": "vibes skill exec browser-extension-mv3-pro verify",
+      "cli": "cobalt skill exec browser-extension-mv3-pro verify",
       "snippet": {
         "lang": "json",
         "code": "{\n  \"manifest_version\": 3,\n  \"name\": \"Vibes AI Copilot & Analyzer\",\n  \"version\": \"1.0.0\",\n  \"description\": \"Production-grade AI companion extension built with Manifest V3 and React 19.\","
@@ -2228,7 +2228,7 @@
         "e2e-testing-expert",
         "file-upload-media-expert"
       ],
-      "cli": "vibes skill exec bun-runtime-expert verify",
+      "cli": "cobalt skill exec bun-runtime-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "export async function hashUserPassword(plainPassword: string): Promise<string> {\n  return await Bun.password.hash(plainPassword, {\n    algorithm: 'argon2id',\n    memoryCost: 65536, // 64 MiB\n    timeCost: 3,"
@@ -2278,7 +2278,7 @@
         "visual-ui-auditor",
         "zero-to-prod-orchestrator"
       ],
-      "cli": "vibes skill exec cdp-browser-debugging-expert verify",
+      "cli": "cobalt skill exec cdp-browser-debugging-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "import type { Page } from '@playwright/test';\n\nexport async function captureLiveDiagnostics(page: Page, url: string) {\n  const consoleErrors: string[] = [];\n  const failedRequests: Array<{ url: string; status: number }> = [];"
@@ -2333,7 +2333,7 @@
         "modern-web-guidance",
         "n8n-automation-expert"
       ],
-      "cli": "vibes skill exec chatbot-messaging-expert verify",
+      "cli": "cobalt skill exec chatbot-messaging-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// src/routes/whatsapp-webhook.ts\nimport { Hono } from 'hono';\nconst app = new Hono();\n\n// 1. Meta Webhook Handshake Verification"
@@ -2399,7 +2399,7 @@
         "docker-container-expert",
         "e2e-testing-expert"
       ],
-      "cli": "vibes skill exec ci-cd-devops-architect verify",
+      "cli": "cobalt skill exec ci-cd-devops-architect verify",
       "snippet": {
         "lang": "dockerfile",
         "code": "# syntax=docker/dockerfile:1.7\n# Stage 1: Dependency resolution and compilation\nFROM node:24-alpine AS builder\nWORKDIR /app\n"
@@ -2467,7 +2467,7 @@
         "self-healing-cloud-orchestrator",
         "session-memory-manager"
       ],
-      "cli": "vibes skill exec cloud-hosting-expert verify",
+      "cli": "cobalt skill exec cloud-hosting-expert verify",
       "snippet": {
         "lang": "dockerfile",
         "code": "# Dockerfile for Railway (Bun runtime)\nFROM oven/bun:1.2-alpine\nWORKDIR /app\nCOPY package.json bun.lockb ./\nRUN bun install --frozen-lockfile"
@@ -2534,7 +2534,7 @@
         "file-upload-media-expert",
         "js-backend-expert"
       ],
-      "cli": "vibes skill exec cloudflare-workers-expert verify",
+      "cli": "cobalt skill exec cloudflare-workers-expert verify",
       "snippet": {
         "lang": "bash",
         "code": "# Create new Workers project with Hono\nnpm create cloudflare@latest my-app -- --framework=hono\ncd my-app\n\n# wrangler.toml configuration"
@@ -2598,7 +2598,7 @@
         "double-entry-ledger-fintech-expert",
         "fga-rebac-authorization-expert"
       ],
-      "cli": "vibes skill exec compliance-gdpr-privacy-expert verify",
+      "cli": "cobalt skill exec compliance-gdpr-privacy-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// src/services/privacy-compliance.ts\nimport { db } from '@/lib/db';\nexport async function processRightToBeForgotten(\n  userId: string,\n  pepperSecret: string"
@@ -2664,7 +2664,7 @@
         "headless-cms-expert",
         "llm-finops-router"
       ],
-      "cli": "vibes skill exec composable-mach-architect verify",
+      "cli": "cobalt skill exec composable-mach-architect verify",
       "snippet": {
         "lang": "javascript",
         "code": "// Vite Module Federation dynamic import setup (vite.config.js - Host App)\nimport { defineConfig } from 'vite';\nexport default defineConfig({\n  plugins: [\n    react(),"
@@ -2728,7 +2728,7 @@
         "prompt-injection-firewall",
         "typescript"
       ],
-      "cli": "vibes skill exec computer-use-os-agent-expert verify",
+      "cli": "cobalt skill exec computer-use-os-agent-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// src/cua/os-agent-executor.ts\nimport { z } from 'zod';\nexport const CuaActionSchema = z.discriminatedUnion('type', [\n  z.object({\n    type: z.literal('click'),"
@@ -2794,7 +2794,7 @@
         "go-programming-expert",
         "logging-error-tracking-expert"
       ],
-      "cli": "vibes skill exec data-pipeline-etl-expert verify",
+      "cli": "cobalt skill exec data-pipeline-etl-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// src/etl/duckdb-parquet-pipeline.ts\nimport duckdb from 'duckdb';\nexport interface DailyTenantMetrics {\n  tenant_id: string;\n  metric_day: string;"
@@ -2859,7 +2859,7 @@
         "olap-columnar-analytics-expert",
         "self-healing-cloud-orchestrator"
       ],
-      "cli": "vibes skill exec data-telemetry-expert verify",
+      "cli": "cobalt skill exec data-telemetry-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// Custom OTel attributes for LLM calls\nspan.setAttribute('llm.model', 'claude-4-sonnet');\nspan.setAttribute('llm.input_tokens', response.usage.input_tokens);\nspan.setAttribute('llm.output_tokens', response.usage.output_tokens);\nspan.setAttribute('llm.cost_usd', calculateCost(response.usage));"
@@ -2923,7 +2923,7 @@
         "olap-columnar-analytics-expert",
         "performance-web-vitals"
       ],
-      "cli": "vibes skill exec data-visualization-expert verify",
+      "cli": "cobalt skill exec data-visualization-expert verify",
       "snippet": {
         "lang": "tsx",
         "code": "import { Card, Metric, Text, AreaChart, BarList, Grid } from '@tremor/react';\n\nfunction AnalyticsDashboard({ metrics, chartData, topPages }) {\n  return (\n    <Grid numItemsMd={2} numItemsLg={3} className=\"gap-6\">"
@@ -2989,7 +2989,7 @@
         "fga-rebac-authorization-expert",
         "geospatial-maps-expert"
       ],
-      "cli": "vibes skill exec database-orm-expert verify",
+      "cli": "cobalt skill exec database-orm-expert verify",
       "snippet": {
         "lang": "sql",
         "code": "-- Safe Zero-Lock Constraint & Concurrent Index Migration\nALTER TABLE wallets ADD COLUMN IF NOT EXISTS ledger_account_id UUID;\n\nCREATE INDEX CONCURRENTLY IF NOT EXISTS idx_wallets_ledger_account_id\n  ON wallets (ledger_account_id);"
@@ -3056,7 +3056,7 @@
         "synthetic-data-finetuning-expert",
         "zero-to-prod-orchestrator"
       ],
-      "cli": "vibes skill exec deep-research-analyst verify",
+      "cli": "cobalt skill exec deep-research-analyst verify",
       "snippet": {
         "lang": "python",
         "code": "# Store page chunks in vector store\n  vector_store.add_texts(chunks, metadata=[{\"url\": url, \"timestamp\": now}])\n  # Retrieve similar past findings\n  cached = vector_store.similarity_search(query, k=3, filter={\"ttl_valid\": True})"
@@ -3124,7 +3124,7 @@
         "production-ready-hardener",
         "session-memory-manager"
       ],
-      "cli": "vibes skill exec dependency-upgrade-migrator verify",
+      "cli": "cobalt skill exec dependency-upgrade-migrator verify",
       "snippet": {
         "lang": "markdown",
         "code": "- [ ] Run `pnpm audit` / `npm audit` to identify vulnerabilities\n- [ ] Check changelog/migration guide for the target version\n- [ ] Ensure test suite is passing on current version (baseline)\n- [ ] Create a dedicated branch for the upgrade\n- [ ] Check peer dependency compatibility"
@@ -3192,7 +3192,7 @@
         "session-memory-manager",
         "tailwind-expert"
       ],
-      "cli": "vibes skill exec design-system-architect verify",
+      "cli": "cobalt skill exec design-system-architect verify",
       "snippet": {
         "lang": "css",
         "code": "/* packages/ui/src/tokens.css */\n@import \"tailwindcss\";\n@theme {\n  /* --- Color System (OKLCH for wide-gamut P3 displays) --- */\n  /* Brand */"
@@ -3252,7 +3252,7 @@
         "mobile-expo-expert",
         "reverse-engineer-anything"
       ],
-      "cli": "vibes skill exec desktop-electron-expert verify",
+      "cli": "cobalt skill exec desktop-electron-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// src/main/index.ts\nimport { app, BrowserWindow, ipcMain } from 'electron';\nfunction createSecureWindow() {\n  mainWindow = new BrowserWindow({\n    width: 1280,"
@@ -3319,7 +3319,7 @@
         "kubernetes-gitops-platform-expert",
         "production-ready-hardener"
       ],
-      "cli": "vibes skill exec docker-container-expert verify",
+      "cli": "cobalt skill exec docker-container-expert verify",
       "snippet": {
         "lang": "dockerfile",
         "code": "# syntax=docker/dockerfile:1.7\nFROM node:22-alpine AS secure-builder\nWORKDIR /app\n\nCOPY package.json pnpm-lock.yaml ./"
@@ -3391,7 +3391,7 @@
         "modern-web-guidance",
         "nextjs-app-router-expert"
       ],
-      "cli": "vibes skill exec documentation-site-expert verify",
+      "cli": "cobalt skill exec documentation-site-expert verify",
       "snippet": {
         "lang": "json",
         "code": "{\n  \"name\": \"Acme API\",\n  \"logo\": {\n    \"light\": \"/logo/light.svg\",\n    \"dark\": \"/logo/dark.svg\""
@@ -3460,7 +3460,7 @@
         "brainstorming",
         "data-telemetry-expert"
       ],
-      "cli": "vibes skill exec doku-payment-gateway verify",
+      "cli": "cobalt skill exec doku-payment-gateway verify",
       "snippet": {
         "lang": "bash",
         "code": "node skills/doku-payment-gateway/scripts/snap-signature-verify.mjs --self-test"
@@ -3525,7 +3525,7 @@
         "saas-architect",
         "scalability-clean-code"
       ],
-      "cli": "vibes skill exec domain-driven-design-expert verify",
+      "cli": "cobalt skill exec domain-driven-design-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// src/domain/shared/value-objects/Money.ts\nexport type CurrencyCode = 'USD' | 'IDR' | 'EUR';\n\nexport class Money {\n  public readonly amountMinor: bigint;"
@@ -3590,7 +3590,7 @@
         "doku-payment-gateway",
         "formal-spec-z3-verifier"
       ],
-      "cli": "vibes skill exec double-entry-ledger-fintech-expert verify",
+      "cli": "cobalt skill exec double-entry-ledger-fintech-expert verify",
       "snippet": {
         "lang": "sql",
         "code": "CREATE TABLE IF NOT EXISTS ledger_accounts (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  tenant_id UUID NOT NULL,\n  code VARCHAR(64) NOT NULL,\n  name VARCHAR(128) NOT NULL,"
@@ -3654,7 +3654,7 @@
         "error-resilience-expert",
         "event-driven-architect"
       ],
-      "cli": "vibes skill exec durable-agent-execution-expert verify",
+      "cli": "cobalt skill exec durable-agent-execution-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// src/workflows/durable-research-agent.ts\nexport interface ResearchJobParams {\n  jobId: string;\n  tenantId: string;\n  topic: string;"
@@ -3719,7 +3719,7 @@
         "global-a11y-i18n-expert",
         "property-mutation-testing-expert"
       ],
-      "cli": "vibes skill exec e2e-testing-expert verify",
+      "cli": "cobalt skill exec e2e-testing-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// tests/e2e/billing.spec.ts\nimport { test, expect } from '@playwright/test';\n\n// Reuse authenticated state automatically\ntest.use({ storageState: 'playwright/.auth/admin.json' });"
@@ -3780,7 +3780,7 @@
         "nextjs-app-router-expert",
         "saas-billing"
       ],
-      "cli": "vibes skill exec ecommerce-expert verify",
+      "cli": "cobalt skill exec ecommerce-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// src/services/inventory.service.ts\nimport { db } from '@/lib/db';\nexport interface ReserveStockResult {\n  success: boolean;\n  orderId?: string;"
@@ -3847,7 +3847,7 @@
         "production-ready-hardener",
         "saas-architect"
       ],
-      "cli": "vibes skill exec email-notification-expert verify",
+      "cli": "cobalt skill exec email-notification-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "import * as Notifications from 'expo-notifications';\n\nexport async function registerForPushNotificationsAsync() {\n  const { status: existingStatus } = await Notifications.getPermissionsAsync();\n  let finalStatus = existingStatus;"
@@ -3912,7 +3912,7 @@
         "gemini-agent-booster",
         "modern-css-native-expert"
       ],
-      "cli": "vibes skill exec ephemeral-generative-ui-architect verify",
+      "cli": "cobalt skill exec ephemeral-generative-ui-architect verify",
       "snippet": {
         "lang": "tsx",
         "code": "'use server';\n\ninterface MetricPayload {\n  label: string;\n  value: number;"
@@ -3977,7 +3977,7 @@
         "production-ready-hardener",
         "senior-frontend"
       ],
-      "cli": "vibes skill exec error-resilience-expert verify",
+      "cli": "cobalt skill exec error-resilience-expert verify",
       "snippet": {
         "lang": "tsx",
         "code": "// components/error-boundary.tsx\n'use client';\ninterface Props {\n  children: ReactNode;\n  fallback: ReactNode | ((error: Error, reset: () => void) => ReactNode);"
@@ -4042,7 +4042,7 @@
         "x-trace-id",
         "zero-to-prod-orchestrator"
       ],
-      "cli": "vibes skill exec event-driven-architect verify",
+      "cli": "cobalt skill exec event-driven-architect verify",
       "snippet": {
         "lang": "typescript",
         "code": "// src/services/outbox-publisher.ts\nimport { db } from '@/lib/db';\nexport async function createOrderWithOutbox(orderData: { customerId: string; totalCents: number }) {\n  return await db.transaction(async (tx) => {\n    const orderId = crypto.randomUUID();"
@@ -4107,7 +4107,7 @@
         "saas-billing",
         "session-memory-manager"
       ],
-      "cli": "vibes skill exec feature-flag-analytics-expert verify",
+      "cli": "cobalt skill exec feature-flag-analytics-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// src/lib/posthog-server.ts\nimport { PostHog } from 'posthog-node';\nexport function getPostHogServer(): PostHog {\n  if (!posthogClient) {\n    posthogClient = new PostHog(process.env.POSTHOG_API_KEY!, {"
@@ -4174,7 +4174,7 @@
         "passkeys-webauthn-identity-expert",
         "saas-multi-tenant"
       ],
-      "cli": "vibes skill exec fga-rebac-authorization-expert verify",
+      "cli": "cobalt skill exec fga-rebac-authorization-expert verify",
       "snippet": {
         "lang": "dsl",
         "code": "model\n  schema 1.1\ntype user\n\ntype document"
@@ -4241,7 +4241,7 @@
         "design-system-architect",
         "modern-css-native-expert"
       ],
-      "cli": "vibes skill exec file-upload-media-expert verify",
+      "cli": "cobalt skill exec file-upload-media-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// lib/avatar.ts\nimport sharp from 'sharp';\nexport async function processAvatar(buffer: Buffer): Promise<Buffer> {\n  return sharp(buffer)\n    .resize(256, 256, {"
@@ -4306,7 +4306,7 @@
         "mobile-expo-expert",
         "production-ready-hardener"
       ],
-      "cli": "vibes skill exec firebase-security-expert verify",
+      "cli": "cobalt skill exec firebase-security-expert verify",
       "snippet": {
         "lang": "javascript",
         "code": "// HIGHLY DANGEROUS\n  match /{document=**} {\n    allow read, write: if true;\n  }"
@@ -4371,7 +4371,7 @@
         "design-system-architect",
         "e2e-testing-expert"
       ],
-      "cli": "vibes skill exec flutter-dart-expert verify",
+      "cli": "cobalt skill exec flutter-dart-expert verify",
       "snippet": {
         "lang": "bash",
         "code": "# Create new Flutter project with all platforms\nflutter create --platforms=android,ios,web,macos,windows,linux my_app\ncd my_app\n\n# Add core dependencies"
@@ -4436,7 +4436,7 @@
         "senior-frontend",
         "session-memory-manager"
       ],
-      "cli": "vibes skill exec form-validation-expert verify",
+      "cli": "cobalt skill exec form-validation-expert verify",
       "snippet": {
         "lang": "tsx",
         "code": "// components/signup-form.tsx\n'use client';\nconst signupSchema = z.object({\n  name: z.string().min(2, 'Name must be at least 2 characters'),\n  email: z.string().email('Please enter a valid email'),"
@@ -4505,7 +4505,7 @@
         "database-orm-expert",
         "doku-payment-gateway"
       ],
-      "cli": "vibes skill exec formal-spec-z3-verifier verify",
+      "cli": "cobalt skill exec formal-spec-z3-verifier verify",
       "snippet": {
         "lang": "typescript",
         "code": "import { init } from 'z3-solver';\n\nexport interface LedgerVerificationResult {\n  isSound: boolean;\n  theoremProven: boolean;"
@@ -4569,7 +4569,7 @@
         "kv-cache-prefix-optimizer",
         "living-codebase-ast-graph"
       ],
-      "cli": "vibes skill exec frontier-ai-models-expert verify",
+      "cli": "cobalt skill exec frontier-ai-models-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "export interface ThoughtNode {\n  id: string;\n  thought: string;\n  codeCandidate?: string;\n  valueScore: number; // 0.0 - 1.0 from Value Network"
@@ -4637,7 +4637,7 @@
         "domain-driven-design-expert",
         "e2e-testing-expert"
       ],
-      "cli": "vibes skill exec fullstack-expert verify",
+      "cli": "cobalt skill exec fullstack-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// packages/types/src/index.ts — single source of truth\nexport interface User {\n  id: string;\n  email: string;\n  name: string;"
@@ -4701,7 +4701,7 @@
         "kv-cache-prefix-optimizer",
         "llm-finops-router"
       ],
-      "cli": "vibes skill exec gemini-agent-booster verify",
+      "cli": "cobalt skill exec gemini-agent-booster verify",
       "snippet": {
         "lang": "typescript",
         "code": "// Native Gemini 4 Pro Context Caching Example\n  import { GoogleGenAI } from '@google/genai';\n  const ai = new GoogleGenAI({ apiKey: process.env.GOOGLE_API_KEY });\n\n  const cache = await ai.caches.create({"
@@ -4756,7 +4756,7 @@
         "performance-web-vitals",
         "search-engine-expert"
       ],
-      "cli": "vibes skill exec geospatial-maps-expert verify",
+      "cli": "cobalt skill exec geospatial-maps-expert verify",
       "snippet": {
         "lang": "sql",
         "code": "-- Enable PostGIS extension and configure geometry table\nCREATE EXTENSION IF NOT EXISTS postgis;\nCREATE TABLE IF NOT EXISTS merchant_locations (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  name VARCHAR(255) NOT NULL,"
@@ -4816,7 +4816,7 @@
         "ui-ux-pro-max",
         "visual-ui-auditor"
       ],
-      "cli": "vibes skill exec global-a11y-i18n-expert verify",
+      "cli": "cobalt skill exec global-a11y-i18n-expert verify",
       "snippet": {
         "lang": "css",
         "code": "/* Bad: Physical properties break in RTL */\n.card-bad {\n  margin-left: 16px;\n  text-align: left;\n  border-left: 2px solid #0f172a;"
@@ -4882,7 +4882,7 @@
         "web-game-engine-expert",
         "webxr-ar-vr-expert"
       ],
-      "cli": "vibes skill exec glsl-shader-expert verify",
+      "cli": "cobalt skill exec glsl-shader-expert verify",
       "snippet": {
         "lang": "glsl",
         "code": "// BAD: Divergent GPU branch\n   if (vDepth > 0.5) { color = vec3(1.0); } else { color = vec3(0.0); }\n\n   // GOOD: Branchless step function\n   color = vec3(step(0.5, vDepth));"
@@ -4949,7 +4949,7 @@
         "htmx-hypermedia-expert",
         "spec-driven-development-expert"
       ],
-      "cli": "vibes skill exec go-programming-expert verify",
+      "cli": "cobalt skill exec go-programming-expert verify",
       "snippet": {
         "lang": "bash",
         "code": "# Add a tool dependency\ngo get -tool github.com/sqlc-dev/sqlc/cmd/sqlc@latest\ngo get -tool github.com/golangci/golangci-lint/cmd/golangci-lint@latest\n\n# Run the tool directly"
@@ -5013,7 +5013,7 @@
         "living-codebase-ast-graph",
         "prompt-injection-firewall"
       ],
-      "cli": "vibes skill exec graph-rag-knowledge-expert verify",
+      "cli": "cobalt skill exec graph-rag-knowledge-expert verify",
       "snippet": {
         "lang": "python",
         "code": "# graph_extractor.py - Structured Entity & Relation Extraction\nfrom typing import List\nclass Entity(BaseModel):\n    name: str = Field(description=\"Normalized entity name, uppercase\")\n    type: str = Field(description=\"ORGANIZATION, PERSON, TECHNOLOGY, CONCEPT, LOCATION\")"
@@ -5079,7 +5079,7 @@
         "e2e-testing-expert",
         "js-backend-expert"
       ],
-      "cli": "vibes skill exec graphql-apollo-expert verify",
+      "cli": "cobalt skill exec graphql-apollo-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// src/graphql/dataloaders.ts\nimport DataLoader from 'dataloader';\nexport interface PostSummary {\n  id: string;\n  authorId: string;"
@@ -5144,7 +5144,7 @@
         "modern-web-guidance",
         "nextjs-app-router-expert"
       ],
-      "cli": "vibes skill exec headless-cms-expert verify",
+      "cli": "cobalt skill exec headless-cms-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// app/api/revalidate/route.ts\nimport { revalidateTag } from 'next/cache';\nexport async function POST(req: NextRequest) {\n  const secret = req.headers.get('x-webhook-secret');\n  if (secret !== process.env.REVALIDATION_SECRET) {"
@@ -5193,7 +5193,7 @@
         "tailwind-expert",
         "ui-ux-pro-max"
       ],
-      "cli": "vibes skill exec hig verify",
+      "cli": "cobalt skill exec hig verify",
       "snippet": {
         "lang": "css",
         "code": ":root {\n  color-scheme: light dark;\n  --hig-touch-floor: 44px;\n  --hig-separator: light-dark(rgba(60, 60, 67, 0.22), rgba(84, 84, 88, 0.45));\n}"
@@ -5261,7 +5261,7 @@
         "js-backend-expert",
         "modern-css-native-expert"
       ],
-      "cli": "vibes skill exec htmx-hypermedia-expert verify",
+      "cli": "cobalt skill exec htmx-hypermedia-expert verify",
       "snippet": {
         "lang": "bash",
         "code": "npm install htmx.org@latest alpinejs@latest"
@@ -5326,7 +5326,7 @@
         "bun-runtime-expert",
         "database-orm-expert"
       ],
-      "cli": "vibes skill exec js-backend-expert verify",
+      "cli": "cobalt skill exec js-backend-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "import Fastify from 'fastify';\nimport { z } from 'zod';\nconst app = Fastify({ logger: true });\n\napp.post('/api/users', async (request, reply) => {"
@@ -5389,7 +5389,7 @@
         "self-healing-cloud-orchestrator",
         "zero-trust-secret-vault"
       ],
-      "cli": "vibes skill exec kubernetes-gitops-platform-expert verify",
+      "cli": "cobalt skill exec kubernetes-gitops-platform-expert verify",
       "snippet": {
         "lang": "bash",
         "code": "node skills/kubernetes-gitops-platform-expert/scripts/k8s-manifest-audit.mjs k8s/"
@@ -5449,7 +5449,7 @@
         "test-time-compute-optimizer",
         "vercel-ai-sdk-expert"
       ],
-      "cli": "vibes skill exec kv-cache-prefix-optimizer verify",
+      "cli": "cobalt skill exec kv-cache-prefix-optimizer verify",
       "snippet": {
         "lang": "typescript",
         "code": "export interface ToolDefinition {\n  name: string;\n  description: string;\n  parameters: Record<string, unknown>;\n}"
@@ -5514,7 +5514,7 @@
         "living-codebase-ast-graph",
         "prd-architect"
       ],
-      "cli": "vibes skill exec legacy-code-translator verify",
+      "cli": "cobalt skill exec legacy-code-translator verify",
       "snippet": {
         "lang": "typescript",
         "code": "// src/migration/shadow-harness.ts\nexport interface ShadowComparison<TOutput> {\n  legacyOutput: TOutput;\n  modernOutput: TOutput | null;\n  isMatch: boolean;"
@@ -5580,7 +5580,7 @@
         "scalability-clean-code",
         "session-memory-manager"
       ],
-      "cli": "vibes skill exec living-codebase-ast-graph verify",
+      "cli": "cobalt skill exec living-codebase-ast-graph verify",
       "snippet": {
         "lang": "typescript",
         "code": "import ts from 'typescript';\nimport path from 'path';\nexport interface AstSymbolNode {\n  id: string; // filePath#symbolName\n  filePath: string;"
@@ -5629,7 +5629,7 @@
         "test-time-compute-optimizer",
         "vercel-ai-sdk-expert"
       ],
-      "cli": "vibes skill exec llm-finops-router verify",
+      "cli": "cobalt skill exec llm-finops-router verify",
       "snippet": {
         "lang": "typescript",
         "code": "export type ModelTier = 'fast' | 'balanced' | 'deep';\n\nexport function routeModelTier(complexityScore: number, remainingDailyUsd: number): ModelTier {\n  if (remainingDailyUsd <= 0) throw new Error('DAILY_TOKEN_BUDGET_EXCEEDED');\n  if (complexityScore >= 0.75 && remainingDailyUsd >= 1.0) return 'deep';"
@@ -5694,7 +5694,7 @@
         "logging-error-tracking-expert",
         "session-memory-manager"
       ],
-      "cli": "vibes skill exec llm-observability-expert verify",
+      "cli": "cobalt skill exec llm-observability-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "export interface LLMCallMetrics {\n  traceId: string;\n  spanId: string;\n  timestamp: string;\n"
@@ -5748,7 +5748,7 @@
         "llm-finops-router",
         "pwa-offline-first-expert"
       ],
-      "cli": "vibes skill exec local-slm-edge-ai-expert verify",
+      "cli": "cobalt skill exec local-slm-edge-ai-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "import { pipeline, env } from '@huggingface/transformers';\n\nexport async function getLocalEmbedding(text: string): Promise<number[]> {\n  if (!embedder) {\n    embedder = await pipeline('feature-extraction', 'Xenova/all-MiniLM-L6-v2', {"
@@ -5813,7 +5813,7 @@
         "session-memory-manager",
         "zero-to-prod-orchestrator"
       ],
-      "cli": "vibes skill exec logging-error-tracking-expert verify",
+      "cli": "cobalt skill exec logging-error-tracking-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// When to use each level:\nlogger.fatal('Application cannot start — exiting');       // Process crash\nlogger.error({ err }, 'Payment processing failed');        // Failed operations (needs attention)\nlogger.warn('Rate limit threshold at 80%');                // Degraded state, approaching limits\nlogger.info({ userId, action: 'login' }, 'User logged in'); // Business events, audit trail"
@@ -5868,7 +5868,7 @@
         "tabular-nums",
         "visual-ui-auditor"
       ],
-      "cli": "vibes skill exec mcp-apps-ui-expert verify",
+      "cli": "cobalt skill exec mcp-apps-ui-expert verify",
       "snippet": {
         "lang": "bash",
         "code": "node skills/mcp-apps-ui-expert/scripts/mcp-app-ui-audit.mjs scripts/lib/mcp-app-ui.mjs"
@@ -5923,7 +5923,7 @@
         "frontier-ai-models-expert",
         "mcp-server-architect"
       ],
-      "cli": "vibes skill exec mcp-sampling-critic verify",
+      "cli": "cobalt skill exec mcp-sampling-critic verify",
       "snippet": {
         "lang": "typescript",
         "code": "export interface SamplingMessagePayload {\n  messages: Array<{\n    role: 'user' | 'assistant';\n    content: { type: 'text'; text: string };\n  }>;"
@@ -5984,7 +5984,7 @@
         "frontier-ai-models-expert",
         "gemini-agent-booster"
       ],
-      "cli": "vibes skill exec mcp-server-architect verify",
+      "cli": "cobalt skill exec mcp-server-architect verify",
       "snippet": {
         "lang": "bash",
         "code": "node skills/mcp-server-architect/scripts/mcp-contract-check.mjs mcp.json"
@@ -6050,7 +6050,7 @@
         "spa-orchestrator",
         "ui-ux-pro-max"
       ],
-      "cli": "vibes skill exec micro-frontend-architect verify",
+      "cli": "cobalt skill exec micro-frontend-architect verify",
       "snippet": {
         "lang": "typescript",
         "code": "// apps/host-shell/vite.config.ts\nimport { defineConfig } from 'vite';\nexport default defineConfig({\n  plugins: [\n    react(),"
@@ -6117,7 +6117,7 @@
         "geospatial-maps-expert",
         "pwa-offline-first-expert"
       ],
-      "cli": "vibes skill exec mobile-expo-expert verify",
+      "cli": "cobalt skill exec mobile-expo-expert verify",
       "snippet": {
         "lang": "bash",
         "code": "npx create-expo-app@latest MyApp --template tabs\ncd MyApp\n# New Architecture is enabled by default in SDK 53"
@@ -6174,7 +6174,7 @@
         "tailwind-expert",
         "visual-ui-auditor"
       ],
-      "cli": "vibes skill exec modern-css-native-expert verify",
+      "cli": "cobalt skill exec modern-css-native-expert verify",
       "snippet": {
         "lang": "css",
         "code": "/* Dialog element with discrete transition support */\ndialog {\n  opacity: 0;\n  transform: scale(0.95) translateY(10px);\n  transition: opacity 0.25s ease-out, transform 0.25s ease-out, display 0.25s allow-discrete;"
@@ -6241,7 +6241,7 @@
         "js-backend-expert",
         "living-codebase-ast-graph"
       ],
-      "cli": "vibes skill exec monorepo-architect verify",
+      "cli": "cobalt skill exec monorepo-architect verify",
       "snippet": {
         "lang": "yaml",
         "code": "packages:\n  - \"apps/*\"\n  - \"packages/*\""
@@ -6307,7 +6307,7 @@
         "anti-slop",
         "autonomous-red-teamer"
       ],
-      "cli": "vibes skill exec multi-agent-orchestration verify",
+      "cli": "cobalt skill exec multi-agent-orchestration verify",
       "snippet": {
         "lang": "python",
         "code": "from langgraph.graph import StateGraph, END\nfrom langgraph.checkpoint.memory import MemorySaver\nclass AgentState(TypedDict):\n    messages: Annotated[list, operator.add]\n    task: str"
@@ -6368,7 +6368,7 @@
         "durable-agent-execution-expert",
         "email-notification-expert"
       ],
-      "cli": "vibes skill exec n8n-automation-expert verify",
+      "cli": "cobalt skill exec n8n-automation-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "import { createHmac, timingSafeEqual } from 'node:crypto';\n\nexport function verifyN8nWebhookSignature(rawBody: string, signatureHeader: string, secret: string): boolean {\n  if (!signatureHeader || !secret) return false;\n  const expected = createHmac('sha256', secret).update(rawBody, 'utf8').digest('hex');"
@@ -6427,7 +6427,7 @@
         "living-codebase-ast-graph",
         "multi-agent-orchestration"
       ],
-      "cli": "vibes skill exec neurosymbolic-genetic-synthesizer verify",
+      "cli": "cobalt skill exec neurosymbolic-genetic-synthesizer verify",
       "snippet": {
         "lang": "typescript",
         "code": "export interface CandidateGenome {\n  id: string;\n  code: string;\n  fitnessScore: number;\n  cyclomaticComplexity: number;"
@@ -6494,7 +6494,7 @@
         "form-validation-expert",
         "fullstack-expert"
       ],
-      "cli": "vibes skill exec nextjs-app-router-expert verify",
+      "cli": "cobalt skill exec nextjs-app-router-expert verify",
       "snippet": {
         "lang": "bash",
         "code": "# Recommended scaffolding (always installs latest Next.js 16+, React 19.2+, Tailwind CSS v4, Turbopack)\nnpx create-next-app@latest my-app --typescript --tailwind --eslint --app --src-dir --turbopack\n# Or upgrade an existing project to latest:\nnpm install next@latest react@latest react-dom@latest"
@@ -6556,7 +6556,7 @@
         "database-orm-expert",
         "saas-billing"
       ],
-      "cli": "vibes skill exec olap-columnar-analytics-expert verify",
+      "cli": "cobalt skill exec olap-columnar-analytics-expert verify",
       "snippet": {
         "lang": "sql",
         "code": "-- 1. Raw Wide-Event Ingestion Table\nCREATE TABLE telemetry_events (\n    tenant_id UUID,\n    event_id UUID,\n    event_type LowCardinality(String),"
@@ -6611,7 +6611,7 @@
         "mcp-server-architect",
         "multi-agent-orchestration"
       ],
-      "cli": "vibes skill exec parallel-tool-orchestrator verify",
+      "cli": "cobalt skill exec parallel-tool-orchestrator verify",
       "snippet": {
         "lang": "typescript",
         "code": "export interface ToolCall {\n  tool: string;\n  arguments: Record<string, any>;\n}\n"
@@ -6677,7 +6677,7 @@
         "fga-rebac-authorization-expert",
         "mobile-expo-expert"
       ],
-      "cli": "vibes skill exec passkeys-webauthn-identity-expert verify",
+      "cli": "cobalt skill exec passkeys-webauthn-identity-expert verify",
       "snippet": {
         "lang": "json",
         "code": "{\n  \"origins\": [\n    \"https://app.vibes-platform.io\",\n    \"https://id.vibes-platform.io\",\n    \"https://eu.vibes-platform.io\""
@@ -6737,7 +6737,7 @@
         "brainstorming",
         "data-telemetry-expert"
       ],
-      "cli": "vibes skill exec payment-gateway-expert verify",
+      "cli": "cobalt skill exec payment-gateway-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "import { headers } from 'next/headers';\nimport crypto from 'crypto';\nexport async function POST(req: Request) {\n  const rawBody = await req.text(); // Raw body is mandatory\n  const headerList = await headers();"
@@ -6793,7 +6793,7 @@
         "file-upload-media-expert",
         "saas-billing"
       ],
-      "cli": "vibes skill exec pdf-document-generation-expert verify",
+      "cli": "cobalt skill exec pdf-document-generation-expert verify",
       "snippet": {
         "lang": "tsx",
         "code": "// src/documents/InvoiceDocument.tsx\nimport { Document, Page, Text, View, StyleSheet, Font, renderToBuffer } from '@react-pdf/renderer';\nconst styles = StyleSheet.create({\n  page: { padding: 48, fontSize: 10, color: '#0f172a', fontFamily: 'Helvetica' },\n  headerRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 32 },"
@@ -6861,7 +6861,7 @@
         "session-memory-manager",
         "spa-orchestrator"
       ],
-      "cli": "vibes skill exec performance-web-vitals verify",
+      "cli": "cobalt skill exec performance-web-vitals verify",
       "snippet": {
         "lang": "typescript",
         "code": "// Measure LCP with web-vitals library\nimport { onLCP, onINP, onCLS } from 'web-vitals';\n\nonLCP((metric) => {\n  console.log('LCP:', metric.value, 'element:', metric.attribution.lcpEntry?.element);"
@@ -6925,7 +6925,7 @@
         "doku-payment-gateway",
         "formal-spec-z3-verifier"
       ],
-      "cli": "vibes skill exec post-quantum-crypto-migrator verify",
+      "cli": "cobalt skill exec post-quantum-crypto-migrator verify",
       "snippet": {
         "lang": "typescript",
         "code": "import { createHash, hkdfSync } from 'node:crypto';\n\nexport function deriveHybridQuantumSharedSecret(\n  classicalEcdhSecret: Buffer,\n  pqcMlKemSecret: Buffer,"
@@ -6980,7 +6980,7 @@
         "spec-driven-development-expert",
         "zero-to-prod-orchestrator"
       ],
-      "cli": "vibes skill exec prd-architect verify",
+      "cli": "cobalt skill exec prd-architect verify",
       "snippet": {
         "lang": "markdown",
         "code": "# ADR-001: [Title]\n**Status**: Accepted | Rejected | Proposed | Deprecated\n**Date**: YYYY-MM-DD\n**Deciders**: [Team/Individual]\n## Context"
@@ -7041,7 +7041,7 @@
         "autonomous-tdd-debugger",
         "brainstorming"
       ],
-      "cli": "vibes skill exec production-ready-hardener verify",
+      "cli": "cobalt skill exec production-ready-hardener verify",
       "snippet": {
         "lang": "bash",
         "code": "# Run basic static checklist checks on a project\npython scripts/production_readiness_scanner.py /path/to/project\n\n# Run active compilation, linting, and test execution diagnostics\npython scripts/production_readiness_scanner.py /path/to/project --run-tsc --run-lint --run-tests --run-build"
@@ -7107,7 +7107,7 @@
         "autonomous-red-teamer",
         "brainstorming"
       ],
-      "cli": "vibes skill exec prompt-injection-firewall verify",
+      "cli": "cobalt skill exec prompt-injection-firewall verify",
       "snippet": {
         "lang": "typescript",
         "code": "export interface SanitizedPayload {\n  cleanText: string;\n  hasSmugglingAttempt: boolean;\n  detectedThreats: string[];\n}"
@@ -7173,7 +7173,7 @@
         "production-ready-hardener",
         "python-programming-expert"
       ],
-      "cli": "vibes skill exec property-mutation-testing-expert verify",
+      "cli": "cobalt skill exec property-mutation-testing-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "import fc from 'fast-check';\nimport { describe, it, expect } from 'vitest';\n        const sorted = [...arr].sort((a, b) => a - b);\n        expect(sorted.length).toBe(arr.length);\n      })"
@@ -7238,7 +7238,7 @@
         "mobile-expo-expert",
         "modern-web-guidance"
       ],
-      "cli": "vibes skill exec pwa-offline-first-expert verify",
+      "cli": "cobalt skill exec pwa-offline-first-expert verify",
       "snippet": {
         "lang": "bash",
         "code": "npx @pwabuilder/cli https://myapp.com"
@@ -7303,7 +7303,7 @@
         "mcp-server-architect",
         "multi-agent-orchestration"
       ],
-      "cli": "vibes skill exec pydantic-ai-expert verify",
+      "cli": "cobalt skill exec pydantic-ai-expert verify",
       "snippet": {
         "lang": "python",
         "code": "import pytest\nfrom pydantic_ai.models.test import TestModel\n\n@pytest.mark.asyncio\nasync def test_security_agent_tool_dispatch():"
@@ -7370,7 +7370,7 @@
         "e2e-testing-expert",
         "htmx-hypermedia-expert"
       ],
-      "cli": "vibes skill exec python-programming-expert verify",
+      "cli": "cobalt skill exec python-programming-expert verify",
       "snippet": {
         "lang": "python",
         "code": "# Clean generic class declaration without TypeVar boilerplate\nclass CacheStore[TKey, TValue = dict]:\n    def __init__(self) -> None:\n        self._storage: dict[TKey, TValue] = {}\n"
@@ -7435,7 +7435,7 @@
         "cloudflare-workers-expert",
         "compliance-gdpr-privacy-expert"
       ],
-      "cli": "vibes skill exec rate-limit-abuse-prevention verify",
+      "cli": "cobalt skill exec rate-limit-abuse-prevention verify",
       "snippet": {
         "lang": "typescript",
         "code": "// lib/ratelimit.ts\nimport { Ratelimit } from '@upstash/ratelimit';\nconst redis = Redis.fromEnv();\n\n// Different rate limiters for different tiers"
@@ -7498,7 +7498,7 @@
         "sse-websocket-streaming-expert",
         "state-management-expert"
       ],
-      "cli": "vibes skill exec reactive-sync-engine-expert verify",
+      "cli": "cobalt skill exec reactive-sync-engine-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// src/sync/zero-schema-mutators.ts\nimport { createSchema, table, string, number, boolean, defineMutators } from '@rocicorp/zero';\nconst issueTable = table('issues')\n  .columns({\n    id: string(),"
@@ -7563,7 +7563,7 @@
         "senior-frontend",
         "sse-websocket-streaming-expert"
       ],
-      "cli": "vibes skill exec realtime-collaboration-expert verify",
+      "cli": "cobalt skill exec realtime-collaboration-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "export interface CollaboratorPresence {\n  clientId: string;\n  cursorLine: number;\n  cursorCol: number;\n  updatedAtMs: number;"
@@ -7622,7 +7622,7 @@
         "sbom-supply-chain-security-expert",
         "website-design-cloner"
       ],
-      "cli": "vibes skill exec reverse-engineer-anything verify",
+      "cli": "cobalt skill exec reverse-engineer-anything verify",
       "snippet": {
         "lang": "bash",
         "code": "npx -y rea-agents@latest analyze-javascript-application /abs/path/to/app --json"
@@ -7682,7 +7682,7 @@
         "realtime-collaboration-expert",
         "senior-frontend"
       ],
-      "cli": "vibes skill exec rich-text-editor-expert verify",
+      "cli": "cobalt skill exec rich-text-editor-expert verify",
       "snippet": {
         "lang": "tsx",
         "code": "import { useEditor, EditorContent } from '@tiptap/react';\nimport StarterKit from '@tiptap/starter-kit';\nconst ydoc = new Y.Doc();\n\nfunction RichEditor({ onUpdate }: { onUpdate: (json: object) => void }) {"
@@ -7749,7 +7749,7 @@
         "formal-spec-z3-verifier",
         "fullstack-expert"
       ],
-      "cli": "vibes skill exec rust-programming-expert verify",
+      "cli": "cobalt skill exec rust-programming-expert verify",
       "snippet": {
         "lang": "bash",
         "code": "node skills/rust-programming-expert/scripts/rust-safety-audit.mjs src/"
@@ -7810,7 +7810,7 @@
         "production-ready-hardener",
         "saas-billing"
       ],
-      "cli": "vibes skill exec saas-architect verify",
+      "cli": "cobalt skill exec saas-architect verify",
       "snippet": {
         "lang": "typescript",
         "code": "import { NextRequest, NextResponse } from 'next/server';\n\nexport interface TenantRoutingConfig {\n  rootDomain: string;\n  adminSubdomain: string;"
@@ -7875,7 +7875,7 @@
         "doku-payment-gateway",
         "double-entry-ledger-fintech-expert"
       ],
-      "cli": "vibes skill exec saas-billing verify",
+      "cli": "cobalt skill exec saas-billing verify",
       "snippet": {
         "lang": "typescript",
         "code": "// Report usage at end of billing period\nawait stripe.subscriptionItems.createUsageRecord(subscriptionItemId, {\n  quantity: apiCallsThisMonth,\n  timestamp: Math.floor(Date.now() / 1000),\n  action: 'set', // 'set' or 'increment'"
@@ -7940,7 +7940,7 @@
         "session-memory-manager",
         "supabase-security-expert"
       ],
-      "cli": "vibes skill exec saas-multi-tenant verify",
+      "cli": "cobalt skill exec saas-multi-tenant verify",
       "snippet": {
         "lang": "typescript",
         "code": "// Super Admin routes are ONLY accessible at admin.yourdomain.com\n// Enforced at DNS + middleware level\n  const session = await verifyAdminSession(req);\n  if (!session?.user.isSuperAdmin) {\n    return NextResponse.redirect('https://yourdomain.com');"
@@ -8003,7 +8003,7 @@
         "kubernetes-gitops-platform-expert",
         "zero-trust-secret-vault"
       ],
-      "cli": "vibes skill exec sbom-supply-chain-security-expert verify",
+      "cli": "cobalt skill exec sbom-supply-chain-security-expert verify",
       "snippet": {
         "lang": "yaml",
         "code": "# .github/workflows/supply-chain-release.yml\nname: Supply Chain Hardened Release\non:\n  push:\n    tags: [\"v*.*.*\"]"
@@ -8068,7 +8068,7 @@
         "session-memory-manager",
         "typescript-expert"
       ],
-      "cli": "vibes skill exec scalability-clean-code verify",
+      "cli": "cobalt skill exec scalability-clean-code verify",
       "snippet": {
         "lang": "typescript",
         "code": "// Bad: handler directly imports concrete DB client\nimport { db } from './postgres-client';\ninterface UserRepository {\n  findById(id: string): Promise<User | null>;\n  save(user: User): Promise<void>;"
@@ -8133,7 +8133,7 @@
         "headless-cms-expert",
         "olap-columnar-analytics-expert"
       ],
-      "cli": "vibes skill exec search-engine-expert verify",
+      "cli": "cobalt skill exec search-engine-expert verify",
       "snippet": {
         "lang": "sql",
         "code": "-- Enable trigram extension for typo tolerance and fuzzy matching\nCREATE EXTENSION IF NOT EXISTS pg_trgm;\nCREATE TABLE IF NOT EXISTS articles (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  title VARCHAR(255) NOT NULL,"
@@ -8188,7 +8188,7 @@
         "logging-error-tracking-expert",
         "property-mutation-testing-expert"
       ],
-      "cli": "vibes skill exec self-healing-cloud-orchestrator verify",
+      "cli": "cobalt skill exec self-healing-cloud-orchestrator verify",
       "snippet": {
         "lang": "typescript",
         "code": "// src/orchestrator/self-healing-agent.ts\nimport { execSync } from 'node:child_process';\nexport interface CrashIncident {\n  id: string;\n  exceptionType: string;"
@@ -8253,7 +8253,7 @@
         "fullstack-expert",
         "htmx-hypermedia-expert"
       ],
-      "cli": "vibes skill exec senior-frontend verify",
+      "cli": "cobalt skill exec senior-frontend verify",
       "snippet": {
         "lang": "tsx",
         "code": "// Example: Production Component with Sovereign Visual Hierarchy\nimport { ArrowRight } from 'lucide-react';\ninterface MetricBannerProps {\n  category: string;\n  title: string;"
@@ -8319,7 +8319,7 @@
         "senior-frontend",
         "session-memory-manager"
       ],
-      "cli": "vibes skill exec seo verify",
+      "cli": "cobalt skill exec seo verify",
       "snippet": {
         "lang": "html",
         "code": "<!-- Organization schema — establishes brand entity -->\n<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\","
@@ -8384,7 +8384,7 @@
         "prd-architect",
         "zero-to-prod-orchestrator"
       ],
-      "cli": "vibes skill exec session-memory-manager verify",
+      "cli": "cobalt skill exec session-memory-manager verify",
       "snippet": {
         "lang": "markdown",
         "code": "## RESUME CONTEXT — [Project Name]\n**Goal**: [One-sentence goal]\n**Current Status**: [Status]\n**Tech Stack**: [Stack]\n**Completed**: [Done items]"
@@ -8445,7 +8445,7 @@
         "senior-frontend",
         "state-management-expert"
       ],
-      "cli": "vibes skill exec solidjs-expert verify",
+      "cli": "cobalt skill exec solidjs-expert verify",
       "snippet": {
         "lang": "bash",
         "code": "npm init solid@latest my-solid-app\n# Or install latest packages directly:\nnpm install solid-js@latest @solidjs/start@latest"
@@ -8507,7 +8507,7 @@
         "session-memory-manager",
         "zero-to-prod-orchestrator"
       ],
-      "cli": "vibes skill exec sovereign-id-compliance-expert verify",
+      "cli": "cobalt skill exec sovereign-id-compliance-expert verify",
       "snippet": {
         "lang": "bash",
         "code": "node skills/sovereign-id-compliance-expert/scripts/pdp-audit.mjs ."
@@ -8572,7 +8572,7 @@
         "performance-web-vitals",
         "pwa-offline-first-expert"
       ],
-      "cli": "vibes skill exec spa-orchestrator verify",
+      "cli": "cobalt skill exec spa-orchestrator verify",
       "snippet": {
         "lang": "typescript",
         "code": "// URL State — persist filter state in URL (shareable)\nimport { createFileRoute, useNavigate } from '@tanstack/react-router';\nconst searchSchema = z.object({\n  page: z.number().int().positive().default(1).catch(1),\n  search: z.string().default('').catch(''),"
@@ -8634,7 +8634,7 @@
         "database-orm-expert",
         "domain-driven-design-expert"
       ],
-      "cli": "vibes skill exec spec-driven-development-expert verify",
+      "cli": "cobalt skill exec spec-driven-development-expert verify",
       "snippet": {
         "lang": "tsp",
         "code": "import \"@typespec/http\";\nimport \"@typespec/rest\";\ninterface InvoicesResource {\n  @post\n  @summary(\"Create an invoice with atomic idempotency guarantee\")"
@@ -8699,7 +8699,7 @@
         "living-codebase-ast-graph",
         "mcp-sampling-critic"
       ],
-      "cli": "vibes skill exec speculative-multi-draft-synthesizer verify",
+      "cli": "cobalt skill exec speculative-multi-draft-synthesizer verify",
       "snippet": {
         "lang": "typescript",
         "code": "import { generateText } from 'ai';\nimport { xai } from '@ai-sdk/xai';\nexport interface CandidateDraft {\n  drafterId: 'alpha' | 'beta' | 'gamma';\n  modelName: string;"
@@ -8764,7 +8764,7 @@
         "go-programming-expert",
         "js-backend-expert"
       ],
-      "cli": "vibes skill exec sse-websocket-streaming-expert verify",
+      "cli": "cobalt skill exec sse-websocket-streaming-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// src/routes/sse-stream.ts\nimport { Hono } from 'hono';\nconst app = new Hono();\n\nexport interface StreamEventPayload {"
@@ -8829,7 +8829,7 @@
         "tanstack-query-expert",
         "ui-ux-pro-max"
       ],
-      "cli": "vibes skill exec state-management-expert verify",
+      "cli": "cobalt skill exec state-management-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// Only re-render when `theme` changes, not the entire store\nconst theme = useUiStore((s) => s.theme);\nconst isModalOpen = useUiStore((s) => s.activeModal === 'confirm-delete');\n\n// Subscribe outside React (side effects, non-component code)"
@@ -8895,7 +8895,7 @@
         "production-ready-hardener",
         "prompt-injection-firewall"
       ],
-      "cli": "vibes skill exec supabase-security-expert verify",
+      "cli": "cobalt skill exec supabase-security-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// ✅ CORRECT: service_role used only in server-side code\n// app/api/admin/route.ts (only accessible at admin.domain.com)\nconst adminClient = createClient(\n  process.env.NEXT_PUBLIC_SUPABASE_URL!,\n  process.env.SUPABASE_SERVICE_ROLE_KEY!, // NOT exposed to client"
@@ -8961,7 +8961,7 @@
         "modern-css-native-expert",
         "modern-web-guidance"
       ],
-      "cli": "vibes skill exec svelte-sveltekit-expert verify",
+      "cli": "cobalt skill exec svelte-sveltekit-expert verify",
       "snippet": {
         "lang": "bash",
         "code": "npx sv create my-svelte-app\n# Upgrade existing project to latest:\nnpm install svelte@latest @sveltejs/kit@latest"
@@ -9028,7 +9028,7 @@
         "seo",
         "ui-ux-pro-max"
       ],
-      "cli": "vibes skill exec svg-animation-motion-expert verify",
+      "cli": "cobalt skill exec svg-animation-motion-expert verify",
       "snippet": {
         "lang": "css",
         "code": "@keyframes slide-in {\n  from { opacity: 0; transform: translateY(100px); }\n  to { opacity: 1; transform: translateY(0); }\n}\n"
@@ -9093,7 +9093,7 @@
         "llm-finops-router",
         "local-slm-edge-ai-expert"
       ],
-      "cli": "vibes skill exec synthetic-data-finetuning-expert verify",
+      "cli": "cobalt skill exec synthetic-data-finetuning-expert verify",
       "snippet": {
         "lang": "python",
         "code": "# Save to 16bit or GGUF directly\nmodel.save_pretrained_gguf(\"custom-domain-coder\", tokenizer, quantization_method=\"q4_k_m\")\n\n# Generate Modelfile for Ollama:\n# FROM ./custom-domain-coder-q4_k_m.gguf"
@@ -9152,7 +9152,7 @@
         "senior-frontend",
         "solidjs-expert"
       ],
-      "cli": "vibes skill exec tailwind-expert verify",
+      "cli": "cobalt skill exec tailwind-expert verify",
       "snippet": {
         "lang": "css",
         "code": "/* app/globals.css */\n@import \"tailwindcss\";\n@theme {\n  /* M3 System Color Roles (HCT / OKLCH mapped) */\n  --color-md-primary:               oklch(55% 0.22 270);"
@@ -9214,7 +9214,7 @@
         "ui-ux-pro-max",
         "visual-ui-auditor"
       ],
-      "cli": "vibes skill exec tanstack-query-expert verify",
+      "cli": "cobalt skill exec tanstack-query-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "export function useUser(userId: string) {\n  return useSuspenseQuery(userQueryOptions(userId));\n}"
@@ -9280,7 +9280,7 @@
         "reverse-engineer-anything",
         "rust-programming-expert"
       ],
-      "cli": "vibes skill exec tauri-expert verify",
+      "cli": "cobalt skill exec tauri-expert verify",
       "snippet": {
         "lang": "json",
         "code": "{\n  \"$schema\": \"../gen/schemas/desktop-schema.json\",\n  \"identifier\": \"default\",\n  \"description\": \"Default capability envelope for main application window\",\n  \"windows\": [\"main\"],"
@@ -9340,7 +9340,7 @@
         "wasm-edge-computing-expert",
         "zero-to-prod-orchestrator"
       ],
-      "cli": "vibes skill exec test-time-compute-optimizer verify",
+      "cli": "cobalt skill exec test-time-compute-optimizer verify",
       "snippet": {
         "lang": "typescript",
         "code": "import { createGoogleGenerativeAI } from '@ai-sdk/google';\nimport { createAnthropic } from '@ai-sdk/anthropic';\nexport type TaskComplexity = 'trivial' | 'standard' | 'complex' | 'extreme';\n\nexport interface ComputeAllocation {"
@@ -9405,7 +9405,7 @@
         "living-codebase-ast-graph",
         "monorepo-architect"
       ],
-      "cli": "vibes skill exec typescript-expert verify",
+      "cli": "cobalt skill exec typescript-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// Automatically calls [Symbol.dispose] on scope exit\nfunction processFile(path: string) {\n  using handle = openFile(path); // disposed when function exits\n  handle.write('data');\n}"
@@ -9470,7 +9470,7 @@
         "modern-web-guidance",
         "rich-text-editor-expert"
       ],
-      "cli": "vibes skill exec ui-ux-pro-max verify",
+      "cli": "cobalt skill exec ui-ux-pro-max verify",
       "snippet": {
         "lang": "bash",
         "code": "python scripts/search.py \"<project/topic query>\" --design-system -p \"Project Name\" -f markdown"
@@ -9529,7 +9529,7 @@
         "kv-cache-prefix-optimizer",
         "llm-finops-router"
       ],
-      "cli": "vibes skill exec vector-db-rag-expert verify",
+      "cli": "cobalt skill exec vector-db-rag-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "import { generateText } from 'ai';\nimport { google } from '@ai-sdk/google';\nexport interface ChunkWithContext {\n  id: string;\n  originalText: string;"
@@ -9595,7 +9595,7 @@
         "gemini-agent-booster",
         "mcp-server-architect"
       ],
-      "cli": "vibes skill exec vercel-ai-sdk-expert verify",
+      "cli": "cobalt skill exec vercel-ai-sdk-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// app/api/chat/route.ts\nimport { anthropic } from '@ai-sdk/anthropic';\nexport const maxDuration = 60; // Allow long-running agentic reasoning\n\nexport async function POST(req: Request) {"
@@ -9655,7 +9655,7 @@
         "global-a11y-i18n-expert",
         "hig"
       ],
-      "cli": "vibes skill exec visual-ui-auditor verify",
+      "cli": "cobalt skill exec visual-ui-auditor verify",
       "snippet": {
         "lang": "typescript",
         "code": "import { expect, test } from '@playwright/test';\n\ntest('visual audit verifies zero horizontal overflow and crisp 44px controls', async ({ page }) => {\n  await page.setViewportSize({ width: 1440, height: 900 });\n  await page.goto('/', { waitUntil: 'networkidle' });"
@@ -9716,7 +9716,7 @@
         "frontier-ai-models-expert",
         "gemini-agent-booster"
       ],
-      "cli": "vibes skill exec voice-ai-realtime-agent verify",
+      "cli": "cobalt skill exec voice-ai-realtime-agent verify",
       "snippet": {
         "lang": "python",
         "code": "# agent.py - Production Voice Agent Worker with LiveKit & OpenAI Realtime\nimport asyncio\nimport os\nfrom livekit import rtc\nfrom livekit.agents import ("
@@ -9782,7 +9782,7 @@
         "senior-frontend",
         "state-management-expert"
       ],
-      "cli": "vibes skill exec vue-frontend-expert verify",
+      "cli": "cobalt skill exec vue-frontend-expert verify",
       "snippet": {
         "lang": "bash",
         "code": "# Nuxt 4+ (latest)\nnpx nuxi@latest init my-nuxt-app\n# Vue 3.5+ + Vite 8+ (latest)\nnpm create vue@latest my-vue-app"
@@ -9849,7 +9849,7 @@
         "go-programming-expert",
         "local-slm-edge-ai-expert"
       ],
-      "cli": "vibes skill exec wasm-edge-computing-expert verify",
+      "cli": "cobalt skill exec wasm-edge-computing-expert verify",
       "snippet": {
         "lang": "rust",
         "code": "// src/lib.rs\nuse sha2::{Digest, Sha256};\n    pub fn digest_hex(&self) -> String {\n        self.digest_hex.clone()\n    }"
@@ -9913,7 +9913,7 @@
         "ui-ux-pro-max",
         "visual-ui-auditor"
       ],
-      "cli": "vibes skill exec web-3d-graphics-expert verify",
+      "cli": "cobalt skill exec web-3d-graphics-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "import * as THREE from 'three/webgpu';\nimport { color, float, positionLocal, time, vec3, Fn } from 'three/tsl';\nconst canvas = document.querySelector('#canvas') as HTMLCanvasElement;\nconst renderer = new THREE.WebGPURenderer({ canvas, antialias: true });\nrenderer.setSize(window.innerWidth, window.innerHeight);"
@@ -9978,7 +9978,7 @@
         "visual-ui-auditor",
         "wasm-edge-computing-expert"
       ],
-      "cli": "vibes skill exec web-game-engine-expert verify",
+      "cli": "cobalt skill exec web-game-engine-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "// BAD: Allocates a new vector every frame\n  const dir = new THREE.Vector3().subVectors(target, source).normalize();\n\n  // GOOD: Reuses module-level scratch vector\n  const _scratchVec = new THREE.Vector3();"
@@ -10045,7 +10045,7 @@
         "tailwind-expert",
         "ui-ux-pro-max"
       ],
-      "cli": "vibes skill exec website-design-cloner verify",
+      "cli": "cobalt skill exec website-design-cloner verify",
       "snippet": {
         "lang": "tsx",
         "code": "import React from 'react';\nimport { ArrowRight } from 'lucide-react';\nexport function HeroSection() {\n  return (\n    <section className=\"relative bg-neutral-50 dark:bg-neutral-950 py-20 md:py-28 px-6\">"
@@ -10105,7 +10105,7 @@
         "web-3d-graphics-expert",
         "web-game-engine-expert"
       ],
-      "cli": "vibes skill exec webxr-ar-vr-expert verify",
+      "cli": "cobalt skill exec webxr-ar-vr-expert verify",
       "snippet": {
         "lang": "typescript",
         "code": "import {\n  Scene,\nexport async function initBabylonWebXR(scene: Scene) {\n  // 1. Initialize Default WebXR Experience with AR + VR fallbacks\n  const xr: WebXRDefaultExperience = await scene.createDefaultXRExperienceAsync({"
@@ -10170,7 +10170,7 @@
         "vector-db-rag-expert",
         "zero-to-prod-orchestrator"
       ],
-      "cli": "vibes skill exec xerj-search-expert verify",
+      "cli": "cobalt skill exec xerj-search-expert verify",
       "snippet": {
         "lang": "json",
         "code": "{\n  \"mcpServers\": {\n    \"xerj\": {\n      \"command\": \"xerj\",\n      \"args\": [\"mcp\"],"
@@ -10236,7 +10236,7 @@
         "ci-cd-devops-architect",
         "e2e-testing-expert"
       ],
-      "cli": "vibes skill exec zero-tech-debt-auditor verify",
+      "cli": "cobalt skill exec zero-tech-debt-auditor verify",
       "snippet": {
         "lang": "json",
         "code": "{\n  \"$schema\": \"https://unpkg.com/knip@5/schema.json\",\n  \"entry\": [\"src/index.ts\", \"src/cli.ts\", \"src/app/**/page.tsx\", \"src/app/**/route.ts\"],\n  \"project\": [\"src/**/*.ts\", \"src/**/*.tsx\"],\n  \"ignoreDependencies\": [\"@types/*\"],"
@@ -10286,7 +10286,7 @@
         "brainstorming",
         "session-memory-manager"
       ],
-      "cli": "vibes skill exec zero-to-prod-orchestrator verify",
+      "cli": "cobalt skill exec zero-to-prod-orchestrator verify",
       "snippet": {
         "lang": "text",
         "code": "P1 (Discovery/PRD) -> P2 (Foundation) -> P3 (DB/ORM) -> P4 (Backend/AI)\n  -> P5 (Frontend/UI) -> P6 (QA/Security) -> P7 (DevOps/GEO) -> P8 (Launch)"
@@ -10351,7 +10351,7 @@
         "database-orm-expert",
         "docker-container-expert"
       ],
-      "cli": "vibes skill exec zero-trust-secret-vault verify",
+      "cli": "cobalt skill exec zero-trust-secret-vault verify",
       "snippet": {
         "lang": "typescript",
         "code": "// src/config/env.ts\nimport { z } from 'zod';\nconst serverEnvSchema = z.object({\n  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),\n  DATABASE_URL: z.string().url().startsWith('postgres'),"

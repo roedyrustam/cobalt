@@ -1,7 +1,7 @@
 /**
- * VibesPlug Pro VSCode & Cursor Extension Companion (2026 Edition)
+ * Cobalt Pro VSCode & Cursor Extension Companion (2026 Edition)
  * 
- * Provides native IDE command integration for Vibes-Plug:
+ * Provides native IDE command integration for Cobalt:
  * - Status bar indicator for 160 active skills
  * - 1-Click Studio Cockpit launch
  * - Integrated terminal runner for Scaffolding Wizard, Sovereign Guard, and FinOps Tracker
@@ -16,11 +16,11 @@ try {
 }
 
 /**
- * Executes a vibes-plug CLI command in the integrated terminal
+ * Executes a cobalt CLI command in the integrated terminal
  * @param {string} cmd
  * @param {string} name
  */
-function runInTerminal(cmd, name = 'VibesPlug') {
+function runInTerminal(cmd, name = 'Cobalt') {
   if (!vscode) {
     return;
   }
@@ -39,21 +39,21 @@ export function activate(context) {
   // 1. Swarm Mode Auto-Active Status Bar Indicator
   const swarmBar = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 101);
   swarmBar.text = '$(hubot) Swarm: AUTO-ACTIVE';
-  swarmBar.tooltip = 'Vibes-Plug Swarm Director is automatically active. Multi-agent coordination is enabled for all tasks.';
+  swarmBar.tooltip = 'Cobalt Swarm Director is automatically active. Multi-agent coordination is enabled for all tasks.';
   swarmBar.command = 'vibes.swarmStatus';
   swarmBar.show();
   context.subscriptions.push(swarmBar);
 
   // 2. Skills & Cockpit Status Bar Item
   const statusBar = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
-  statusBar.text = '$(zap) Vibes: 160 Skills';
-  statusBar.tooltip = 'Vibes-Plug Pro: 160-Skill AI Swarm Orchestrator. Click to open Swarm Cockpit.';
+  statusBar.text = '$(zap) Cobalt: 160 Skills';
+  statusBar.tooltip = 'Cobalt Pro: 160-Skill AI Swarm Orchestrator. Click to open Swarm Cockpit.';
   statusBar.command = 'vibes.openStudio';
   statusBar.show();
   context.subscriptions.push(statusBar);
 
   // 3. Auto-Activation Notification
-  vscode.window.showInformationMessage('⚡ Vibes-Plug Pro: Autonomous Multi-Agent Swarm Mode is AUTO-ACTIVE (160 Skills, 9 Specialist Subagents).');
+  vscode.window.showInformationMessage('⚡ Cobalt Pro: Autonomous Multi-Agent Swarm Mode is AUTO-ACTIVE (160 Skills, 9 Specialist Subagents).');
 
   // 4. Open Studio / Swarm Cockpit
   const openStudioCmd = vscode.commands.registerCommand('vibes.openStudio', () => {
@@ -61,7 +61,7 @@ export function activate(context) {
     const port = config.get('studioPort') || 3888;
     const url = `http://localhost:${port}`;
     vscode.env.openExternal(vscode.Uri.parse(url));
-    runInTerminal(`npx vibes-plug studio --port ${port}`, 'Vibes Swarm Cockpit');
+    runInTerminal(`npx cobalt studio --port ${port}`, 'Cobalt Swarm Cockpit');
   });
   context.subscriptions.push(openStudioCmd);
 
@@ -72,26 +72,26 @@ export function activate(context) {
 
   // 5. Swarm Status Check
   const swarmStatusCmd = vscode.commands.registerCommand('vibes.swarmStatus', () => {
-    vscode.window.showInformationMessage('⚡ Vibes-Plug Swarm Mode: AUTO-ACTIVE\n• 9 Specialist Subagents: Ready\n• 160 Skills: Synchronized\n• Execution Topology: Parallel Fan-Out / Fan-In\n• Quality Gate: Critic-in-the-Loop & Anti-Slop');
+    vscode.window.showInformationMessage('⚡ Cobalt Swarm Mode: AUTO-ACTIVE\n• 9 Specialist Subagents: Ready\n• 160 Skills: Synchronized\n• Execution Topology: Parallel Fan-Out / Fan-In\n• Quality Gate: Critic-in-the-Loop & Anti-Slop');
   });
   context.subscriptions.push(swarmStatusCmd);
 
   // 6. Ensure Auto-Swarm Mode Command
   const enableAutoSwarmCmd = vscode.commands.registerCommand('vibes.enableAutoSwarm', () => {
-    runInTerminal('npx vibes-plug swarm:auto --enable', 'Vibes Swarm Auto');
-    vscode.window.showInformationMessage('⚡ Vibes-Plug: Automatic Swarm Mode confirmed ACTIVE across all workflows.');
+    runInTerminal('npx cobalt swarm:auto --enable', 'Cobalt Swarm Auto');
+    vscode.window.showInformationMessage('⚡ Cobalt: Automatic Swarm Mode confirmed ACTIVE across all workflows.');
   });
   context.subscriptions.push(enableAutoSwarmCmd);
 
   // 3. Project Scaffolding Wizard
   const wizardCmd = vscode.commands.registerCommand('vibes.wizard', () => {
-    runInTerminal('npx vibes-plug wizard', 'Vibes Wizard');
+    runInTerminal('npx cobalt wizard', 'Cobalt Wizard');
   });
   context.subscriptions.push(wizardCmd);
 
   // 4. Run Sovereign Anti-Slop Guard
   const guardCmd = vscode.commands.registerCommand('vibes.runGuard', () => {
-    runInTerminal('npx vibes-plug guard', 'Vibes Guard');
+    runInTerminal('npx cobalt guard', 'Cobalt Guard');
   });
   context.subscriptions.push(guardCmd);
 
@@ -99,29 +99,29 @@ export function activate(context) {
   const criticCmd = vscode.commands.registerCommand('vibes.criticValidate', () => {
     const editor = vscode.window.activeTextEditor;
     if (!editor) {
-      vscode.window.showWarningMessage('VibesPlug: No active file to audit.');
+      vscode.window.showWarningMessage('Cobalt: No active file to audit.');
       return;
     }
     const filePath = editor.document.uri.fsPath;
-    runInTerminal(`npx vibes-plug critic "${filePath}"`, 'Vibes Critic');
+    runInTerminal(`npx cobalt critic "${filePath}"`, 'Cobalt Critic');
   });
   context.subscriptions.push(criticCmd);
 
   // 6. FinOps Token Savings Report
   const finopsCmd = vscode.commands.registerCommand('vibes.finopsStatus', () => {
-    runInTerminal('npx vibes-plug finops status', 'Vibes FinOps');
+    runInTerminal('npx cobalt finops status', 'Cobalt FinOps');
   });
   context.subscriptions.push(finopsCmd);
 
   // 7. Master Synchronize
   const syncCmd = vscode.commands.registerCommand('vibes.sync', () => {
-    runInTerminal('npx vibes-plug sync', 'Vibes Sync');
+    runInTerminal('npx cobalt sync', 'Cobalt Sync');
   });
   context.subscriptions.push(syncCmd);
 
   // 8. Cross-IDE Multi-Platform Rule Sync
   const bridgeSyncCmd = vscode.commands.registerCommand('vibes.bridgeSync', () => {
-    runInTerminal('npx vibes-plug bridge sync --target all', 'Vibes Bridge');
+    runInTerminal('npx cobalt bridge sync --target all', 'Cobalt Bridge');
   });
   context.subscriptions.push(bridgeSyncCmd);
 
@@ -132,7 +132,7 @@ export function activate(context) {
       placeHolder: 'custom-tool-expert'
     });
     if (skillName) {
-      runInTerminal(`npx vibes-plug learn "${skillName.trim()}"`, 'Vibes Learn');
+      runInTerminal(`npx cobalt learn "${skillName.trim()}"`, 'Cobalt Learn');
     }
   });
   context.subscriptions.push(learnCmd);
@@ -141,11 +141,11 @@ export function activate(context) {
   const verifyGateCmd = vscode.commands.registerCommand('vibes.verifyGate', () => {
     const editor = vscode.window.activeTextEditor;
     if (!editor) {
-      vscode.window.showWarningMessage('VibesPlug: No active file to verify.');
+      vscode.window.showWarningMessage('Cobalt: No active file to verify.');
       return;
     }
     const filePath = editor.document.uri.fsPath;
-    runInTerminal(`npx vibes-plug verify-gate "${filePath}"`, 'Vibes Verify Gate');
+    runInTerminal(`npx cobalt verify-gate "${filePath}"`, 'Cobalt Verify Gate');
   });
   context.subscriptions.push(verifyGateCmd);
 
@@ -156,7 +156,7 @@ export function activate(context) {
       placeHolder: 'Build multi-tenant SaaS with DOKU payment checkout'
     });
     if (task) {
-      runInTerminal(`npx vibes-plug swarm:dispatch "${task.trim()}"`, 'Vibes Swarm');
+      runInTerminal(`npx cobalt swarm:dispatch "${task.trim()}"`, 'Cobalt Swarm');
     }
   });
   context.subscriptions.push(swarmDispatchCmd);
@@ -168,14 +168,14 @@ export function activate(context) {
       placeHolder: 'payment checkout'
     });
     if (query) {
-      runInTerminal(`npx vibes-plug graph:search "${query.trim()}"`, 'Vibes GraphRAG');
+      runInTerminal(`npx cobalt graph:search "${query.trim()}"`, 'Cobalt GraphRAG');
     }
   });
   context.subscriptions.push(graphSearchCmd);
 
   // 13. Smart Project Stack Detector
   const detectCmd = vscode.commands.registerCommand('vibes.detect', () => {
-    runInTerminal('npx vibes-plug detect', 'Vibes Detect');
+    runInTerminal('npx cobalt detect', 'Cobalt Detect');
   });
   context.subscriptions.push(detectCmd);
 }

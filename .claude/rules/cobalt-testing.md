@@ -1,6 +1,6 @@
-# Vibes-Plug Testing & Verification Standards (Codex Edition)
+# Cobalt Testing & Verification Standards (Claude Edition)
 
-When writing or executing tests, Codex MUST enforce these standards:
+When writing or executing tests, Claude MUST enforce these standards:
 
 ## 1. Autonomous TDD & Quality Gate
 - **Test-First Execution**: When implementing new features, write failing tests first (Red), implement the minimum code to pass (Green), then refactor (Clean).

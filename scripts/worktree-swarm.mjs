@@ -83,7 +83,7 @@ export class WorktreeSwarmManager {
   }
 
   /**
-   * Lists all currently active vibes-plug worktrees
+   * Lists all currently active cobalt worktrees
    * @returns {Promise<Array<{ worktree: string, head: string, branch: string, workerId: string }>>}
    */
   async listWorktrees() {
@@ -222,7 +222,7 @@ async function main() {
   try {
     if (command === 'list') {
       const active = await worktreeSwarm.listWorktrees();
-      console.log(`\n🌿 Vibes-Plug Ephemeral Swarm Worktrees (${active.length} active):\n`);
+      console.log(`\n🌿 Cobalt Ephemeral Swarm Worktrees (${active.length} active):\n`);
       if (active.length === 0) {
         console.log('  No isolated worktrees currently active.');
       } else {
@@ -236,7 +236,7 @@ async function main() {
     if (command === 'create') {
       const workerId = args[1];
       if (!workerId) {
-        console.error('❌ Error: Worker ID required (e.g. vibes swarm:worktree create frontend-agent)');
+        console.error('❌ Error: Worker ID required (e.g. cobalt swarm:worktree create frontend-agent)');
         process.exit(1);
       }
       const res = await worktreeSwarm.createWorktree(workerId);
@@ -247,7 +247,7 @@ async function main() {
     if (command === 'merge') {
       const workerId = args[1];
       if (!workerId) {
-        console.error('❌ Error: Worker ID required (e.g. vibes swarm:worktree merge frontend-agent)');
+        console.error('❌ Error: Worker ID required (e.g. cobalt swarm:worktree merge frontend-agent)');
         process.exit(1);
       }
       const res = await worktreeSwarm.mergeWorktree(workerId);
@@ -258,7 +258,7 @@ async function main() {
     if (command === 'remove') {
       const workerId = args[1];
       if (!workerId) {
-        console.error('❌ Error: Worker ID required (e.g. vibes swarm:worktree remove frontend-agent)');
+        console.error('❌ Error: Worker ID required (e.g. cobalt swarm:worktree remove frontend-agent)');
         process.exit(1);
       }
       const res = await worktreeSwarm.removeWorktree(workerId);
@@ -272,7 +272,7 @@ async function main() {
       return;
     }
 
-    console.log('Usage: vibes swarm:worktree [list|create <id>|merge <id>|remove <id>|cleanup]');
+    console.log('Usage: cobalt swarm:worktree [list|create <id>|merge <id>|remove <id>|cleanup]');
   } catch (err) {
     console.error(`\n❌ Swarm Worktree Error: ${err.message}`);
     process.exit(1);

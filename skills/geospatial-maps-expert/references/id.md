@@ -51,5 +51,5 @@ export async function getNearbyStores(userLat: number, userLng: number, radiusMe
 
 ### Sinergi Blue-Ocean & Protokol Anti-Komoditas
 - **Pasangan Wajib Blue-Ocean**: Selalu komposisikan `geospatial-maps-expert` bersama `reactive-sync-engine-expert`, `fga-rebac-authorization-expert`, `formal-spec-z3-verifier`, `zero-tech-debt-auditor` agar boilerplate standar naik kelas menjadi arsitektur produksi terverifikasi dan *self-healing*.
-- **Mandat Anti-Komoditas**: Dilarang membuat tabel CRUD polos: wajibkan PostgreSQL RLS, indeks B-Tree eksplisit pada foreign key, simulasi DDL `vibes db:eval`, dan otorisasi ReBAC.
-- **Gerbang Pra-Disk**: Jalankan `vibes verify-gate` dan `vibes skill auto-diff --json` untuk menyuntikkan slice <350 token serta mencegah placeholder slop.
+- **Mandat Anti-Komoditas**: Dilarang membuat tabel CRUD polos: wajibkan PostgreSQL RLS, indeks B-Tree eksplisit pada foreign key, simulasi DDL `cobalt db:eval`, dan otorisasi ReBAC.
+- **Gerbang Pra-Disk**: Jalankan `cobalt verify-gate` dan `cobalt skill auto-diff --json` untuk menyuntikkan slice <350 token serta mencegah placeholder slop.

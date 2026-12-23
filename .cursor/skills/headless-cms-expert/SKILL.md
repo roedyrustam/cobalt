@@ -111,7 +111,7 @@ export async function POST(req: NextRequest) {
 - **Sanity GROQ & Presentation**: Co-locate typed GROQ queries (`defineQuery`), validate webhook HMAC signatures via `parseBody`, and isolate draft previews with `SANITY_PREVIEW_SECRET`.
 - **Payload CMS 3.x Local API**: Prefer direct server-side `getPayload({ config })` queries in React Server Components over HTTP loopback; enforce collection-level `access` predicates per tenant.
 - **Strapi 5 Document Service**: Query via Document IDs (`documentId`) with explicit `status: 'published' | 'draft'` and strict `populate` projections to avoid over-fetching.
-- **Verification**: `vibes skill exec headless-cms-expert audit` and `node scripts/check-anti-slop.js --strict`.
+- **Verification**: `cobalt skill exec headless-cms-expert audit` and `node scripts/check-anti-slop.js --strict`.
 
 ### Consolidated Headless WordPress (WPGraphQL & ACF)
 Includes WPGraphQL typed queries, webhook-authenticated Next.js 16 ISR revalidation, and secret hygiene — see [references/wordpress-headless-expert.md](references/wordpress-headless-expert.md).

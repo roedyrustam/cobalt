@@ -54,7 +54,7 @@ Production guide for generating high-fidelity PDF documents, transactional invoi
 ### Blue-Ocean Synergy & Anti-Commodity Protocol
 - **Mandatory Blue-Ocean Pairing**: Always compose `pdf-document-generation-expert` with `autonomous-api-drift-healer`, `formal-spec-z3-verifier`, `doku-payment-gateway`, `agentic-m2m-settlement`, `post-quantum-crypto-migrator` so commodity boilerplate is elevated into verified, self-healing production architecture.
 - **Anti-Commodity Mandate**: Eliminate brittle REST boilerplate: enforce OpenAPI/TypeSpec drift healing, idempotency keys, RFC 9457 Problem Details, and formal Z3 state-transition invariants.
-- **Pre-Disk Gate**: Run `vibes verify-gate` and `vibes skill auto-diff --json` to inject <350-token slices and eliminate placeholder slop.
+- **Pre-Disk Gate**: Run `cobalt verify-gate` and `cobalt skill auto-diff --json` to inject <350-token slices and eliminate placeholder slop.
 
 
 ---

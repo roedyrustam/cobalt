@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Metadata & Single-Source-of-Truth Sync Verifier
+ * Cobalt Metadata & Single-Source-of-Truth Sync Verifier
  * Fails CI if package.json, plugin.json, CATALOG.json, MCP server, sidecar, or hooks drift in version or skill count.
  */
 
@@ -17,7 +17,7 @@ export function checkDocumentVersions(rootDir, version) {
   const docVersionChecks = [
     { rel: 'PRD.md', pattern: /\*\*Version\*\*:\s*([0-9]+\.[0-9]+\.[0-9]+)/, label: '**Version**' },
     { rel: 'DOCUMENTATION.md', pattern: /\*\*Release\*\*:\s*([0-9]+\.[0-9]+\.[0-9]+)/, label: '**Release**' },
-    { rel: 'README.md', pattern: /^#\s+.*VibesPlug\s+v([0-9]+\.[0-9]+\.[0-9]+)/m, label: 'title version' }
+    { rel: 'README.md', pattern: /^#\s+.*Cobalt\s+v([0-9]+\.[0-9]+\.[0-9]+)/m, label: 'title version' }
   ];
   for (const check of docVersionChecks) {
     const fullPath = path.join(rootDir, check.rel);
@@ -135,16 +135,16 @@ export function runVerifySync() {
     }
   }
 
-  const cursorSkillsRulePath = path.join(PLUGIN_ROOT, '.cursor', 'rules', 'vibes-plug-skills.mdc');
+  const cursorSkillsRulePath = path.join(PLUGIN_ROOT, '.cursor', 'rules', 'cobalt-skills.mdc');
   if (fs.existsSync(cursorSkillsRulePath)) {
     const cursorRuleRaw = fs.readFileSync(cursorSkillsRulePath, 'utf8');
     const missingCursorSkills = actualSkills.filter((s) => !cursorRuleRaw.includes(`\`${s}\``));
     if (missingCursorSkills.length > 0) {
-      violations.push(`.cursor/rules/vibes-plug-skills.mdc missing ${missingCursorSkills.length} skill(s): ${missingCursorSkills.slice(0, 5).join(', ')}`);
+      violations.push(`.cursor/rules/cobalt-skills.mdc missing ${missingCursorSkills.length} skill(s): ${missingCursorSkills.slice(0, 5).join(', ')}`);
     }
     const staleCursorAliases = Object.keys(SKILL_ALIASES).filter((a) => cursorRuleRaw.includes(`\`${a}\``));
     if (staleCursorAliases.length > 0) {
-      violations.push(`.cursor/rules/vibes-plug-skills.mdc contains merged alias keys: ${staleCursorAliases.join(', ')}`);
+      violations.push(`.cursor/rules/cobalt-skills.mdc contains merged alias keys: ${staleCursorAliases.join(', ')}`);
     }
   }
 
@@ -168,7 +168,7 @@ export function runVerifySync() {
     'gemini-extension.json',
     '.codex-plugin/plugin.json',
     '.cursor-plugin/plugin.json',
-    'rules/vibes-plug-core.mdc',
+    'rules/cobalt-core.mdc',
     'extensions/vscode/package.json',
     'extensions/vscode/README.md',
     'extensions/vscode/extension.js',
@@ -194,10 +194,10 @@ export function runVerifySync() {
     'ERD.md',
     'docs/SKILL_STANDARD.md',
     'showcase/app.js',
-    '.claude/rules/vibes-plug-core.md',
-    '.codex/rules/vibes-plug-core.md',
-    '.cursor/rules/vibes-plug-core.mdc',
-    '.cursor/rules/vibes-plug-skills.mdc'
+    '.claude/rules/cobalt-core.md',
+    '.codex/rules/cobalt-core.md',
+    '.cursor/rules/cobalt-core.mdc',
+    '.cursor/rules/cobalt-skills.mdc'
   ];
 
   const staleVersions = ['4.8.0', '4.9.0', '5.0.0', '5.1.0', '5.1.1'].filter((v) => v !== meta.version);
@@ -234,7 +234,7 @@ export function runVerifySync() {
 const isMain = process.argv[1] && path.resolve(process.argv[1]).endsWith('verify-sync.mjs');
 if (isMain) {
   const report = runVerifySync();
-  console.log(`\n🔄 Vibes-Plug Single-Source-of-Truth Sync Gate (v${report.version})`);
+  console.log(`\n🔄 Cobalt Single-Source-of-Truth Sync Gate (v${report.version})`);
   console.log('------------------------------------------------------------');
   console.log(`Active Version  : ${report.version}`);
   console.log(`Active Skills   : ${report.skillCount}`);

@@ -38,7 +38,7 @@ npx -y rea-agents@latest analyze-javascript-application /abs/path/to/app --json
 
 ## Orchestration & Integration
 
-**English & Bahasa Indonesia:** Entry skill for REA work inside vibes-plug. / Skill utama untuk pekerjaan REA di vibes-plug.
+**English & Bahasa Indonesia:** Entry skill for REA work inside cobalt. / Skill utama untuk pekerjaan REA di cobalt.
 
 | Connected skill | Role / Peran |
 | --- | --- |

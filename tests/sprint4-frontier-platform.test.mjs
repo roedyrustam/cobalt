@@ -450,7 +450,7 @@ describe('Sprint 4: Frontier Platform Optimization (Adaptive Shaping, Verifiers,
     }
 
     // 3. Modularized CLI pack & doctor smoke check
-    const { stdout: packOut } = await execFileAsync(process.execPath, [path.join('cli', 'vibes.mjs'), 'pack', 'list']);
+    const { stdout: packOut } = await execFileAsync(process.execPath, [path.join('cli', 'cobalt.mjs'), 'pack', 'list']);
     assert.match(packOut, /fullstack/);
     assert.match(packOut, /fintech-id/);
   });

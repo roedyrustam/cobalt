@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug KV-Cache Prefix Compiler (2026 Edition - v5.2.0)
+ * Cobalt KV-Cache Prefix Compiler (2026 Edition - v5.2.0)
  *
  * Enforces byte-deterministic instruction prefixes across all frontier models:
  * - Google Gemini (Context Caching & TTFT reduction)
@@ -98,7 +98,7 @@ export async function compileCache(options = {}) {
   const entries = await fs.readdir(SKILLS_DIR, { withFileTypes: true });
   const skillDirs = entries.filter(e => e.isDirectory()).map(e => e.name).sort();
 
-  log('\n⚡ [Vibes-Plug] Compiling Deterministic KV-Cache Prefix...');
+  log('\n⚡ [Cobalt] Compiling Deterministic KV-Cache Prefix...');
   log(`📦 Scanning ${skillDirs.length}-Skill Ecosystem for canonical prefix ordering...\n`);
 
   const { skillsData, cacheHit } = await loadSkillsMetadataFast(skillDirs, force);
@@ -135,7 +135,7 @@ export async function compileCache(options = {}) {
   const canonicalPayload = {
     version: ECOSYSTEM_META.version,
     timestamp: '2026-10-06T00:00:00.000Z', // STATIC to ensure 100% byte-identical KV-cache hits
-    architecture: `Vibes-Plug Swarm Architecture (${skillsData.length} Skills)`,
+    architecture: `Cobalt Swarm Architecture (${skillsData.length} Skills)`,
     orchestrator: 'Primary Trigger (Pemicu Utama)',
     domains: normalizedDomains,
     totalSkills: skillsData.length,

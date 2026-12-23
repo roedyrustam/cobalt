@@ -5,7 +5,7 @@
  *
  * Uses the user's installed `typescript` compiler API when available for accurate
  * TS/TSX/JS/JSX AST traversal, and gracefully degrades to `structural-ast`
- * (comment-aware balanced-brace scanner) so `vibes-plug` stays lean (< 3 MB).
+ * (comment-aware balanced-brace scanner) so `cobalt` stays lean (< 3 MB).
  */
 
 import path from 'node:path';
@@ -19,7 +19,7 @@ let localTsLoadAttempted = false;
 
 /**
  * Resolves the optional `typescript` compiler API from a consumer workspace (`cwd`)
- * first, then falls back to Vibes-Plug's own module resolution path.
+ * first, then falls back to Cobalt's own module resolution path.
  * @param {string} [cwd='']
  */
 export function loadOptionalTypeScript(cwd = '') {

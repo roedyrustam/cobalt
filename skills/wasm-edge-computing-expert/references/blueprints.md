@@ -126,7 +126,7 @@ export function trackWasmDisposable<T extends { free: () => void }>(instance: T)
 
 ```wit
 // wit/world.wit
-package vibes:crypto-engine@1.0.0;
+package cobalt:crypto-engine@1.0.0;
 
 interface payload-signer {
   record signature-result {

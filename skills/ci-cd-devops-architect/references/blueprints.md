@@ -124,7 +124,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: production
-      url: https://api.vibesplug.com
+      url: https://api.cobalt.com
     steps:
       - uses: actions/checkout@v4
 
@@ -144,7 +144,7 @@ jobs:
       - name: Verify Post-Deploy Canary Health & Rollback on Failure
         run: |
           for attempt in 1 2 3 4 5; do
-            STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://api.vibesplug.com/api/health)
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://api.cobalt.com/api/health)
             if [ "$STATUS" = "200" ]; then
               echo "Canary health check passed."
               exit 0

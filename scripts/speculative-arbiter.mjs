@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Speculative Multi-Draft & Process Reward Arbiter (2026 Edition)
+ * Cobalt Speculative Multi-Draft & Process Reward Arbiter (2026 Edition)
  * 
  * Part of P4: Test-Time Compute & MCTS Arbiter Engine
  * Evaluates competing code drafts using multi-dimensional heuristic PRM:
@@ -118,7 +118,7 @@ async function main() {
 
   console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║    Vibes-Plug Speculative PRM Arbiter (P4 Engine)        ║
+║    Cobalt Speculative PRM Arbiter (P4 Engine)        ║
 ╚══════════════════════════════════════════════════════════╝
 `);
 
@@ -185,7 +185,7 @@ async function main() {
 
     const res = arbitrateCandidates([
       { id: 'Draft_A', label: 'Candidate A (Generic AI Output)', code: draftSlop },
-      { id: 'Draft_B', label: 'Candidate B (Vibes-Plug Sovereign Spec)', code: draftClean }
+      { id: 'Draft_B', label: 'Candidate B (Cobalt Sovereign Spec)', code: draftClean }
     ]);
 
     console.log(`🏆 Arbitration Winner: \x1b[32m${res.winner.label}\x1b[0m (Score: ${res.winner.totalScore}/100 - ${res.winner.verdict})\n`);

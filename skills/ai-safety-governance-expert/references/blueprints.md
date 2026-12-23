@@ -138,7 +138,7 @@ export function signAIProvenanceManifest(params: {
   }
 
   const assertion: C2PAProvenanceAssertion = {
-    claimGenerator: 'vibes-plug-c2pa-provenance/4.7.0',
+    claimGenerator: 'cobalt-c2pa-provenance/4.7.0',
     modelId: params.modelId,
     promptDigestSha256: crypto.createHash('sha256').update(params.promptText, 'utf8').digest('hex'),
     outputDigestSha256: crypto.createHash('sha256').update(params.outputBuffer).digest('hex'),

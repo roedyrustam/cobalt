@@ -208,13 +208,13 @@ To ensure every web project features a captivating, memorable, and high-converti
 - **Visual Composition**:
   - Dark obsidian background with razor-sharp 1px grid borders.
   - Centered interactive mock command bar (`<kbd>⌘K</kbd> to search actions...`) with simulated auto-typing or interactive keyboard event listeners.
-  - Real-time tab switchers between languages (TypeScript, Python, Rust, Go) showing copyable one-line install commands (`npx vibes init`).
+  - Real-time tab switchers between languages (TypeScript, Python, Rust, Go) showing copyable one-line install commands (`npx cobalt init`).
 
 ---
 
 ### Sovereign UI/UX Anti-Slop Directive (6 Design Pillars)
 
-The UI/UX tier of vibes-plug strictly eliminates generic AI visual slop and incomplete user experiences:
+The UI/UX tier of cobalt strictly eliminates generic AI visual slop and incomplete user experiences:
 
 1. **Ban on Generic "AI Gradient" Aesthetic**:
    - 🔴 **Forbidden**: Defaulting to the cliché dark-slate backdrop with purple/cyan glowing neon gradients (`bg-slate-900 from-purple-500 to-indigo-600`), indiscriminate glassmorphic cards with faint `border-white/10`, and floating glowing dots with zero brand context.
@@ -324,5 +324,5 @@ Never repeat the same section layout back-to-back. Compose pages from 5–7 dist
 
 ### Blue-Ocean Synergy & Anti-Commodity Protocol
 - **Mandatory Blue-Ocean Pairing**: Always compose `ui-ux-pro-max` with `ephemeral-generative-ui-architect`, `visual-ui-auditor`, `multimodal-spatial-video-cloner`, `anti-slop` so commodity boilerplate is elevated into verified, self-healing production architecture.
-- **Anti-Commodity Mandate**: Reject generic AI UI templates: enforce 5-state interactive contracts, `tabular-nums`, crisp 1px borders, and multimodal `vibes visual-audit` verification before disk write.
-- **Pre-Disk Gate**: Run `vibes verify-gate` and `vibes skill auto-diff --json` to inject <350-token slices and eliminate placeholder slop.
+- **Anti-Commodity Mandate**: Reject generic AI UI templates: enforce 5-state interactive contracts, `tabular-nums`, crisp 1px borders, and multimodal `cobalt visual-audit` verification before disk write.
+- **Pre-Disk Gate**: Run `cobalt verify-gate` and `cobalt skill auto-diff --json` to inject <350-token slices and eliminate placeholder slop.

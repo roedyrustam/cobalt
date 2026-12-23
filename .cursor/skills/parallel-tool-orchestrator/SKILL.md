@@ -6,7 +6,7 @@ version: "5.2.0"
 
 ---
 
-# parallel-tool-orchestrator — vibes-plug Skill
+# parallel-tool-orchestrator — cobalt Skill
 
 [English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
 

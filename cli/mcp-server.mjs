@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Native MCP Server (Model Context Protocol v1.x)
+ * Cobalt Native MCP Server (Model Context Protocol v1.x)
  *
  * Exposes lazy-loaded AST, SQL, verification, skill registry, episodic memory,
  * and workflow automation tools over stdio and loopback Streamable HTTP / SSE.
@@ -136,7 +136,7 @@ export async function handleRpcRequest(request, options = {}) {
           resources: { subscribe: false }
         },
         serverInfo: {
-          name: 'vibes-plug-mcp',
+          name: 'cobalt-mcp',
           version: ECOSYSTEM_META.version
         }
       }
@@ -378,7 +378,7 @@ export function startStdioServer() {
     else process.stdout.once('drain', resolve);
   });
 
-  process.stderr.write(`⚡ [Vibes-Plug MCP Server v${ECOSYSTEM_META.version}] Listening on stdio (profile: ${getActiveProfile()})...\n`);
+  process.stderr.write(`⚡ [Cobalt MCP Server v${ECOSYSTEM_META.version}] Listening on stdio (profile: ${getActiveProfile()})...\n`);
 
   rl.on('line', (line) => {
     const trimmed = line.trim();

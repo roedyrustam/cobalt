@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * 🌊 Vibes-Plug Automated Skill Health & Framework Drift Monitor (2026 Edition)
+ * 🌊 Cobalt Automated Skill Health & Framework Drift Monitor (2026 Edition)
  *
- * Scans all canonical skills across the Vibes-Plug catalog to detect:
+ * Scans all canonical skills across the Cobalt catalog to detect:
  * 1. Framework drift & deprecated legacy patterns (React 19 / Next.js 16 / Tailwind v4 / Node 24 alignment)
  * 2. Cross-skill dependency graph integrity (dead links, phantom references, in/out-degree centrality)
  * 3. Master orchestrator registration (brainstorming & zero-to-prod-orchestrator)
@@ -186,7 +186,7 @@ export function auditSkill(skillName, content, ecosystemContext) {
     const bulletMatches = orchText.matchAll(/(?:^|\n)\s*[-*]\s*[`'"]([a-z0-9-]+)[`'"]/g);
     for (const match of bulletMatches) {
       const declared = match[1];
-      const KNOWN_EXTERNAL = ['modern-web-guidance', 'vibes-plug'];
+      const KNOWN_EXTERNAL = ['modern-web-guidance', 'cobalt'];
       if (ecosystemContext?.allSkillNames && !ecosystemContext.allSkillNames.has(declared) && !KNOWN_EXTERNAL.includes(declared)) {
         if (!deadLinks.includes(declared)) {
           deadLinks.push(declared);
@@ -453,7 +453,7 @@ export function formatDriftReport(result, options = {}) {
   const lines = [];
 
   lines.push('\n╔═══════════════════════════════════════════════════════════════════════════════════════════╗');
-  lines.push('║             🌊 VIBES-PLUG AUTOMATED SKILL HEALTH & FRAMEWORK DRIFT MONITOR                ║');
+  lines.push('║             🌊 COBALT AUTOMATED SKILL HEALTH & FRAMEWORK DRIFT MONITOR                ║');
   lines.push('╚═══════════════════════════════════════════════════════════════════════════════════════════╝\n');
 
   lines.push(`📊 Ecosystem Overview:`);

@@ -127,7 +127,7 @@ describe('Sprint 3: Real Execution Engines, Interactive MCP App UI & Empirical E
       toolsCount: 51,
       activeSwarms: { 'swarm<script>alert(1)</script>': { status: 'RUNNING<img src=x>' } }
     });
-    assert.match(cockpitHtml, /Vibes-Plug Swarm Cockpit/);
+    assert.match(cockpitHtml, /Cobalt Swarm Cockpit/);
     assert.match(cockpitHtml, /ui\/initialize/);
     assert.match(cockpitHtml, /tools\/call/);
     assert.match(cockpitHtml, /window\.parent\.postMessage/);

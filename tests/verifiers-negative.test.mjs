@@ -136,7 +136,7 @@ test('a11y-static-audit: zero false positives on accessible JSX markup', () => {
 export function ActionCard() {
   return (
     <section>
-      <img src="/logo.png" alt="VibesPlug" />
+      <img src="/logo.png" alt="Cobalt" />
       <button type="button" onClick={() => {}}>Continue</button>
     </section>
   );

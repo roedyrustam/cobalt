@@ -2,7 +2,7 @@
 /**
  * scripts/lib/guard-autofix.mjs
  * Conservative, deterministic, comment- & string-safe auto-fixer and unified diff generator
- * for Vibes-Plug guardrails.
+ * for Cobalt guardrails.
  *
  * Only applies 100% semantically safe, idempotent transformations strictly outside comments
  * and string literals:

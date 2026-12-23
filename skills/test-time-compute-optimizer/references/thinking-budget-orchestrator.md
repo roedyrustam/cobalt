@@ -1,6 +1,6 @@
 # thinking-budget-orchestrator (Consolidated into `test-time-compute-optimizer`)
 
-# thinking-budget-orchestrator — vibes-plug Skill
+# thinking-budget-orchestrator — cobalt Skill
 
 [English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
 

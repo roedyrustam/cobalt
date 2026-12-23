@@ -1,4 +1,4 @@
-# Vibes-Plug Reliability & Verification Benchmarks (`v6.0.0`)
+# Cobalt Reliability & Verification Benchmarks (`v6.0.0`)
 
 **20 Core Deterministic Verifiers — < 2% False Positive, UU PDP Ready, Vendor-Agnostic PR Gate.**
 
@@ -16,7 +16,7 @@
 | **Routing Precision & Negative Rejection** | `npm run bench:skills` | **100.0% Recall / 100.0% Reject** | `28/28` domain scenarios, `94.0%` Precision@3, `1.0` MRR, `8/8` off-topic negative probes rejected, `95.9%` token savings. |
 | **Unified Doctor Gate** | `npm run doctor` | **6 / 6 PASS** | Manifest SSOT sync, dependency graph, skill gate, Anti-Slop strict, bloat audit, and tarball security audit. |
 | **Supply-Chain & Tarball Integrity** | `npm run audit:tarball` | **2.03 MB / 0 Violations** | `757` packed files (`2,125,545` bytes), `0` npm lifecycle hooks (`preinstall`/`postinstall`), `0` forbidden files. |
-| **Cross-IDE Policy Parity** | `vibes bridge policy check` | **Deterministic SHA-256** | Verifies `.vibesrc.json` + `.vibes/local-rules.json` match Cursor (`.mdc`), Claude Code, Codex, and Antigravity (`AGENTS.md`). |
+| **Cross-IDE Policy Parity** | `cobalt bridge policy check` | **Deterministic SHA-256** | Verifies `.vibesrc.json` + `.vibes/local-rules.json` match Cursor (`.mdc`), Claude Code, Codex, and Antigravity (`AGENTS.md`). |
 
 ---
 
@@ -42,5 +42,5 @@ npm run doctor
 npm run eval:ab
 npm run bench:skills
 npm run audit:tarball
-npx vibes-plug bridge policy check
+npx cobalt bridge policy check
 ```

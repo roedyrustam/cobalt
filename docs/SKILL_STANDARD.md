@@ -1,6 +1,6 @@
-# Vibes-Plug Skill Ecosystem Gold Standard (Learning Graph)
+# Cobalt Skill Ecosystem Gold Standard (Learning Graph)
 
-This document defines the mandatory authoring specification for creating or auditing skills in `vibes-plug`. Kept outside `rules/AGENTS.md` to avoid per-turn prompt bloat during normal coding sessions.
+This document defines the mandatory authoring specification for creating or auditing skills in `cobalt`. Kept outside `rules/AGENTS.md` to avoid per-turn prompt bloat during normal coding sessions.
 
 ## 1. File Structure & Frontmatter
 Every `skills/<name>/SKILL.md` MUST begin with YAML frontmatter:

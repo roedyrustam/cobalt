@@ -1,12 +1,6 @@
----
-alwaysApply: false
-description: "Vibes-Plug Frontend & UI Craftsmanship — React 19.2+, Next.js 16+ (latest), Tailwind v4, 5-state UI contract, tabular-nums, and WCAG 2.2"
-globs: "**/*.{tsx,jsx,vue,svelte,css,scss,html}"
----
+# Cobalt Frontend & UI Craftsmanship (Codex Edition)
 
-# Vibes-Plug Frontend & UI Craftsmanship (2026 Edition)
-
-When editing frontend components, user interfaces, or styling files, Cursor AI MUST enforce these non-negotiable standards:
+When editing frontend components, user interfaces, or styling files, Codex MUST enforce these standards:
 
 ## 1. 5-State Interactive Contract
 Every button, form control, navigation link, and interactive widget MUST define 5 explicit visual states:
@@ -20,7 +14,6 @@ Every button, form control, navigation link, and interactive widget MUST define 
 - **Banned Clichés**: No generic blue-purple neon gradients, no blurred neon glow balls, no stacked translucent glassmorphism cards.
 - **Pill Button Ban**: Banned `rounded-full` on standard rectangular text buttons. Use intentional radius scale (`rounded-lg` or `rounded-md`).
 - **Tabular Numerals**: MUST apply `tabular-nums` on all currencies, statistics, tables, and counters to eliminate layout jitter.
-- **Micro-Interactions**: Use CSS native transitions (`transition-colors duration-150 ease-out`).
 
 ## 3. Tech Stack Conventions
 - **React 19**: Use `useActionState`, `useOptimistic`, `use`, Server Actions. No unnecessary `useEffect`.

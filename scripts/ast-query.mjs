@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug AST Subgraph & Call-Graph Digraph Engine (2026 Edition)
+ * Cobalt AST Subgraph & Call-Graph Digraph Engine (2026 Edition)
  *
  * Part of P3: Living Codebase AST Graph & Surgical Context Slicing.
  * Extracts multi-language symbols (TS/JS/Python/Go/Rust), multiline generic signatures,
@@ -688,7 +688,7 @@ async function main() {
   if (!action || action === 'help') {
     console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║    Vibes-Plug AST Subgraph Query Engine (P3 Engine)      ║
+║    Cobalt AST Subgraph Query Engine (P3 Engine)      ║
 ╚══════════════════════════════════════════════════════════╝
 
 Usage:

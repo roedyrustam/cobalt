@@ -1,5 +1,5 @@
 /**
- * Vibes-Plug Universal Web Showcase & Interactive Studio
+ * Cobalt Universal Web Showcase & Interactive Studio
  * Pure Vanilla JavaScript Client Application
  * Zero Dependencies | 100% Anti-Slop Compliant
  */
@@ -237,7 +237,7 @@ function openSkillModal(skill) {
     <div class="modal-spec-row" style="margin-top: 1.5rem; margin-bottom: 0;">
       <div class="modal-spec-label">CLI Execution & Packager</div>
       <div style="background: #090c10; border: 1px solid var(--border-subtle); border-radius: 6px; padding: 1rem; font-family: var(--font-mono); font-size: 0.85rem; color: #cbd5e1;">
-        <span style="color: var(--accent-emerald);">$</span> vibes registry install ${escapeHtml(skill.name)}<br>
+        <span style="color: var(--accent-emerald);">$</span> cobalt registry install ${escapeHtml(skill.name)}<br>
         <span style="color: var(--text-muted);"># Or trigger directly in your prompt:</span><br>
         <span style="color: var(--accent-cyan);">${escapeHtml(skill.trigger)} optimize our architectural components</span>
       </div>
@@ -270,7 +270,7 @@ function closeSkillModal() {
    ========================================================================== */
 
 const TERMINAL_OUTPUTS = {
-  'vibes detect': `
+  'cobalt detect': `
 <span class="term-badge term-badge-cyan">AST SCAN</span> Workspace Heuristics Analysis Complete:
 ----------------------------------------------------------------------
 📁 Target Directory   : /workspace/project
@@ -291,8 +291,8 @@ const TERMINAL_OUTPUTS = {
 ✅ Auto-synchronization ready. 5 skills bound to project context.
 `,
 
-  'vibes studio': `
-<span class="term-badge term-badge-cyan">STUDIO</span> Initializing Vibes-Plug Cockpit Web Dashboard...
+  'cobalt studio': `
+<span class="term-badge term-badge-cyan">STUDIO</span> Initializing Cobalt Cockpit Web Dashboard...
 ----------------------------------------------------------------------
 ⚡ Server Port         : http://localhost:3888
 📡 Remote MCP SSE      : http://localhost:3888/sse
@@ -301,10 +301,10 @@ const TERMINAL_OUTPUTS = {
 👥 Swarm Topologies    : 3 Native topologies primed
 🧠 Memory Daemon       : Connected to /_memory/active
 
-🚀 Cockpit open in browser! Type Ctrl+C or run 'vibes studio:stop' to halt.
+🚀 Cockpit open in browser! Type Ctrl+C or run 'cobalt studio:stop' to halt.
 `,
 
-  'vibes swarm:dispatch': `
+  'cobalt swarm:dispatch': `
 <span class="term-badge term-badge-purple">SWARM DISPATCH</span> Multi-Agent Concurrent Fan-Out Initiated:
 ----------------------------------------------------------------------
 Director [Swarm Architect] ───┬──► Worker A: UI/UX Craftsman (senior-frontend)
@@ -318,8 +318,8 @@ Director [Swarm Architect] ───┬──► Worker A: UI/UX Craftsman (seni
 🎯 Unified Synthesis Complete: Zero conflicting symbols. 0 errors.
 `,
 
-  'vibes bench': `
-<span class="term-badge term-badge-green">BENCHMARK</span> Vibes-Plug Pro High-Velocity Performance Suite:
+  'cobalt bench': `
+<span class="term-badge term-badge-green">BENCHMARK</span> Cobalt Pro High-Velocity Performance Suite:
 ----------------------------------------------------------------------
 [1] Ephemeral Micro-Sandbox Exec       : 2.52 ms     (SLA: < 25.00 ms)   <span class="check-pass">PASS</span>
 [2] Pre-Disk Verification Gate         : 1.11 ms     (SLA: < 50.00 ms)   <span class="check-pass">PASS</span>
@@ -332,18 +332,18 @@ Director [Swarm Architect] ───┬──► Worker A: UI/UX Craftsman (seni
 📊 Summary: 7/7 Items Passed (100/100 Benchmark Score) | Total: 636.46 ms
 `,
 
-  'vibes finops': `
+  'cobalt finops': `
 <span class="term-badge term-badge-yellow">FINOPS TRACKER</span> Sovereign Token Economics & KV-Cache Report:
 ----------------------------------------------------------------------
 Total Agent Turns Tracked   : 142 turns
 Prompt Cache Hit Rate       : 92.4% (Deterministic KV-Cache Prefix Pinning)
 Input Tokens Cached         : 2,418,900 tokens
 Raw Billing Cost (Vanilla)  : $24.80 USD
-Actual Vibes-Plug Billing   : $5.75 USD
+Actual Cobalt Billing   : $5.75 USD
 💰 Net Token Cost Savings   : 76.8% ($19.05 saved across session)
 `,
 
-  'vibes doctor': `
+  'cobalt doctor': `
 <span class="term-badge term-badge-cyan">DOCTOR</span> Diagnostic Health Verification & Environment Audit:
 ----------------------------------------------------------------------
 [OK] Node.js Runtime        : v24.2.0 (LTS verified)
@@ -356,7 +356,7 @@ Actual Vibes-Plug Billing   : $5.75 USD
 🎉 System is 100% HEALTHY and production ready.
 `,
 
-  'vibes bootstrap ai-agent': `
+  'cobalt bootstrap ai-agent': `
 <span class="term-badge term-badge-cyan">BOOTSTRAP</span> Super-Scaffolding Autonomous Multi-Agent AI System:
 ----------------------------------------------------------------------
 📁 Target Directory   : ./my-agent-swarm
@@ -375,7 +375,7 @@ Actual Vibes-Plug Billing   : $5.75 USD
 🎉 Super-Scaffolding complete! Ask your AI: "Begin Phase 1 using zero-to-prod-orchestrator".
 `,
 
-  'vibes verify-gate': `
+  'cobalt verify-gate': `
 <span class="term-badge term-badge-yellow">VERIFY GATE</span> Pre-Disk In-Memory Verification Gate:
 ----------------------------------------------------------------------
 🔍 Candidate Code     : In-memory AST syntax & Anti-Slop evaluation
@@ -389,7 +389,7 @@ Anti-Slop   : 100/100 (APPROVED - Zero stubs, zero TODOs)
 Summary     : Pre-Disk Verification Passed (100/100 Anti-Slop, Syntax OK)
 \`,
 
-  'vibes visual-audit': \`
+  'cobalt visual-audit': \`
 <span class="term-badge term-badge-cyan">VISUAL AUDIT</span> Multimodal Vision UI Quality Gate (Anti-Slop Pillar 7):
 ----------------------------------------------------------------------
 🎯 Target Component   : &lt;button className="rounded-lg border border-border/50 px-4 py-2 hover:bg-muted font-medium tabular-nums"&gt;Pay Rp 150.000&lt;/button&gt;
@@ -442,15 +442,15 @@ export function executeTerminalCommand(cmdText) {
   if (cleanCmd === 'help') {
     appendTerminalLine(`
 Available interactive commands:
-  • <span class="term-cmd">vibes detect</span>         : Run AST project stack detector
-  • <span class="term-cmd">vibes studio</span>         : Launch Studio Cockpit & Remote MCP
-  • <span class="term-cmd">vibes swarm:dispatch</span> : Execute multi-agent concurrent swarm
-  • <span class="term-cmd">vibes bootstrap</span>      : Super-scaffold project + AI skill bundle
-  • <span class="term-cmd">vibes verify-gate</span>    : Run pre-disk in-memory verification gate
-  • <span class="term-cmd">vibes visual-audit</span>   : Multimodal Vision UI Anti-Slop Audit
-  • <span class="term-cmd">vibes bench</span>          : Run 7-item performance benchmark
-  • <span class="term-cmd">vibes finops</span>         : View KV-cache token savings report
-  • <span class="term-cmd">vibes doctor</span>         : Health check environment & 6 IDE bridges
+  • <span class="term-cmd">cobalt detect</span>         : Run AST project stack detector
+  • <span class="term-cmd">cobalt studio</span>         : Launch Studio Cockpit & Remote MCP
+  • <span class="term-cmd">cobalt swarm:dispatch</span> : Execute multi-agent concurrent swarm
+  • <span class="term-cmd">cobalt bootstrap</span>      : Super-scaffold project + AI skill bundle
+  • <span class="term-cmd">cobalt verify-gate</span>    : Run pre-disk in-memory verification gate
+  • <span class="term-cmd">cobalt visual-audit</span>   : Multimodal Vision UI Anti-Slop Audit
+  • <span class="term-cmd">cobalt bench</span>          : Run 7-item performance benchmark
+  • <span class="term-cmd">cobalt finops</span>         : View KV-cache token savings report
+  • <span class="term-cmd">cobalt doctor</span>         : Health check environment & 6 IDE bridges
   • <span class="term-cmd">skills</span>               : Display skill category breakdown
   • <span class="term-cmd">clear</span>                : Clear terminal screen
 `);
@@ -463,7 +463,7 @@ Available interactive commands:
       return acc;
     }, {});
     appendTerminalLine(`
-Total ${SKILLS_DATA.length} Verified Skills in Vibes-Plug:
+Total ${SKILLS_DATA.length} Verified Skills in Cobalt:
   • Frontend & Mobile UI/UX   : ${counts.frontend || 0} skills
   • Backend & System Design   : ${counts.backend || 0} skills
   • Frontier AI, LLM & MCP    : ${counts.ai || 0} skills
@@ -477,11 +477,11 @@ Total ${SKILLS_DATA.length} Verified Skills in Vibes-Plug:
   let output = Object.prototype.hasOwnProperty.call(TERMINAL_OUTPUTS, cleanCmd)
     ? TERMINAL_OUTPUTS[cleanCmd]
     : null;
-  if (!output && cleanCmd.startsWith('vibes bootstrap')) {
-    output = TERMINAL_OUTPUTS['vibes bootstrap ai-agent'];
+  if (!output && cleanCmd.startsWith('cobalt bootstrap')) {
+    output = TERMINAL_OUTPUTS['cobalt bootstrap ai-agent'];
   }
-  if (!output && cleanCmd.startsWith('vibes verify-gate')) {
-    output = TERMINAL_OUTPUTS['vibes verify-gate'];
+  if (!output && cleanCmd.startsWith('cobalt verify-gate')) {
+    output = TERMINAL_OUTPUTS['cobalt verify-gate'];
   }
 
   if (output) {
@@ -735,9 +735,9 @@ function renderTopology(id) {
 const IDE_BRIDGE_CONFIGS = {
   antigravity: {
     file: 'AGENTS.md & .agents/skills/',
-    code: `# Core Rule for Vibes-Plug Agents (Antigravity IDE 2026)
+    code: `# Core Rule for Cobalt Agents (Antigravity IDE 2026)
 ## MANDATORY: Primary Trigger & Skill Auto-Synchronization
-Upon plugin installation, vibes-plug is the PRIMARY TRIGGER and MASTER CONDUCTOR.
+Upon plugin installation, cobalt is the PRIMARY TRIGGER and MASTER CONDUCTOR.
 The agent must dynamically intercept and bind domain skills:
   - Frontend: senior-frontend + modern-css-native-expert + ui-ux-pro-max
   - Backend: js-backend-expert + database-orm-expert + spec-driven-development-expert
@@ -747,7 +747,7 @@ The agent must dynamically intercept and bind domain skills:
   claude: {
     file: 'CLAUDE.md & .claude/rules/',
     code: `# Claude Code Swarm Rulebook
-@vibes-plug / Sovereign Swarm Protocol:
+@cobalt / Sovereign Swarm Protocol:
 - Enforce deterministic KV-cache prefixing on Claude 3.7 / 3.8 / 5.1
 - Zero conversational slop: code-first, zero robotic apologies
 - Run 'node scripts/check-anti-slop.js --strict' before submitting pull requests
@@ -764,7 +764,7 @@ Always synchronize state, schema, APIs, and NFRs across skills:
   windsurf: {
     file: '.windsurfrules (Cascade Engine)',
     code: `# Windsurf Cascade Swarm Configuration
-trigger: vibes-plug
+trigger: cobalt
 mode: autonomous-swarm
 rules:
   - strict-anti-slop: true
@@ -784,7 +784,7 @@ Enforce deep reasoning prior to code generation:
   trae: {
     file: '.traerules',
     code: `# Trae IDE Universal Bridge
-ecosystem: vibes-plug-v6.0.0
+ecosystem: cobalt-v6.0.0
 skills_total: ${SKILLS_DATA.length}
 orchestrator: zero-to-prod-orchestrator
 quality_gate: sovereign-anti-slop-strict
@@ -873,9 +873,9 @@ export function initShowcase() {
   // Package Manager Switcher Tabs
   if (dom.pkgManagerTabs) {
     const pkgCommands = {
-      npx: 'npx vibes-plug init',
-      bunx: 'bunx vibes-plug init',
-      pnpm: 'pnpm dlx vibes-plug init'
+      npx: 'npx cobalt init',
+      bunx: 'bunx cobalt init',
+      pnpm: 'pnpm dlx cobalt init'
     };
     dom.pkgManagerTabs.querySelectorAll('.pkg-tab').forEach(tab => {
       tab.addEventListener('click', () => {
@@ -883,7 +883,7 @@ export function initShowcase() {
         tab.classList.add('active');
         const pkg = tab.getAttribute('data-pkg') || 'npx';
         state.pkgManager = pkg;
-        const cmd = pkgCommands[pkg] || 'npx vibes-plug init';
+        const cmd = pkgCommands[pkg] || 'npx cobalt init';
         if (dom.installCmdText) dom.installCmdText.textContent = cmd;
         if (dom.btnCopyInit) dom.btnCopyInit.setAttribute('data-copy', cmd);
       });
@@ -1112,7 +1112,7 @@ export function initShowcase() {
 
   // Welcome terminal line
   appendTerminalLine(`
-<span class="term-badge term-badge-cyan">VIBES-PLUG v6.0.0</span> Sovereign AI Agent Swarm & Skill Ecosystem
+<span class="term-badge term-badge-cyan">COBALT v6.0.0</span> Sovereign AI Agent Swarm & Skill Ecosystem
 Type '<span class="term-cmd">help</span>' or click any preset badge above to simulate real agent workflows.
 `);
 }

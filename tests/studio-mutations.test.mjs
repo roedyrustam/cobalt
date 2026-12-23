@@ -82,7 +82,7 @@ test('Studio Modular Static Assets, Security Headers & Mutating Routes Suite', a
 
     const traversal = await sendRequest({ port, reqPath: '/studio/js/..%2f..%2fpackage.json' });
     assert.ok(traversal.status === 400 || traversal.status === 404);
-    assert.doesNotMatch(traversal.body, /"vibes-plug"/);
+    assert.doesNotMatch(traversal.body, /"cobalt"/);
   });
 
   await t.test('injects single skill and recipe batch into isolated workspace', async () => {

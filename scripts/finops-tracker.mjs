@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Local FinOps & Token Savings Tracker (2026 Edition)
+ * Cobalt Local FinOps & Token Savings Tracker (2026 Edition)
  * 
  * Tracks token economics, KV-Cache prompt caching reuse, and calculates estimated
  * financial savings across Google Gemini 4 Pro / Flash (75% cache discount),
@@ -13,7 +13,7 @@
  *   node scripts/finops-tracker.mjs [status]
  *   node scripts/finops-tracker.mjs record --model gemini-4-pro --input 4000 --output 1200 --cached 3200
  *   node scripts/finops-tracker.mjs reset
- *   vibes finops [status|record|reset]
+ *   cobalt finops [status|record|reset]
  */
 
 import fs from 'node:fs/promises';
@@ -200,7 +200,7 @@ export async function getFinOpsReport() {
 
   return `
 ╔══════════════════════════════════════════════════════════╗
-║    Vibes-Plug Local FinOps & Token Savings Tracker       ║
+║    Cobalt Local FinOps & Token Savings Tracker       ║
 ╚══════════════════════════════════════════════════════════╝
 
 📊 Token Consumption:
@@ -249,7 +249,7 @@ export async function exportFinOpsReport(format = 'markdown') {
     `| ${r.timestamp ? r.timestamp.slice(11, 19) : '-'} | \`${r.model || '-'}\` | ${r.task || '-'} | ${r.input || 0} | ${r.output || 0} | ${r.cached || 0} |`
   ).join('\n');
 
-  return `# 📊 Vibes-Plug FinOps & Token Economics Report
+  return `# 📊 Cobalt FinOps & Token Economics Report
 
 *Generated on ${new Date().toISOString()}*
 

@@ -102,7 +102,7 @@ function renderPolicyBody(snapshot, policyHash) {
   const lines = [
     `# Project Policy Contract — \`${snapshot.project}\``,
     '',
-    `> Managed by Vibes-Plug Cross-IDE Policy Compiler (v${snapshot.ecosystemVersion}) • Hash: \`${policyHash}\``,
+    `> Managed by Cobalt Cross-IDE Policy Compiler (v${snapshot.ecosystemVersion}) • Hash: \`${policyHash}\``,
     `> Single Source of Truth: \`.vibesrc.json\` + \`.vibes/local-rules.json\`. Do not edit this block manually.`,
     '',
     `- **Detected Stacks:** ${snapshot.detectedStacks.length > 0 ? snapshot.detectedStacks.join(', ') : 'generic'}`,
@@ -116,7 +116,7 @@ function renderPolicyBody(snapshot, policyHash) {
 
   lines.push(`## Project-Local Guardrails (${snapshot.localRules.length} rules)`);
   if (snapshot.localRules.length === 0) {
-    lines.push('- No custom project-local rules promoted yet. Use `vibes guard:promote` to turn recurring fixes into enforceable CI + IDE rules.');
+    lines.push('- No custom project-local rules promoted yet. Use `cobalt guard:promote` to turn recurring fixes into enforceable CI + IDE rules.');
   } else {
     for (const rule of snapshot.localRules) {
       const extLabel = rule.extensions.length > 0 ? ` [${rule.extensions.join(', ')}]` : '';
@@ -127,8 +127,8 @@ function renderPolicyBody(snapshot, policyHash) {
   lines.push(
     '',
     '## Enforcement Gates (IDE-Agnostic)',
-    '- Run `npx vibes-plug guard` before opening a PR (verifies Anti-Slop, contextual AST guards, and `.vibes/local-rules.json`).',
-    '- Run `npx vibes-plug bridge policy check` in CI to confirm zero policy drift across Cursor, Claude Code, Codex, and Antigravity.',
+    '- Run `npx cobalt guard` before opening a PR (verifies Anti-Slop, contextual AST guards, and `.vibes/local-rules.json`).',
+    '- Run `npx cobalt bridge policy check` in CI to confirm zero policy drift across Cursor, Claude Code, Codex, and Antigravity.',
     '- Zero placeholders (no TODO stubs, silent error handlers, or fake mocks); complete verified code only.'
   );
 
@@ -146,7 +146,7 @@ function renderTargetContent(target, snapshot, policyHash) {
   if (target.id === 'cursor') {
     return [
       '---',
-      `description: Vibes-Plug managed project policy for ${snapshot.project} (hash ${policyHash})`,
+      `description: Cobalt managed project policy for ${snapshot.project} (hash ${policyHash})`,
       'globs: "**/*"',
       'alwaysApply: true',
       '---',

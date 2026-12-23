@@ -24,7 +24,7 @@ CARDS = [
         "skills": "10–18 active skills\n95.8% fewer tokens",
         "color": (6, 182, 212),       # Cyan
         "hex": "#06b6d4",
-        "msg": "$ npx vibes-plug pack smart --install  ->  Pinned 14 stack skills (.vibesrc.json)",
+        "msg": "$ npx cobalt pack smart --install  ->  Pinned 14 stack skills (.vibesrc.json)",
     },
     {
         "num": "02",
@@ -32,7 +32,7 @@ CARDS = [
         "skills": "TS Compiler API\nline-accurate checks",
         "color": (168, 85, 247),     # Purple
         "hex": "#a855f7",
-        "msg": "$ vibes guard  ->  AST caught unawaited Next.js 16 params at page.tsx:2",
+        "msg": "$ cobalt guard  ->  AST caught unawaited Next.js 16 params at page.tsx:2",
     },
     {
         "num": "03",
@@ -45,10 +45,10 @@ CARDS = [
     {
         "num": "04",
         "title": "Safe Auto-Fix",
-        "skills": "vibes fix --write\nunified diff preview",
+        "skills": "cobalt fix --write\nunified diff preview",
         "color": (236, 72, 153),     # Pink / Magenta
         "hex": "#ec4899",
-        "msg": "$ vibes fix src/app.css  ->  -@tailwind directives  ->  +@import \"tailwindcss\";",
+        "msg": "$ cobalt fix src/app.css  ->  -@tailwind directives  ->  +@import \"tailwindcss\";",
     },
     {
         "num": "05",
@@ -56,7 +56,7 @@ CARDS = [
         "skills": "SARIF v2.1.0 output\n122/122 tests pass",
         "color": (16, 185, 129),     # Emerald Green
         "hex": "#10b981",
-        "msg": "$ vibes guard --format=sarif  ->  0 errors • 0 anti-slop • 2.99 MB clean tarball",
+        "msg": "$ cobalt guard --format=sarif  ->  0 errors • 0 anti-slop • 2.99 MB clean tarball",
     },
 ]
 
@@ -118,7 +118,7 @@ for frame_idx in range(NUM_FRAMES):
     
     # Title & icon
     draw_lightning(draw, START_X + 2, 20, '#38bdf8')
-    draw.text((START_X + 20, 18), 'VIBES PLUG', fill='#38bdf8', font=font_title)
+    draw.text((START_X + 20, 18), 'COBALT', fill='#38bdf8', font=font_title)
     draw.text((START_X + 135, 21), '— Deterministic AI Guardrails & Cross-IDE MCP (2026)', fill='#94a3b8', font=font_subtitle)
 
     # Active Skills & Version Badge

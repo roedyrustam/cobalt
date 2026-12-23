@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Skill Effectiveness, Routing Recall & Token-Compression Eval Harness
+ * Cobalt Skill Effectiveness, Routing Recall & Token-Compression Eval Harness
  *
  * Evaluates:
  * 1. Domain routing recall against real-world engineering prompts.
@@ -401,7 +401,7 @@ async function main() {
   if (isJson) {
     console.log(JSON.stringify(report, null, 2));
   } else {
-    console.log('\n🎯 Vibes-Plug Skill Routing & Token-Compression Eval');
+    console.log('\n🎯 Cobalt Skill Routing & Token-Compression Eval');
     console.log('------------------------------------------------------------');
     console.log(`Skills Evaluated       : ${report.totalSkills}`);
     console.log(`Eval Scenarios         : ${report.scenarioCount} (+ ${report.negativeCount} negative probes)`);

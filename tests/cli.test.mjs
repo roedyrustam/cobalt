@@ -5,10 +5,10 @@ import { promisify } from 'node:util';
 import path from 'node:path';
 
 const execFileAsync = promisify(execFile);
-const CLI_PATH = path.resolve(process.cwd(), 'cli/vibes.mjs');
+const CLI_PATH = path.resolve(process.cwd(), 'cli/cobalt.mjs');
 const DOCTOR_PATH = path.resolve(process.cwd(), 'scripts/doctor.mjs');
 
-test('Vibes-Plug CLI & Doctor Contract Suite', async (t) => {
+test('Cobalt CLI & Doctor Contract Suite', async (t) => {
   await t.test('prints help menu with core commands', async () => {
     const { stdout } = await execFileAsync(process.execPath, [CLI_PATH, 'help'], { timeout: 10000 });
     assert.match(stdout, /studio/i);

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Sentinel Daemon & Real-Time Workspace Watcher
+ * Cobalt Sentinel Daemon & Real-Time Workspace Watcher
  *
  * Continuously monitors workspace file changes and enforces sub-2ms pre-commit gates:
  * 1. Anti-Slop Directive (Pillar 1–7): detects // TODO, placeholders, ghost imports, silent catch blocks.
@@ -10,7 +10,7 @@
  *
  * Usage:
  *   node scripts/sentinel-watcher.mjs [path] [--once] [--fix] [--json]
- *   vibes watch [path] [--once] [--fix]
+ *   cobalt watch [path] [--once] [--fix]
  */
 
 import fs from 'node:fs';
@@ -151,7 +151,7 @@ export async function startSentinelWatcher(rootDir = process.cwd(), options = {}
   const isJson = Boolean(options.json);
 
   if (!isJson) {
-    console.log(`\n🛡️  \x1b[1m\x1b[36mVibes-Plug Sentinel Daemon Active\x1b[0m`);
+    console.log(`\n🛡️  \x1b[1m\x1b[36mCobalt Sentinel Daemon Active\x1b[0m`);
     console.log(`Monitoring directory : \x1b[34m${rootDir}\x1b[0m`);
     console.log(`Mode                 : ${isOnce ? 'Single-Pass Audit' : 'Continuous Live Watcher'}`);
     console.log(`Sub-2ms Pre-Disk Gate: \x1b[32mENABLED\x1b[0m\n`);

@@ -3,7 +3,7 @@
  * scripts/check-ecosystem-freshness.mjs
  * Automated Ecosystem Version Freshness & Drift Monitor
  *
- * Tracks 30 core frameworks/SDKs mapped to canonical Vibes-Plug skills.
+ * Tracks 30 core frameworks/SDKs mapped to canonical Cobalt skills.
  * Supports `--offline` (deterministic watchlist & skill integrity verification for CI)
  * and live npm registry checks (`--json` or `--markdown`).
  */
@@ -76,7 +76,7 @@ async function fetchNpmLatest(pkg, fetchImpl, timeoutMs) {
 }
 
 /**
- * Checks core framework freshness against tracked Vibes-Plug skills.
+ * Checks core framework freshness against tracked Cobalt skills.
  */
 export async function checkEcosystemFreshness(options = {}) {
   const offline = Boolean(options.offline);
@@ -180,7 +180,7 @@ export async function checkEcosystemFreshness(options = {}) {
 
 export function formatFreshnessMarkdown(report) {
   const lines = [
-    `# Vibes-Plug Ecosystem Freshness Report`,
+    `# Cobalt Ecosystem Freshness Report`,
     ``,
     `- **Checked At**: ${report.checkedAt}`,
     `- **Mode**: ${report.mode}`,
@@ -210,7 +210,7 @@ async function main() {
   } else if (asMarkdown) {
     console.log(formatFreshnessMarkdown(report));
   } else {
-    console.log(`\n🌐 Vibes-Plug Ecosystem Freshness Check (${report.mode}, ${report.totalChecked} packages) -> ${report.status}`);
+    console.log(`\n🌐 Cobalt Ecosystem Freshness Check (${report.mode}, ${report.totalChecked} packages) -> ${report.status}`);
     if (report.drifted.length > 0) {
       console.log('⚠️  Major version drift detected:');
       for (const d of report.drifted) {

@@ -10,9 +10,9 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PLUGIN_ROOT = path.resolve(__dirname, '..');
 const INSTALL_BIN = path.join(PLUGIN_ROOT, 'scripts', 'install.js');
-const VIBES_BIN = path.join(PLUGIN_ROOT, 'cli', 'vibes.mjs');
+const VIBES_BIN = path.join(PLUGIN_ROOT, 'cli', 'cobalt.mjs');
 
-test('npx vibes-plug (install.js) forwards guard subcommand to consumer repo and emits SARIF 2.1.0', async () => {
+test('npx cobalt (install.js) forwards guard subcommand to consumer repo and emits SARIF 2.1.0', async () => {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'vibes-consumer-dirty-'));
   try {
     await fs.mkdir(path.join(tmpDir, 'app', 'posts', '[id]'), { recursive: true });
@@ -48,7 +48,7 @@ test('npx vibes-plug (install.js) forwards guard subcommand to consumer repo and
   }
 });
 
-test('vibes guard passes clean consumer repo in consumer mode', async () => {
+test('cobalt guard passes clean consumer repo in consumer mode', async () => {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'vibes-consumer-clean-'));
   try {
     await fs.mkdir(path.join(tmpDir, 'app', 'posts', '[id]'), { recursive: true });
@@ -78,7 +78,7 @@ test('vibes guard passes clean consumer repo in consumer mode', async () => {
   }
 });
 
-test('npx vibes-plug (install.js) forwards fix subcommand to consumer repo', async () => {
+test('npx cobalt (install.js) forwards fix subcommand to consumer repo', async () => {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'vibes-consumer-fix-'));
   try {
     const cssPath = path.join(tmpDir, 'app.css');

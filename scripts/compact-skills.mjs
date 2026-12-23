@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Progressive Disclosure Skill Compactor
+ * Cobalt Progressive Disclosure Skill Compactor
  *
  * Splits the verbose secondary-language section (`## Bahasa Indonesia`) of oversized skills
  * into `skills/<name>/references/id.md` while keeping a concise bilingual summary + pointer
@@ -254,7 +254,7 @@ if (isMain) {
   const skill = skillIdx !== -1 ? args[skillIdx + 1] : null;
 
   runCompactSkills({ apply, top, skill, extractBlueprints, stripBoilerplate, minLines }).then((report) => {
-    console.log(`\n📦 Vibes-Plug Progressive Disclosure Compactor (${apply ? 'APPLY' : 'DRY-RUN'})`);
+    console.log(`\n📦 Cobalt Progressive Disclosure Compactor (${apply ? 'APPLY' : 'DRY-RUN'})`);
     console.log('------------------------------------------------------------');
     for (const r of report.results) {
       const bpTag = r.extractedBlueprints ? ` [${r.extractedBlueprints} blueprints]` : '';

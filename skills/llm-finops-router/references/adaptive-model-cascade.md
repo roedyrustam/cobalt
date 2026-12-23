@@ -1,6 +1,6 @@
 # adaptive-model-cascade (Consolidated into `llm-finops-router`)
 
-# adaptive-model-cascade — vibes-plug Skill
+# adaptive-model-cascade — cobalt Skill
 
 [English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
 

@@ -1,5 +1,5 @@
 {
-  "name": "vibes-plug",
+  "name": "cobalt",
   "version": "6.0.0",
   "description": "Cross-IDE AI engineering skills, deterministic guardrails, 30 executable verifiers, and MCP server with 160 specialized skills and 9 specialist subagents for Antigravity, Claude Code, Cursor, Windsurf, and Codex.",
   "icon": "assets/logo.png",
@@ -14,8 +14,7 @@
     "./plugin.json": "./plugin.json"
   },
   "bin": {
-    "vibes-plug": "scripts/install.js",
-    "vibes": "cli/vibes.mjs"
+    "cobalt": "cli/cobalt.mjs"
   },
   "files": [
     "index.js",
@@ -72,7 +71,7 @@
   "scripts": {
     "dev": "node scripts/studio-server.mjs --port 3000 --no-open",
     "start": "node scripts/studio-server.mjs --port 3000 --no-open",
-    "build": "node --check scripts/studio-server.mjs && node --check scripts/studio/dashboard-html.mjs && node --check scripts/studio/catalog-data.mjs && node --check scripts/studio/http-utils.mjs && node --check scripts/studio/routes/core-routes.mjs && node --check scripts/studio/routes/mcp-memory-routes.mjs && node --check scripts/studio/routes/swarm-routes.mjs && node --check scripts/studio/routes/quality-bridge-routes.mjs && node --check scripts/lib/policy-compiler.mjs && node --check scripts/lib/rule-files.mjs && node --check scripts/sync-rule-files.mjs && node --check scripts/sandbox-worker.mjs && node --check scripts/mcp/argument-validator.mjs && node --check scripts/studio/public/js/core.js && node --check scripts/studio/public/js/arsenal.js && node --check scripts/studio/public/js/ops.js && node --check scripts/studio/public/js/ecosystem.js && node --check scripts/studio/public/js/live.js && node --check cli/mcp-server.mjs && node --check cli/vibes.mjs && node --check index.mjs",
+    "build": "node --check scripts/studio-server.mjs && node --check scripts/studio/dashboard-html.mjs && node --check scripts/studio/catalog-data.mjs && node --check scripts/studio/http-utils.mjs && node --check scripts/studio/routes/core-routes.mjs && node --check scripts/studio/routes/mcp-memory-routes.mjs && node --check scripts/studio/routes/swarm-routes.mjs && node --check scripts/studio/routes/quality-bridge-routes.mjs && node --check scripts/lib/policy-compiler.mjs && node --check scripts/lib/rule-files.mjs && node --check scripts/sync-rule-files.mjs && node --check scripts/sandbox-worker.mjs && node --check scripts/mcp/argument-validator.mjs && node --check scripts/studio/public/js/core.js && node --check scripts/studio/public/js/arsenal.js && node --check scripts/studio/public/js/ops.js && node --check scripts/studio/public/js/ecosystem.js && node --check scripts/studio/public/js/live.js && node --check cli/mcp-server.mjs && node --check cli/cobalt.mjs && node --check index.mjs",
     "build:llms": "node scripts/generate-llms-txt.mjs",
     "test": "node scripts/verify-sync.mjs && node scripts/audit-graph.mjs && node scripts/validate-skills.mjs && node scripts/check-anti-slop.js --strict && node --test --test-concurrency=1 \"tests/*.test.mjs\"",
     "test:security": "node --test --test-concurrency=1 tests/studio-security.test.mjs tests/sprint0-security-hardening.test.mjs tests/sprint1-security-hooks.test.mjs",
@@ -137,7 +136,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/roedyrustam/vibes-plug.git"
+    "url": "git+https://github.com/roedyrustam/cobalt.git"
   },
   "keywords": [
     "antigravity",
@@ -190,7 +189,7 @@
   "author": "Roedy Rustam",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/roedyrustam/vibes-plug/issues"
+    "url": "https://github.com/roedyrustam/cobalt/issues"
   },
-  "homepage": "https://github.com/roedyrustam/vibes-plug#readme"
+  "homepage": "https://github.com/roedyrustam/cobalt#readme"
 }

@@ -6,7 +6,7 @@ version: "5.2.0"
 
 ---
 
-# mcp-sampling-critic — vibes-plug Skill
+# mcp-sampling-critic — cobalt Skill
 
 [English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
 

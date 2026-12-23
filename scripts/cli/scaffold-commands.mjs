@@ -13,7 +13,7 @@ export function isValidIdentifier(value) {
 export async function runInit(projectName) {
   if (!projectName || !isValidIdentifier(projectName)) {
     console.error('❌ Error: A valid alphanumeric project name is required.');
-    console.log('Usage: vibes init <project-name>');
+    console.log('Usage: cobalt init <project-name>');
     process.exit(1);
   }
 
@@ -23,7 +23,7 @@ export async function runInit(projectName) {
     console.log(`\n📂 Created project directory: ${projectName}`);
 
     const filesToCreate = {
-      'README.md': `# ${projectName}\n\nProject initialized with Vibes-Plug.\n\n## Next Steps\nAsk your AI agent to begin **Phase 1: Discovery** using the \`zero-to-prod-orchestrator\` skill.\n`,
+      'README.md': `# ${projectName}\n\nProject initialized with Cobalt.\n\n## Next Steps\nAsk your AI agent to begin **Phase 1: Discovery** using the \`zero-to-prod-orchestrator\` skill.\n`,
       'PROGRESS.md': `# 🚀 Zero to Prod - Progress Tracker\n\n- [ ] Phase 1: Discovery & PRD Architecture\n- [ ] Phase 2: Foundation & Project Structure\n- [ ] Phase 3: Database & Security Isolation\n- [ ] Phase 4: Backend & APIs\n- [ ] Phase 5: Frontend & User Interface\n- [ ] Phase 6: Testing & Quality Gate (TDD / Anti-Slop)\n- [ ] Phase 7: DevOps, Telemetry & CI/CD\n- [ ] Phase 8: Production Release & Post-Launch Validation\n`,
       'BLUEPRINT.md': `# 📐 System Blueprint & Architecture\n\n## 1. Architectural Topology\n\`\`\`\nClient (Web / Mobile) ──► Reverse Proxy / Gateway ──► Application Layer ──► Database / Cache\n\`\`\`\n\n## 2. Technology Stack Selection\n- **Runtime**: Node.js 24+ LTS / Bun 1.2+\n- **Frontend / Fullstack**: Next.js 16 App Router / React 19 / Hono\n- **Language**: TypeScript 5.8+ (Strict Mode)\n- **Styling**: Tailwind CSS v4 (@theme tokens)\n- **Database ORM**: Prisma / Drizzle ORM\n- **Testing**: Vitest + Playwright E2E\n\n## 3. Architectural Decision Records (ADRs)\n- **ADR-001**: Contract-first API schema definition with automated TypeScript client codegen.\n- **ADR-002**: Stateless session tokens with short expiration and refresh rotation.\n- **ADR-003**: Deterministic KV-Cache prompt prefixing for low-latency orchestration.\n`,
       'PRD.md': `# 📋 ${projectName} - Product Requirements Document (PRD)\n\n## 1. Executive Summary & Vision\n- **Product Name**: ${projectName}\n- **Lifecycle**: 8-Phase Zero-To-Prod Lifecycle\n- **Target Audience**: Developers and teams requiring reliable typed delivery.\n\n## 2. Core Functional Requirements\n- **F-01**: Secure identity management and session validation with RBAC.\n- **F-02**: Typed domain models with automated schema validation.\n- **F-03**: Resilient data mutations with transactional idempotency.\n- **F-04**: Real-time event propagation and responsive user interface state.\n\n## 3. Data Architecture Spec (PostgreSQL DDL)\n\`\`\`sql\nCREATE TABLE IF NOT EXISTS users (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  email VARCHAR(255) UNIQUE NOT NULL,\n  role VARCHAR(32) NOT NULL DEFAULT 'user',\n  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),\n  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n);\n\nCREATE INDEX idx_users_email ON users(email);\n\`\`\`\n\n## 4. API Interface Contract\n\`\`\`json\n{\n  "endpoint": "/api/v1/health",\n  "method": "GET",\n  "response": {\n    "status": "healthy",\n    "version": "1.0.0",\n    "timestamp": "ISO-8601"\n  }\n}\n\`\`\`\n\n## 5. Non-Functional Requirements (NFR Budgets)\n- **Latency**: P99 response time < 150ms.\n- **Quality**: Zero AI slop, zero placeholder stubs, 100% typed contracts.\n- **Accessibility**: WCAG 2.2 Level AA compliance.\n- **Security**: OWASP Top 10 hardened with atomic input sanitization.\n`
@@ -53,7 +53,7 @@ export async function runWizard(pluginRoot) {
     process.exit(1);
   }
 
-  console.log('\n🌊 Vibes-Plug Interactive Scaffolding Wizard\n');
+  console.log('\n🌊 Cobalt Interactive Scaffolding Wizard\n');
 
   try {
     const projectName = await input({
@@ -221,7 +221,7 @@ export async function runWizard(pluginRoot) {
 
     const prdTitle = `${projectName} (${archetype.toUpperCase()})`;
     const filesToCreate = {
-      'README.md': `# ${projectName}\n\nProject initialized with Vibes-Plug Wizard (${archetype.toUpperCase()} archetype).\n\n## Next Steps\nAsk your AI agent to begin **Phase 1: Discovery** using the \`zero-to-prod-orchestrator\` skill.\n`,
+      'README.md': `# ${projectName}\n\nProject initialized with Cobalt Wizard (${archetype.toUpperCase()} archetype).\n\n## Next Steps\nAsk your AI agent to begin **Phase 1: Discovery** using the \`zero-to-prod-orchestrator\` skill.\n`,
       'PROGRESS.md': `# 🚀 Zero to Prod - Progress Tracker (${archetype.toUpperCase()})\n\n- [ ] Phase 1: Discovery & PRD Architecture\n- [ ] Phase 2: Foundation & Project Structure\n- [ ] Phase 3: Database & Security Isolation\n- [ ] Phase 4: Backend & APIs\n- [ ] Phase 5: Frontend & User Interface\n- [ ] Phase 6: Testing & Quality Gate (TDD / Anti-Slop)\n- [ ] Phase 7: DevOps, Telemetry & CI/CD\n- [ ] Phase 8: Production Release & Post-Launch Validation\n`,
       'BLUEPRINT.md': `# 📐 System Blueprint & Architecture\n\n- **Archetype**: ${archetype}\n- **Frontend**: ${frontend}\n- **Backend**: ${backend}\n- **Database / ORM**: ${db}\n- **Auth**: ${auth}\n- **Payment**: ${payment}\n- **Bound AI Skills**: ${chosenSkills.join(', ')}\n`,
       'PRD.md': `# 📋 ${prdTitle} - Product Requirements Document (PRD)\n\n- **Project Name**: ${projectName}\n- **Bound Skills**: ${chosenSkills.join(', ')}\n`
@@ -240,7 +240,7 @@ export async function runBootstrap(pluginRoot, templateName, projectName) {
   const validTemplates = ['saas', 'ecommerce', 'mobile', 'api', 'fullstack', 'spec-api', 'ai-agent', 'fintech', 'cloud-native'];
   if (!templateName || !projectName) {
     console.error('❌ Error: Template name and Project name are required.');
-    console.log('Usage: vibes bootstrap <template> <project-name>');
+    console.log('Usage: cobalt bootstrap <template> <project-name>');
     console.log(`Available templates: ${validTemplates.join(', ')}`);
     process.exit(1);
   }

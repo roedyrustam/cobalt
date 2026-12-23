@@ -1,5 +1,5 @@
 /**
- * Vibes-Plug Domain Skill Packs & Smart Workspace Detector
+ * Cobalt Domain Skill Packs & Smart Workspace Detector
  * Allows installing curated 8-16 skill packs instead of flooding .agents/skills/ with all skills.
  */
 

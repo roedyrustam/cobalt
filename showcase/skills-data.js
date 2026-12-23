@@ -1,5 +1,5 @@
 /**
- * Vibes-Plug 160 Verified Skills Registry
+ * Cobalt 160 Verified Skills Registry
  * Auto-synchronized dataset for Public Web Showcase & Interactive Explorer
  */
 

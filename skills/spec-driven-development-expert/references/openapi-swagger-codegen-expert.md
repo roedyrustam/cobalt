@@ -36,7 +36,7 @@ info:
   version: 1.0.0
   description: High-scale contract-first API with strict schema validation.
 servers:
-  - url: https://api.vibesplug.internal/v1
+  - url: https://api.cobalt.internal/v1
     description: Production Cluster
 paths:
   /orders:
@@ -126,7 +126,7 @@ export default defineConfig({
 import createClient from 'openapi-fetch';
 import type { paths } from './generated/schema';
 
-export const apiClient = createClient<paths>({ baseUrl: 'https://api.vibesplug.internal/v1' });
+export const apiClient = createClient<paths>({ baseUrl: 'https://api.cobalt.internal/v1' });
 
 // Fully type-checked: parameters, request body, and responses are verified at compile-time
 export async function submitOrder(customerId: string, productId: string, quantity: number, totalCents: number) {
@@ -151,7 +151,7 @@ export async function submitOrder(customerId: string, productId: string, quantit
 ### Blue-Ocean Synergy & Anti-Commodity Protocol
 - **Mandatory Blue-Ocean Pairing**: Always compose `openapi-swagger-codegen-expert` with `autonomous-api-drift-healer`, `formal-spec-z3-verifier`, `doku-mcp-server`, `agentic-m2m-settlement`, `post-quantum-crypto-migrator` so commodity boilerplate is elevated into verified, self-healing production architecture.
 - **Anti-Commodity Mandate**: Eliminate brittle REST boilerplate: enforce OpenAPI/TypeSpec drift healing, idempotency keys, RFC 9457 Problem Details, and formal Z3 state-transition invariants.
-- **Pre-Disk Gate**: Run `vibes verify-gate` and `vibes skill auto-diff --json` to inject <350-token slices and eliminate placeholder slop.
+- **Pre-Disk Gate**: Run `cobalt verify-gate` and `cobalt skill auto-diff --json` to inject <350-token slices and eliminate placeholder slop.
 
 ---
 

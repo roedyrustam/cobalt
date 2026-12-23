@@ -132,7 +132,7 @@ export function createSseServer({
   let authToken = options.token || process.env.VIBES_MCP_TOKEN || null;
   if (!isLoopbackHost(host) && !authToken && !options.allowUnauthenticated) {
     authToken = crypto.randomBytes(32).toString('hex');
-    process.stderr.write(`[Vibes-Plug MCP Security] Non-loopback host (${host}) detected without VIBES_MCP_TOKEN. Auto-generated bearer token: ${authToken}\n`);
+    process.stderr.write(`[Cobalt MCP Security] Non-loopback host (${host}) detected without VIBES_MCP_TOKEN. Auto-generated bearer token: ${authToken}\n`);
   }
 
   const keepaliveTimer = setInterval(() => {
@@ -183,7 +183,7 @@ export function createSseServer({
       res.writeHead(200, { 'Content-Type': 'application/json' });
       const baseHealth = {
         status: 'online',
-        service: 'vibes-plug-mcp',
+        service: 'cobalt-mcp',
         version: ECOSYSTEM_META.version,
         protocolVersion: '2025-03-26',
         transport: 'streamable-http+sse',
@@ -217,7 +217,7 @@ export function createSseServer({
       if (!isAuthorizedBearer(req, authToken)) {
         res.writeHead(401, {
           'Content-Type': 'application/json',
-          'WWW-Authenticate': 'Bearer realm="vibes-plug-mcp"'
+          'WWW-Authenticate': 'Bearer realm="cobalt-mcp"'
         });
         res.end(JSON.stringify({ error: 'Unauthorized: Valid Bearer token required' }));
         return;
@@ -262,7 +262,7 @@ export function createSseServer({
       if (req.method === 'GET') {
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({
-          service: 'vibes-plug-mcp',
+          service: 'cobalt-mcp',
           version: ECOSYSTEM_META.version,
           protocolVersion: '2025-03-26',
           transport: 'streamable-http',
@@ -339,7 +339,7 @@ export function createSseServer({
     server.listen(port, host, () => {
       const addr = server.address();
       const boundPort = typeof addr === 'object' && addr ? addr.port : port;
-      process.stderr.write(`\n⚡ [Vibes-Plug Remote MCP Server v${ECOSYSTEM_META.version}] Listening on Streamable HTTP (/mcp) & SSE (/sse) at: http://${host === '0.0.0.0' ? 'localhost' : host}:${boundPort}\n`);
+      process.stderr.write(`\n⚡ [Cobalt Remote MCP Server v${ECOSYSTEM_META.version}] Listening on Streamable HTTP (/mcp) & SSE (/sse) at: http://${host === '0.0.0.0' ? 'localhost' : host}:${boundPort}\n`);
       process.stderr.write(`📡 Ready for Antigravity, Claude Desktop, Cursor, and remote AI agents.\n\n`);
       resolve({ server, port: boundPort, host, authToken });
     });

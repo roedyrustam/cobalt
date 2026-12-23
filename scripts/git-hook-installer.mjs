@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Sovereign Git Pre-Commit Hook Manager & Gate Runner
+ * Cobalt Sovereign Git Pre-Commit Hook Manager & Gate Runner
  * Installs, inspects, and executes strict pre-commit verification:
  * 1. Staged file diff inspection (git diff --cached)
  * 2. Strict Anti-Slop Directive validation (scripts/check-anti-slop.js)
@@ -25,7 +25,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PLUGIN_ROOT = path.resolve(__dirname, '..');
 
-const HOOK_MARKER = '# Installed by vibes-plug — Sovereign Anti-Slop Pre-Commit Gate';
+const HOOK_MARKER = '# Installed by cobalt — Sovereign Anti-Slop Pre-Commit Gate';
 
 /**
  * Checks Git repository status and pre-commit hook installation
@@ -59,7 +59,7 @@ export async function checkHookStatus(targetDir = process.cwd()) {
   try {
     const content = await fs.readFile(hookPath, 'utf8');
     installed = true;
-    managedByVibes = content.includes('vibes-plug') || content.includes(HOOK_MARKER);
+    managedByVibes = content.includes('cobalt') || content.includes(HOOK_MARKER);
   } catch {
     installed = false;
   }
@@ -70,7 +70,7 @@ export async function checkHookStatus(targetDir = process.cwd()) {
     managedByVibes,
     hookPath,
     message: installed
-      ? (managedByVibes ? 'Vibes-Plug pre-commit hook is ACTIVE and managed.' : 'Custom pre-commit hook exists (not managed by vibes-plug).')
+      ? (managedByVibes ? 'Cobalt pre-commit hook is ACTIVE and managed.' : 'Custom pre-commit hook exists (not managed by cobalt).')
       : 'No pre-commit hook currently installed.'
   };
 }
@@ -99,7 +99,7 @@ ${HOOK_MARKER}
 if command -v node >/dev/null 2>&1; then
   node "${installerPath}" --run || exit 1
 else
-  echo "⚠️  Node.js not found in PATH; skipping Vibes-Plug pre-commit validation."
+  echo "⚠️  Node.js not found in PATH; skipping Cobalt pre-commit validation."
 fi
 `;
 
@@ -109,12 +109,12 @@ fi
   return {
     success: true,
     hookPath: status.hookPath,
-    message: 'Vibes-Plug pre-commit hook installed successfully.'
+    message: 'Cobalt pre-commit hook installed successfully.'
   };
 }
 
 /**
- * Removes the Vibes-Plug pre-commit hook
+ * Removes the Cobalt pre-commit hook
  * @param {string} [targetDir]
  * @returns {Promise<Object>}
  */
@@ -136,7 +136,7 @@ export async function removeGitHook(targetDir = process.cwd()) {
     return {
       success: false,
       removed: false,
-      message: 'Pre-commit hook is not managed by vibes-plug; removal aborted for safety.'
+      message: 'Pre-commit hook is not managed by cobalt; removal aborted for safety.'
     };
   }
 
@@ -144,7 +144,7 @@ export async function removeGitHook(targetDir = process.cwd()) {
   return {
     success: true,
     removed: true,
-    message: 'Vibes-Plug pre-commit hook removed successfully.'
+    message: 'Cobalt pre-commit hook removed successfully.'
   };
 }
 
@@ -154,7 +154,7 @@ export async function removeGitHook(targetDir = process.cwd()) {
  * @returns {Promise<Object>}
  */
 export async function runPreCommitGate(targetDir = process.cwd()) {
-  console.log('🛡️  Vibes-Plug Sovereign Pre-Commit Gate running...');
+  console.log('🛡️  Cobalt Sovereign Pre-Commit Gate running...');
 
   let stagedRaw = '';
   try {
@@ -246,7 +246,7 @@ export async function runPreCommitGate(targetDir = process.cwd()) {
     return { success: false, passed: false, stagedCount: stagedFiles.length, violations };
   }
 
-  console.log(`✅ Vibes-Plug Pre-Commit Gate PASSED: ${stagedFiles.length} file(s) approved for commit.\n`);
+  console.log(`✅ Cobalt Pre-Commit Gate PASSED: ${stagedFiles.length} file(s) approved for commit.\n`);
   return { success: true, passed: true, stagedCount: stagedFiles.length, violations: [] };
 }
 
@@ -286,10 +286,10 @@ if (isDirectExecution) {
     });
   } else if (command === 'status') {
     checkHookStatus(targetDir).then(status => {
-      console.log('\n🪝 Vibes-Plug Git Pre-Commit Hook Status:');
+      console.log('\n🪝 Cobalt Git Pre-Commit Hook Status:');
       console.log(`  Git Repository   : ${status.isGitRepo ? 'Yes' : 'No'}`);
       console.log(`  Hook Installed   : ${status.installed ? 'Yes' : 'No'}`);
-      console.log(`  Managed by Vibes : ${status.managedByVibes ? 'Yes' : 'No'}`);
+      console.log(`  Managed by Cobalt : ${status.managedByVibes ? 'Yes' : 'No'}`);
       if (status.hookPath) {
         console.log(`  Hook Location    : ${status.hookPath}`);
       }

@@ -9,7 +9,7 @@ export const PLUGIN_ROOT = path.resolve(__dirname, '../..');
 let cachedMeta = null;
 
 /**
- * Single source of truth for Vibes-Plug runtime version, skill count, and subagent count.
+ * Single source of truth for Cobalt runtime version, skill count, and subagent count.
  * Eliminates hardcoded version/count drift across MCP server, hooks, sidecars, and audits.
  */
 export function getEcosystemMetadata(forceRefresh = false) {

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# Vibes-Plug Universal One-Line Installer (Linux / macOS / WSL)
+# Cobalt Universal One-Line Installer (Linux / macOS / WSL)
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/roedyrustam/vibes-plug/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/roedyrustam/cobalt/main/install.sh | bash
 # ==============================================================================
 
 set -euo pipefail
@@ -16,7 +16,7 @@ RESET="\033[0m"
 
 echo -e "${BOLD}${CYAN}"
 echo "╔══════════════════════════════════════════════════════════╗"
-echo "║    Vibes-Plug Local Installer                            ║"
+echo "║    Cobalt Local Installer                                ║"
 echo "║    160 Domain Skills & Native MCP Server                 ║"
 echo "╚══════════════════════════════════════════════════════════╝"
 echo -e "${RESET}"
@@ -44,7 +44,7 @@ else
 fi
 
 # 2. Determine Target Directory
-TARGET_DIR="${HOME}/.gemini/config/plugins/vibes-plug"
+TARGET_DIR="${HOME}/.gemini/config/plugins/cobalt"
 echo -e "${CYAN}📁 Target destination: ${TARGET_DIR}${RESET}"
 
 # 3. Clone or Update Repository
@@ -54,21 +54,21 @@ if [ -d "${TARGET_DIR}/.git" ]; then
 else
     echo -e "${GREEN}⬇ Cloning repository from GitHub...${RESET}"
     mkdir -p "$(dirname "${TARGET_DIR}")"
-    git clone --depth 1 https://github.com/roedyrustam/vibes-plug.git "${TARGET_DIR}"
+    git clone --depth 1 https://github.com/roedyrustam/cobalt.git "${TARGET_DIR}"
 fi
 
 # 4. Synchronize Multi-Platform Configurations
 echo -e "\n${CYAN}⚙ Synchronizing cross-IDE agent rules & MCP bridges...${RESET}"
 (cd "${TARGET_DIR}" && $RUNTIME scripts/install.js --all)
 
-# 5. Setup Global 'vibes' CLI Command Symlink
+# 5. Setup Global 'cobalt' CLI Command Symlink
 BIN_DIR="${HOME}/.local/bin"
 mkdir -p "${BIN_DIR}"
-CLI_LINK="${BIN_DIR}/vibes"
+CLI_LINK="${BIN_DIR}/cobalt"
 
 rm -f "${CLI_LINK}"
-ln -sf "${TARGET_DIR}/cli/vibes.mjs" "${CLI_LINK}"
-chmod +x "${TARGET_DIR}/cli/vibes.mjs" "${CLI_LINK}"
+ln -sf "${TARGET_DIR}/cli/cobalt.mjs" "${CLI_LINK}"
+chmod +x "${TARGET_DIR}/cli/cobalt.mjs" "${CLI_LINK}"
 
 echo -e "\n${GREEN}✓ Created CLI link at ${CLI_LINK}${RESET}"
 
@@ -78,6 +78,6 @@ if [[ ":$PATH:" != *":${BIN_DIR}:"* ]]; then
     echo "  export PATH=\"\$HOME/.local/bin:\$PATH\""
 fi
 
-echo -e "\n${BOLD}${GREEN}✨ Vibes-Plug successfully installed!${RESET}"
-echo -e "⚡ 160 domain skills & MCP server ready. Run ${BOLD}vibes help${RESET} or ${BOLD}vibes studio${RESET}."
+echo -e "\n${BOLD}${GREEN}✨ Cobalt successfully installed!${RESET}"
+echo -e "⚡ 160 domain skills & MCP server ready. Run ${BOLD}cobalt help${RESET} or ${BOLD}cobalt studio${RESET}."
 echo -e "🌐 Configured for Antigravity, Claude Code, Cursor, Codex, Windsurf, Cline, Trae, Kimi, and Kiro.\n"

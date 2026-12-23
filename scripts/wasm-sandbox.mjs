@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Ephemeral Micro-Sandbox Engine (2026 Edition)
+ * Cobalt Ephemeral Micro-Sandbox Engine (2026 Edition)
  *
  * Part of the Superintelligence Engineering Substrate.
  * Provides isolated execution for AI-generated code, regex evaluation,
@@ -413,7 +413,7 @@ async function main() {
   const args = process.argv.slice(2);
   if (args.length === 0 || args.includes('--help') || args.includes('-h')) {
     console.log(`
-🌊 Vibes-Plug Ephemeral Micro-Sandbox Engine (2026 Edition)
+🌊 Cobalt Ephemeral Micro-Sandbox Engine (2026 Edition)
 Usage:
   node scripts/wasm-sandbox.mjs <file-path|code-string> [--timeout <ms>]
   node scripts/wasm-sandbox.mjs --verify <file-path|code-string>

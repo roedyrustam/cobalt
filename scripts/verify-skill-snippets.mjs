@@ -143,7 +143,7 @@ const isMain = process.argv[1] && (
 
 if (isMain) {
   verifyAllSkillSnippets().then((report) => {
-    console.log(`\n🧪 [Vibes-Plug] Executable Code-Block Smoke Tester (${report.totalSkills} Skills)`);
+    console.log(`\n🧪 [Cobalt] Executable Code-Block Smoke Tester (${report.totalSkills} Skills)`);
     console.log(`----------------------------------------------------------------`);
     console.log(`Skills Scanned     : ${report.totalSkills}`);
     console.log(`Code Blocks Tested : ${report.totalBlocks}`);

@@ -72,7 +72,7 @@ bot.command('start', async (ctx) => {
     .text('📦 Check Order', 'action_order')
     .text('💬 Human Support', 'action_support')
     .row()
-    .url('🌐 Open Web App', 'https://vibesplug.internal/app');
+    .url('🌐 Open Web App', 'https://cobalt.internal/app');
 
   await ctx.reply(`Hello ${ctx.from?.first_name}! How can I assist you today?`, {
     reply_markup: keyboard,

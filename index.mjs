@@ -1,5 +1,5 @@
 /**
- * Vibes Plug - ESM Dual Entrypoint
+ * Cobalt - ESM Dual Entrypoint
  * Universal AI Plugin with 160 Specialized Skills & 9 Autonomous Subagents
  */
 
@@ -16,7 +16,7 @@ export const version = pluginJson.version;
 export const description = pluginJson.description;
 export const author = pluginJson.author;
 export const license = pluginJson.license;
-export const platforms = pluginJson.platforms || pluginJson.extensions?.['org.vibesplug.platforms'];
+export const platforms = pluginJson.platforms || pluginJson.extensions?.['org.cobalt.platforms'];
 export const pluginRoot = path.resolve(__dirname);
 export const skillsPath = path.resolve(__dirname, 'skills');
 export const agentsPath = path.resolve(__dirname, 'agents');

@@ -1,6 +1,6 @@
 # context-window-engineer (Consolidated into `kv-cache-prefix-optimizer`)
 
-# context-window-engineer — vibes-plug Skill
+# context-window-engineer — cobalt Skill
 
 [English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
 

@@ -6,7 +6,7 @@ version: "5.2.0"
 
 ---
 
-# ai-code-review-autonomous — vibes-plug Skill
+# ai-code-review-autonomous — cobalt Skill
 
 [English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Unified Pre-Flight Doctor
+ * Cobalt Unified Pre-Flight Doctor
  * Runs all ecosystem integrity, graph, anti-slop, bloat, and tarball checks in one command.
  *
  * Usage:
@@ -87,7 +87,7 @@ async function main() {
   if (jsonMode) {
     console.log(JSON.stringify(report, null, 2));
   } else {
-    console.log(`\n🩺 Vibes-Plug Unified Doctor (v${report.version} • ${report.totalSkills} skills • ${report.totalSubagents} subagents)`);
+    console.log(`\n🩺 Cobalt Unified Doctor (v${report.version} • ${report.totalSkills} skills • ${report.totalSubagents} subagents)`);
     console.log('------------------------------------------------------------------------');
     for (const r of results) {
       const icon = r.passed ? '✅' : '❌';

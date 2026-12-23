@@ -200,7 +200,7 @@ test('Studio Server P0/P1 Security & Integrity Suite', async (t) => {
 
     const traversalRes = await sendRawRequest({ port, path: '/showcase/../../package.json' });
     assert.ok(traversalRes.status === 400 || traversalRes.status === 404);
-    assert.doesNotMatch(traversalRes.body, /"vibes-plug"/);
+    assert.doesNotMatch(traversalRes.body, /"cobalt"/);
 
     const recipesRes = await sendRawRequest({ port, path: '/api/recipes' });
     assert.equal(recipesRes.status, 200);
@@ -327,7 +327,7 @@ test('Studio Server P0/P1 Security & Integrity Suite', async (t) => {
 
   await t.test('exports consistent dual-entry metadata via index.mjs', async () => {
     const esm = await import('../index.mjs');
-    assert.equal(esm.name, 'vibes-plug');
+    assert.equal(esm.name, 'cobalt');
     assert.equal(esm.version, '6.0.0');
     assert.equal(esm.default.version, '6.0.0');
   });

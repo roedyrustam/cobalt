@@ -5,7 +5,7 @@ author: "Roedy Rustam"
 version: "5.2.0"
 ---
 
-# Apple Ecosystem Expert — vibes-plug Skill
+# Apple Ecosystem Expert — cobalt Skill
 
 [English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
 

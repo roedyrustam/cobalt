@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Headless Concurrent Swarm Dispatcher (2026 Edition)
+ * Cobalt Headless Concurrent Swarm Dispatcher (2026 Edition)
  * 
  * Coordinates asynchronous, non-blocking multi-agent execution across the skill registry
  * and 9 native specialist subagents. Dispatches parallel workers with concurrency throttling,
@@ -10,7 +10,7 @@
  * 
  * Usage:
  *   node scripts/swarm-dispatcher.mjs "<task>" [--concurrency 3] [--reasoning deep] [--json]
- *   vibes swarm:dispatch "<task>" [--concurrency 3]
+ *   cobalt swarm:dispatch "<task>" [--concurrency 3]
  */
 
 import fs from 'node:fs/promises';
@@ -550,7 +550,7 @@ async function main() {
 
   console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║   Vibes-Plug Headless Concurrent Swarm Dispatcher        ║
+║   Cobalt Headless Concurrent Swarm Dispatcher        ║
 ╚══════════════════════════════════════════════════════════╝
 `);
   result.traceLogs.forEach(line => console.log(line));

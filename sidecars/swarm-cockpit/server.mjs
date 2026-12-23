@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Swarm Cockpit Sidecar Server
+ * Cobalt Swarm Cockpit Sidecar Server
  * Autonomous AI Agent Swarm & Studio Cockpit for Antigravity Auxiliary Pane
  */
 
@@ -28,7 +28,7 @@ const FALLBACK_MEMORY_DIR = path.join(PLUGIN_ROOT, '.agents/memory');
 const DEFAULT_PORT = parseInt(process.env.ANTIGRAVITY_SIDECAR_WEB_PORT || process.env.PORT || '53888', 10);
 const DEFAULT_HOST = '127.0.0.1';
 
-// Pre-load official Vibes-Plug icon
+// Pre-load official Cobalt icon
 let iconDataUrl = '';
 try {
   const iconPath = path.join(PLUGIN_ROOT, 'assets/icon.png');
@@ -36,7 +36,7 @@ try {
     iconDataUrl = `data:image/png;base64,${fs.readFileSync(iconPath).toString('base64')}`;
   }
 } catch (iconErr) {
-  process.stderr.write(`[Vibes Swarm Cockpit] Failed to load icon: ${iconErr.message}\n`);
+  process.stderr.write(`[Cobalt Swarm Cockpit] Failed to load icon: ${iconErr.message}\n`);
 }
 
 function createInitialAgentStates() {
@@ -61,7 +61,7 @@ function readSwarmState() {
       return JSON.parse(fs.readFileSync(busFile, 'utf8'));
     }
   } catch (err) {
-    process.stderr.write(`[Vibes Swarm Cockpit] Swarm state read error: ${err.message}\n`);
+    process.stderr.write(`[Cobalt Swarm Cockpit] Swarm state read error: ${err.message}\n`);
   }
   return { activeSwarms: {}, eventBuffer: [] };
 }
@@ -73,7 +73,7 @@ function readBlackboardState() {
       return JSON.parse(fs.readFileSync(bbFile, 'utf8'));
     }
   } catch (err) {
-    process.stderr.write(`[Vibes Swarm Cockpit] Blackboard state read error: ${err.message}\n`);
+    process.stderr.write(`[Cobalt Swarm Cockpit] Blackboard state read error: ${err.message}\n`);
   }
   return { entries: {}, auto_swarm: true };
 }
@@ -285,7 +285,7 @@ export function renderHtml(activeSwarmRun = null) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vibes Swarm Cockpit</title>
+  <title>Cobalt Swarm Cockpit</title>
   ${iconDataUrl ? `<link rel="icon" type="image/png" href="${iconDataUrl}">` : ''}
   <style>
     :root {
@@ -662,9 +662,9 @@ export function renderHtml(activeSwarmRun = null) {
 <body>
   <div class="header">
     <div class="brand">
-      ${iconDataUrl ? `<img src="${iconDataUrl}" class="brand-logo-img" alt="VibesPlug" />` : `<div class="brand-logo">V</div>`}
+      ${iconDataUrl ? `<img src="${iconDataUrl}" class="brand-logo-img" alt="Cobalt" />` : `<div class="brand-logo">V</div>`}
       <div>
-        <div class="brand-title">Vibes Swarm Cockpit</div>
+        <div class="brand-title">Cobalt Swarm Cockpit</div>
         <div class="brand-sub tabular-nums">v${ECOSYSTEM_META.version} • ${ECOSYSTEM_META.skillCount} Skills • ${ECOSYSTEM_META.subagentCount} Subagents</div>
       </div>
     </div>
@@ -1052,7 +1052,7 @@ export function createSidecarServer() {
             reasoning: payload.reasoning || 'balanced',
             stepMs
           }).catch(runErr => {
-            process.stderr.write(`[Vibes Swarm Cockpit] Dispatch error: ${runErr.message}\n`);
+            process.stderr.write(`[Cobalt Swarm Cockpit] Dispatch error: ${runErr.message}\n`);
           });
 
           res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -1094,7 +1094,7 @@ export function startSidecarServer(options = {}) {
       const actualPort = typeof addr === 'object' && addr ? addr.port : port;
       const url = `http://${host}:${actualPort}`;
       if (!options.silent) {
-        console.log(`[Vibes Swarm Cockpit] Running on ${url}`);
+        console.log(`[Cobalt Swarm Cockpit] Running on ${url}`);
       }
       resolve({ server, controller, port: actualPort, host, url });
     });
@@ -1108,7 +1108,7 @@ const isDirectExecution = process.argv[1] && (
 
 if (isDirectExecution) {
   startSidecarServer().catch(err => {
-    console.error(`[Vibes Swarm Cockpit] Fatal startup error: ${err.message}`);
+    console.error(`[Cobalt Swarm Cockpit] Fatal startup error: ${err.message}`);
     process.exit(1);
   });
 }

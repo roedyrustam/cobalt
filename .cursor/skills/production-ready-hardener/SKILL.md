@@ -28,7 +28,7 @@ version: "5.2.0"
 
 
 ### Description
-The **Production-Ready Hardener** is a master orchestrator skill that combines and delegates to all relevant vibes-plug skills to ensure your application is rock-solid, secure, performant, and production-grade before deployment. It acts as a comprehensive pre-production checklist that leaves no stone unturned — from frontend polish to backend resilience, from data security to observability.
+The **Production-Ready Hardener** is a master orchestrator skill that combines and delegates to all relevant cobalt skills to ensure your application is rock-solid, secure, performant, and production-grade before deployment. It acts as a comprehensive pre-production checklist that leaves no stone unturned — from frontend polish to backend resilience, from data security to observability.
 
 This skill does NOT replace individual skills — it **coordinates** them into a structured, phased audit-and-hardening workflow.
 

@@ -23,8 +23,8 @@ function extractEmbeddedActionScript(actionYaml) {
 async function createTempGitRepo(prefix) {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), prefix));
   execFileSync('git', ['init'], { cwd: dir, stdio: 'ignore' });
-  execFileSync('git', ['config', 'user.email', 'ci@vibes-plug.test'], { cwd: dir, stdio: 'ignore' });
-  execFileSync('git', ['config', 'user.name', 'Vibes CI'], { cwd: dir, stdio: 'ignore' });
+  execFileSync('git', ['config', 'user.email', 'ci@cobalt.test'], { cwd: dir, stdio: 'ignore' });
+  execFileSync('git', ['config', 'user.name', 'Cobalt CI'], { cwd: dir, stdio: 'ignore' });
   await fs.writeFile(path.join(dir, 'README.md'), '# temp repo\n', 'utf8');
   execFileSync('git', ['add', '.'], { cwd: dir, stdio: 'ignore' });
   execFileSync('git', ['commit', '-m', 'init'], { cwd: dir, stdio: 'ignore' });

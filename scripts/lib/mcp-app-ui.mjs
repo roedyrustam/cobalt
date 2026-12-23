@@ -1,5 +1,5 @@
 /**
- * Vibes-Plug Native MCP App UI Renderer (Zero-Dependency Interactive HTML + MCP Apps Bridge)
+ * Cobalt Native MCP App UI Renderer (Zero-Dependency Interactive HTML + MCP Apps Bridge)
  * Produces interactive HTML views for MCP `ui://vibes/*` resources rendered inside
  * Antigravity, Claude Desktop, and Cursor inline/side-pane MCP App hosts.
  */
@@ -85,7 +85,7 @@ export function renderMcpAppCockpitHtml(state = {}) {
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Vibes-Plug Swarm Cockpit v${escapeHtml(ECOSYSTEM_META.version)}</title>
+<title>Cobalt Swarm Cockpit v${escapeHtml(ECOSYSTEM_META.version)}</title>
 <style>
   :root {
     --bg: #0b0d12; --card: #121620; --border: #232a3a;
@@ -116,7 +116,7 @@ export function renderMcpAppCockpitHtml(state = {}) {
 </head>
 <body>
   <div class="header">
-    <div class="title">Vibes-Plug Swarm Cockpit</div>
+    <div class="title">Cobalt Swarm Cockpit</div>
     <span class="badge" id="active-profile-badge">v${escapeHtml(ECOSYSTEM_META.version)} • Profile: ${activeProfile}</span>
   </div>
   <div class="grid">
@@ -170,7 +170,7 @@ export function renderMcpAppAuditHtml(summary = {}) {
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Vibes-Plug Verification Gate Report</title>
+<title>Cobalt Verification Gate Report</title>
 <style>
   :root { --bg: #0b0d12; --card: #121620; --border: #232a3a; --text: #e6ebf5; --muted: #8b95a7; --accent: #06b6d4; --ok: #10b981; --warn: #f59e0b; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -194,7 +194,7 @@ export function renderMcpAppAuditHtml(summary = {}) {
       <div class="score">${score}/100</div>
       <button type="button" onclick="window.vibesMcpBridge.callTool('vibes_verify_gate', { target: 'index.js' })">Re-run Verify Gate</button>
     </div>
-    <div class="sub">Vibes-Plug v${escapeHtml(ECOSYSTEM_META.version)} • Anti-Slop &amp; Guardrail Report</div>
+    <div class="sub">Cobalt v${escapeHtml(ECOSYSTEM_META.version)} • Anti-Slop &amp; Guardrail Report</div>
     <div class="controls">
       <button type="button" onclick="window.filterAuditItems('all')">All (${violations.length})</button>
       <button type="button" onclick="window.filterAuditItems('error')">Errors</button>

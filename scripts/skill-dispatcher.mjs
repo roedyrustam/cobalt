@@ -859,14 +859,14 @@ if (isMain) {
   if (!firstPositional || rawArgs.includes('--help') || rawArgs.includes('-h')) {
     console.log(`
 ╔══════════════════════════════════════════════════════════════════════════════╗
-║     ⚡ Vibes-Plug Universal Skill-as-a-Tool (SaaT) Dispatcher (v${ECOSYSTEM_META.version})       ║
+║     ⚡ Cobalt Universal Skill-as-a-Tool (SaaT) Dispatcher (v${ECOSYSTEM_META.version})       ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 
 Usage:
-  vibes skill exec <skill-name> <action> [--file=<path>] [--lang=<lang>] [--payload='<json>'] [--format=json|table|pretty]
-  vibes skill chain <recipe-name> [--payload='<json>'] [--format=json|pretty]
-  vibes skill compile-slices [--json]
-  vibes skill matrix [--json]
+  cobalt skill exec <skill-name> <action> [--file=<path>] [--lang=<lang>] [--payload='<json>'] [--format=json|table|pretty]
+  cobalt skill chain <recipe-name> [--payload='<json>'] [--format=json|pretty]
+  cobalt skill compile-slices [--json]
+  cobalt skill matrix [--json]
 
 Supported Actions:
   • blueprint    — Extract executable code blueprints, connected skills, & capabilities

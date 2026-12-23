@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Autonomous A2A Agent Card Generator (2026 Edition)
+ * Cobalt Autonomous A2A Agent Card Generator (2026 Edition)
  * 
  * Generates official RFC-A2A compliant Agent Cards (/.well-known/agent.json)
  * enabling federated discovery, cross-framework agent handshakes, and
@@ -74,7 +74,7 @@ export async function generateA2ACard(options = {}) {
   const skillCount = skillsList.length || ECOSYSTEM_META.skillCount;
   const card = {
     $schema: 'https://a2a-protocol.org/schemas/v1/agent-card.json',
-    name: 'vibes-plug-swarm-master',
+    name: 'cobalt-swarm-master',
     description: `Universal ${skillCount}-Skill Autonomous Multi-Agent Swarm & SaaT Superintelligence Substrate`,
     url: hostUrl,
     version: ECOSYSTEM_META.version,
@@ -96,7 +96,7 @@ export async function generateA2ACard(options = {}) {
       subagentsCount: subagents.length,
       author: 'Roedy Rustam',
       license: 'MIT',
-      repository: 'https://github.com/roedyrustam/vibes-plug'
+      repository: 'https://github.com/roedyrustam/cobalt'
     },
     subagents,
     skills: a2aSkills,
@@ -140,7 +140,7 @@ async function main() {
 
   console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║    🤖 Vibes-Plug Autonomous A2A Agent Card Generator     ║
+║    🤖 Cobalt Autonomous A2A Agent Card Generator     ║
 ║    RFC-A2A Protocol & Cross-Framework Swarm Discovery    ║
 ╚══════════════════════════════════════════════════════════╝
 `);

@@ -1,8 +1,8 @@
 <div align="center">
 
-# ⚡ VibesPlug vs The Competition
+# ⚡ Cobalt vs The Competition
 
-**How does VibesPlug Pro compare to other AI coding agent tools?**
+**How does Cobalt Pro compare to other AI coding agent tools?**
 
 *Last updated: December 2026 • v5.2.0 (160 Skills)*
 </div>
@@ -13,7 +13,7 @@
 
 | Tool | Best For | Limitation |
 |:---|:---|:---|
-| **⚡ VibesPlug Pro** | **Full lifecycle autonomous development with 160 domain-specialist skills** | Newer project, growing community |
+| **⚡ Cobalt Pro** | **Full lifecycle autonomous development with 160 domain-specialist skills** | Newer project, growing community |
 | `@primeinc/swarm` | Simple swarm coordination via `/swarm` command | Limited skill depth, no domain specialization |
 | `aiwg` (AI Workgroup CLI) | Role-based SDLC governance | No skill ecosystem, no anti-slop engine |
 | `@phnx-labs/agents-cli` | Unified multi-agent CLI management | No domain expertise, no quality gates |
@@ -29,7 +29,7 @@
 
 ### 🏗️ Architecture & Orchestration
 
-| Feature | VibesPlug Pro | @primeinc/swarm | aiwg | Karpathy Rules | Mastra | LangGraph.js |
+| Feature | Cobalt Pro | @primeinc/swarm | aiwg | Karpathy Rules | Mastra | LangGraph.js |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|
 | **Multi-Agent Swarm Director** | ✅ 3 topologies | ✅ Basic | ✅ | ❌ | ✅ | ✅ |
 | **Specialized Domain Skills** | ✅ **160 skills** | ❌ ~5 | ❌ | ❌ | ❌ | ❌ |
@@ -41,7 +41,7 @@
 
 ### 🎨 Frontend & UI/UX Coverage
 
-| Feature | VibesPlug Pro | Others |
+| Feature | Cobalt Pro | Others |
 |:---|:---:|:---:|
 | React 19 / Next.js 16 Expert | ✅ Dedicated skill | ❌ Generic prompts |
 | Tailwind CSS v4 Expert | ✅ CSS-first, @theme | ❌ |
@@ -56,7 +56,7 @@
 
 ### ⚙️ Backend & Systems
 
-| Feature | VibesPlug Pro | Others |
+| Feature | Cobalt Pro | Others |
 |:---|:---:|:---:|
 | Node.js / Bun / Deno Expert | ✅ 3 dedicated | ❌ Generic |
 | Python Expert (FastAPI, Pydantic v2) | ✅ | ❌ |
@@ -69,7 +69,7 @@
 
 ### 🤖 AI, LLM & MCP Integration
 
-| Feature | VibesPlug Pro | Mastra | LangGraph.js | Vercel AI SDK |
+| Feature | Cobalt Pro | Mastra | LangGraph.js | Vercel AI SDK |
 |:---|:---:|:---:|:---:|:---:|
 | LLM Integration Expert | ✅ | ✅ | ✅ | ✅ |
 | MCP Server Architect | ✅ | ❌ | ❌ | ❌ |
@@ -85,7 +85,7 @@
 
 ### 💸 SaaS, FinTech & Payments
 
-| Feature | VibesPlug Pro | Others |
+| Feature | Cobalt Pro | Others |
 |:---|:---:|:---:|
 | SaaS Architecture (0-to-1, 1-to-N) | ✅ | ❌ |
 | Multi-Tenant RLS | ✅ | ❌ |
@@ -97,7 +97,7 @@
 
 ### 🛡️ Quality, Security & Anti-Slop
 
-| Feature | VibesPlug Pro | Karpathy Rules | Others |
+| Feature | Cobalt Pro | Karpathy Rules | Others |
 |:---|:---:|:---:|:---:|
 | **Anti-Slop Engine (38 rules)** | ✅ **Industry first** | ⚠️ Basic guardrails | ❌ |
 | Autonomous TDD Debugger | ✅ | ❌ | ❌ |
@@ -111,7 +111,7 @@
 
 ### 🌐 IDE & Platform Support
 
-| Platform | VibesPlug Pro | @primeinc/swarm | aiwg | Karpathy Rules |
+| Platform | Cobalt Pro | @primeinc/swarm | aiwg | Karpathy Rules |
 |:---|:---:|:---:|:---:|:---:|
 | **Antigravity (AGY)** | ✅ `AGENTS.md` | ❌ | ❌ | ❌ |
 | **Claude Code** | ✅ `CLAUDE.md` | ✅ | ✅ | ✅ |
@@ -124,9 +124,9 @@
 
 ### 🧰 Developer Tooling
 
-| Feature | VibesPlug Pro | Others |
+| Feature | Cobalt Pro | Others |
 |:---|:---:|:---:|
-| CLI (`vibes` command) | ✅ Full CLI suite | ⚠️ Basic |
+| CLI (`cobalt` command) | ✅ Full CLI suite | ⚠️ Basic |
 | Skill Validator (`validate-skills`) | ✅ | ❌ |
 | Anti-Slop Scanner | ✅ | ❌ |
 | Benchmark Suite | ✅ | ❌ |
@@ -142,7 +142,7 @@
 
 ## Numbers at a Glance
 
-| Metric | VibesPlug Pro | @primeinc/swarm | aiwg | Karpathy Rules |
+| Metric | Cobalt Pro | @primeinc/swarm | aiwg | Karpathy Rules |
 |:---|:---:|:---:|:---:|:---:|
 | **Domain Skills** | **160** | ~5 | ~10 | 1 file |
 | **Native Subagents** | **9** | 0 | ~3 | 0 |
@@ -156,7 +156,7 @@
 
 ## When to Choose What
 
-### Choose VibesPlug Pro When:
+### Choose Cobalt Pro When:
 - You want a **complete AI-powered development studio** with 160 domain specialists
 - You need **multi-IDE portability** (Antigravity, Cursor, Claude Code, Codex, Windsurf, Trae)
 - You want **zero AI slop** — the only tool with a 38-rule anti-slop enforcement engine
@@ -176,16 +176,16 @@
 
 ```bash
 # One command to get started
-npx vibes-plug init
+npx cobalt init
 
 # Or install globally
-npm i -g vibes-plug && vibes init
+npm i -g cobalt && cobalt init
 ```
 
 ---
 
 <div align="center">
 
-**[⭐ Star on GitHub](https://github.com/roedyrustam/vibes-plug)** • **[📖 Full Catalog](CATALOG.md)** • **[📋 Changelog](CHANGELOG.md)**
+**[⭐ Star on GitHub](https://github.com/roedyrustam/cobalt)** • **[📖 Full Catalog](CATALOG.md)** • **[📋 Changelog](CHANGELOG.md)**
 
 </div>

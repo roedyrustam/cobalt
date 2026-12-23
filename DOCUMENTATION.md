@@ -1,5 +1,5 @@
 # 📚 System Architecture & Component Documentation
-**System**: `vibes-plug` Skill-as-a-Tool (SaaT) Engine  
+**System**: `cobalt` Skill-as-a-Tool (SaaT) Engine  
 **Release**: 6.0.0  
 
 ---
@@ -17,7 +17,7 @@ The architecture operates across three synchronized execution tiers:
                   ┌─────────────────┴─────────────────┐
                   ▼                                   ▼
         [1. FastMCP Interface]              [2. CLI Tool Engine]
-         (cli/mcp-server.mjs)                 (cli/vibes.mjs)
+         (cli/mcp-server.mjs)                 (cli/cobalt.mjs)
                   │                                   │
                   └─────────────────┬─────────────────┘
                                     ▼
@@ -40,16 +40,16 @@ The architecture operates across three synchronized execution tiers:
 ## 2. Directory Layout & Module Responsibilities
 
 ```
-vibes-plug/
+cobalt/
 ├── bin/
 │   ├── mcp-server.mjs              # FastMCP server exposing vibes_* tools & vibes_skill_dispatch
-│   └── vibes.mjs                   # CLI interface (init, doctor, skill exec/chain/slice, test, guard)
+│   └── cobalt.mjs                   # CLI interface (init, doctor, skill exec/chain/slice, test, guard)
 ├── scripts/
 │   ├── skill-dispatcher.mjs        # Universal SaaT runtime, model-adaptive tier shaping & verifier runner
 │   ├── lib/
 │   │   ├── workspace-profile.mjs   # Zero-config .vibesrc.json workspace profile & git-diff auto-prune
 │   │   └── local-guardrails.mjs    # Project-local declarative guardrails (.vibes/local-rules.json)
-│   ├── eval-ab.mjs                 # A/B outcome benchmark (Baseline vs Vibes-Plug across 12 2026 traps)
+│   ├── eval-ab.mjs                 # A/B outcome benchmark (Baseline vs Cobalt across 12 2026 traps)
 │   ├── check-ecosystem-freshness.mjs # 30-package npm & framework drift monitor (--offline/--markdown)
 │   ├── supercharge-all-skills.mjs  # Sovereign Skill Supercharger across all 160 skills
 │   ├── compile-skill-slices.mjs    # Pre-compiles <350-token micro-slices to .skill-slices.json
@@ -81,7 +81,7 @@ vibes-plug/
 
 ## 3. Communication & Execution Lifecycle
 
-1. **Invocation**: Agent receives request (e.g. "Validate database migration") and calls `vibes_skill_dispatch({ skill: 'database-orm-expert', action: 'eval', payload: { sql: "..." } })` or CLI `vibes db eval`.
+1. **Invocation**: Agent receives request (e.g. "Validate database migration") and calls `vibes_skill_dispatch({ skill: 'database-orm-expert', action: 'eval', payload: { sql: "..." } })` or CLI `cobalt db eval`.
 2. **Dispatch & Validation**: `scripts/skill-dispatcher.mjs` validates inputs against typed schema contracts.
 3. **Engine Execution**: Adapter performs in-memory analysis without writing intermediate temporary junk files.
 4. **Invariant Gate**: Output is evaluated against strict Anti-Slop criteria (no dummy mocks, complete solutions).

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Universal Cross-IDE State Bridge (2026 Edition)
+ * Cobalt Universal Cross-IDE State Bridge (2026 Edition)
  * 
  * Synchronizes multi-agent swarm rules, episodic memory checkpoints, and prompt
  * caching prefixes across all major AI coding platforms:
@@ -16,7 +16,7 @@
  *   node scripts/cross-ide-bridge.mjs status
  *   node scripts/cross-ide-bridge.mjs sync [--target all|claude|cursor|codex|windsurf]
  *   node scripts/cross-ide-bridge.mjs bundle [--output CONTEXT_BUNDLE.md]
- *   vibes bridge [status|sync|bundle]
+ *   cobalt bridge [status|sync|bundle]
  * 
  * @author Roedy Rustam
  * @version 6.0.0
@@ -46,21 +46,21 @@ export const SUPPORTED_PLATFORMS = {
     name: 'Anthropic Claude Code',
     files: ['CLAUDE.md'],
     rulesDir: '.claude/rules',
-    ruleFile: '.claude/rules/vibes-plug-core.md'
+    ruleFile: '.claude/rules/cobalt-core.md'
   },
   cursor: {
     id: 'cursor',
     name: 'Cursor IDE',
     files: ['.cursorrules'],
     rulesDir: '.cursor/rules',
-    ruleFile: '.cursor/rules/vibes-plug-core.mdc'
+    ruleFile: '.cursor/rules/cobalt-core.mdc'
   },
   codex: {
     id: 'codex',
     name: 'OpenAI Codex',
     files: ['CODEX.md'],
     rulesDir: '.codex/rules',
-    ruleFile: '.codex/rules/vibes-plug-core.md'
+    ruleFile: '.codex/rules/cobalt-core.md'
   },
   windsurf: {
     id: 'windsurf',
@@ -342,8 +342,8 @@ export async function generateContextBundle(targetDir = process.cwd()) {
     memorySummary = `<!-- Episodic memory clean (${err.code || 'uninitialized'}) -->`;
   }
 
-  return `<!-- VIBES-PLUG UNIVERSAL CONTEXT BUNDLE -->
-# 🌊 Vibes-Plug Sovereign Context Bundle (2026 Edition)
+  return `<!-- COBALT UNIVERSAL CONTEXT BUNDLE -->
+# 🌊 Cobalt Sovereign Context Bundle (2026 Edition)
 > **Active Architecture:** ${ECOSYSTEM_META.skillCount}-Skill Multi-Agent Swarm with Zero Tech Debt
 > **Generated:** ${new Date().toISOString()}
 
@@ -442,7 +442,7 @@ async function main() {
     const report = await checkBridgeStatus(targetDir);
     console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║    🌉 Vibes-Plug Universal Cross-IDE State Bridge        ║
+║    🌉 Cobalt Universal Cross-IDE State Bridge        ║
 ║    Multi-Platform Agent Synchronization Status           ║
 ╚══════════════════════════════════════════════════════════╝
 `);
@@ -547,11 +547,11 @@ async function main() {
       if (!parity.inSync && sub === 'check') process.exit(1);
       return;
     }
-    console.error('Usage: vibes bridge policy [compile|check] [--dir <dir>] [--dry-run] [--json]');
+    console.error('Usage: cobalt bridge policy [compile|check] [--dir <dir>] [--dry-run] [--json]');
     process.exit(1);
   }
 
-  console.log('Usage: vibes bridge [status|sync|check|policy|bundle] [--dir <dir>] [--target all|auto|claude|cursor|codex|windsurf|cline|trae|kimi|kiro]');
+  console.log('Usage: cobalt bridge [status|sync|check|policy|bundle] [--dir <dir>] [--target all|auto|claude|cursor|codex|windsurf|cline|trae|kimi|kiro]');
 }
 
 if (process.argv[1] && process.argv[1].endsWith('cross-ide-bridge.mjs')) {

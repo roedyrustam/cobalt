@@ -7,18 +7,18 @@
 <a name="english"></a>
 ## English
 
-Thank you for contributing to **Vibes Plug**! This guide is designed to make it easy for you if you have *forked* this repository on GitHub to add or update *skills* according to proper standards.
+Thank you for contributing to **Cobalt**! This guide is designed to make it easy for you if you have *forked* this repository on GitHub to add or update *skills* according to proper standards.
 
 ### Contribution Flow (Step-by-Step)
 
 #### 1. Sync Your Local Repository
 Ensure your local repository is connected to the main repository (*upstream*) to get the latest updates.
 
-If you haven't added the main repository as an *upstream* remote, run the following command in your terminal/PowerShell inside the `vibes-plug` directory:
+If you haven't added the main repository as an *upstream* remote, run the following command in your terminal/PowerShell inside the `cobalt` directory:
 
 ```bash
 # Add upstream remote
-git remote add upstream https://github.com/roedyrustam/vibes-plug.git
+git remote add upstream https://github.com/roedyrustam/cobalt.git
 ```
 
 Before you start creating a new skill, sync your local `main` branch with upstream:
@@ -98,11 +98,11 @@ git push origin feat/add-skill-<skill-name>
 ```
 
 #### 7. Create a Pull Request (PR)
-1. Open your forked repository page on GitHub (e.g., `https://github.com/username/vibes-plug`).
+1. Open your forked repository page on GitHub (e.g., `https://github.com/username/cobalt`).
 2. Click the **"Compare & pull request"** button.
 3. Provide a clear description of the purpose, domain, and utility of the skill you added.
 4. Verify that the GitHub Actions CI (`anti-slop-gate` and `test`) passes.
-5. Submit your Pull Request (PR) to the `main` branch of the original repository (`roedyrustam/vibes-plug`).
+5. Submit your Pull Request (PR) to the `main` branch of the original repository (`roedyrustam/cobalt`).
 
 ### Contributor License Agreement (CLA)
 All contributors must sign the Contributor License Agreement before their pull request can be merged.
@@ -122,18 +122,18 @@ All contributors must sign the Contributor License Agreement before their pull r
 <a name="bahasa-indonesia"></a>
 ## Bahasa Indonesia
 
-Terima kasih telah berkontribusi ke **Vibes Plug**! Panduan ini dirancang khusus untuk mempermudah Anda yang telah melakukan *fork* repositori ini di GitHub agar dapat menambahkan atau memperbarui *skills* dengan standar yang sesuai.
+Terima kasih telah berkontribusi ke **Cobalt**! Panduan ini dirancang khusus untuk mempermudah Anda yang telah melakukan *fork* repositori ini di GitHub agar dapat menambahkan atau memperbarui *skills* dengan standar yang sesuai.
 
 ### Alur Kontribusi (Step-by-Step)
 
 #### 1. Sinkronisasi Repositori Lokal Anda
 Pastikan repositori lokal Anda terhubung dengan repositori utama (*upstream*) agar selalu mendapatkan pembaruan terbaru.
 
-Jika Anda belum menambahkan repositori utama sebagai *upstream*, jalankan perintah berikut di terminal/PowerShell di dalam direktori `vibes-plug`:
+Jika Anda belum menambahkan repositori utama sebagai *upstream*, jalankan perintah berikut di terminal/PowerShell di dalam direktori `cobalt`:
 
 ```bash
 # Tambahkan remote upstream
-git remote add upstream https://github.com/roedyrustam/vibes-plug.git
+git remote add upstream https://github.com/roedyrustam/cobalt.git
 ```
 
 Sebelum mulai membuat skill baru, lakukan sinkronisasi branch `main` lokal Anda dengan upstream:
@@ -213,11 +213,11 @@ git push origin feat/add-skill-<nama-skill>
 ```
 
 #### 7. Buat Pull Request (PR)
-1. Buka halaman repositori hasil fork Anda di GitHub (misal: `https://github.com/username/vibes-plug`).
+1. Buka halaman repositori hasil fork Anda di GitHub (misal: `https://github.com/username/cobalt`).
 2. Klik tombol kuning bertuliskan **"Compare & pull request"**.
 3. Berikan deskripsi yang jelas mengenai tujuan, kategori domain, dan kegunaan dari skill yang Anda tambahkan.
 4. Pastikan pemeriksaan CI di GitHub Actions (`anti-slop-gate` dan `test`) lulus.
-5. Kirim Pull Request (PR) Anda ke branch `main` repositori asal (`roedyrustam/vibes-plug`).
+5. Kirim Pull Request (PR) Anda ke branch `main` repositori asal (`roedyrustam/cobalt`).
 
 ### Perjanjian Lisensi Kontributor (CLA)
 Seluruh kontributor wajib menandatangani Contributor License Agreement (CLA) sebelum pull request dapat di-merge.

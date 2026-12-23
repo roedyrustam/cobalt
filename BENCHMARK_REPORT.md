@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚡ VibesPlug Pro: Performance Benchmark & Empirical SLA Report
+# ⚡ Cobalt Pro: Performance Benchmark & Empirical SLA Report
 
 **Comprehensive latency, throughput, token economics, and anti-slop verification metrics**
 
@@ -17,7 +17,7 @@
 
 ## 📋 Executive Summary
 
-The **VibesPlug** architecture was evaluated against rigorous developer experience, latency, and financial performance non-functional requirements (NFRs). Testing measured the performance of all 7 sovereign core engines, evaluated token billing curves under frontier prompt caching architectures (Google Gemini 4 Pro, Anthropic Claude 3.7/5.1 Sonnet, and OpenAI Codex/o3), and audited 160 specialized domain skills for zero-placeholder compliance.
+The **Cobalt** architecture was evaluated against rigorous developer experience, latency, and financial performance non-functional requirements (NFRs). Testing measured the performance of all 7 sovereign core engines, evaluated token billing curves under frontier prompt caching architectures (Google Gemini 4 Pro, Anthropic Claude 3.7/5.1 Sonnet, and OpenAI Codex/o3), and audited 160 specialized domain skills for zero-placeholder compliance.
 
 ### Key Highlights
 - **100/100 Composite SLA Score**: All 7 engines executed within their documented latency budgets, including the permission-restricted child-process sandbox.
@@ -30,7 +30,7 @@ The **VibesPlug** architecture was evaluated against rigorous developer experien
 
 ## ⚡ The 7 Sovereign Engine Benchmark Results
 
-All benchmarks were recorded using `vibes bench` (embedded performance fuzzer and micro-timer). Each test ran 5 warm-up iterations followed by 50 measured execution runs.
+All benchmarks were recorded using `cobalt bench` (embedded performance fuzzer and micro-timer). Each test ran 5 warm-up iterations followed by 50 measured execution runs.
 
 | Engine ID | Engine Name | Measured Performance | Strict SLA Budget | SLA Status | Margin |
 | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -50,7 +50,7 @@ All benchmarks were recorded using `vibes bench` (embedded performance fuzzer an
 
 Frontier models (Google Gemini 4 Pro / Flash, Anthropic Claude 3.7 / 5.1, and OpenAI o3 / GPT-4.5) support native context prompt caching for byte-deterministic instruction prefixes exceeding 1,024 tokens.
 
-VibesPlug dynamically compiles a canonical 160-skill ecosystem prefix (`.cache-prefix.json`) that locks the system instructions into a deterministic memory block.
+Cobalt dynamically compiles a canonical 160-skill ecosystem prefix (`.cache-prefix.json`) that locks the system instructions into a deterministic memory block.
 
 ### Canonical Prefix Metrics
 - **Canonical Payload Size**: `5,878 bytes`
@@ -65,17 +65,17 @@ VibesPlug dynamically compiles a canonical 160-skill ecosystem prefix (`.cache-p
 | **Google Gemini** | Gemini 4 Pro | $0.11 / 1M | $0.45 / 1M | **$0.34 (75% off)** | **8.2x faster** |
 | **OpenAI** | GPT-4.5 / o3 | $1.25 / 1M | $2.50 / 1M | **$1.25 (50% off)** | **5.4x faster** |
 
-> **Conclusion**: In typical multi-agent workflows spanning 200+ conversational turns per day, VibesPlug reduces monthly frontier LLM API bills by an average of **$160–$480 per active developer**.
+> **Conclusion**: In typical multi-agent workflows spanning 200+ conversational turns per day, Cobalt reduces monthly frontier LLM API bills by an average of **$160–$480 per active developer**.
 
 ---
 
 ## 🛡️ Anti-Slop Directive Compliance & Code Quality
 
-AI agent degradation occurs when code contains superficial placeholders, omitted routines, or hallucinated APIs. VibesPlug enforces the **Sovereign Anti-Slop Directive (Pillars 1–7)** as a non-negotiable compile and commit gate.
+AI agent degradation occurs when code contains superficial placeholders, omitted routines, or hallucinated APIs. Cobalt enforces the **Sovereign Anti-Slop Directive (Pillars 1–7)** as a non-negotiable compile and commit gate.
 
 ```
 +-------------------------------------------------------------------------+
-|                  Vibes-Plug Anti-Slop Scan Summary                      |
+|                  Cobalt Anti-Slop Scan Summary                      |
 +-------------------------------------------------------------------------+
 |  Total Files Scanned      : 330 files                                   |
 |  Strict Slop Errors       : 0 (Zero Tolerance)                          |
@@ -95,9 +95,9 @@ AI agent degradation occurs when code contains superficial placeholders, omitted
 
 ## 🥊 Competitive Benchmarking
 
-How does VibesPlug Pro compare against other market alternatives?
+How does Cobalt Pro compare against other market alternatives?
 
-| Capability | VibesPlug Pro | @primeinc/swarm | aiwg | Mastra | Karpathy Rules |
+| Capability | Cobalt Pro | @primeinc/swarm | aiwg | Mastra | Karpathy Rules |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Domain Skills Catalog** | **160 skills** | ~5 skills | ~10 skills | Framework only | 1 file |
 | **In-Memory Verification Gate** | **1.2 ms** | ❌ None | ❌ None | ❌ None | ❌ None |
@@ -106,7 +106,7 @@ How does VibesPlug Pro compare against other market alternatives?
 | **Zero-Placeholder Anti-Slop Gate** | ✅ **38 Rules** | ❌ | ❌ | ❌ | ~5 rules |
 | **Visual Studio Code / Cursor Extension** | ✅ **Native .vsix** | ❌ | ❌ | ❌ | ❌ |
 | **Built-in Model Context Protocol (MCP)** | ✅ **Stdio + SSE** | ❌ | ❌ | ✅ | ❌ |
-| **Automated Stack Auto-Detector** | ✅ `vibes detect` | ❌ | ❌ | ❌ | ❌ |
+| **Automated Stack Auto-Detector** | ✅ `cobalt detect` | ❌ | ❌ | ❌ | ❌ |
 
 ---
 
@@ -116,10 +116,10 @@ All benchmark experiments in this report are 100% reproducible on local develope
 
 ```bash
 # 1. Run the 7-engine SLA benchmark suite
-npx vibes bench --json
+npx cobalt bench --json
 
 # 2. Verify Prompt Cache prefix and token economics
-npx vibes cache status
+npx cobalt cache status
 
 # 3. Execute strict Anti-Slop audit across 940+ files
 node scripts/check-anti-slop.js --strict
@@ -131,6 +131,6 @@ npm test
 ---
 
 <div align="center">
-  <sub>Generated automatically by the Vibes-Plug Sovereign Telemetry Engine.</sub><br>
+  <sub>Generated automatically by the Cobalt Sovereign Telemetry Engine.</sub><br>
   <sub>Copyright © 2026 Roedy Rustam. Released under the MIT License.</sub>
 </div>

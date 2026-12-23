@@ -4,7 +4,7 @@
 ## Bahasa Indonesia
 
 ### Arahan Eksekutif & Kondisi Pemicu
-**Sovereign Anti-Slop Directive** adalah standar tanpa toleransi yang mengatur seluruh tindakan agen AI di dalam ekosistem vibes-plug. AI slop menurunkan kepercayaan developer, menghabiskan token context, menggelembungkan codebase, dan memicu bug di produksi.
+**Sovereign Anti-Slop Directive** adalah standar tanpa toleransi yang mengatur seluruh tindakan agen AI di dalam ekosistem cobalt. AI slop menurunkan kepercayaan developer, menghabiskan token context, menggelembungkan codebase, dan memicu bug di produksi.
 
 Anti-slop adalah **filter, bukan style guide**: filter ini tidak mendikte warna, font, atau layout Anda—arah kreatif tetap sepenuhnya milik Anda. Menghapus slop membersihkan kebiasaan klise AI, sementara **Liveliness Toolkit** memastikan produk akhir memiliki jiwa, karakter, dan ketegasan visual yang hidup, bukan menjadi tampilan yang steril.
 
@@ -140,7 +140,7 @@ Sebelum menyelesaikan tugas coding atau UI, Anda **WAJIB** menyertakan 4 blok la
 
 ## Orchestration & Integration
 
-This skill serves as the foundational quality, craftsmanship, and anti-slop gate across the entire vibes-plug swarm architecture. It actively connects to and hardens:
+This skill serves as the foundational quality, craftsmanship, and anti-slop gate across the entire cobalt swarm architecture. It actively connects to and hardens:
 
 | Skill | Relationship & Integration Flow |
 | :--- | :--- |

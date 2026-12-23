@@ -192,7 +192,7 @@ export function auditAndHealVisualUi(code = '', fileName = 'component.tsx') {
 async function main() {
   const args = process.argv.slice(2);
   if (args.length === 0) {
-    console.log('Usage: vibes visual:heal <file.tsx|file.jsx|file.html>');
+    console.log('Usage: cobalt visual:heal <file.tsx|file.jsx|file.html>');
     return;
   }
 
@@ -201,7 +201,7 @@ async function main() {
     const raw = await fs.readFile(targetFile, 'utf8');
     const result = auditAndHealVisualUi(raw, path.basename(targetFile));
 
-    console.log(`\n🎨 Vibes-Plug Visual UI Audit & Self-Healing (${path.basename(targetFile)}):\n`);
+    console.log(`\n🎨 Cobalt Visual UI Audit & Self-Healing (${path.basename(targetFile)}):\n`);
     console.log(`  • Visual Score : ${result.score}/100 [${result.valid ? 'CLEAN' : 'NEEDS_PATCH'}]`);
     console.log(`  • Issues Found : ${result.issues.length}`);
     console.log(`  • Fixes Applied: ${result.fixCount}`);

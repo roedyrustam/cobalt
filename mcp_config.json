@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "vibes-plug-tools": {
+    "cobalt-tools": {
       "command": "node",
       "args": ["cli/mcp-server.mjs"]
     },

@@ -1,10 +1,10 @@
 ---
 alwaysApply: false
-description: "Vibes-Plug Cloud & DevOps Platform Engineering — Docker BuildKit, distroless runtimes, Kubernetes GitOps, and GitHub Actions OIDC"
+description: "Cobalt Cloud & DevOps Platform Engineering — Docker BuildKit, distroless runtimes, Kubernetes GitOps, and GitHub Actions OIDC"
 globs: "**/{Dockerfile*,compose*,k8s*,*.yaml,*.yml,.github/**}"
 ---
 
-# Vibes-Plug Cloud & DevOps Platform Engineering (2026 Edition)
+# Cobalt Cloud & DevOps Platform Engineering (2026 Edition)
 
 When editing Dockerfiles, container manifests, CI/CD pipelines, or deployment configurations, Cursor AI MUST enforce these standards:
 

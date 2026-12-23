@@ -73,6 +73,6 @@ export interface SkillAdapter {
 | **`ai-mcp-engineer`** | `ai-mcp.mjs`, `skill-dispatcher.mjs` | FastMCP tool schemas, A2A Agent Cards, KV-cache prefix locking, and `.skill-slices.json`. |
 | **`cloud-devops-sre`** | `cloud-devops.mjs` | Rootless distroless Dockerfiles, Kubernetes GitOps manifests, and CycloneDX SBOMs. |
 | **`mobile-spatial-craftsman`** | `mobile-spatial.mjs` | Expo SDK 53, Tauri v2 capability ACLs, and Zero-GC 60fps/120Hz render loops. |
-| **`swarm-architect`** | `skill-dispatcher.mjs` | Autonomous Skill Composition Chains (`vibes skill chain`) and PRD/ERD/Context Map invariants. |
+| **`swarm-architect`** | `skill-dispatcher.mjs` | Autonomous Skill Composition Chains (`cobalt skill chain`) and PRD/ERD/Context Map invariants. |
 | **`reverse-security-auditor`** | `security.mjs` | Evidence-backed REA/Ghidra/LLDB binary & firmware triage, SBOM attestation, and Z3/Lean 4 proofs. |
 

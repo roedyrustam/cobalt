@@ -1,4 +1,4 @@
-# Vibes-Plug Skills Catalog (160 Skills)
+# Cobalt Skills Catalog (160 Skills)
 
 *Universal AI Agent Swarm Architecture (v5.2.0)*
 

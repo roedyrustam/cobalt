@@ -1,16 +1,16 @@
 ---
 alwaysApply: false
-description: "Vibes-Plug & XERJ MCP Tools Guide — How Cursor AI leverages local MCP servers for AST analysis, SQL evaluation, code validation, and deep search"
+description: "Cobalt & XERJ MCP Tools Guide — How Cursor AI leverages local MCP servers for AST analysis, SQL evaluation, code validation, and deep search"
 globs: "**/*"
 ---
 
-# Vibes-Plug & XERJ MCP Tools Guide for Cursor
+# Cobalt & XERJ MCP Tools Guide for Cursor
 
 Cursor natively connects to the MCP servers configured in `.cursor/mcp.json`.
 
 ## Active MCP Servers
 
-### 1. `vibes-plug-tools`
+### 1. `cobalt-tools`
 The core developer tooling suite:
 - `vibes_critic_validate`: Run deep Critic-in-the-Loop audits on files against anti-slop rules before committing.
 - `vibes_eval_sql`: Safely simulate, parse, and dry-run PostgreSQL DDL migrations in-memory.
@@ -31,8 +31,8 @@ The unified search engine and vector memory store for AI agents:
 ## Setup in Any Project
 To configure these MCP servers for your project in Cursor:
 ```bash
-npx vibes-plug --cursor
+npx cobalt --cursor
 # or
-vibes mcp:setup --client cursor
+cobalt mcp:setup --client cursor
 ```
 This generates `.cursor/mcp.json` automatically.

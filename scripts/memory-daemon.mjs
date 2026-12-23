@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Local Episodic Memory Store (2026 Edition)
+ * Cobalt Local Episodic Memory Store (2026 Edition)
  * 
  * Part of Epoch 2: Project Memory & Zero Context Amnesia
  * Records, queries, and compacts cross-session architectural decisions
@@ -165,7 +165,7 @@ export async function generateCompactCheckpoint(cwd = process.cwd()) {
   const nonExpired = memory.decisions.filter(d => computeEffectiveConfidence(d, nowMs) >= 0.2);
   const activeDecisions = nonExpired.slice(-5); // Keep top 5 latest non-expired decisions
 
-  let md = `# ⚡ Ultra-Compact Session Checkpoint (Vibes-Plug)\n\n`;
+  let md = `# ⚡ Ultra-Compact Session Checkpoint (Cobalt)\n\n`;
   md += `> **Project:** ${memory.project} | **Decisions Logged:** ${memory.decisions.length}\n\n`;
   md += `## Pinned Architectural Decisions (Invariants)\n`;
 
@@ -190,7 +190,7 @@ async function main() {
 
   console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║    Vibes-Plug Episodic Memory Daemon (Epoch 2)           ║
+║    Cobalt Episodic Memory Daemon (Epoch 2)           ║
 ╚══════════════════════════════════════════════════════════╝
 `);
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Zero-Bloat Skill Compression & Overlap Analyzer
+ * Cobalt Zero-Bloat Skill Compression & Overlap Analyzer
  *
  * Audits `skills/<name>/SKILL.md` files for:
  * 1. Token footprint & oversized skills that can be distilled into Micro-Delta rules.
@@ -144,7 +144,7 @@ async function main() {
     return;
   }
 
-  console.log('\n🔬 Vibes-Plug Zero-Bloat Skill & Overlap Audit');
+  console.log('\n🔬 Cobalt Zero-Bloat Skill & Overlap Audit');
   console.log('------------------------------------------------------------');
   console.log(`Total Skills Analyzed : ${report.skillCount}`);
   console.log(`Total Approx Tokens   : ${report.totalApproxTokens.toLocaleString()}`);

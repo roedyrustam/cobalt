@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Autonomous Critic-Validator Engine (Epoch 3)
+ * Cobalt Autonomous Critic-Validator Engine (Epoch 3)
  * 
  * Implements Pilar 5: MCP Sampling & Critic-in-the-Loop Quality Gate.
  * Enforces the 7 Pillars of Sovereign Anti-Slop, 5-state UI contracts,
@@ -176,7 +176,7 @@ export function formatSamplingRequest(target, options = {}) {
       ],
       maxTokens: 2048,
       temperature: 0.1,
-      systemPrompt: 'You are the Vibes-Plug Sovereign Critic Validator. Audit the submitted artifact against: 7 Anti-Slop Pillars, OWASP Top 10, 5-state UI contracts, and type safety invariants. Return verdict: APPROVED or REJECTED with specific line fixes.'
+      systemPrompt: 'You are the Cobalt Sovereign Critic Validator. Audit the submitted artifact against: 7 Anti-Slop Pillars, OWASP Top 10, 5-state UI contracts, and type safety invariants. Return verdict: APPROVED or REJECTED with specific line fixes.'
     }
   };
 }
@@ -188,7 +188,7 @@ async function main() {
   if (!targetFile) {
     console.log(`
 Usage:
-  vibes critic <file-path> [--strictness standard|hardcore|production-release]
+  cobalt critic <file-path> [--strictness standard|hardcore|production-release]
 `);
     process.exit(1);
   }
@@ -200,7 +200,7 @@ Usage:
 
     console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║    Vibes-Plug Critic-Validator Report                    ║
+║    Cobalt Critic-Validator Report                    ║
 ╚══════════════════════════════════════════════════════════╝
 
 📄 File     : ${targetFile}

@@ -6,7 +6,7 @@
  * dynamic thinking budget allocation, and native context caching threshold detection.
  *
  * Author: Roedy Rustam
- * Part of: vibes-plug / gemini-agent-booster
+ * Part of: cobalt / gemini-agent-booster
  */
 
 const fs = require('fs');

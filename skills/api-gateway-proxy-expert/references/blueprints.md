@@ -7,9 +7,9 @@ Production code templates offloaded via Progressive Disclosure from `SKILL.md`.
 
 ```caddyfile
 # /etc/caddy/Caddyfile
-api.vibesplug.internal {
+api.cobalt.internal {
     # Modern TLS 1.3 enforcement
-    tls admin@vibesplug.internal
+    tls admin@cobalt.internal
 
     # Global compression
     encode zstd gzip
@@ -64,7 +64,7 @@ upstream backend_nodes {
 
 server {
     listen 443 ssl http2;
-    server_name api.vibesplug.internal;
+    server_name api.cobalt.internal;
 
     ssl_certificate /etc/ssl/certs/bundle.crt;
     ssl_certificate_key /etc/ssl/private/privkey.key;

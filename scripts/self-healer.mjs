@@ -1,5 +1,5 @@
 /**
- * Vibes-Plug Autonomous Self-Healing Test Runner & Diagnoser
+ * Cobalt Autonomous Self-Healing Test Runner & Diagnoser
  * 
  * Inspects failing test suites, stack traces, and runtime exceptions.
  * Correlates failures with the AST Symbol Knowledge Graph to pinpoint broken symbols,
@@ -346,11 +346,11 @@ export async function scaffoldCiHealWorkflow(targetDir = process.cwd()) {
   await fs.mkdir(workflowsDir, { recursive: true });
   const workflowPath = path.join(workflowsDir, 'vibes-self-heal.yml');
 
-  const content = `name: VibesPlug CI Auto-Healer
+  const content = `name: Cobalt CI Auto-Healer
 
 on:
   workflow_run:
-    workflows: ["VibesPlug CI & Anti-Slop Gate"]
+    workflows: ["Cobalt CI & Anti-Slop Gate"]
     types: [completed]
 
 jobs:
@@ -508,7 +508,7 @@ if (isDirectExecution) {
   const target = args.find(a => !a.startsWith('--')) || 'npm test';
 
   if (!jsonMode) {
-    console.log(`\n🩺 Vibes-Plug Autonomous Self-Healer`);
+    console.log(`\n🩺 Cobalt Autonomous Self-Healer`);
     console.log(`Target Command : ${target}`);
     console.log(`Mode           : ${dryRun ? 'DRY-RUN (Safe Analysis)' : 'AUTO-APPLY'}\n`);
   }

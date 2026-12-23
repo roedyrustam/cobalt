@@ -1,6 +1,6 @@
 # structured-output-contracts (Consolidated into `ai-prompt-engineering-expert`)
 
-# structured-output-contracts — vibes-plug Skill
+# structured-output-contracts — cobalt Skill
 
 [English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
 

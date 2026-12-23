@@ -295,7 +295,7 @@ async function main() {
 
     const query = args[0] === 'search' ? args.slice(1).join(' ') : args.join(' ');
     if (!query.trim()) {
-      console.log('Usage: vibes search:semantic <query>  OR  vibes search:semantic build');
+      console.log('Usage: cobalt search:semantic <query>  OR  cobalt search:semantic build');
       return;
     }
 

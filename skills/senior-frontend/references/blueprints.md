@@ -142,7 +142,7 @@ export function FloatingIslandCapsuleHeader() {
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-2.5 text-white font-bold tracking-tight text-sm md:text-base">
           <span className="w-7 h-7 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xs">VP</span>
-          <span>Vibes<span className="text-cyan-400">Plug</span></span>
+          <span>Co<span className="text-cyan-400">balt</span></span>
         </Link>
 
         {/* Desktop Nav Links & Flyout Triggers */}

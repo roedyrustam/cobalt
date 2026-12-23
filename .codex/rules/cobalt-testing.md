@@ -1,12 +1,6 @@
----
-alwaysApply: false
-description: "Vibes-Plug Testing & Verification Standards — Autonomous TDD, Vitest, Playwright, zero mocks in production, and invariant assertions"
-globs: "**/*.{test,spec}.{ts,js,py,go},tests/**,cypress/**,e2e/**"
----
+# Cobalt Testing & Verification Standards (Codex Edition)
 
-# Vibes-Plug Testing & Verification Standards (2026 Edition)
-
-When writing or executing tests, Cursor AI MUST enforce these standards:
+When writing or executing tests, Codex MUST enforce these standards:
 
 ## 1. Autonomous TDD & Quality Gate
 - **Test-First Execution**: When implementing new features, write failing tests first (Red), implement the minimum code to pass (Green), then refactor (Clean).

@@ -1,6 +1,6 @@
-# ⚡ Ultra-Compact Session Checkpoint (Vibes-Plug)
+# ⚡ Ultra-Compact Session Checkpoint (Cobalt)
 
-> **Project:** vibes-plug | **Decisions Logged:** 2
+> **Project:** cobalt | **Decisions Logged:** 2
 
 ## Pinned Architectural Decisions (Invariants)
 - **[Database]** Use Drizzle ORM instead of Prisma for edge serverless latency *(Skills: database-orm-expert)*

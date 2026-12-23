@@ -64,13 +64,13 @@ test('Sprint 3 single-source rules, doc versions, and tag-only publishing', asyn
     try {
       await fs.writeFile(path.join(tempDir, 'PRD.md'), '# PRD\n**Version**: 6.0.0\n', 'utf8');
       await fs.writeFile(path.join(tempDir, 'DOCUMENTATION.md'), '# Docs\n**Release**: 6.0.0\n', 'utf8');
-      await fs.writeFile(path.join(tempDir, 'README.md'), '# VibesPlug v6.0.0\n', 'utf8');
+      await fs.writeFile(path.join(tempDir, 'README.md'), '# Cobalt v6.0.0\n', 'utf8');
       await fs.writeFile(path.join(tempDir, 'SECURITY.md'), '| Version | Supported |\n| 6.0.x | :white_check_mark: |\n', 'utf8');
       assert.deepEqual(checkDocumentVersions(tempDir, '6.0.0'), []);
 
       await fs.writeFile(path.join(tempDir, 'PRD.md'), '# PRD\n**Version**: 5.9.0\n', 'utf8');
       await fs.writeFile(path.join(tempDir, 'DOCUMENTATION.md'), '# Docs\n**Release**: 5.9.0\n', 'utf8');
-      await fs.writeFile(path.join(tempDir, 'README.md'), '# VibesPlug v5.9.0\n', 'utf8');
+      await fs.writeFile(path.join(tempDir, 'README.md'), '# Cobalt v5.9.0\n', 'utf8');
       await fs.writeFile(path.join(tempDir, 'SECURITY.md'), '| Version | Supported |\n| 5.9.x | :white_check_mark: |\n', 'utf8');
       const violations = checkDocumentVersions(tempDir, '6.0.0');
       assert.equal(violations.length, 4);

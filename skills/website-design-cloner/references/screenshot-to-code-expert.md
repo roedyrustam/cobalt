@@ -1,6 +1,6 @@
 # screenshot-to-code-expert (Consolidated into `website-design-cloner`)
 
-# screenshot-to-code-expert — vibes-plug Skill
+# screenshot-to-code-expert — cobalt Skill
 
 [English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
 

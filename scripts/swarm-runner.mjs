@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Autonomous Swarm Runner (2026 Edition)
+ * Cobalt Autonomous Swarm Runner (2026 Edition)
  * 
  * Part of Epoch 2: Multi-Agent Swarm Orchestrator
  * Implements the 3 Swarm Execution Topologies:
@@ -455,7 +455,7 @@ async function main() {
     const badge = outcome.auto_swarm ? '\x1b[32mENABLED (AUTO-ACTIVE)\x1b[0m' : '\x1b[33mDISABLED (MANUAL)\x1b[0m';
     console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║    Vibes-Plug Autonomous Swarm Auto-Trigger Mode         ║
+║    Cobalt Autonomous Swarm Auto-Trigger Mode         ║
 ╚══════════════════════════════════════════════════════════╝
 
   Auto-Swarm Status : ${badge}
@@ -481,7 +481,7 @@ async function main() {
     } else if (args[i] === '--animate') {
       animateFlag = true;
     } else if (args[i] === 'run') {
-      // Allow 'vibes swarm run <task>'
+      // Allow 'cobalt swarm run <task>'
       continue;
     } else {
       filteredArgs.push(args[i]);
@@ -493,7 +493,7 @@ async function main() {
   if (!jsonOutput) {
     console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║    Vibes-Plug Autonomous Swarm Runner (v4.8.0)           ║
+║    Cobalt Autonomous Swarm Runner (v4.8.0)           ║
 ╚══════════════════════════════════════════════════════════╝
 `);
   }

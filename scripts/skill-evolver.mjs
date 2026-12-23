@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Autonomous Skill & Codex Evolver (2026 Edition)
+ * Cobalt Autonomous Skill & Codex Evolver (2026 Edition)
  * 
  * Analyzes active codebases, framework drift, and API contracts to synthesize,
  * evolve, and cross-synchronize Gold-Standard AI skills and Multi-Platform Codex rules
@@ -232,14 +232,14 @@ export class ${title.replace(/\s+/g, '')}Engine {
 
 ## Orchestration & Integration
 
-This skill cooperates autonomously with the following vibes-plug components:
+This skill cooperates autonomously with the following cobalt components:
 - **Ideation & Master Routing**: \`brainstorming\`
 - **Lifecycle & Hardening**: \`zero-to-prod-orchestrator\`, \`production-ready-hardener\`
 - **Quality & Anti-Slop**: \`anti-slop\`, \`autonomous-tdd-debugger\`
 - **Architecture & Architecture Validation**: \`spec-driven-development-expert\`, \`scalability-clean-code\`
 
 ## Integrasi Orkestrasi
-Keahlian ini terhubung secara langsung dengan matriks orkestrasi vibes-plug untuk memastikan konsistensi skema dan validasi tanpa celah teknis.
+Keahlian ini terhubung secara langsung dengan matriks orkestrasi cobalt untuk memastikan konsistensi skema dan validasi tanpa celah teknis.
 `;
 }
 
@@ -312,12 +312,12 @@ async function main() {
   if (args.length === 0 || args[0] === '--help' || args[0] === '-h') {
     console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║    🧬 Vibes-Plug Autonomous Skill & Codex Evolver        ║
+║    🧬 Cobalt Autonomous Skill & Codex Evolver        ║
 ║    Self-Evolving AI Skills & Multi-Platform Codex Rules   ║
 ╚══════════════════════════════════════════════════════════╝
 
 Usage:
-  vibes evolve <skill-name> [options]
+  cobalt evolve <skill-name> [options]
   node scripts/skill-evolver.mjs <skill-name> [options]
 
 Options:
@@ -352,7 +352,7 @@ Options:
 
   console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║    🧬 Vibes-Plug Autonomous Skill & Codex Evolver        ║
+║    🧬 Cobalt Autonomous Skill & Codex Evolver        ║
 ║    Self-Evolving AI Skills & Multi-Platform Codex Rules   ║
 ╚══════════════════════════════════════════════════════════╝
 `);

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 
 /**
- * Vibes-Plug Custom Agent Scaffolder
+ * Cobalt Custom Agent Scaffolder
  * Generates custom agents bound to the 178 skills for Antigravity, Cursor, and Claude Code.
  * 
  * Usage:
  *   node scripts/create-agent.mjs --name my-specialist --skills "senior-frontend,tailwind-expert"
- *   vibes create-agent <name>
+ *   cobalt create-agent <name>
  */
 
 import fs from 'fs/promises';
@@ -30,7 +30,7 @@ async function getAvailableSkills() {
 export async function createCustomAgent(options = {}) {
   const {
     name = 'custom-agent',
-    description = 'Specialist agent created with vibes-plug',
+    description = 'Specialist agent created with cobalt',
     skills = [],
     platform = 'all',
     targetDir = process.cwd()
@@ -67,7 +67,7 @@ commandExecutionPolicy: auto
 
 # ${name.toUpperCase()} Agent Persona
 
-You are an expert specialist agent powered by the **vibes-plug** ecosystem. Your mission is: ${description}.
+You are an expert specialist agent powered by the **cobalt** ecosystem. Your mission is: ${description}.
 
 ---
 
@@ -102,7 +102,7 @@ alwaysApply: false
 
 Role: ${description}
 
-Bound Vibes-Plug Skills:
+Bound Cobalt Skills:
 ${skillListText}
 
 Guidelines:

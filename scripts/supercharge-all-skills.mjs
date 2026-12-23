@@ -3,7 +3,7 @@
  * scripts/supercharge-all-skills.mjs
  * Sovereign Skill Supercharger Engine (v4.7.0)
  *
- * Strengthens all 171 skills across the Vibes-Plug ecosystem:
+ * Strengthens all 171 skills across the Cobalt ecosystem:
  * 1. Modernizes any remaining legacy model references to the Late-2026 Frontier Matrix
  *    with mandatory Availability Fallback Invariants (Gemini 4 -> Gemini 3.8 Flash,
  *    Claude Opus 5.5 -> Claude Opus 4.6).
@@ -11,7 +11,7 @@
  *    TypeScript executable blueprints (ensuring 100% of 171 skills have >= 2 code blocks).
  * 3. Injects a domain-tailored, bilingual Sovereign Execution, Token Efficiency & Invariants
  *    Matrix into all 171 skills (English & Bahasa Indonesia), binding every skill to
- *    `vibes skill exec <skill> <action>` and `vibes_skill_dispatch`.
+ *    `cobalt skill exec <skill> <action>` and `vibes_skill_dispatch`.
  */
 
 import fs from 'node:fs/promises';
@@ -83,18 +83,18 @@ const RED_OCEAN_SKILLS = new Set([
 const BLUE_OCEAN_SYNERGIES = {
   'frontend': {
     pairings: '`ephemeral-generative-ui-architect`, `visual-ui-auditor`, `website-design-cloner`, `anti-slop`',
-    mandateEn: 'Reject generic AI UI templates: enforce 5-state interactive contracts, `tabular-nums`, crisp 1px borders, and multimodal `vibes visual-audit` verification before disk write.',
-    mandateId: 'Tolak UI generik: wajibkan kontrak interaktif 5-state, `tabular-nums`, border tegas 1px, serta verifikasi multimodal `vibes visual-audit` sebelum menulis ke disk.'
+    mandateEn: 'Reject generic AI UI templates: enforce 5-state interactive contracts, `tabular-nums`, crisp 1px borders, and multimodal `cobalt visual-audit` verification before disk write.',
+    mandateId: 'Tolak UI generik: wajibkan kontrak interaktif 5-state, `tabular-nums`, border tegas 1px, serta verifikasi multimodal `cobalt visual-audit` sebelum menulis ke disk.'
   },
   'database-storage': {
     pairings: '`reactive-sync-engine-expert`, `fga-rebac-authorization-expert`, `formal-spec-z3-verifier`, `zero-tech-debt-auditor`',
-    mandateEn: 'Never emit bare CRUD tables: enforce PostgreSQL RLS, explicit B-Tree indexes on foreign keys, in-memory `vibes db:eval` DDL simulation, and ReBAC authorization checks.',
-    mandateId: 'Dilarang membuat tabel CRUD polos: wajibkan PostgreSQL RLS, indeks B-Tree eksplisit pada foreign key, simulasi DDL `vibes db:eval`, dan otorisasi ReBAC.'
+    mandateEn: 'Never emit bare CRUD tables: enforce PostgreSQL RLS, explicit B-Tree indexes on foreign keys, in-memory `cobalt db:eval` DDL simulation, and ReBAC authorization checks.',
+    mandateId: 'Dilarang membuat tabel CRUD polos: wajibkan PostgreSQL RLS, indeks B-Tree eksplisit pada foreign key, simulasi DDL `cobalt db:eval`, dan otorisasi ReBAC.'
   },
   'testing-security': {
     pairings: '`autonomous-tdd-debugger`, `autonomous-red-teamer`, `wasm-edge-computing-expert`, `prompt-injection-firewall`, `anti-slop`',
-    mandateEn: 'Elevate routine tests into continuous self-healing: validate candidate patches in `vibes sandbox --verify`, fuzz OWASP/injection vectors, and gate commits via `vibes skill auto-diff`.',
-    mandateId: 'Tingkatkan tes standar menjadi self-healing kontinu: validasi patch di `vibes sandbox --verify`, fuzzing vektor OWASP/injeksi, dan gerbang commit via `vibes skill auto-diff`.'
+    mandateEn: 'Elevate routine tests into continuous self-healing: validate candidate patches in `cobalt sandbox --verify`, fuzz OWASP/injection vectors, and gate commits via `cobalt skill auto-diff`.',
+    mandateId: 'Tingkatkan tes standar menjadi self-healing kontinu: validasi patch di `cobalt sandbox --verify`, fuzzing vektor OWASP/injeksi, dan gerbang commit via `cobalt skill auto-diff`.'
   },
   'api-contracts': {
     pairings: '`autonomous-api-drift-healer`, `formal-spec-z3-verifier`, `doku-payment-gateway`, `agentic-m2m-settlement`, `post-quantum-crypto-migrator`',
@@ -118,7 +118,7 @@ function buildRedToBlueBlockEn(skillName, domain) {
   return `### Blue-Ocean Synergy & Anti-Commodity Protocol
 - **Mandatory Blue-Ocean Pairing**: Always compose \`${skillName}\` with ${syn.pairings} so commodity boilerplate is elevated into verified, self-healing production architecture.
 - **Anti-Commodity Mandate**: ${syn.mandateEn}
-- **Pre-Disk Gate**: Run \`vibes verify-gate\` and \`vibes skill auto-diff --json\` to inject <350-token slices and eliminate placeholder slop.`;
+- **Pre-Disk Gate**: Run \`cobalt verify-gate\` and \`cobalt skill auto-diff --json\` to inject <350-token slices and eliminate placeholder slop.`;
 }
 
 function buildRedToBlueBlockId(skillName, domain) {
@@ -126,7 +126,7 @@ function buildRedToBlueBlockId(skillName, domain) {
   return `### Sinergi Blue-Ocean & Protokol Anti-Komoditas
 - **Pasangan Wajib Blue-Ocean**: Selalu komposisikan \`${skillName}\` bersama ${syn.pairings} agar boilerplate standar naik kelas menjadi arsitektur produksi terverifikasi dan *self-healing*.
 - **Mandat Anti-Komoditas**: ${syn.mandateId}
-- **Gerbang Pra-Disk**: Jalankan \`vibes verify-gate\` dan \`vibes skill auto-diff --json\` untuk menyuntikkan slice <350 token serta mencegah placeholder slop.`;
+- **Gerbang Pra-Disk**: Jalankan \`cobalt verify-gate\` dan \`cobalt skill auto-diff --json\` untuk menyuntikkan slice <350 token serta mencegah placeholder slop.`;
 }
 
 const SUPPLEMENTAL_BLUEPRINTS = {
@@ -574,7 +574,7 @@ function buildEnglishSovereignMatrix(skillName, profile) {
 | **Frontier Model Cascade** | ${profile.tierEn} |
 | **Availability Fallback** | ${profile.fallbackEn} (Zero unhandled missing-model errors) |
 | **KV-Cache & Token Protocol** | Pin static instructions & schemas at prompt prefix (\`kv-cache-prefix-optimizer\`); pass surgical \`CONTEXT_MAP.md\` slices (<250 tokens/call) during Swarm Fan-Out |
-| **SaaT CLI & MCP Dispatch** | CLI: \`vibes skill exec ${skillName} <audit\\|eval\\|verify\\|generate\\|blueprint>\` / MCP: ${profile.mcpTools} |
+| **SaaT CLI & MCP Dispatch** | CLI: \`cobalt skill exec ${skillName} <audit\\|eval\\|verify\\|generate\\|blueprint>\` / MCP: ${profile.mcpTools} |
 | **NFR & Anti-Slop Invariants** | ${profile.nfrEn}; 100% complete zero-placeholder output verified via \`node scripts/check-anti-slop.js --strict\` |
 `;
 }
@@ -587,7 +587,7 @@ function buildIndonesianSovereignMatrix(skillName, profile) {
 | **Kaskade Model Frontier** | ${profile.tierEn} |
 | **Invarian Fallback Ketersediaan** | ${profile.fallbackEn} (Bebas gagal saat model belum tersedia/kuota penuh) |
 | **Protokol Hemat Token & KV-Cache** | Kunci instruksi & skema statis di prefix awal (\`kv-cache-prefix-optimizer\`); kirim potongan \`CONTEXT_MAP.md\` (<250 token/panggilan) saat Fan-Out |
-| **Eksekusi SaaT CLI & MCP** | CLI: \`vibes skill exec ${skillName} <audit\\|eval\\|verify\\|generate\\|blueprint>\` / MCP: ${profile.mcpTools} |
+| **Eksekusi SaaT CLI & MCP** | CLI: \`cobalt skill exec ${skillName} <audit\\|eval\\|verify\\|generate\\|blueprint>\` / MCP: ${profile.mcpTools} |
 | **Invarian NFR & Anti-Slop** | ${profile.nfrId}; kode 100% tuntas tanpa placeholder diverifikasi melalui \`node scripts/check-anti-slop.js --strict\` |
 `;
 }

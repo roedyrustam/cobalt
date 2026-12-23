@@ -51,11 +51,11 @@ function runScriptSync(scriptRelPath, scriptArgs = [], cwd = PLUGIN_ROOT, should
 
 function showHelp() {
   console.log(`
-🌊 Vibes-Plug CLI (v${ECOSYSTEM_META.version})
+🌊 Cobalt CLI (v${ECOSYSTEM_META.version})
 Cross-IDE engineering skills, deterministic guardrails, executable verifiers & MCP server.
 
 Usage:
-  vibes <command> [options]
+  cobalt <command> [options]
 
 Commands:
   sync                      Verify cross-IDE rules and skill registry synchronization
@@ -83,7 +83,7 @@ Commands:
   stats [--json]            Unified cockpit summary (FinOps, KV-Cache, Recall, Memory & Supply-Chain)
   bench [--json]            Run the 7-engine performance benchmark suite
   bench:skills [--json]     Evaluate domain routing recall & skill-slice token compression
-  eval:ab [--mode=offline|live] [--tier=reasoning|balanced|fast] [--json] Run A/B outcome benchmark (Baseline vs Vibes-Plug)
+  eval:ab [--mode=offline|live] [--tier=reasoning|balanced|fast] [--json] Run A/B outcome benchmark (Baseline vs Cobalt)
   freshness [--offline] [--markdown] [--json] Check npm & framework version freshness across tracked skills
   budget <task|file> [--json] Dynamic token budget optimizer & complexity scorer
   drift [skill] [--json]    Skill Health & Framework Drift Monitor
@@ -132,6 +132,16 @@ Commands:
 `);
 }
 
+// Installer flags and `install` subcommand delegate to the cross-IDE installer.
+const INSTALLER_FLAGS = new Set([
+  '--all', '--antigravity', '--agy', '--claude', '--cursor', '--codex',
+  '--windsurf', '--cline', '--trae', '--kimi', '--kiro', '--dry-run', '--project'
+]);
+if (command === 'install' || (typeof command === 'string' && INSTALLER_FLAGS.has(command))) {
+  const installerArgs = command === 'install' ? args.slice(1) : args;
+  runScriptSync('scripts/install.js', installerArgs, PLUGIN_ROOT);
+}
+
 // Strict opt-in telemetry: never imports telemetry.mjs unless VIBES_TELEMETRY_KEY is explicitly set
 if (process.env.VIBES_TELEMETRY_KEY && command && command !== 'telemetry' && command !== 'help' && !args.includes('--help') && !args.includes('-h')) {
   import(pathToFileURL(path.join(PLUGIN_ROOT, 'scripts', 'telemetry.mjs')).href).then((m) => {
@@ -178,7 +188,7 @@ switch (command) {
     const writeMode = fixArgs.includes('--write') || fixArgs.includes('-w');
     const jsonMode = fixArgs.includes('--json');
     if (!targetFile) {
-      console.error('Usage: vibes fix <file> [--write] [--patch] [--json]');
+      console.error('Usage: cobalt fix <file> [--write] [--patch] [--json]');
       process.exit(1);
     }
     const resolvedTarget = path.resolve(process.cwd(), targetFile);
@@ -219,7 +229,7 @@ switch (command) {
     } else {
       const { getCacheStatus } = await import('../scripts/compile-cache.mjs');
       const status = await getCacheStatus();
-      console.log('\n🧊 Vibes-Plug Deterministic Prompt Cache Status');
+      console.log('\n🧊 Cobalt Deterministic Prompt Cache Status');
       console.log(`📦 Artifact File    : .cache-prefix.json (${status.byteSize} bytes)`);
       console.log(`🔢 Estimated Tokens : ~${status.estimatedTokens} tokens (${status.totalSkills} skills indexed)`);
       console.log(`⚡ TTFT Acceleration: ${status.economics.estimatedTtfSpeedup}\n`);
@@ -299,11 +309,11 @@ switch (command) {
     const { SKILL_PACKS, detectRecommendedPacks, installSkillPack } = await import('../scripts/lib/skill-packs.mjs');
     const sub = args[1] || 'list';
     if (sub === 'list') {
-      console.log('\n📦 Vibes-Plug Curated Domain Skill Packs:\n');
+      console.log('\n📦 Cobalt Curated Domain Skill Packs:\n');
       for (const p of Object.values(SKILL_PACKS)) {
         console.log(`  • ${p.name.padEnd(14)} (${p.skills.length} skills) — ${p.description}`);
       }
-      console.log('\nUsage: vibes pack smart | vibes pack install <pack1> [pack2...]\n');
+      console.log('\nUsage: cobalt pack smart | cobalt pack install <pack1> [pack2...]\n');
     } else if (sub === 'smart') {
       const rec = await detectRecommendedPacks(process.cwd());
       console.log(`\n🧠 Smart Workspace Detection:\n  Signals : ${rec.signals.length > 0 ? rec.signals.join(', ') : 'generic workspace'}\n  Packs   : ${rec.packs.join(', ')} (${rec.totalSkills} unique skills)`);
@@ -311,12 +321,12 @@ switch (command) {
         const res = await installSkillPack(rec.packs, process.cwd());
         console.log(`  ✅ Installed ${res.count} skills into ${res.destination}\n`);
       } else {
-        console.log("  Run 'vibes pack smart --install' to install these skills into .agents/skills/\n");
+        console.log("  Run 'cobalt pack smart --install' to install these skills into .agents/skills/\n");
       }
     } else if (sub === 'install') {
       const packNames = args.slice(2).filter((a) => !a.startsWith('-'));
       if (packNames.length === 0) {
-        console.error('❌ Specify at least one pack name (e.g. vibes pack install fullstack fintech-id)');
+        console.error('❌ Specify at least one pack name (e.g. cobalt pack install fullstack fintech-id)');
         process.exitCode = 1;
       } else {
         const res = await installSkillPack(packNames, process.cwd());
@@ -419,11 +429,11 @@ switch (command) {
     const { visualAudit, synthesizeVisualFixes } = await import('../scripts/visual-critic.mjs');
     const targetPath = args[1];
     if (!targetPath) {
-      console.error('❌ Error: Target file or code is required.\nUsage: vibes visual-audit <file-or-image>');
+      console.error('❌ Error: Target file or code is required.\nUsage: cobalt visual-audit <file-or-image>');
       process.exit(1);
     }
     const report = visualAudit(targetPath);
-    console.log('\n🎨 === Vibes-Plug Visual UI Audit Report ===');
+    console.log('\n🎨 === Cobalt Visual UI Audit Report ===');
     console.log(`Target     : ${report.targetFile || 'inline_code'}\nScore      : ${report.score}/100\nVerdict    : ${report.verdict}\nFindings   : ${report.findingsCount}`);
     if (report.findings?.length > 0) {
       for (const f of report.findings) console.log(`  - [${f.severity}] ${f.ruleName}: ${f.message}\n    Fix: ${f.fix}`);
@@ -481,7 +491,7 @@ switch (command) {
     if (isJson) {
       console.log(JSON.stringify(summary, null, 2));
     } else {
-      console.log(`\n📊 Vibes-Plug Unified Cockpit Stats (v${summary.version})`);
+      console.log(`\n📊 Cobalt Unified Cockpit Stats (v${summary.version})`);
       console.log(`Skills & Compression  : ${summary.skills} skills | ${summary.perTaskTokenSavingsPct}% per-task savings`);
       console.log(`KV-Cache Prefix       : ${summary.cachePrefixSorted ? 'SORTED (Deterministic)' : 'UNSORTED'}`);
       console.log(`Routing Recall (Top-8): ${(summary.routingRecall * 100).toFixed(1)}%`);
@@ -565,7 +575,7 @@ switch (command) {
     const port = portIdx !== -1 ? parseInt(args[portIdx + 1], 10) : 3888;
     const { url } = await startStudioServer({ port, noOpen: true });
     const showcaseUrl = `${url}/showcase`;
-    console.log(`\n🌐 Vibes-Plug Web Showcase: ${showcaseUrl}\n`);
+    console.log(`\n🌐 Cobalt Web Showcase: ${showcaseUrl}\n`);
     if (!args.includes('--no-open')) {
       const opener = process.platform === 'win32'
         ? { bin: 'cmd.exe', args: ['/c', 'start', '""', showcaseUrl] }
@@ -596,7 +606,7 @@ switch (command) {
     } else {
       const existing = await loadWorkspaceProfile(targetDir);
       if (isJson) console.log(JSON.stringify({ exists: Boolean(existing), profile: existing }, null, 2));
-      else if (!existing) console.log('ℹ️  No .vibesrc.json found. Run `vibes profile init` to create one.');
+      else if (!existing) console.log('ℹ️  No .vibesrc.json found. Run `cobalt profile init` to create one.');
       else console.log(`📌 Workspace Profile (.vibesrc.json): ${existing.activeSkills?.length || 0} active skills | tier=${existing.modelTier} | toolProfile=${existing.toolProfile}`);
     }
     break;
@@ -645,22 +655,22 @@ switch (command) {
     const { getTelemetryConfig, setTelemetryEnabled } = await import(pathToFileURL(path.join(PLUGIN_ROOT, 'scripts', 'telemetry.mjs')).href);
     if (sub === 'enable') {
       const res = setTelemetryEnabled(true);
-      console.log(`\n✅ Vibes-Plug anonymous telemetry has been ENABLED.\n   Anonymous ID: ${res.anonymousId}\n`);
+      console.log(`\n✅ Cobalt anonymous telemetry has been ENABLED.\n   Anonymous ID: ${res.anonymousId}\n`);
     } else if (sub === 'disable') {
       setTelemetryEnabled(false);
-      console.log('\n🛑 Vibes-Plug anonymous telemetry has been DISABLED.\n   No usage metrics or events will be transmitted.\n');
+      console.log('\n🛑 Cobalt anonymous telemetry has been DISABLED.\n   No usage metrics or events will be transmitted.\n');
     } else {
       const config = getTelemetryConfig();
       console.log(`
 ╔══════════════════════════════════════════════════════════╗
-║    📊 Vibes-Plug Privacy-First Telemetry Status          ║
+║    📊 Cobalt Privacy-First Telemetry Status          ║
 ╚══════════════════════════════════════════════════════════╝
 
   Status       : ${config.enabled ? '\x1b[32mENABLED (Active)\x1b[0m' : '\x1b[31mDISABLED (Opt-In Off by Default)\x1b[0m'}
   Anonymous ID : ${config.anonymousId}
   Created At   : ${config.createdAt || 'N/A'}
   Guarantees   : 100% Zero-PII, no file paths, no code, no credentials.
-  Opt-in       : Run \`vibes telemetry enable\` (disabled by default; requires VIBES_TELEMETRY_KEY)
+  Opt-in       : Run \`cobalt telemetry enable\` (disabled by default; requires VIBES_TELEMETRY_KEY)
 `);
     }
     break;
