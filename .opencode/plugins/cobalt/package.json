@@ -1,0 +1,7 @@
+{
+  "name": "cobalt-opencode-plugin",
+  "type": "module",
+  "exports": {
+    ".": "./server.js"
+  }
+}

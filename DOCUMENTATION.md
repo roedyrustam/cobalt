@@ -11,7 +11,7 @@ The architecture operates across three synchronized execution tiers:
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
 │                        IDE & AGENT CLIENTS                             │
-│   (Antigravity AGY / Claude Code / Cursor / Windsurf / Codex / Trae)   │
+│   (Antigravity AGY / Claude Code / Cursor / Windsurf / Codex / Trae / Kiro / OpenCode)   │
 └───────────────────────────────────┬────────────────────────────────────┘
                                     │
                   ┌─────────────────┴─────────────────┐

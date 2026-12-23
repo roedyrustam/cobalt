@@ -2,7 +2,7 @@
 
 /**
  * Cobalt Custom Agent Scaffolder
- * Generates custom agents bound to the 160 skills for Antigravity, Cursor, and Claude Code.
+ * Generates custom agents bound to the 160 skills for Antigravity, Cursor, Claude Code, Kiro, and OpenCode.
  * 
  * Usage:
  *   node scripts/create-agent.mjs --name my-specialist --skills "senior-frontend,tailwind-expert"
@@ -134,6 +134,54 @@ Instructions:
 `;
     await fs.writeFile(claudePath, claudeContent, 'utf-8');
     console.log(`  ✅ [Claude Code] Generated: ${path.relative(targetDir, claudePath)}`);
+  }
+
+  // 4. Kiro custom agent (.kiro/agents/<name>.json)
+  if (platform === 'all' || platform === 'kiro') {
+    const kiroDir = path.join(targetDir, '.kiro', 'agents');
+    await fs.mkdir(kiroDir, { recursive: true });
+    const kiroPath = path.join(kiroDir, `${name}.json`);
+    const kiroConfig = {
+      name,
+      description,
+      prompt: `You are an expert specialist agent powered by the cobalt ecosystem. Your mission is: ${description}.\n\nBound skills:\n${skillListText}\n\nInvariants:\n1. Zero-placeholder code only.\n2. Verify outputs with tests and anti-slop guidelines.\n3. Delegate out-of-scope work back to the parent swarm.`,
+      tools: ['*'],
+      includeMcpJson: true,
+      resources: [
+        'file://.kiro/steering/**/*.md',
+        'skill://.kiro/skills/**/SKILL.md',
+        'skill://~/.kiro/skills/**/SKILL.md'
+      ]
+    };
+    await fs.writeFile(kiroPath, JSON.stringify(kiroConfig, null, 2) + '\n', 'utf-8');
+    console.log(`  ✅ [Kiro] Generated: ${path.relative(targetDir, kiroPath)}`);
+  }
+
+  // 5. OpenCode subagent (.opencode/agents/<name>.md)
+  if (platform === 'all' || platform === 'opencode') {
+    const opencodeDir = path.join(targetDir, '.opencode', 'agents');
+    await fs.mkdir(opencodeDir, { recursive: true });
+    const opencodePath = path.join(opencodeDir, `${name}.md`);
+    const opencodeContent = `---
+name: ${name}
+description: ${JSON.stringify(description)}
+mode: subagent
+---
+
+# ${name} Specialist Agent
+
+Description: ${description}
+
+Active skills:
+${skillListText}
+
+Instructions:
+1. Act as a specialized subagent for this domain.
+2. Enforce the Sovereign Anti-Slop directive.
+3. Keep output concise, code-first, and verified.
+`;
+    await fs.writeFile(opencodePath, opencodeContent, 'utf-8');
+    console.log(`  ✅ [OpenCode] Generated: ${path.relative(targetDir, opencodePath)}`);
   }
 
   console.log(`\n✨ Custom agent [${name}] created successfully across platforms!\n`);

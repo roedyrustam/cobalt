@@ -1,0 +1,27 @@
+{
+  "repository": "roedyrustam/cobalt",
+  "description": "Universal AI coding-agent plugin for Claude Code, Cursor, Codex, Kiro & OpenCode: 160 engineering skills, 9 specialist subagents, deterministic AST guardrails, executable verifiers, and a native MCP server.",
+  "homepage": "https://cobalt.vercel.app/",
+  "topics": [
+    "ai-agents",
+    "multi-agent-systems",
+    "coding-agent",
+    "ai-coding-assistant",
+    "agent-skills",
+    "agent-plugins",
+    "claude-code",
+    "cursor-rules",
+    "openai-codex",
+    "kiro",
+    "opencode",
+    "mcp",
+    "model-context-protocol",
+    "developer-tools",
+    "static-analysis",
+    "guardrails",
+    "code-quality",
+    "code-review",
+    "reverse-engineering",
+    "fullstack"
+  ]
+}

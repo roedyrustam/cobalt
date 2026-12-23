@@ -80,4 +80,4 @@ fi
 
 echo -e "\n${BOLD}${GREEN}✨ Cobalt successfully installed!${RESET}"
 echo -e "⚡ 160 domain skills & MCP server ready. Run ${BOLD}cobalt help${RESET} or ${BOLD}cobalt studio${RESET}."
-echo -e "🌐 Configured for Antigravity, Claude Code, Cursor, Codex, Windsurf, Cline, Trae, Kimi, and Kiro.\n"
+echo -e "🌐 Configured for Antigravity, Claude Code, Cursor, Codex, Windsurf, Cline, Trae, Kimi, Kiro, and OpenCode.\n"

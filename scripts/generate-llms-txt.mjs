@@ -47,14 +47,14 @@ async function main() {
   // 1. Generate llms.txt (Concise / Root & Showcase)
   const llmsTxtContent = `# Cobalt Pro
 
-> The Universal Sovereign AI Agent Swarm & ${skillCount} Skill Ecosystem for Antigravity, Claude Code, Cursor, Windsurf, Trae, and OpenAI Codex.
+> The Universal Sovereign AI Agent Swarm & ${skillCount} Skill Ecosystem for Antigravity, Claude Code, Cursor, Windsurf, Trae, OpenAI Codex, Kiro, and OpenCode.
 
 Cobalt is a production-grade, zero-slop developer plugin, CLI toolchain, and Model Context Protocol (MCP) server that equips frontier AI coding assistants with ${skillCount} specialized domain skills, deterministic KV-cache prompt prefix pinning, local sub-millisecond in-memory tools, and multi-agent swarm orchestration.
 
 ## Key Capabilities
 
 - **${skillCount} Verified Domain Skills**: Spanning Frontend (React 19, Next.js 16+, Tailwind v4), Backend (Axum 0.8, Hono, Bun), FinTech (SNAP BI, DOKU), AI & MCP, Security, DevOps, and Formal Verification.
-- **Universal 6-IDE Compatibility**: Single unified configuration synchronizing Antigravity (\`AGENTS.md\`), Claude Code (\`CLAUDE.md\`), Cursor (\`.cursorrules\`), Windsurf (\`.windsurfrules\`), Trae (\`.traerules\`), and OpenAI Codex (\`CODEX.md\`).
+- **Universal Multi-IDE Compatibility**: Single unified configuration synchronizing Antigravity (\`AGENTS.md\`), Claude Code (\`CLAUDE.md\`), Cursor (\`.cursorrules\`), Windsurf (\`.windsurfrules\`), Trae (\`.traerules\`), OpenAI Codex (\`CODEX.md\`), Kiro (\`plugin.json\` Power + \`.kiro/\`), and OpenCode (\`opencode.json\` + \`.opencode/\`).
 - **Sovereign Anti-Slop Directive**: Strict zero-placeholder code enforcement, banning \`// TODO\` or fake mocks, verified via automated CI scanner (\`cobalt audit\`).
 - **Deterministic KV-Cache Prefix Pinning**: Slashes LLM token consumption and latency by 75-90% through byte-identical static instruction headers.
 - **Native MCP Server (Stdio & SSE)**: High-performance Model Context Protocol server exposing ${toolCount} local analysis, orchestration, and repair tools.
@@ -102,13 +102,15 @@ npx cobalt doctor
 
 ## Architecture Overview
 
-Cobalt functions as the Primary Trigger and Master Conductor for frontier AI coding assistants across 6 major IDE environments:
+Cobalt functions as the Primary Trigger and Master Conductor for frontier AI coding assistants across major IDE and agent environments:
 1. Antigravity (\`AGENTS.md\`)
 2. Claude Code (\`CLAUDE.md\`)
 3. Cursor IDE (\`.cursorrules\`)
 4. Windsurf (\`.windsurfrules\`)
 5. Trae (\`.traerules\`)
 6. OpenAI Codex (\`CODEX.md\`)
+7. Kiro (\`plugin.json\` Power + \`.kiro/\`)
+8. OpenCode (\`opencode.json\` + \`.opencode/\`)
 
 Every skill operates under the Sovereign Anti-Slop Directive, enforcing 100% complete, runnable, and strictly typed code without placeholders or stubs.
 

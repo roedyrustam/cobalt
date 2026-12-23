@@ -11,6 +11,8 @@
  * - OpenAI Codex (CODEX.md + .codex/rules/)
  * - Windsurf (.windsurfrules)
  * - Trae / Cline (.traerules, .clinerules)
+ * - Kiro (.kirorules + .kiro/steering/)
+ * - OpenCode (AGENTS.md + opencode.json)
  * 
  * Usage:
  *   node scripts/cross-ide-bridge.mjs status
@@ -88,8 +90,14 @@ export const SUPPORTED_PLATFORMS = {
   },
   kiro: {
     id: 'kiro',
-    name: 'Kiro CLI',
-    files: ['.kirorules'],
+    name: 'Kiro (Power / IDE / CLI)',
+    files: ['.kirorules', '.kiro/steering/cobalt-core.md'],
+    rulesDir: null
+  },
+  opencode: {
+    id: 'opencode',
+    name: 'OpenCode',
+    files: ['AGENTS.md'],
     rulesDir: null
   }
 };
@@ -216,7 +224,8 @@ export async function detectInstalledPlatforms(targetDir = process.cwd()) {
     cline: ['.clinerules', '.clinerules.md'],
     trae: ['.traerules', '.trae'],
     kimi: ['.kimirules'],
-    kiro: ['.kirorules', '.kiro']
+    kiro: ['.kirorules', '.kiro'],
+    opencode: ['opencode.json', 'opencode.jsonc', '.opencode']
   };
 
   const detected = [];
@@ -551,7 +560,7 @@ async function main() {
     process.exit(1);
   }
 
-  console.log('Usage: cobalt bridge [status|sync|check|policy|bundle] [--dir <dir>] [--target all|auto|claude|cursor|codex|windsurf|cline|trae|kimi|kiro]');
+  console.log('Usage: cobalt bridge [status|sync|check|policy|bundle] [--dir <dir>] [--target all|auto|claude|cursor|codex|windsurf|cline|trae|kimi|kiro|opencode]');
 }
 
 if (process.argv[1] && process.argv[1].endsWith('cross-ide-bridge.mjs')) {

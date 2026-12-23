@@ -1,22 +1,22 @@
 {
-  "cobalt-swarm-auto": {
-    "enabled": true,
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json",
+  "hooks": {
     "SessionStart": [
       {
-        "type": "command",
-        "command": "node ./scripts/hook-handler.mjs session-start"
+        "command": "node",
+        "args": ["${PLUGIN_ROOT}/scripts/portable-hook.mjs", "session-start"]
       }
     ],
     "UserPromptSubmit": [
       {
-        "type": "command",
-        "command": "node ./scripts/hook-handler.mjs prompt-submit"
+        "command": "node",
+        "args": ["${PLUGIN_ROOT}/scripts/portable-hook.mjs", "user-prompt-submit"]
       }
     ],
     "PostToolUse": [
       {
-        "type": "command",
-        "command": "node ./scripts/hook-handler.mjs post-tool-use"
+        "command": "node",
+        "args": ["${PLUGIN_ROOT}/scripts/portable-hook.mjs", "post-tool-use"]
       }
     ]
   }

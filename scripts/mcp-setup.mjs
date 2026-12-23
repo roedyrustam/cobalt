@@ -3,10 +3,10 @@
 /**
  * Cobalt MCP Auto-Configurator
  * Automatically generates, inspects, and injects Model Context Protocol (MCP v1.x)
- * client configurations for Claude Desktop, Cursor, Windsurf, and Zed.
- * 
+ * client configurations for Claude Desktop, Cursor, Windsurf, Zed, Kiro, and OpenCode.
+ *
  * Usage:
- *   node scripts/mcp-setup.mjs [--client claude|cursor|windsurf|zed|all] [--dry-run] [--force]
+ *   node scripts/mcp-setup.mjs [--client claude|cursor|windsurf|zed|kiro|opencode|all] [--dry-run] [--force]
  *   cobalt mcp:setup [--client <name>] [--dry-run]
  * 
  * @author Roedy Rustam
@@ -74,6 +74,18 @@ export function detectClientConfigPaths() {
         ? path.join(process.env.APPDATA || path.join(home, 'AppData', 'Roaming'), 'Zed', 'settings.json')
         : path.join(home, '.config', 'zed', 'settings.json'),
       keyName: 'context_servers'
+    },
+    kiro: {
+      name: 'Kiro (IDE / CLI)',
+      configPath: path.join(home, '.kiro', 'settings', 'mcp.json'),
+      keyName: 'mcpServers',
+      serverName: 'cobalt-tools'
+    },
+    opencode: {
+      name: 'OpenCode',
+      configPath: path.join(home, '.config', 'opencode', 'opencode.json'),
+      shape: 'opencode',
+      serverName: 'cobalt-tools'
     }
   };
 }
@@ -94,7 +106,7 @@ export async function configureClient(clientKey, options = {}) {
   }
 
   const serverDef = getMcpServerDefinition(serverBin);
-  const targetPath = client.configPath;
+  const targetPath = options.targetPath || client.configPath;
 
   let currentConfig = {};
   let fileExisted = false;
@@ -115,31 +127,49 @@ export async function configureClient(clientKey, options = {}) {
     currentConfig = {};
   }
 
-  const key = client.keyName;
-  if (!currentConfig[key] || typeof currentConfig[key] !== 'object') {
-    currentConfig[key] = {};
+  let container;
+  if (client.shape === 'opencode') {
+    if (!currentConfig.$schema) currentConfig.$schema = 'https://opencode.ai/config.json';
+    if (!currentConfig.mcp || typeof currentConfig.mcp !== 'object') currentConfig.mcp = {};
+    if (!currentConfig.mcp.servers || typeof currentConfig.mcp.servers !== 'object') currentConfig.mcp.servers = {};
+    container = currentConfig.mcp.servers;
+  } else {
+    const key = client.keyName;
+    if (!currentConfig[key] || typeof currentConfig[key] !== 'object') {
+      currentConfig[key] = {};
+    }
+    container = currentConfig[key];
   }
 
-  const alreadyConfigured = currentConfig[key]['cobalt-mcp'] && !force;
+  const serverName = client.serverName || 'cobalt-mcp';
+  const effectiveDef = client.shape === 'opencode'
+    ? {
+        type: 'local',
+        command: [serverDef.command, ...serverDef.args],
+        cwd: path.resolve(path.dirname(path.resolve(serverBin)), '..')
+      }
+    : serverDef;
+
+  const alreadyConfigured = container[serverName] && !force;
 
   if (alreadyConfigured) {
     return {
       client: client.name,
       targetPath,
       status: 'already_configured',
-      snippet: currentConfig[key]['cobalt-mcp'],
-      message: `'cobalt-mcp' is already registered in ${targetPath}`
+      snippet: container[serverName],
+      message: `'${serverName}' is already registered in ${targetPath}`
     };
   }
 
-  currentConfig[key]['cobalt-mcp'] = serverDef;
+  container[serverName] = effectiveDef;
 
   if (dryRun) {
     return {
       client: client.name,
       targetPath,
       status: 'dry_run',
-      snippet: serverDef,
+      snippet: effectiveDef,
       previewJson: JSON.stringify(currentConfig, null, 2),
       message: `[DRY-RUN] Would write config to ${targetPath}`
     };
@@ -152,7 +182,7 @@ export async function configureClient(clientKey, options = {}) {
       client: client.name,
       targetPath,
       status: fileExisted ? 'updated' : 'created',
-      snippet: serverDef,
+      snippet: effectiveDef,
       message: `Successfully ${fileExisted ? 'updated' : 'created'} MCP configuration at ${targetPath}`
     };
   } catch (err) {

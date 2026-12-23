@@ -1,0 +1,229 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+
+import { PLUGIN_ROOT } from '../scripts/lib/metadata.mjs';
+import { detectInstalledPlatforms } from '../scripts/cross-ide-bridge.mjs';
+import { configureClient } from '../scripts/mcp-setup.mjs';
+
+const execFileAsync = promisify(execFile);
+const AGENT_PLUGIN_TOP_LEVEL = new Set([
+  '$schema', 'name', 'displayName', 'version', 'description', 'author',
+  'homepage', 'repository', 'license', 'privacyPolicyUrl', 'termsOfServiceUrl',
+  'keywords', 'extensions'
+]);
+
+async function readJson(filePath) {
+  return JSON.parse(await fs.readFile(filePath, 'utf8'));
+}
+
+async function runNode(args, options = {}) {
+  return execFileAsync(process.execPath, args, {
+    cwd: PLUGIN_ROOT,
+    maxBuffer: 20 * 1024 * 1024,
+    ...options
+  });
+}
+
+test('Kiro Power (Agent Plugins 1.1) and OpenCode manifests are complete', async () => {
+  const manifest = await readJson(path.join(PLUGIN_ROOT, 'plugin.json'));
+  assert.equal(manifest.$schema, 'https://agent-plugins.org/schemas/1.1.0/plugin.schema.json');
+  for (const key of Object.keys(manifest)) {
+    assert.ok(AGENT_PLUGIN_TOP_LEVEL.has(key), `Unexpected Agent Plugins 1.1 top-level field: ${key}`);
+  }
+  assert.equal(manifest.name, 'cobalt');
+  assert.ok(manifest.keywords.includes('kiro'));
+  assert.ok(manifest.keywords.includes('opencode'));
+  const platforms = manifest.extensions['org.cobalt.platforms'];
+  assert.equal(platforms.kiro.mcp, 'mcp.json');
+  assert.equal(platforms.kiro.skillsDir, 'skills/');
+  assert.equal(platforms.opencode.config, 'opencode.json');
+  assert.equal(platforms.opencode.agentsDir, '.opencode/agents/');
+
+  const mcp = await readJson(path.join(PLUGIN_ROOT, 'mcp.json'));
+  assert.equal(mcp.$schema, 'https://agent-plugins.org/schemas/1.1.0/mcp.schema.json');
+  assert.equal(mcp.mcpServers['cobalt-tools'].type, 'stdio');
+  assert.ok(mcp.mcpServers['cobalt-tools'].args.some((arg) => arg.includes('cli/mcp-server.mjs')));
+  assert.equal(mcp.mcpServers['cobalt-tools'].cwd, '${PLUGIN_ROOT}');
+
+  const portableHooks = await readJson(path.join(PLUGIN_ROOT, 'hooks.json'));
+  assert.equal(portableHooks.$schema, 'https://agent-plugins.org/schemas/1.1.0/hooks.schema.json');
+  assert.ok(Array.isArray(portableHooks.hooks.SessionStart));
+  assert.ok(Array.isArray(portableHooks.hooks.UserPromptSubmit));
+  assert.ok(Array.isArray(portableHooks.hooks.PostToolUse));
+  for (const handlers of Object.values(portableHooks.hooks)) {
+    for (const handler of handlers) {
+      assert.equal(handler.command, 'node');
+      assert.ok(handler.args.includes('${PLUGIN_ROOT}/scripts/portable-hook.mjs'));
+    }
+  }
+
+  const claudeHooks = await readJson(path.join(PLUGIN_ROOT, 'hooks', 'hooks.json'));
+  assert.ok(claudeHooks['cobalt-swarm-auto']);
+
+  const instructions = await fs.readFile(path.join(PLUGIN_ROOT, 'dev.kiro', 'INSTRUCTIONS.md'), 'utf8');
+  assert.match(instructions, /160 specialized domain skills/);
+  const canonical = await fs.readFile(path.join(PLUGIN_ROOT, 'rules', 'AGENTS.md'), 'utf8');
+  const steering = await fs.readFile(path.join(PLUGIN_ROOT, 'dev.kiro', 'steering', 'cobalt-core.md'), 'utf8');
+  assert.equal(steering.replace(/\r\n/g, '\n').trim(), canonical.replace(/\r\n/g, '\n').trim());
+
+  const opencode = await readJson(path.join(PLUGIN_ROOT, 'opencode.json'));
+  assert.equal(opencode.$schema, 'https://opencode.ai/config.json');
+  assert.ok(opencode.skills.includes('./skills'));
+  assert.equal(opencode.mcp.servers['cobalt-tools'].type, 'local');
+  assert.deepEqual(opencode.mcp.servers['cobalt-tools'].command.slice(0, 2), ['node', './cli/mcp-server.mjs']);
+
+  const pluginPkg = await readJson(path.join(PLUGIN_ROOT, '.opencode', 'plugins', 'cobalt', 'package.json'));
+  assert.equal(pluginPkg.type, 'module');
+  assert.equal(pluginPkg.exports['.'], './server.js');
+  const pluginServer = await fs.readFile(path.join(PLUGIN_ROOT, '.opencode', 'plugins', 'cobalt', 'server.js'), 'utf8');
+  assert.match(pluginServer, /Plugin\.define/);
+  assert.match(pluginServer, /ctx\.mcp\.transform/);
+
+  const rootAgentFiles = (await fs.readdir(path.join(PLUGIN_ROOT, 'agents'))).filter((f) => f.endsWith('.md'));
+  const opencodeAgents = (await fs.readdir(path.join(PLUGIN_ROOT, '.opencode', 'agents'))).filter((f) => f.endsWith('.md'));
+  assert.equal(opencodeAgents.length, rootAgentFiles.length);
+  for (const file of opencodeAgents) {
+    const content = await fs.readFile(path.join(PLUGIN_ROOT, '.opencode', 'agents', file), 'utf8');
+    assert.match(content, /^---\r?\n[\s\S]*mode: subagent[\s\S]*\r?\n---/);
+    assert.match(content, /^name: [a-z0-9-]+$/m);
+  }
+});
+
+test('installer generates native Kiro and OpenCode project layouts', async () => {
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-platform-install-'));
+  try {
+    await runNode(['scripts/install.js', '--kiro', '--project', tmpDir]);
+    await runNode(['scripts/install.js', '--opencode', '--project', tmpDir]);
+
+    const canonical = await fs.readFile(path.join(PLUGIN_ROOT, 'rules', 'AGENTS.md'), 'utf8');
+    const kiroSteering = await fs.readFile(path.join(tmpDir, '.kiro', 'steering', 'cobalt-core.md'), 'utf8');
+    assert.equal(kiroSteering.replace(/\r\n/g, '\n').trim(), canonical.replace(/\r\n/g, '\n').trim());
+
+    const kiroSkills = await fs.readdir(path.join(tmpDir, '.kiro', 'skills'), { withFileTypes: true });
+    assert.equal(kiroSkills.filter((entry) => entry.isDirectory()).length, 160);
+
+    const kiroAgentFiles = (await fs.readdir(path.join(tmpDir, '.kiro', 'agents'))).filter((f) => f.endsWith('.json'));
+    assert.equal(kiroAgentFiles.length, 9);
+    const swarmArchitect = await readJson(path.join(tmpDir, '.kiro', 'agents', 'swarm-architect.json'));
+    assert.equal(swarmArchitect.name, 'swarm-architect');
+    assert.ok(swarmArchitect.resources.includes('skill://.kiro/skills/**/SKILL.md'));
+    assert.equal(swarmArchitect.includeMcpJson, true);
+
+    const kiroMcp = await readJson(path.join(tmpDir, '.kiro', 'settings', 'mcp.json'));
+    const kiroServer = kiroMcp.mcpServers['cobalt-tools'];
+    assert.ok(kiroServer.args.some((arg) => arg.endsWith(path.join('cli', 'mcp-server.mjs'))));
+
+    const kiroHooks = await readJson(path.join(tmpDir, '.kiro', 'hooks', 'cobalt-guard.json'));
+    assert.equal(kiroHooks.version, 'v1');
+    const triggers = kiroHooks.hooks.map((hook) => hook.trigger);
+    assert.deepEqual(triggers, ['SessionStart', 'UserPromptSubmit', 'PostToolUse']);
+    for (const hook of kiroHooks.hooks) {
+      assert.match(hook.action.command, /scripts[\\/]kiro-hook-bridge\.mjs/);
+    }
+
+    const opencodeConfigPath = path.join(tmpDir, '.opencode', 'opencode.json');
+    const opencodeConfig = await readJson(opencodeConfigPath);
+    assert.equal(opencodeConfig.$schema, 'https://opencode.ai/config.json');
+    assert.ok(opencodeConfig.instructions.some((p) => p.endsWith(path.join('rules', 'AGENTS.md'))));
+    assert.ok(opencodeConfig.skills.some((p) => p.endsWith('skills')));
+    assert.equal(opencodeConfig.mcp.servers['cobalt-tools'].type, 'local');
+    assert.ok(opencodeConfig.mcp.servers['cobalt-tools'].command.some((p) => p.endsWith(path.join('cli', 'mcp-server.mjs'))));
+
+    const installedServer = await fs.readFile(path.join(tmpDir, '.opencode', 'plugins', 'cobalt', 'server.js'), 'utf8');
+    assert.match(installedServer, /Plugin\.define/);
+    const marker = (await fs.readFile(path.join(tmpDir, '.opencode', 'plugins', 'cobalt', '.cobalt-root'), 'utf8')).trim();
+    assert.equal(path.resolve(marker), path.resolve(PLUGIN_ROOT));
+    const installedAgents = (await fs.readdir(path.join(tmpDir, '.opencode', 'agents'))).filter((f) => f.endsWith('.md'));
+    assert.equal(installedAgents.length, 9);
+
+    await fs.writeFile(opencodeConfigPath, JSON.stringify({ model: 'anthropic/claude-sonnet-5-5' }, null, 2), 'utf8');
+    await runNode(['scripts/install.js', '--opencode', '--project', tmpDir]);
+    const merged = await readJson(opencodeConfigPath);
+    assert.equal(merged.model, 'anthropic/claude-sonnet-5-5');
+    assert.equal(merged.skills.length, 1);
+    assert.equal(merged.instructions.length, 1);
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('portable and Kiro hook bridges route prompts and emit compliant payloads', async () => {
+  const sessionInput = JSON.stringify({ hook_event_name: 'SessionStart', session_id: 's1', cwd: PLUGIN_ROOT });
+  const sessionOut = await new Promise((resolve, reject) => {
+    const child = execFile(process.execPath, [path.join('scripts', 'portable-hook.mjs'), 'session-start'], { cwd: PLUGIN_ROOT }, (err, stdout) => {
+      if (err) reject(err);
+      else resolve(stdout);
+    });
+    child.stdin.end(sessionInput);
+  });
+  const sessionPayload = JSON.parse(sessionOut);
+  assert.ok(sessionPayload.additional_context.includes('160 domain skills'));
+
+  const promptInput = JSON.stringify({
+    hook_event_name: 'UserPromptSubmit',
+    session_id: 's1',
+    cwd: PLUGIN_ROOT,
+    prompt: 'Build a Next.js 16 app with Tailwind'
+  });
+  const promptOut = await new Promise((resolve, reject) => {
+    const child = execFile(process.execPath, [path.join('scripts', 'portable-hook.mjs'), 'user-prompt-submit'], { cwd: PLUGIN_ROOT }, (err, stdout) => {
+      if (err) reject(err);
+      else resolve(stdout);
+    });
+    child.stdin.end(promptInput);
+  });
+  const promptPayload = JSON.parse(promptOut);
+  assert.match(promptPayload.additional_context, /nextjs-app-router-expert/);
+
+  const kiroOut = await new Promise((resolve, reject) => {
+    const child = execFile(process.execPath, [path.join('scripts', 'kiro-hook-bridge.mjs'), 'prompt-submit'], { cwd: PLUGIN_ROOT }, (err, stdout) => {
+      if (err) reject(err);
+      else resolve(stdout);
+    });
+    child.stdin.end(JSON.stringify({ hook_event_name: 'UserPromptSubmit', cwd: PLUGIN_ROOT, prompt: 'audit SQL RLS policies' }));
+  });
+  assert.match(kiroOut, /\[Cobalt Router\]/);
+});
+
+test('mcp-setup configures native Kiro and OpenCode MCP client shapes', async () => {
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-platform-mcp-'));
+  try {
+    const kiroPath = path.join(tmpDir, 'kiro-mcp.json');
+    const kiroResult = await configureClient('kiro', { targetPath: kiroPath });
+    assert.equal(kiroResult.status, 'created');
+    const kiroConfig = await readJson(kiroPath);
+    assert.ok(kiroConfig.mcpServers['cobalt-tools'].args.some((arg) => arg.endsWith(path.join('cli', 'mcp-server.mjs'))));
+
+    const opencodePath = path.join(tmpDir, 'opencode.json');
+    const opencodeResult = await configureClient('opencode', { targetPath: opencodePath });
+    assert.equal(opencodeResult.status, 'created');
+    const opencodeConfig = await readJson(opencodePath);
+    assert.equal(opencodeConfig.$schema, 'https://opencode.ai/config.json');
+    const server = opencodeConfig.mcp.servers['cobalt-tools'];
+    assert.equal(server.type, 'local');
+    assert.equal(Array.isArray(server.command), true);
+    assert.ok(server.command.some((arg) => arg.endsWith(path.join('cli', 'mcp-server.mjs'))));
+
+    const secondResult = await configureClient('opencode', { targetPath: opencodePath });
+    assert.equal(secondResult.status, 'already_configured');
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('cross-IDE bridge detects OpenCode and Kiro workspaces', async () => {
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-platform-detect-'));
+  try {
+    await fs.writeFile(path.join(tmpDir, 'opencode.json'), JSON.stringify({ $schema: 'https://opencode.ai/config.json' }), 'utf8');
+    await fs.mkdir(path.join(tmpDir, '.kiro'), { recursive: true });
+    const detected = await detectInstalledPlatforms(tmpDir);
+    assert.deepEqual(detected, ['kiro', 'opencode']);
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true });
+  }
+});

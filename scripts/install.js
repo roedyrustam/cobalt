@@ -51,8 +51,14 @@ const platforms = {
         detect: () => fs.existsSync(path.join(HOME, '.kimi')),
     },
     kiro: {
-        name: 'Kiro CLI',
+        name: 'Kiro (Power / IDE / CLI)',
+        globalDir: path.join(HOME, '.kiro'),
         detect: () => fs.existsSync(path.join(HOME, '.kiro')),
+    },
+    opencode: {
+        name: 'OpenCode',
+        globalDir: path.join(HOME, '.config', 'opencode'),
+        detect: () => fs.existsSync(path.join(HOME, '.config', 'opencode')) || fs.existsSync(path.join(HOME, '.opencode')),
     },
 };
 
@@ -89,7 +95,186 @@ function mergeMcpConfigFile(destPath, incomingServers) {
         }
     }
     Object.assign(existingMcp.mcpServers, incomingServers);
+    fs.mkdirSync(path.dirname(destPath), { recursive: true });
     fs.writeFileSync(destPath, JSON.stringify(existingMcp, null, 2), 'utf8');
+}
+
+function mergeOpenCodeConfig(destPath, patch) {
+    let config = {};
+    if (fs.existsSync(destPath)) {
+        try {
+            config = JSON.parse(fs.readFileSync(destPath, 'utf8'));
+        } catch (err) {
+            console.warn(`  ! Could not parse existing OpenCode config (${destPath}): ${err.message}`);
+            config = {};
+        }
+        if (!config || typeof config !== 'object' || Array.isArray(config)) config = {};
+    }
+    if (!config.$schema) config.$schema = 'https://opencode.ai/config.json';
+
+    for (const key of ['instructions', 'skills']) {
+        if (!Array.isArray(config[key])) config[key] = [];
+        for (const value of patch[key] || []) {
+            if (!config[key].includes(value)) config[key].push(value);
+        }
+    }
+
+    if (!config.mcp || typeof config.mcp !== 'object') config.mcp = {};
+    if (!config.mcp.servers || typeof config.mcp.servers !== 'object') config.mcp.servers = {};
+    Object.assign(config.mcp.servers, patch.mcpServers || {});
+
+    fs.mkdirSync(path.dirname(destPath), { recursive: true });
+    fs.writeFileSync(destPath, JSON.stringify(config, null, 2) + '\n', 'utf8');
+}
+
+function readAgentDefinitions() {
+    const agentsDir = path.join(PLUGIN_ROOT, 'agents');
+    if (!fs.existsSync(agentsDir)) return [];
+    return fs.readdirSync(agentsDir)
+        .filter((name) => name.endsWith('.md'))
+        .sort()
+        .map((file) => {
+            const raw = fs.readFileSync(path.join(agentsDir, file), 'utf8');
+            const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+            if (!match) return null;
+            const fm = match[1];
+            const nameMatch = fm.match(/^name:\s*(.+)$/m);
+            const descMatch = fm.match(/^description:\s*(.+)$/m);
+            if (!nameMatch) return null;
+            const name = nameMatch[1].trim().replace(/^["']|["']$/g, '');
+            const description = descMatch
+                ? descMatch[1].trim().replace(/^["']|["']$/g, '')
+                : 'Cobalt specialist subagent';
+            const body = raw.slice(match[0].length).trim();
+            return { file, name, description, body };
+        })
+        .filter(Boolean);
+}
+
+function buildKiroAgentConfig(agent, scope) {
+    const home = scope === 'global' ? '~/.kiro' : '.kiro';
+    const other = scope === 'global' ? '.kiro' : '~/.kiro';
+    return {
+        name: agent.name,
+        description: agent.description,
+        prompt: agent.body,
+        tools: ['*'],
+        includeMcpJson: true,
+        resources: [
+            `file://${home}/steering/**/*.md`,
+            `skill://${home}/skills/**/SKILL.md`,
+            `skill://${other}/skills/**/SKILL.md`
+        ]
+    };
+}
+
+function formatShellCommand(bin, script, arg) {
+    const quote = (value) => `"${String(value).replace(/"/g, '\\"')}"`;
+    return `${quote(bin)} ${quote(script)} ${arg}`;
+}
+
+function installKiroLayout(kiroRoot, scope) {
+    const steeringSrc = path.join(PLUGIN_ROOT, 'dev.kiro', 'steering');
+    const steeringDest = path.join(kiroRoot, 'steering');
+    if (fs.existsSync(steeringSrc)) {
+        copyRecursiveSync(steeringSrc, steeringDest);
+        console.log(`  Copied Kiro steering -> ${steeringDest}`);
+    }
+
+    const skillsSrc = path.join(PLUGIN_ROOT, 'skills');
+    const skillsDest = path.join(kiroRoot, 'skills');
+    if (fs.existsSync(skillsSrc) && path.resolve(skillsSrc) !== path.resolve(skillsDest)) {
+        copyRecursiveSync(skillsSrc, skillsDest);
+        console.log(`  Copied Kiro skills -> ${skillsDest}`);
+    }
+
+    const agents = readAgentDefinitions();
+    if (agents.length > 0) {
+        const agentsDest = path.join(kiroRoot, 'agents');
+        fs.mkdirSync(agentsDest, { recursive: true });
+        for (const agent of agents) {
+            const config = buildKiroAgentConfig(agent, scope);
+            fs.writeFileSync(path.join(agentsDest, `${agent.name}.json`), JSON.stringify(config, null, 2) + '\n', 'utf8');
+        }
+        console.log(`  Generated ${agents.length} Kiro agents -> ${agentsDest}`);
+    }
+
+    const mcpDest = path.join(kiroRoot, 'settings', 'mcp.json');
+    mergeMcpConfigFile(mcpDest, {
+        'cobalt-tools': {
+            command: process.execPath,
+            args: [path.join(PLUGIN_ROOT, 'cli', 'mcp-server.mjs'), '--profile', 'core']
+        }
+    });
+    console.log(`  Configured Kiro MCP -> ${mcpDest}`);
+
+    const hookScript = path.join(PLUGIN_ROOT, 'scripts', 'kiro-hook-bridge.mjs');
+    const hooksDest = path.join(kiroRoot, 'hooks');
+    fs.mkdirSync(hooksDest, { recursive: true });
+    const hookConfig = {
+        version: 'v1',
+        hooks: [
+            {
+                name: 'Cobalt Session Context',
+                trigger: 'SessionStart',
+                action: { type: 'command', command: formatShellCommand(process.execPath, hookScript, 'session-start') },
+                timeout: 15
+            },
+            {
+                name: 'Cobalt Skill Router',
+                trigger: 'UserPromptSubmit',
+                action: { type: 'command', command: formatShellCommand(process.execPath, hookScript, 'prompt-submit') },
+                timeout: 15
+            },
+            {
+                name: 'Cobalt Anti-Slop Guardrail',
+                trigger: 'PostToolUse',
+                matcher: 'write',
+                action: { type: 'command', command: formatShellCommand(process.execPath, hookScript, 'post-tool-use') },
+                timeout: 15
+            }
+        ]
+    };
+    fs.writeFileSync(path.join(hooksDest, 'cobalt-guard.json'), JSON.stringify(hookConfig, null, 2) + '\n', 'utf8');
+    console.log(`  Configured Kiro hooks -> ${hooksDest}`);
+}
+
+function installOpenCodeLayout(baseDir, options = {}) {
+    const isGlobal = Boolean(options.global);
+    const agentsSrc = path.join(PLUGIN_ROOT, '.opencode', 'agents');
+    const pluginSrc = path.join(PLUGIN_ROOT, '.opencode', 'plugins', 'cobalt');
+    if (!isGlobal && path.resolve(baseDir) === path.resolve(PLUGIN_ROOT)) {
+        console.log(`  OpenCode already configured at ${baseDir}`);
+        return;
+    }
+
+    const opencodeDir = isGlobal ? baseDir : path.join(baseDir, '.opencode');
+    if (fs.existsSync(agentsSrc)) {
+        const agentsDest = path.join(opencodeDir, 'agents');
+        copyRecursiveSync(agentsSrc, agentsDest);
+        console.log(`  Copied OpenCode agents -> ${agentsDest}`);
+    }
+
+    if (fs.existsSync(pluginSrc)) {
+        const pluginDest = path.join(opencodeDir, 'plugins', 'cobalt');
+        copyRecursiveSync(pluginSrc, pluginDest);
+        fs.writeFileSync(path.join(pluginDest, '.cobalt-root'), path.resolve(PLUGIN_ROOT) + '\n', 'utf8');
+        console.log(`  Installed OpenCode plugin -> ${pluginDest}`);
+    }
+
+    const configPath = path.join(opencodeDir, 'opencode.json');
+    mergeOpenCodeConfig(configPath, {
+        instructions: [path.join(PLUGIN_ROOT, 'rules', 'AGENTS.md')],
+        skills: [path.join(PLUGIN_ROOT, 'skills')],
+        mcpServers: {
+            'cobalt-tools': {
+                type: 'local',
+                command: [process.execPath, path.join(PLUGIN_ROOT, 'cli', 'mcp-server.mjs'), '--profile', 'core'],
+                cwd: path.resolve(PLUGIN_ROOT)
+            }
+        }
+    });
+    console.log(`  Configured OpenCode -> ${configPath}`);
 }
 
 function installForAntigravity() {
@@ -306,6 +491,21 @@ function installForKiro(projectDir) {
         fs.copyFileSync(rulesSrc, rulesDest);
         console.log(`  ✅ Copied .kirorules → ${rulesDest}`);
     }
+    installKiroLayout(path.join(targetDir, '.kiro'), 'workspace');
+    if (!projectDir && fs.existsSync(platforms.kiro.globalDir)) {
+        installKiroLayout(platforms.kiro.globalDir, 'global');
+    }
+}
+
+function installForOpenCode(projectDir) {
+    const targetDir = projectDir ? path.resolve(projectDir) : process.cwd();
+    installOpenCodeLayout(targetDir);
+    if (!projectDir) {
+        const globalDir = platforms.opencode.globalDir;
+        if (fs.existsSync(globalDir)) {
+            installOpenCodeLayout(globalDir, { global: true });
+        }
+    }
 }
 
 // --- CLI ---
@@ -335,6 +535,7 @@ function main() {
     const traeFlag = args.includes('--trae');
     const kimiFlag = args.includes('--kimi');
     const kiroFlag = args.includes('--kiro');
+    const opencodeFlag = args.includes('--opencode');
     const dryRunFlag = args.includes('--dry-run');
     const projectIdx = args.indexOf('--project');
     let projectDir = null;
@@ -375,7 +576,8 @@ Options:
   --cline                 Install for Cline / Roo Code
   --trae                  Install for Trae IDE
   --kimi                  Install for Kimi CLI
-  --kiro                  Install for Kiro CLI
+  --kiro                  Install for Kiro (Power / IDE / CLI)
+  --opencode              Install for OpenCode (config, plugin, agents, MCP)
   --project <path>        Target project directory (for per-project rules installation)
   --dry-run               Preview installation targets without writing to disk
   --help, -h              Show this help message
@@ -465,8 +667,14 @@ Examples:
     }
 
     if (allFlag || kiroFlag) {
-        console.log('🔧 Installing for Kiro CLI...');
+        console.log('🔧 Installing for Kiro (Power / IDE / CLI)...');
         installForKiro(projectDir);
+        console.log('');
+    }
+
+    if (allFlag || opencodeFlag) {
+        console.log('🔧 Installing for OpenCode...');
+        installForOpenCode(projectDir);
         console.log('');
     }
 

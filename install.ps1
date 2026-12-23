@@ -80,5 +80,5 @@ try {
 Write-Host ""
 Write-Host "✨ Cobalt successfully installed!" -ForegroundColor Green
 Write-Host "⚡ Run 'cobalt help' or 'cobalt studio' to inspect skills and configuration." -ForegroundColor White
-Write-Host "🌐 Configured for Antigravity, Claude Code, Cursor, Codex, Windsurf, Cline, Trae, Kimi, and Kiro." -ForegroundColor Cyan
+Write-Host "🌐 Configured for Antigravity, Claude Code, Cursor, Codex, Windsurf, Cline, Trae, Kimi, Kiro, and OpenCode." -ForegroundColor Cyan
 Write-Host ""

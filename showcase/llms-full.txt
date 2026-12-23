@@ -10,13 +10,15 @@
 
 ## Architecture Overview
 
-Cobalt functions as the Primary Trigger and Master Conductor for frontier AI coding assistants across 6 major IDE environments:
+Cobalt functions as the Primary Trigger and Master Conductor for frontier AI coding assistants across major IDE and agent environments:
 1. Antigravity (`AGENTS.md`)
 2. Claude Code (`CLAUDE.md`)
 3. Cursor IDE (`.cursorrules`)
 4. Windsurf (`.windsurfrules`)
 5. Trae (`.traerules`)
 6. OpenAI Codex (`CODEX.md`)
+7. Kiro (`plugin.json` Power + `.kiro/`)
+8. OpenCode (`opencode.json` + `.opencode/`)
 
 Every skill operates under the Sovereign Anti-Slop Directive, enforcing 100% complete, runnable, and strictly typed code without placeholders or stubs.
 

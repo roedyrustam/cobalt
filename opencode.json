@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["./skills"],
+  "mcp": {
+    "servers": {
+      "cobalt-tools": {
+        "type": "local",
+        "command": ["node", "./cli/mcp-server.mjs", "--profile", "core"],
+        "cwd": "."
+      }
+    }
+  }
+}

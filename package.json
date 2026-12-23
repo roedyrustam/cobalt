@@ -1,7 +1,7 @@
 {
   "name": "cobalt",
   "version": "6.0.0",
-  "description": "Cross-IDE AI engineering skills, deterministic guardrails, 30 executable verifiers, and MCP server with 160 specialized skills and 9 specialist subagents for Antigravity, Claude Code, Cursor, Windsurf, and Codex.",
+  "description": "Cross-IDE AI engineering skills, deterministic guardrails, 30 executable verifiers, and MCP server with 160 specialized skills and 9 specialist subagents for Antigravity, Claude Code, Cursor, Windsurf, Codex, Kiro, and OpenCode.",
   "icon": "assets/logo.png",
   "main": "index.js",
   "types": "./index.d.ts",
@@ -30,6 +30,11 @@
     "mcp_config.json",
     "plugin.json",
     "gemini-extension.json",
+    "opencode.json",
+    "hooks.json",
+    "hooks",
+    "dev.kiro",
+    ".opencode",
     ".codex-plugin",
     ".cursor-plugin",
     "rules",
@@ -103,6 +108,8 @@
     "install-claude": "node scripts/install.js --claude",
     "install-cursor": "node scripts/install.js --cursor",
     "install-codex": "node scripts/install.js --codex",
+    "install-kiro": "node scripts/install.js --kiro",
+    "install-opencode": "node scripts/install.js --opencode",
     "compile-cache": "node scripts/compile-cache.mjs",
     "compile:slices": "node scripts/compile-skill-slices.mjs",
     "verify:snippets": "node scripts/verify-skill-snippets.mjs",
@@ -126,7 +133,8 @@
     "monitor": "node scripts/terminal-monitor.mjs",
     "consensus": "node scripts/speculative-consensus.mjs",
     "supercharge": "node scripts/supercharge-all-skills.mjs",
-    "skill:exec": "node scripts/skill-dispatcher.mjs"
+    "skill:exec": "node scripts/skill-dispatcher.mjs",
+    "repo:optimize": "node scripts/optimize-repo-metadata.mjs"
   },
   "engines": {
     "node": ">=22.0.0"
@@ -155,6 +163,10 @@
     "cursor",
     "windsurf",
     "trae",
+    "kiro",
+    "kiro-power",
+    "opencode",
+    "agent-plugins",
     "github-actions",
     "guardrails",
     "static-analysis",
@@ -184,7 +196,11 @@
     "mcp-apps",
     "agent-evals",
     "ai-coding-agent",
-    "chrome-devtools-protocol"
+    "chrome-devtools-protocol",
+    "coding-agent",
+    "ai-coding-assistant",
+    "agent-skills",
+    "code-review"
   ],
   "author": "Roedy Rustam",
   "license": "MIT",

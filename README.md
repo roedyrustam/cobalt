@@ -94,7 +94,7 @@ npx cobalt --claude --project .
 | **Visual Studio Cockpit** | ❌ None | ❌ None | 🎨 **Interactive 2D Graph, Policy Parity & Swarm Blackboard** |
 | **Native MCP Server** | ❌ None | ❌ None | 🔌 **Stdio & SSE MCP v1.x Server with Profile Masking** |
 | **Distribution** | ⚠️ Complex global installs | ⚠️ Manual copying | 📦 **Single-Binary (`cobalt package:binary`) & Zero Lifecycle Hooks** |
-| **IDE Portability** | ❌ Locked to one interface | ⚠️ Cursor only | 🌐 **Antigravity, Cursor, Claude Code, Codex, Windsurf, Trae** |
+| **IDE Portability** | ❌ Locked to one interface | ⚠️ Cursor only | 🌐 **Antigravity, Cursor, Claude Code, Codex, Windsurf, Trae, Kiro, OpenCode** |
 
 ---
 
@@ -304,7 +304,7 @@ Cobalt includes a native extension package in [`extensions/vscode/`](extensions/
 Welcome to **Cobalt** — **20 Core Deterministic Verifiers — < 2% False Positive, UU PDP Ready, Vendor-Agnostic PR Gate.** Rather than competing on raw prompt count, Cobalt enforces deterministic AST checks, **UU PDP No. 27/2022** & **DOKU SNAP BI** compliance, and SHA-256 cross-IDE policy parity across Cursor, Claude Code, Codex, and Antigravity. When you need domain context, it loads only the **10–18 active modules** matching your stack (from an optional library of 160).
 
 ### 🚀 Universal Installation Guide (All IDEs & LLMs)
-*Supported Platforms: Google Antigravity (AGY), Claude Code, Cursor IDE, OpenAI Codex CLI, Windsurf, Trae, VSCode (Cline / Roo Code), Kimi, and Kiro.*
+*Supported Platforms: Google Antigravity (AGY), Claude Code, Cursor IDE, OpenAI Codex CLI, Windsurf, Trae, VSCode (Cline / Roo Code), Kimi, Kiro (Power / IDE / CLI), and OpenCode.*
 
 #### Method 1: CLI (NPM Installation - Recommended)
 The CLI automatically scaffolds the required master rules for your specific IDE.
@@ -361,6 +361,12 @@ node scripts/install.js --cursor --project /path/to/my-project
 # For OpenAI Codex:
 node scripts/install.js --codex --project /path/to/my-project
 
+# For Kiro (Power / IDE / CLI):
+node scripts/install.js --kiro --project /path/to/my-project
+
+# For OpenCode (config, plugin, subagents, MCP):
+node scripts/install.js --opencode --project /path/to/my-project
+
 # For Windsurf, Trae, or VSCode (Cline):
 cp .windsurfrules /path/to/my-project/
 cp .traerules /path/to/my-project/
@@ -384,7 +390,9 @@ If you download the `.zip` archive, extract it and configure your IDE as follows
 - **Windsurf IDE:** Copy `.windsurfrules` to your project root.
 - **Trae IDE:** Copy `.traerules` to your project root.
 - **VSCode (Cline / Roo):** Copy `.clinerules` to your project root.
-- **Kimi / Kiro:** Copy `.kimirules` or `.kirorules` to your project root.
+- **Kimi:** Copy `.kimirules` to your project root.
+- **Kiro:** Install as a Power from the repository root (`plugin.json` + `dev.kiro/` + `mcp.json` + `skills/`), or run `cobalt --kiro --project .` to generate `.kiro/steering/`, `.kiro/skills/`, `.kiro/agents/`, `.kiro/hooks/`, and `.kiro/settings/mcp.json`.
+- **OpenCode:** Run `cobalt --opencode --project .` to install `.opencode/opencode.json`, `.opencode/plugins/cobalt/`, and `.opencode/agents/`, or load the repository directly (root `opencode.json` + `.opencode/`).
 
 ### 💻 How to Use the Plugin & CLI
 
@@ -468,7 +476,7 @@ jobs:
 Selamat datang di **Cobalt** — **20 Core Deterministic Verifiers — < 2% False Positive, UU PDP Ready, Vendor-Agnostic PR Gate.** Cobalt tidak lagi berfokus pada kuantitas prompt, melainkan pada keandalan verifikasi deterministik (AST, Anti-Slop, SARIF PR gate), kepatuhan **UU PDP No. 27/2022** & **DOKU SNAP BI**, serta paritas kebijakan SHA-256 lintas Cursor, Claude Code, Codex, dan Antigravity. Saat butuh konteks domain, sistem hanya memuat **10–18 modul aktif** sesuai stack proyek Anda (dari pustaka opsional 160 modul).
 
 ### 🚀 Panduan Instalasi Universal (Semua IDE & LLM)
-*Platform Didukung: Google Antigravity (AGY), Claude Code, Cursor IDE, OpenAI Codex CLI, Windsurf, Trae, VSCode (Cline / Roo Code), Kimi, dan Kiro.*
+*Platform Didukung: Google Antigravity (AGY), Claude Code, Cursor IDE, OpenAI Codex CLI, Windsurf, Trae, VSCode (Cline / Roo Code), Kimi, Kiro (Power / IDE / CLI), dan OpenCode.*
 
 #### Metode 1: CLI (Instalasi NPM - Rekomendasi Instan)
 CLI akan otomatis mengonfigurasi aturan utama (*master rules*) sesuai dengan IDE yang Anda gunakan.
@@ -548,7 +556,9 @@ Jika Anda mengunduh arsip `.zip`, ekstrak dan konfigurasikan IDE Anda sebagai be
 - **Windsurf IDE:** Salin `.windsurfrules` ke root proyek Anda.
 - **Trae IDE:** Salin `.traerules` ke root proyek Anda.
 - **VSCode (Cline / Roo):** Salin `.clinerules` ke root proyek Anda.
-- **Kimi / Kiro:** Salin `.kimirules` atau `.kirorules` ke root proyek Anda.
+- **Kimi:** Salin `.kimirules` ke root proyek Anda.
+- **Kiro:** Pasang sebagai Power dari root repositori (`plugin.json` + `dev.kiro/` + `mcp.json` + `skills/`), atau jalankan `cobalt --kiro --project .` untuk membuat `.kiro/steering/`, `.kiro/skills/`, `.kiro/agents/`, `.kiro/hooks/`, dan `.kiro/settings/mcp.json`.
+- **OpenCode:** Jalankan `cobalt --opencode --project .` untuk memasang `.opencode/opencode.json`, `.opencode/plugins/cobalt/`, dan `.opencode/agents/`, atau buka repositori langsung (root `opencode.json` + `.opencode/`).
 
 ### 💻 Cara Penggunaan Plugin & CLI
 
@@ -620,7 +630,7 @@ Setiap skill dari 160 skill dilengkapi dengan eksekusi deterministik dan guardra
 欢迎使用 **Cobalt** — **20 个核心确定性验证器 — 误报率 < 2%、支持 UU PDP 第 27/2022 号法规合规、厂商无关 PR 门禁。** Cobalt 不再堆砌静态提示词，而是通过确定性 AST 检查、**UU PDP / DOKU SNAP BI** 合规验证以及跨 Cursor、Claude Code、Codex 与 Antigravity 的 SHA-256 策略一致性门禁保障代码质量。按需仅加载与当前技术栈匹配的 **10–18 个活跃模块**（来自可选的 160 模块库），详情见 [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)。
 
 ### 🚀 通用安装指南 (所有 IDE 和 LLM)
-*支持的平台: Google Antigravity, Claude Code, Cursor IDE, OpenAI Codex CLI, Windsurf, Trae, VSCode (Cline), Kimi, Kiro。*
+*支持的平台: Google Antigravity, Claude Code, Cursor IDE, OpenAI Codex CLI, Windsurf, Trae, VSCode (Cline), Kimi, Kiro, OpenCode。*
 
 #### 方法 1: CLI (NPM 安装 - 推荐)
 ```bash
@@ -710,7 +720,7 @@ npm test
 Willkommen bei **Cobalt** — **20 deterministische Kern-Verifizierer — < 2 % Fehlalarme, UU-PDP-bereit, herstellerunabhängiges PR-Gate.** Statt reiner Prompt-Sammlungen setzt Cobalt deterministische AST-Prüfungen, **UU PDP Nr. 27/2022**- & **DOKU SNAP BI**-Compliance sowie SHA-256-Policy-Parität über Cursor, Claude Code, Codex und Antigravity hinweg durch. Bei Bedarf werden nur **10–18 aktive Module** passend zum Stack geladen (aus einer optionalen Bibliothek mit 160 Modulen); Details in [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md).
 
 ### 🚀 Universelle Installationsanleitung (Alle IDEs & LLMs)
-*Unterstützte Plattformen: Antigravity, Claude Code, Cursor, OpenAI Codex, Windsurf, Trae, VSCode (Cline), Kimi, Kiro.*
+*Unterstützte Plattformen: Antigravity, Claude Code, Cursor, OpenAI Codex, Windsurf, Trae, VSCode (Cline), Kimi, Kiro, OpenCode.*
 
 #### Methode 1: CLI (NPM-Installation - Empfohlen)
 ```bash
@@ -800,7 +810,7 @@ npm test
 **Cobalt** へようこそ — **20 のコア決定論的ベリファイア — 誤検知率 < 2%、UU PDP 対応、ベンダー非依存 PR ゲート。** 単なるプロンプト集ではなく、決定論的 AST チェック、**UU PDP No. 27/2022**・**DOKU SNAP BI** コンプライアンス、Cursor / Claude Code / Codex / Antigravity 間の SHA-256 ポリシー整合性ゲートを提供します。必要に応じてスタックに合致する **10–18 のアクティブモジュール**のみを読み込みます（全160モジュールの任意ライブラリより選定）。詳細は [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) をご覧ください。
 
 ### 🚀 ユニバーサルインストールガイド (すべての IDE と LLM)
-*サポートされているプラットフォーム: Google Antigravity, Claude Code, Cursor, OpenAI Codex, Windsurf, Trae, VSCode (Cline), Kimi, Kiro。*
+*サポートされているプラットフォーム: Google Antigravity, Claude Code, Cursor, OpenAI Codex, Windsurf, Trae, VSCode (Cline), Kimi, Kiro, OpenCode。*
 
 #### 方法 1: CLI (NPM インストール - 推奨)
 ```bash

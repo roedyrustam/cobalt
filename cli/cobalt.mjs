@@ -135,7 +135,7 @@ Commands:
 // Installer flags and `install` subcommand delegate to the cross-IDE installer.
 const INSTALLER_FLAGS = new Set([
   '--all', '--antigravity', '--agy', '--claude', '--cursor', '--codex',
-  '--windsurf', '--cline', '--trae', '--kimi', '--kiro', '--dry-run', '--project'
+  '--windsurf', '--cline', '--trae', '--kimi', '--kiro', '--opencode', '--dry-run', '--project'
 ]);
 if (command === 'install' || (typeof command === 'string' && INSTALLER_FLAGS.has(command))) {
   const installerArgs = command === 'install' ? args.slice(1) : args;

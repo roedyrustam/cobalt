@@ -1,7 +1,7 @@
 {
   "name": "cobalt",
   "version": "6.0.0",
-  "description": "Cross-IDE engineering skills, deterministic guardrails, executable verifiers, and MCP server with 160 specialized skills and 9 specialist subagents for Antigravity, Cursor, Claude Code, Windsurf, and OpenAI Codex.",
+  "description": "Cross-IDE engineering skills, deterministic guardrails, executable verifiers, and MCP server with 160 specialized skills and 9 specialist subagents for Antigravity, Cursor, Claude Code, Windsurf, OpenAI Codex, Kiro, and OpenCode.",
   "author": {
     "name": "Roedy Rustam",
     "url": "https://github.com/roedyrustam"
@@ -18,6 +18,9 @@
     "cursor-rules",
     "antigravity",
     "openai-codex",
+    "kiro",
+    "opencode",
+    "agent-plugins",
     "vibe-coding",
     "agentic-ai",
     "skill-as-a-tool",

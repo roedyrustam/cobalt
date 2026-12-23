@@ -119,7 +119,9 @@
 | **OpenAI Codex** | ✅ `CODEX.md` | ❌ | ✅ | ❌ |
 | **Windsurf** | ✅ `.windsurfrules` | ❌ | ❌ | ❌ |
 | **Trae** | ✅ `.traerules` | ❌ | ❌ | ❌ |
-| **Kimi / Kiro** | ✅ `.kimirules` / `.kirorules` | ❌ | ❌ | ❌ |
+| **Kimi** | ✅ `.kimirules` | ❌ | ❌ | ❌ |
+| **Kiro** | ✅ Power (`plugin.json` + `dev.kiro/`) + `.kiro/` | ❌ | ❌ | ❌ |
+| **OpenCode** | ✅ `opencode.json` + `.opencode/` plugin | ❌ | ❌ | ❌ |
 | **Cline** | ✅ `.clinerules` | ❌ | ❌ | ❌ |
 
 ### 🧰 Developer Tooling

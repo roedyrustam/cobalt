@@ -1,6 +1,6 @@
 # Core Rule for Cobalt Agents (v6.0.0)
 
-> **Universal Compatibility**: Shared core directives across Antigravity (`rules/AGENTS.md`), Claude Code (`CLAUDE.md`), Cursor (`.cursorrules`), OpenAI Codex (`CODEX.md`), Windsurf, Cline, Trae, Kimi, and Kiro. Skill authoring spec lives in `docs/SKILL_STANDARD.md`.
+> **Universal Compatibility**: Shared core directives across Antigravity (`rules/AGENTS.md`), Claude Code (`CLAUDE.md`), Cursor (`.cursorrules`), OpenAI Codex (`CODEX.md`), Windsurf, Cline, Trae, Kimi, Kiro, and OpenCode. Skill authoring spec lives in `docs/SKILL_STANDARD.md`.
 
 ## 1. Provider-Agnostic Model Tier Routing & Fallback
 Adapt execution payloads to the active model tier without vendor lock-in:
