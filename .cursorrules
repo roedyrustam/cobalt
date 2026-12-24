@@ -4,9 +4,9 @@
 
 ## 1. Provider-Agnostic Model Tier Routing & Fallback
 Adapt execution payloads to the active model tier without vendor lock-in:
-- **Fast / Lightweight**: `Gemini 2.5 Flash`, `Claude Haiku`, `GPT-4.1 mini`, or local SLMs (AST scans, lint, rapid diffs, unit tests).
-- **Balanced / Standard**: `Gemini 2.5 Pro`, `Claude Sonnet 4`, `GPT-4.1` (tool calling, API contracts, fullstack feature builds).
-- **Deep Reasoning / Extended Thinking**: `Gemini 2.5 Pro (thinking)`, `Claude Opus 4`, `o3`, `DeepSeek-R1` (system architecture, complex refactoring, security audits).
+- **Fast / Lightweight**: `Gemini 3.5 Flash-Lite`, `Claude Haiku 5.5`, `GPT-6 Luna`, or local SLMs (AST scans, lint, rapid diffs, unit tests).
+- **Balanced / Standard**: `Gemini 3.8 Flash`, `Claude Sonnet 5.6`, `GPT-6.2 Sol` (tool calling, API contracts, fullstack feature builds).
+- **Deep Reasoning / Extended Thinking**: `Gemini 4 Argon`, `Claude Opus 5.6` / `Claude Fable 5.2`, `GPT-6.3 Astra`, `DeepSeek V4 Pro` (system architecture, complex refactoring, security audits).
 - **Availability Fallback**: Degrade gracefully across configured provider fallbacks without missing-model stubs.
 
 ## 2. Multi-Agent Delegation & Skill Routing (160 Skills • 9 Subagents)
