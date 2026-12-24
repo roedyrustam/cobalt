@@ -2624,8 +2624,8 @@ export const SKILLS_DATA = [
     "version": "6.0.0",
     "author": "Roedy Rustam",
     "trigger": "@voice-ai-realtime-agent",
-    "summaryEn": "Ultra-low latency conversational voice AI (<300ms) with WebRTC",
-    "summaryId": "AI suara percakapan latensi ultra-rendah (<300ms) dengan WebRTC.",
+    "summaryEn": "Ultra-low latency conversational voice AI (sub-300ms) with WebRTC",
+    "summaryId": "AI suara percakapan latensi ultra-rendah (di bawah 300ms) dengan WebRTC.",
     "tags": [
       "voice",
       "ai",

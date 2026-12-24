@@ -247,8 +247,8 @@ Every skill operates under the Sovereign Anti-Slop Directive, enforcing 100% com
 
 #### `voice-ai-realtime-agent` (v6.0.0)
 - **Native Prompt Trigger**: `@voice-ai-realtime-agent`
-- **English Summary**: Ultra-low latency conversational voice AI (<300ms) with WebRTC
-- **Indonesian Summary**: AI suara percakapan latensi ultra-rendah (<300ms) dengan WebRTC.
+- **English Summary**: Ultra-low latency conversational voice AI (sub-300ms) with WebRTC
+- **Indonesian Summary**: AI suara percakapan latensi ultra-rendah (di bawah 300ms) dengan WebRTC.
 - **Tags**: #voice, #ai, #realtime, #agent
 - **Repository Path**: [`skills/voice-ai-realtime-agent/SKILL.md`](https://github.com/roedyrustam/cobalt/blob/main/skills/voice-ai-realtime-agent/SKILL.md)
 

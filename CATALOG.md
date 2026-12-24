@@ -153,7 +153,7 @@
 | `vector-db-rag-expert` | `6.0.0` | High-performance Vector DBs, Deep RAG, pgvector HNSW, and re-ranking / Vector DB performa tinggi, Deep RAG, pgvector HNSW, dan re-ranking. |
 | `vercel-ai-sdk-expert` | `6.0.0` | Vercel AI SDK Core/UI, streaming structured data, and tool calling / Vercel AI SDK Core/UI, streaming data terstruktur, dan tool calling. |
 | `visual-ui-auditor` | `6.0.0` | Multimodal vision UI audit against crisp borders, accessibility, and 40 anti-slop rules / Audit visual antarmuka UI multimodal berbasis standar WCAG 2.2 dan 40 aturan anti-slop. |
-| `voice-ai-realtime-agent` | `6.0.0` | Ultra-low latency conversational voice AI (<300ms) with WebRTC / AI suara percakapan latensi ultra-rendah (<300ms) dengan WebRTC. |
+| `voice-ai-realtime-agent` | `6.0.0` | Ultra-low latency conversational voice AI (sub-300ms) with WebRTC / AI suara percakapan latensi ultra-rendah (di bawah 300ms) dengan WebRTC. |
 | `vue-frontend-expert` | `6.0.0` | Vue 3.5+ Composition API, Nuxt 4+ (latest), Pinia, and reactive architecture / Pengembangan Vue 3.5+ Composition API, Nuxt 4+ (terbaru), Pinia, dan arsitektur SPA/SSR. |
 | `wasm-edge-computing-expert` | `6.0.0` | WebAssembly (WASM), WASI Preview 2, Cloudflare edge computing, and ephemeral WASM sandboxes for untrusted code / WebAssembly (WASM), WASI Preview 2, edge computing, dan sandbox WASM efemeral untuk eksekusi kode aman. |
 | `web-3d-graphics-expert` | `6.0.0` | WebGPU & WebGL 3D graphics in browser with Three.js, Babylon, and R3F / Grafis 3D WebGPU & WebGL di browser dengan Three.js, Babylon, dan R3F. |

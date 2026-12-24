@@ -111,7 +111,7 @@ When addressing specific technical domains in Cursor, look up and read the corre
 | `test-time-compute-optimizer` | Dynamic test-time compute allocation, thinking budget orchestration, and reasoning token optimization across Gemini 4, Claude 5.5, Grok 4.7 & o3 |
 | `vector-db-rag-expert` | High-performance Vector DBs, Deep RAG, pgvector HNSW, and re-ranking |
 | `vercel-ai-sdk-expert` | Vercel AI SDK Core/UI, streaming structured data, and tool calling |
-| `voice-ai-realtime-agent` | Ultra-low latency conversational voice AI (<300ms) with WebRTC |
+| `voice-ai-realtime-agent` | Ultra-low latency conversational voice AI (sub-300ms) with WebRTC |
 | `xerj-search-expert` | XERJ search engine: vector DB, memory store, and 13 embedded MCP tools |
 
 ## 4. SaaS, FinTech & Growth (16)

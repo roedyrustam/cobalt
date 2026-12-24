@@ -1,4 +1,5 @@
 {
+  "hooks": {},
   "cobalt-swarm-auto": {
     "enabled": true,
     "SessionStart": [
