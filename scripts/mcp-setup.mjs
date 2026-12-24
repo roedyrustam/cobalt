@@ -31,7 +31,7 @@ const MCP_SERVER_BIN = path.join(PLUGIN_ROOT, 'cli', 'mcp-server.mjs');
 export function getMcpServerDefinition(serverBinPath = MCP_SERVER_BIN) {
   return {
     command: 'node',
-    args: [path.resolve(serverBinPath)]
+    args: [path.resolve(serverBinPath), '--profile', 'core']
   };
 }
 

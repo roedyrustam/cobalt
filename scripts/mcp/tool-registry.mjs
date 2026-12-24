@@ -1075,6 +1075,7 @@ export const TOOL_PROFILES = Object.freeze({
       'cobalt_swarm',
       'cobalt_batch',
       'cobalt_detect_stack',
+      'cobalt_skill_dispatch',
       'cobalt_tool_profile'
     ]
   },
