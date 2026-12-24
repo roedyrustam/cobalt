@@ -32,7 +32,7 @@ Enterprise-grade guide for engineering hardened, high-performance Continuous Int
 
 #### 1. Security & Governance First
 - **Zero Static Credentials**: All cloud deployments must use OpenID Connect (OIDC) federated role assumption via `permissions: id-token: write`.
-- **Full SHA Action Pinning**: Never use `@v4` or `@main` tags in production workflows. Pin exact 40-character commit SHAs with inline human-readable comments (e.g. `actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2`).
+- **Full SHA Action Pinning**: Never use `@v4` or `@main` tags in production workflows. Pin exact 40-character commit SHAs with inline human-readable comments (e.g. `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1`).
 - **Least-Privilege Token Permissions**: Workflows must declare top-level `permissions: {}` (deny all) and elevate only specific job scopes (`contents: read`, `pull-requests: write`, etc.).
 - **Software Supply Chain Provenance**: Automated SLSA Level 3 attestations using `actions/attest-build-provenance`.
 
@@ -78,7 +78,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout Source Code
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
 
@@ -117,7 +117,7 @@ jobs:
         node-version: [20, 22, 24]
     steps:
       - name: Checkout Source Code
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install pnpm Package Manager
         uses: pnpm/action-setup@a3252b78c470c02df07e9d59298aecedc3ccdd6d # v3.0.0
@@ -174,7 +174,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout Source Code
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Authenticate with AWS via OIDC Role Assumption
         uses: aws-actions/configure-aws-credentials@e3ddf1e3cb0f23561c4d1c6a56b5b9eb29570d8c # v4.0.2
@@ -234,7 +234,7 @@ runs:
 1. **Mandatory Explicit Permissions Invariant (Least Privilege)**:
    - Workflows MUST declare an explicit `permissions:` block at workflow or job level (e.g. `permissions: { contents: read }`). Omitting permissions or specifying `permissions: write-all` is strictly prohibited.
 2. **Third-Party Action Immutable SHA Pinning**:
-   - Third-party GitHub Actions (`uses: actions/...`, `uses: docker/...`) in production pipelines MUST be pinned to full 40-character commit hashes (e.g., `uses: actions/checkout@11bd7190... # v4.2.2`). Using mutable branch or release tags (`@v4`, `@main`) is prohibited in release workflows.
+   - Third-party GitHub Actions (`uses: actions/...`, `uses: docker/...`) in production pipelines MUST be pinned to full 40-character commit hashes (e.g., `uses: actions/checkout@3d3c42e5... # v7.0.1`). Using mutable branch or release tags (`@v4`, `@main`) is prohibited in release workflows.
 3. **Strict Prohibition of Plaintext Secrets in Scripts**:
    - Secrets MUST NEVER be directly interpolated into `run:` shell command blocks (e.g. `run: echo ${{ secrets.TOKEN }}`). Pass secrets exclusively via environment variables (`env: TOKEN: ${{ secrets.TOKEN }}`) to prevent command injection and log leaks.
 4. **Concurrency Cancel-In-Progress Gate**:
