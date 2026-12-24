@@ -13,6 +13,7 @@
  *   cobalt swarm:dispatch "<task>" [--concurrency 3]
  */
 
+import { MODELS } from './lib/models.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -48,7 +49,7 @@ export function resolveNativeSubagent(skillName = '', domainName = '') {
 }
 
 /**
- * Assigns an optimal Gemini 4 frontier model tier per swarm worker with availability fallback.
+ * Assigns a model tier per swarm worker with availability fallback.
  * @param {Object} workerSpec
  * @param {string} subagentId
  * @param {Object} profile
@@ -58,53 +59,25 @@ export function resolveWorkerModelAssignment(workerSpec, subagentId, profile) {
   const budget = Number(workerSpec?.thinkingBudget) || profile?.budgetTokens || 8192;
   const key = `${workerSpec?.skill || ''} ${workerSpec?.name || ''} ${subagentId || ''}`.toLowerCase();
 
+  const assign = (google, claude, modelTier) => ({
+    assignedModel: google.id,
+    fallbackModel: google.fallback,
+    anthropicModel: claude.id,
+    anthropicFallback: claude.fallback,
+    modelTier
+  });
+
   if (profile?.id === 'speed' || budget <= 2048 || /lint|slop|ast|triage|format/.test(key)) {
-    return {
-      assignedModel: 'gemini-4-carbon',
-      fallbackModel: 'gemini-3.8-flash',
-      anthropicModel: 'claude-opus-4-6',
-      anthropicFallback: 'claude-opus-4-6',
-      modelTier: 'HIGH_FAST'
-    };
+    return assign(MODELS.google.fast, MODELS.anthropic.fast, 'HIGH_FAST');
   }
   if (
     profile?.id === 'deep' ||
     profile?.id === 'exhaustive' ||
     /fintech-payment-sentinel|reverse-security-auditor|quality-guardian/.test(subagentId)
   ) {
-    return {
-      assignedModel: 'gemini-4-pro',
-      fallbackModel: 'gemini-3.8-flash',
-      anthropicModel: 'claude-sonnet-5-5-high',
-      anthropicFallback: 'claude-opus-4-6',
-      modelTier: 'HIGH'
-    };
+    return assign(MODELS.google.deep, MODELS.anthropic.deep, 'HIGH');
   }
-  if (/data-rag-architect|swarm-architect/.test(subagentId) || budget >= 12000 || /rag|olap|graph|monolith/.test(key)) {
-    return {
-      assignedModel: 'gemini-4-argon-medium',
-      fallbackModel: 'gemini-3.8-flash',
-      anthropicModel: 'claude-opus-5-5-medium',
-      anthropicFallback: 'claude-opus-4-6',
-      modelTier: 'MEDIUM'
-    };
-  }
-  if (/ai-mcp-engineer|mobile-spatial-craftsman/.test(subagentId) || /mcp|agent|neon|spatial|3d|ui-ux|generative/.test(key)) {
-    return {
-      assignedModel: 'gemini-4-neon-medium',
-      fallbackModel: 'gemini-3.8-flash',
-      anthropicModel: 'claude-opus-5-5-medium',
-      anthropicFallback: 'claude-opus-4-6',
-      modelTier: 'MEDIUM'
-    };
-  }
-  return {
-    assignedModel: 'gemini-4-hydrogen-medium',
-    fallbackModel: 'gemini-3.8-flash',
-    anthropicModel: 'claude-opus-5-5-medium',
-    anthropicFallback: 'claude-opus-4-6',
-    modelTier: 'MEDIUM'
-  };
+  return assign(MODELS.google.balanced, MODELS.anthropic.balanced, 'MEDIUM');
 }
 
 /**

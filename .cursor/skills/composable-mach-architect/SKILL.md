@@ -60,7 +60,7 @@ Achieve loose coupling via async event buses (Redis Streams, Kafka). Use Change 
 
 ## 8. Composable AI Routing / Routing AI Komposabel
 
-Implement dynamic AI model routing based on request context (complexity, cost, latency). Chain specialized models for complex tasks. Build fallback chains (Primary → Secondary → Local SLM: e.g., Gemini 4 -> Gemini 3.8 Flash, Claude Opus 5.5 -> Claude Opus 4.6) for resilience. Manage model rollouts with feature flags.
+Implement dynamic AI model routing based on request context (complexity, cost, latency). Chain specialized models for complex tasks. Build fallback chains (Primary → Secondary → Local SLM: e.g., Gemini 4 -> Gemini 3.8 Flash, Claude Opus 5.6 -> Claude Sonnet 5.6) for resilience. Manage model rollouts with feature flags.
 
 > **Code Blueprint #6** (`javascript`, 27 lines): See full production template in [references/blueprints.md](references/blueprints.md#blueprint-6).
 

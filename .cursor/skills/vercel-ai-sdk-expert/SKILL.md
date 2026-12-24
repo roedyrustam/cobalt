@@ -73,7 +73,7 @@ Propagate `req.signal` (`abortSignal`) to immediately halt token billing when a 
 - **Bounded Agentic Tool Loops**: MUST set an explicit `maxSteps` ceiling (`<= 15`) whenever `tools` are passed to `streamText` or `generateText` to prevent infinite tool-calling loops.
 - **Strict Zod Tool Parameter Schemas**: MUST validate every `tool()` definition with a strict `z.object(...)` schema and field constraints before execution.
 - **Client Disconnect Abort Propagation**: MUST forward `req.signal` via `abortSignal` on server-side streaming calls to cancel upstream token generation when the client disconnects.
-- **Availability Fallback Discipline**: MUST gracefully degrade `gemini-4-argon` / `gemini-4-pro` to `gemini-3.8-flash` and `claude-opus-5.5` to `claude-opus-4.6` without unhandled missing-model crashes.
+- **Availability Fallback Discipline**: MUST gracefully degrade `gemini-4-argon` / `gemini-4-pro` to `gemini-3.8-flash` and `claude-opus-5-6` to `claude-sonnet-5-6` without unhandled missing-model crashes.
 - **Prompt Cache Control Pinning**: MUST attach `cacheControl: { type: 'ephemeral' }` on large static system prompts or multi-step tool loops to maximize KV-cache reuse.
 
 

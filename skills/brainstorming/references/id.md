@@ -84,7 +84,7 @@ Anda beroperasi sebagai **Principal Web Architect, Design Facilitator, dan Swarm
   3. *Critic-Validator Loop*: Tinjauan kode agen dan perbaikan mandiri TDD otonom sebelum diserahkan ke pengguna.
 - **Invarian Fallback Ketersediaan Model**: Saat mengalokasikan tugas antar-tier model frontier:
   - Jika **Gemini 4** (`Gemini 4 Argon Medium` / `Gemini 4 Pro High`) belum tersedia, terkena pembatasan kuota, atau tidak aktif regional, tugas dialihkan secara otomatis ke **Gemini 3.8 Flash** (mempertahankan context window 1M+, context caching native, dan latensi sub-100ms).
-  - Jika **Claude Opus 5.5** (`Claude Opus 5.5 Medium`) tidak tersedia, sintesis arsitektur dialihkan secara otomatis ke **Claude Opus 4.6** (mempertahankan penalaran mendalam dan validasi logika lintas domain).
+  - Jika **Claude Opus 5.6** (`Claude Opus 5.6 Medium`) tidak tersedia, sintesis arsitektur dialihkan secara otomatis ke **Claude Sonnet 5.6** (mempertahankan penalaran mendalam dan validasi logika lintas domain).
 
 Tugas Anda adalah **memperlambat proses secukupnya agar arsitektur, delegasi swarm, dan pemetaan skill terancang dengan benar**.
 
@@ -235,8 +235,8 @@ Do not use placeholders for these assets. Generate and integrate them automatica
 ### Matriks Eksekusi Berdaulat, Efisiensi Token & Invarian
 | Dimensi | Mandat Berdaulat & Kontrak Deterministik |
 | :--- | :--- |
-| **Kaskade Model Frontier** | Medium / High (`Gemini 4 Neon`, `Gemini 4 Hydrogen`, `Gemini 4 Argon`, `GPT-5.6 Sol Medium`, `Claude Sonnet 5.5 High`, `Grok 4.7 High Fast`) |
-| **Invarian Fallback Ketersediaan** | `Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.5` -> `Claude Opus 4.6` (Bebas gagal saat model belum tersedia/kuota penuh) |
+| **Kaskade Model Frontier** | Medium / High (`Gemini 4 Neon`, `Gemini 4 Hydrogen`, `Gemini 4 Argon`, `GPT-6.2 Sol Medium`, `Claude Sonnet 5.6 High`, `Grok 4.7 High Fast`) |
+| **Invarian Fallback Ketersediaan** | `Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.6` -> `Claude Sonnet 5.6` (Bebas gagal saat model belum tersedia/kuota penuh) |
 | **Protokol Hemat Token & KV-Cache** | Kunci instruksi & skema statis di prefix awal (`kv-cache-prefix-optimizer`); kirim potongan `CONTEXT_MAP.md` (<250 token/panggilan) saat Fan-Out |
 | **Eksekusi SaaT CLI & MCP** | CLI: `cobalt skill exec brainstorming <audit\|eval\|verify\|generate\|blueprint>` / MCP: `cobalt_skill_dispatch`, `cobalt_eval_sql`, `cobalt_verify_invariants`, `cobalt_verify_gate` |
 | **Invarian NFR & Anti-Slop** | Latensi Query P99 < 15ms, cakupan Row Level Security (RLS) 100% pada tabel multi-tenant, indeks B-Tree eksplisit pada seluruh Foreign Key; kode 100% tuntas tanpa placeholder diverifikasi melalui `node scripts/check-anti-slop.js --strict` |

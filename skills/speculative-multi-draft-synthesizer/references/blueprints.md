@@ -26,7 +26,7 @@ Production code templates offloaded via Progressive Disclosure from `SKILL.md`.
 │             (Complexity, Type Soundness, Defensive Branch)             │
 │                                   │                                    │
 │                                   ▼                                    │
-│             FRONTIER ARBITER (Claude Sonnet 5.5 / Gemini 4 Pro)        │
+│             FRONTIER ARBITER (Claude Sonnet 5.6 / Gemini 4 Pro)        │
 │              AST Node Reconciliation & Hybrid Construction             │
 │                                   │                                    │
 │                                   ▼                                    │
@@ -107,7 +107,7 @@ export class MultiDraftDispatcher {
         ].join('\n');
 
         const { text } = await generateText({
-          model: anthropic('claude-sonnet-5.5-20261022'),
+          model: anthropic('claude-sonnet-5-6'),
           system: systemPrompt,
           prompt: request.specification,
           abortSignal: abortController.signal,
@@ -115,7 +115,7 @@ export class MultiDraftDispatcher {
 
         return {
           drafterId: 'beta',
-          modelName: 'claude-sonnet-5.5-high',
+          modelName: 'claude-sonnet-5-6',
           focus: 'Type Soundness & Invariants',
           code: this.extractCodeBlock(text),
           latencyMs: Math.round(performance.now() - start),
@@ -133,7 +133,7 @@ export class MultiDraftDispatcher {
         ].join('\n');
 
         const { text } = await generateText({
-          model: openai('gpt-5.6-sol-medium'),
+          model: openai('gpt-6.2-sol'),
           system: systemPrompt,
           prompt: request.specification,
           abortSignal: abortController.signal,
@@ -141,7 +141,7 @@ export class MultiDraftDispatcher {
 
         return {
           drafterId: 'gamma',
-          modelName: 'gpt-5.6-sol-medium',
+          modelName: 'gpt-6.2-sol',
           focus: 'Defensive Resilience',
           code: this.extractCodeBlock(text),
           latencyMs: Math.round(performance.now() - start),

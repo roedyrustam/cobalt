@@ -37,11 +37,11 @@ Activate this skill when:
 | **Gemini 4 Argon** | Medium | 2,097,152 | ~1.9M (monolithic) | $0.80 | 75% (native context caching) |
 | **Gemini 4 Pro** | High | 2,097,152–10M | ~1.8M (reliable) | $1.25 | 75% (explicit cache) |
 | **Gemini 3.8 Flash (Fallback)** | Fast/Medium | 1,048,576 | ~900k | $0.10 | 75% (native context caching) |
-| **Claude Opus 5.5** | Medium | 500,000 | ~480k | $10.00 | 90% (prompt cache) |
-| **Claude Opus 4.6 (Fallback)** | Medium | 200,000 | ~180k | $8.00 | 90% (prompt cache) |
-| **Claude Sonnet 5.5** | High | 500,000 | ~480k | $3.00 | 90% (prompt cache) |
-| **Claude Fable 5.1** | High | 500,000 | ~480k | $2.50 | 90% (prompt cache) |
-| **GPT-5.6 Sol** | Medium | 500,000 | ~450k | $1.50 | 50% (prefix cache) |
+| **Claude Opus 5.6** | Medium | 500,000 | ~480k | $10.00 | 90% (prompt cache) |
+| **Claude Sonnet 5.6 (Fallback)** | Medium | 200,000 | ~180k | $8.00 | 90% (prompt cache) |
+| **Claude Sonnet 5.6** | High | 500,000 | ~480k | $3.00 | 90% (prompt cache) |
+| **Claude Fable 5.2** | High | 500,000 | ~480k | $2.50 | 90% (prompt cache) |
+| **GPT-6.2 Sol** | Medium | 500,000 | ~450k | $1.50 | 50% (prefix cache) |
 | **Grok 4.7 High Fast** | High Fast | 256,000 | ~240k | $0.50 | 80% (prompt cache) |
 | **Composer 2.5 Fast** | Fast | 200,000 | ~180k | $0.30 | 80% (AST diff cache) |
 

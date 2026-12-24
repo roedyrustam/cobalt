@@ -40,7 +40,7 @@ Untuk sistem produksi yang handal, utamakan arsitektur **Workflows** terstruktur
 | Framework | Bahasa | Terbaik Untuk | Keunggulan Utama |
 |---|---|---|---|
 | **LangGraph (v0.3+)** | Python / TypeScript | Alur kerja graf stateful kompleks | Berbasis graf, checkpointer persisten, time-travel debugging |
-| **OpenAI Agents SDK** | Python | Agen native GPT-5.6 Sol / o4-series | Handoff antar agen bawaan, tracing, dan guardrail otomatis |
+| **OpenAI Agents SDK** | Python | Agen native GPT-6.2 Sol / o4-series | Handoff antar agen bawaan, tracing, dan guardrail otomatis |
 | **Google ADK** | Python | Swarm agen bertenaga Gemini | Integrasi Vertex AI native, streaming multi-agen, search grounding |
 | **Mastra.ai** | TypeScript | Web apps & microservice TS-first | Memori bawaan, evaluasi otomatis, RAG, dan dukungan MCP native |
 | **CrewAI** | Python | Tim kolaborasi peran & flow terstruktur | Event-driven Flows, eksekusi manajer hierarkis, memori multi-tier |
@@ -134,7 +134,7 @@ class PipelineDeploymentFlow(Flow[StatePipeline]):
             agents=[auditor, engineer],
             tasks=[tugas_audit, tugas_mitigasi],
             process=Process.hierarchical,
-            manager_llm="gpt-5.6-sol",
+            manager_llm="gpt-6.2-sol",
             memory=True,
             verbose=True
         )
@@ -170,7 +170,7 @@ Pengamanan wajib sebelum melakukan tindakan yang tidak dapat dibatalkan:
 - **Eskalasi Fallback**: Jika agen spesialis mengalami kendala konteks atau gagal berulang kali, Swarm Director segera mengalihkan tugas ke `fullstack-expert` atau meminta masukan pengguna.
 - **Invarian Fallback Ketersediaan Model**: Saat mengorkestrasi swarm multi-agen, jika model primer belum tersedia atau terkena batasan kuota:
   - Jika **Gemini 4** (Argon/Pro) belum tersedia, tugas pekerja dan sintesis secara otomatis dialihkan ke **Gemini 3.8 Flash** (mempertahankan context window 1M+ dan latensi instan).
-  - Jika **Claude Opus 5.5** tidak tersedia, tugas koordinasi arsitektur dialihkan ke **Claude Opus 4.6** (mempertahankan penalaran mendalam dan sintesis lintas domain).
+  - Jika **Claude Opus 5.6** tidak tersedia, tugas koordinasi arsitektur dialihkan ke **Claude Sonnet 5.6** (mempertahankan penalaran mendalam dan sintesis lintas domain).
 - **Persistensi Kemajuan**: Simpan selalu checkpoint di `PROGRESS.md` atau `BLUEPRINT.md` agar alur kerja dapat dilanjutkan secara efisien tanpa token berlebih.
 
 #### 8. Swarm Simulasi Naratif (Paradigma Fable)
@@ -200,8 +200,8 @@ Untuk model generasi berikutnya seperti **Gemini 4 Pro** (Fallback: **Gemini 3.8
 ### Matriks Eksekusi Berdaulat, Efisiensi Token & Invarian
 | Dimensi | Mandat Berdaulat & Kontrak Deterministik |
 | :--- | :--- |
-| **Kaskade Model Frontier** | High Fast / Medium / High (`Gemini 4 Carbon/Hydrogen/Neon/Argon/Pro`, `Grok 4.7 High Fast`, `Claude Sonnet/Opus 5.5`, `GPT-5.6 Sol`) |
-| **Invarian Fallback Ketersediaan** | `Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.5` -> `Claude Opus 4.6` (Bebas gagal saat model belum tersedia/kuota penuh) |
+| **Kaskade Model Frontier** | High Fast / Medium / High (`Gemini 4 Carbon/Hydrogen/Neon/Argon/Pro`, `Grok 4.7 High Fast`, `Claude Sonnet/Opus 5.6`, `GPT-6.2 Sol`) |
+| **Invarian Fallback Ketersediaan** | `Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.6` -> `Claude Sonnet 5.6` (Bebas gagal saat model belum tersedia/kuota penuh) |
 | **Protokol Hemat Token & KV-Cache** | Kunci instruksi & skema statis di prefix awal (`kv-cache-prefix-optimizer`); kirim potongan `CONTEXT_MAP.md` (<250 token/panggilan) saat Fan-Out |
 | **Eksekusi SaaT CLI & MCP** | CLI: `cobalt skill exec multi-agent-orchestration <audit\|eval\|verify\|generate\|blueprint>` / MCP: `cobalt_skill_dispatch`, `cobalt_ast_query`, `cobalt_compile_cache`, `cobalt_optimize_budget`, `cobalt_verify_gate` |
 | **Invarian NFR & Anti-Slop** | Tingkat konvergensi swarm >= 98%, batas retry sub-agen <= 2, bebas siklus rekursif tak berhingga, interupsi HITL wajib untuk aksi destruktif; kode 100% tuntas tanpa placeholder diverifikasi melalui `node scripts/check-anti-slop.js --strict` |

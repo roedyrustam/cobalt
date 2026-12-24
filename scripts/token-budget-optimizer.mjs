@@ -12,7 +12,7 @@
  * Outputs:
  * - Composite Complexity Score (0 - 100) & Tier (LOW, MODERATE, HIGH, CRITICAL)
  * - Optimal Thinking Budget Tokens (1,024 to 65,536 tokens)
- * - Model Tier & Multi-Provider Payloads (Gemini 4, Claude 3.7/5.1, OpenAI o3)
+ * - Model Tier & Multi-Provider Payloads (IDs from scripts/lib/models.mjs)
  * - Auto-Bound Skills from the 160-Skill Registry
  * - Projected Token & Financial Savings vs Unconstrained Reasoning
  *
@@ -21,6 +21,7 @@
  *   cobalt budget "Task description or path to file" [--json]
  */
 
+import { MODELS, CLAUDE_EFFORT_BY_TIER, CLAUDE_MODEL_BY_TIER } from './lib/models.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -103,8 +104,8 @@ export const BUDGET_TIERS = {
     minScore: 0,
     maxScore: 25,
     thinkingBudgetTokens: 1024,
-    primaryModel: 'Google Gemini 4 Carbon / xAI Grok 4.7 High Fast / Cursor Composer 2.5 Fast',
-    fallbackModel: 'xAI Grok 4.6 High Fast / Google Gemini 3.8 Flash',
+    primaryModel: `${MODELS.anthropic.fast.label} / ${MODELS.google.fast.label} / ${MODELS.openai.fast.label}`,
+    fallbackModel: `${MODELS.anthropic.fast.fallback} / ${MODELS.google.fast.fallback}`,
     reasoningEffort: 'low',
     description: 'Fast, high-throughput execution for AST lookups, linting, formatting, typos, and simple fixes.'
   },
@@ -115,8 +116,8 @@ export const BUDGET_TIERS = {
     minScore: 26,
     maxScore: 55,
     thinkingBudgetTokens: 8192,
-    primaryModel: 'Google Gemini 4 Neon Medium / Google Gemini 4 Hydrogen Medium / Google Gemini 4 Argon Medium / OpenAI GPT-5.6 Sol Medium / Anthropic Claude Opus 5.5 Medium',
-    fallbackModel: 'Google Gemini 3.8 Flash / Anthropic Claude Opus 4.6',
+    primaryModel: `${MODELS.anthropic.balanced.label} / ${MODELS.google.balanced.label} / ${MODELS.openai.balanced.label}`,
+    fallbackModel: `${MODELS.anthropic.balanced.fallback} / ${MODELS.google.balanced.fallback}`,
     reasoningEffort: 'medium',
     description: 'Standard cognitive depth for fullstack features, component construction, and CRUD APIs.'
   },
@@ -127,8 +128,8 @@ export const BUDGET_TIERS = {
     minScore: 56,
     maxScore: 80,
     thinkingBudgetTokens: 32768,
-    primaryModel: 'Anthropic Claude Sonnet 5.5 High / Anthropic Claude Fable 5.1 High',
-    fallbackModel: 'Anthropic Claude Opus 4.6 / Google Gemini 3.8 Flash',
+    primaryModel: `${MODELS.anthropic.deep.label} / ${MODELS.google.deep.label} / ${MODELS.openai.deep.label}`,
+    fallbackModel: `${MODELS.anthropic.deep.fallback} / ${MODELS.google.deep.fallback}`,
     reasoningEffort: 'high',
     description: 'High-depth reasoning for security audits, billing FSM, payment gateways, and architectural refactoring.'
   },
@@ -139,8 +140,8 @@ export const BUDGET_TIERS = {
     minScore: 81,
     maxScore: 100,
     thinkingBudgetTokens: 65536,
-    primaryModel: 'Google Gemini 4 Pro / Anthropic Claude Sonnet 5.5 High / Muse Wonder High',
-    fallbackModel: 'Google Gemini 3.8 Flash / Anthropic Claude Opus 4.6',
+    primaryModel: `${MODELS.anthropic.exhaustive.label} / ${MODELS.google.deep.label} / ${MODELS.openai.deep.label}`,
+    fallbackModel: `${MODELS.anthropic.exhaustive.fallback} / ${MODELS.google.deep.fallback}`,
     reasoningEffort: 'high',
     description: 'Maximum test-time compute for mathematical formal verification, PQC, and zero-loss distributed sagas.'
   }
@@ -343,28 +344,26 @@ export async function optimizeThinkingBudget(task, options = {}) {
   // Standard token pricing estimates ($3/1M input reasoning tokens)
   const costSavingsPer1k = Number(((tokenSavingsTokens * 1000 * 0.000003)).toFixed(2));
 
+  const claude = CLAUDE_MODEL_BY_TIER[analysis.tier];
+  const openAiTier = analysis.tier === 'LOW' ? 'fast' : analysis.tier === 'MODERATE' ? 'balanced' : 'deep';
+  const googleTier = MODELS.google[openAiTier];
+
   const providerConfigs = {
     anthropic: {
-      model: analysis.tier === 'LOW' ? 'claude-opus-4-6' : analysis.tier === 'MODERATE' ? 'claude-opus-5-5-medium' : 'claude-sonnet-5-5-high',
-      fallbackModel: 'claude-opus-4-6',
-      thinking: {
-        type: 'enabled',
-        budget_tokens: allocatedBudget
-      }
+      model: claude.id,
+      fallbackModel: claude.fallback,
+      thinking: { type: 'adaptive' },
+      output_config: { effort: CLAUDE_EFFORT_BY_TIER[analysis.tier] }
     },
     google_gemini: {
-      model: (analysis.tier === 'CRITICAL' || analysis.tier === 'HIGH')
-        ? 'gemini-4-pro'
-        : analysis.tier === 'MODERATE'
-          ? (analysis.compositeScore >= 46 ? 'gemini-4-argon-medium' : analysis.compositeScore >= 36 ? 'gemini-4-neon-medium' : 'gemini-4-hydrogen-medium')
-          : 'gemini-4-carbon',
-      fallbackModel: 'gemini-3.8-flash',
+      model: googleTier.id,
+      fallbackModel: googleTier.fallback,
       reasoningConfig: {
         thinkingBudget: allocatedBudget
       }
     },
     openai: {
-      model: 'gpt-5.6-sol-medium',
+      model: MODELS.openai[openAiTier].id,
       reasoning_effort: analysis.reasoningEffort
     },
     xai_grok: {
@@ -454,7 +453,7 @@ Examples:
 
     console.log('🌐 Multi-Provider Reasoning Payloads:');
     console.log(`  • Google Gemini : { reasoningConfig: { thinkingBudget: ${res.allocatedBudgetTokens} } }`);
-    console.log(`  • Anthropic     : { thinking: { type: "enabled", budget_tokens: ${res.allocatedBudgetTokens} } }`);
+    console.log(`  • Anthropic     : { thinking: { type: "adaptive" }, output_config: { effort: "${res.providerConfigs.anthropic.output_config.effort}" } }`);
     console.log(`  • OpenAI        : { reasoning_effort: "${res.providerConfigs.openai.reasoning_effort}" }\n`);
 
     if (res.autoBoundSkills?.length > 0) {

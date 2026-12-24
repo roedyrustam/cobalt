@@ -14,10 +14,10 @@ providers:
   - id: 'google:gemini-4-argon'
     config:
       fallback: 'google:gemini-3.8-flash'
-  - id: 'anthropic:claude-sonnet-5.5-20261022'
-  - id: 'anthropic:claude-opus-5.5-20261022'
+  - id: 'anthropic:claude-sonnet-5-6'
+  - id: 'anthropic:claude-opus-5-6'
     config:
-      fallback: 'anthropic:claude-opus-4.6'
+      fallback: 'anthropic:claude-sonnet-5-6'
   - id: 'xai:grok-4.7-high-fast'
 tests:
   - description: 'Refund policy inquiry with strict JSON output'
@@ -42,7 +42,7 @@ tests:
 
 ```typescript
 const response = await anthropic.messages.create({
-  model: 'claude-sonnet-5.5-20261022',
+  model: 'claude-sonnet-5-6',
   max_tokens: 1024,
   system: [
     {

@@ -42,7 +42,7 @@ Capai loose coupling melalui event bus asinkron. Gunakan CDC (Debezium) untuk si
 > **Code Blueprint #5** (`javascript`, 40 lines): See full production template in [references/blueprints.md](references/blueprints.md#blueprint-5).
 
 ### Indonesian (Bahasa Indonesia)
-Terapkan routing model AI dinamis berdasarkan konteks permintaan (kompleksitas, biaya, latensi). Rangkai model spesialis untuk tugas kompleks. Buat rantai fallback (Primer → Sekunder → SLM Lokal: misal Gemini 4 -> Gemini 3.8 Flash, Claude Opus 5.5 -> Claude Opus 4.6) untuk ketahanan sistem. Kelola peluncuran model dengan feature flag.
+Terapkan routing model AI dinamis berdasarkan konteks permintaan (kompleksitas, biaya, latensi). Rangkai model spesialis untuk tugas kompleks. Buat rantai fallback (Primer → Sekunder → SLM Lokal: misal Gemini 4 -> Gemini 3.8 Flash, Claude Opus 5.6 -> Claude Sonnet 5.6) untuk ketahanan sistem. Kelola peluncuran model dengan feature flag.
 
 > **Code Blueprint #6** (`javascript`, 27 lines): See full production template in [references/blueprints.md](references/blueprints.md#blueprint-6).
 

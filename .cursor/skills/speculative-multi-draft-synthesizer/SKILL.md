@@ -18,8 +18,8 @@ version: "6.0.0"
 ### Executive Directive & The Multi-Draft Paradigm (2026 Shift)
 Single-model code generation suffers from inherent cognitive blind spots:
 - **Algorithmic & Speed Optimizers** (e.g., Grok 4.7 High Fast / Grok 4.6 / Composer 2.5) produce sub-second hyper-efficient $O(N)$ logic and lightning AST passes but may overlook defensive telemetry.
-- **Rigor-Biased Drafters** (e.g., Claude Sonnet 5.5 High / Claude Fable 5.1) write airtight branded types and exhaustive invariant guards, but occasionally default to conservative data structures.
-- **Spec-Adherent Drafters** (e.g., GPT-5.6 Sol Medium / Claude Opus 5.5 / Gemini 4 Argon) produce strict schema compliance and clean API boundaries but may fail to leverage cutting-edge runtime optimizations.
+- **Rigor-Biased Drafters** (e.g., Claude Sonnet 5.6 High / Claude Fable 5.2) write airtight branded types and exhaustive invariant guards, but occasionally default to conservative data structures.
+- **Spec-Adherent Drafters** (e.g., GPT-6.2 Sol Medium / Claude Opus 5.6 / Gemini 4 Argon) produce strict schema compliance and clean API boundaries but may fail to leverage cutting-edge runtime optimizations.
 
 **Speculative Multi-Draft Synthesis** is an architectural protocol that transcends single-model limitations. Rather than relying on a single output, the swarm dispatches **heterogeneous drafting agents in parallel**, analyzes candidate outputs at the **Abstract Syntax Tree (AST) node level**, and invokes a **Frontier Arbiter** to fuse the optimal algorithmic core, error boundaries, and type definitions into a single flawless implementation.
 
@@ -57,7 +57,7 @@ Complete multi-section architecture guides, extended tables, and verification ch
 3. **Purity Invariant**: Synthesized code must compile with zero errors under `strict: true`, `noImplicitAny: true`, and pass `scripts/check-anti-slop.js`.
 4. **Availability Fallback Invariant**:
    - If `Gemini 4` (`Argon` or `Pro`) is unprovisioned, rate-limited, or unavailable, degrade candidate drafting or arbitration instantly to **`Gemini 3.8 Flash`** (preserving 1M+ context window and sub-100ms TTFT).
-   - If `Claude Opus 5.5` is unprovisioned, rate-limited, or unavailable, degrade tasks instantly to **`Claude Opus 4.6`** (preserving deep architectural reasoning and cross-domain logic validation).
+   - If `Claude Opus 5.6` is unprovisioned, rate-limited, or unavailable, degrade tasks instantly to **`Claude Sonnet 5.6`** (preserving deep architectural reasoning and cross-domain logic validation).
    - The speculative multi-draft pipeline must complete with zero interruption through fallback paths.
 
 

@@ -17,7 +17,7 @@ export async function POST(req: Request) {
   const { messages } = await req.json();
 
   const result = streamText({
-    model: anthropic('claude-sonnet-5.5-20261022'),
+    model: anthropic('claude-sonnet-5-6'),
     messages,
     maxSteps: 10, // Iterative tool-calling loop up to 10 steps
     providerOptions: {
@@ -229,13 +229,13 @@ export async function POST(req: Request) {
       // 1. Send initial telemetry annotation
       dataStream.writeMessageAnnotation({ step: 'INITIALIZING_AUDIT', timestamp: Date.now() });
 
-      // 2. Stream LLM tokens (with Claude Opus 5.5 -> Claude Opus 4.6 fallback support)
+      // 2. Stream LLM tokens (with Claude Opus 5.6 -> Claude Sonnet 5.6 fallback support)
       let modelInstance;
       try {
-        modelInstance = anthropic('claude-opus-5.5-20261022');
+        modelInstance = anthropic('claude-opus-5-6');
       } catch (err) {
-        console.warn('[VercelAISDK] Claude Opus 5.5 unavailable. Falling back to Claude Opus 4.6:', err);
-        modelInstance = anthropic('claude-opus-4.6');
+        console.warn('[VercelAISDK] Claude Opus 5.6 unavailable. Falling back to Claude Sonnet 5.6:', err);
+        modelInstance = anthropic('claude-sonnet-5-6');
       }
 
       const result = streamText({
@@ -261,7 +261,7 @@ export async function POST(req: Request) {
   const { messages } = await req.json();
 
   const result = streamText({
-    model: anthropic('claude-sonnet-5.5-20261022'),
+    model: anthropic('claude-sonnet-5-6'),
     messages,
     maxSteps: 6,
     maxTokens: 2048,
@@ -303,7 +303,7 @@ export async function POST(req: Request) {
 ┌──────────────────────────────▼──────────────────────────────┐
 │                    SERVER ROUTE / ACTION                    │
 │  streamText({                                               │
-│    model: anthropic('claude-sonnet-5.5-20261022'),          │
+│    model: anthropic('claude-sonnet-5-6'),          │
 │    tools: { weatherTool, dbQueryTool },                     │
 │    maxSteps: 5,                                             │
 │  }).toDataStreamResponse()                                  │
@@ -318,7 +318,7 @@ import { anthropic } from '@ai-sdk/anthropic';
 import { experimental_wrapLanguageModel as wrapLanguageModel } from 'ai';
 
 export const auditedModel = wrapLanguageModel({
-  model: anthropic('claude-sonnet-5.5-20261022'),
+  model: anthropic('claude-sonnet-5-6'),
   middleware: {
     wrapGenerate: async ({ doGenerate, params }) => {
       console.log(`[Audit Middleware] Pre-generation prompt tokens: ${params.prompt.length}`);

@@ -28,7 +28,7 @@ Before writing code or making architectural decisions:
 ## Token & Context Efficiency Protocol (Hemat Token)
 - Enforce deterministic KV-cache prefixing via `kv-cache-prefix-optimizer`.
 - Prune subagent context payloads: pass only targeted `CONTEXT_MAP.md` slices, compact skill slices (`~329` tokens/slice, or `tier: "reasoning"` delta invariants), and relevant file interfaces.
-- Route models pragmatically: Fast (`Gemini 2.5 Flash`, `Claude Haiku`, `GPT-4.1 mini`) for AST scans and lint; Balanced (`Gemini 2.5 Pro`, `Claude Sonnet 4`, `GPT-4.1`) for feature builds; Deep Reasoning (`Gemini 2.5 Pro thinking`, `Claude Opus 4`, `o3`) for architecture and security audits.
+- Route models pragmatically: Fast (`Gemini 3.5 Flash-Lite`, `Claude Haiku 5.5`, `GPT-6 Luna`) for AST scans and lint; Balanced (`Gemini 3.8 Flash`, `Claude Sonnet 5.6`, `GPT-6.2 Sol`) for feature builds; Deep Reasoning (`Gemini 4 Argon`, `Claude Opus 5.6`, `GPT-6.3 Astra`) for architecture and security audits.
 - Ultra-compact session checkpoints (<300 tokens) via `session-memory-manager`.
 - Non-Degradation Invariant: Never truncate code with placeholders or stubs to save tokens. Code must be 100% complete.
 

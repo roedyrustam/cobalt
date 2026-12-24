@@ -6,7 +6,7 @@ Offloaded via Progressive Disclosure from `SKILL.md`.
 - **Fan-Out / Fan-In**: Dispatch UI (`senior-frontend`), Backend (`js-backend-expert`), and DB (`database-orm-expert`) subagents in parallel with targeted `CONTEXT_MAP.md` slices (<350t/call), interface paths, `PRD.md`, `BLUEPRINT.md`, and verification commands.
 - **Pipeline Saga**: Sequential execution across Phases 1–8 with ultra-compact (<300t) `PROGRESS.md` / `CHECKPOINT.md` handoffs (`session-memory-manager`).
 - **Critic-Validator Gate**: Implementer -> Auditor (`ai-code-review-autonomous`, `autonomous-red-teamer`) -> Fixer (`autonomous-tdd-debugger`).
-- **Adaptive Model Cascade (`llm-finops-router`)**: `flash_lite`/`flash` for AST scans & lint checks; `pro`/`inherit` for architecture & security red-teaming. Fallback: `Gemini 4 -> Gemini 3.8 Flash`, `Claude Opus 5.5 -> Claude Opus 4.6`.
+- **Adaptive Model Cascade (`llm-finops-router`)**: `flash_lite`/`flash` for AST scans & lint checks; `pro`/`inherit` for architecture & security red-teaming. Fallback: `Gemini 4 -> Gemini 3.8 Flash`, `Claude Opus 5.6 -> Claude Sonnet 5.6`.
 
 ## Detailed Phase Checklists
 

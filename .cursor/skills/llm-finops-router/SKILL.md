@@ -30,7 +30,7 @@ Optimize operational costs, reliability, and latency of multi-model LLM architec
 ---
 
 ### Core Routing & FinOps Budget Architecture (Progressive Disclosure)
-- **3-Tier Cascade**: Route trivial/classification traffic to High Fast models (Gemini 4 Carbon / 3.8 Flash), balanced coding/RAG to Medium tiers (Gemini 4 Neon / GPT-5.6 Sol), and deep architecture/security to High tiers (Gemini 4 Pro / Claude Sonnet 5.5) with automatic fallback on 429/5xx.
+- **3-Tier Cascade**: Route trivial/classification traffic to High Fast models (Gemini 4 Carbon / 3.8 Flash), balanced coding/RAG to Medium tiers (Gemini 4 Neon / GPT-6.2 Sol), and deep architecture/security to High tiers (Gemini 4 Pro / Claude Sonnet 5.6) with automatic fallback on 429/5xx.
 - **Hard Daily Spend Caps**: Enforce atomic Redis per-tenant daily USD ceilings and per-request `max_tokens` bounds before dispatching upstream LLM requests; emit OpenTelemetry token cost spans to Langfuse/PostHog.
 - **Deep Blueprints**: Complete `litellm_config.yaml`, Portkey gateway/canary TS configs, Stanford RouteLLM Python classifier, late-2026 pricing calculator, Redis daily cap middleware, and complexity scorer pipeline live in [references/finops-routing-blueprints.md](references/finops-routing-blueprints.md).
 

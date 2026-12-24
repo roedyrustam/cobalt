@@ -189,7 +189,7 @@ export async function queryGeminiArgon(
 ```
 
 <a name="blueprint-5"></a>
-## Blueprint 5: 4. Claude Sonnet 5.5 High: Extended Thinking & Ephemeral Prompt Caching
+## Blueprint 5: 4. Claude Sonnet 5.6 High: Extended Thinking & Ephemeral Prompt Caching
 
 ```typescript
 import Anthropic from '@anthropic-ai/sdk';
@@ -198,7 +198,7 @@ export interface ExtendedThinkingTask {
   systemContract: string;
   architectureSpec: string;
   prompt: string;
-  thinkingBudgetTokens?: number;
+  effort?: 'low' | 'medium' | 'high' | 'xhigh' | 'max';
 }
 
 export async function executeSonnetHighCraftsman(
@@ -206,15 +206,11 @@ export async function executeSonnetHighCraftsman(
   apiKey: string
 ): Promise<string> {
   const anthropic = new Anthropic({ apiKey });
-  const budget = task.thinkingBudgetTokens ?? 32768;
-
   const response = await anthropic.messages.create({
-    model: 'claude-sonnet-5.5-20261022',
+    model: 'claude-sonnet-5-6',
     max_tokens: 64000,
-    thinking: {
-      type: 'enabled',
-      budget_tokens: budget,
-    },
+    thinking: { type: 'adaptive' },
+    output_config: { effort: task.effort ?? 'high' },
     system: [
       {
         type: 'text',
@@ -235,7 +231,7 @@ export async function executeSonnetHighCraftsman(
 ```
 
 <a name="blueprint-6"></a>
-## Blueprint 6: 5. GPT-5.6 Sol Medium: Strict JSON Contracts & Tool Calls
+## Blueprint 6: 5. GPT-6.2 Sol Medium: Strict JSON Contracts & Tool Calls
 
 ```typescript
 import OpenAI from 'openai';
@@ -259,11 +255,11 @@ export async function extractStrictContract(
   const openai = new OpenAI({ apiKey });
 
   const completion = await openai.beta.chat.completions.parse({
-    model: 'gpt-5.6-sol-medium',
+    model: 'gpt-6.2-sol',
     messages: [
       {
         role: 'system',
-        content: 'You are GPT-5.6 Sol. Extract strict architectural contracts adhering to zero-slop specifications.',
+        content: 'You are GPT-6.2 Sol. Extract strict architectural contracts adhering to zero-slop specifications.',
       },
       { role: 'user', content: specText },
     ],
@@ -272,7 +268,7 @@ export async function extractStrictContract(
 
   const parsed = completion.choices[0]?.message.parsed;
   if (!parsed) {
-    throw new Error('Failed to parse structured response from GPT-5.6 Sol');
+    throw new Error('Failed to parse structured response from GPT-6.2 Sol');
   }
   return parsed;
 }

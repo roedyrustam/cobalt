@@ -70,8 +70,8 @@ The **Neurosymbolic Genetic Synthesizer** bridges generative LLM creativity with
 ### Sovereign Invariants & Model Routing
 | Dimension | Sovereign Mandate & Deterministic Contract |
 | :--- | :--- |
-| **Model Cascade** | High / Extended (`Claude Sonnet 5.5 High`, `Gemini 4 Pro`, `DeepSeek-R1`) for mutations; High Fast (`Grok 4.7 High Fast`) for AST parsing |
-| **Availability Fallback** | `Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.5` -> `Claude Opus 4.6` (Zero unhandled missing-model errors) |
+| **Model Cascade** | High / Extended (`Claude Sonnet 5.6 High`, `Gemini 4 Pro`, `DeepSeek-R1`) for mutations; High Fast (`Grok 4.7 High Fast`) for AST parsing |
+| **Availability Fallback** | `Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.6` -> `Claude Sonnet 5.6` (Zero unhandled missing-model errors) |
 | **KV-Cache Protocol** | Cache static problem specifications; inject only parent elite AST slices |
 | **Anti-Slop Invariant** | Zero placeholder stubs; 100% complete working implementation |
 

@@ -1,6 +1,6 @@
 ---
 name: test-time-compute-optimizer
-description: "Dynamic test-time compute allocation, thinking budget orchestration, and reasoning token optimization across Gemini 4, Claude 5.5, Grok 4.7 & o3 / Alokasi komputasi test-time dinamis, orkestrasi thinking budget, dan optimasi token penalaran."
+description: "Dynamic test-time compute allocation, thinking budget orchestration, and reasoning token optimization across Gemini 4, Claude 5.6, Grok 4.7 & o3 / Alokasi komputasi test-time dinamis, orkestrasi thinking budget, dan optimasi token penalaran."
 author: "Roedy Rustam"
 version: "6.0.0"
 
@@ -18,11 +18,11 @@ version: "6.0.0"
 ### Orchestration & Integration
 - **Upstream & Orchestration**: `zero-to-prod-orchestrator` (Phase 4 AI agent integration), `brainstorming`, `session-memory-manager`.
 - **Reasoning Budget & Cascading**:  (dynamic token budget allocation), `llm-finops-router` (complexity threshold escalation) (token expenditure tracking).
-- **Frontier LLMs & Sandboxes**: `frontier-ai-models-expert` (Gemini 4 Argon/Pro, Claude Sonnet 5.5, GPT-5.6 Sol, Grok 4.7 reasoning parameters), `wasm-edge-computing-expert` (deterministic code candidate execution).
+- **Frontier LLMs & Sandboxes**: `frontier-ai-models-expert` (Gemini 4 Argon/Pro, Claude Sonnet 5.6, GPT-6.2 Sol, Grok 4.7 reasoning parameters), `wasm-edge-computing-expert` (deterministic code candidate execution).
 - **Consensus & Multi-Drafting**: `speculative-multi-draft-synthesizer` (multi-candidate arbiter), `formal-spec-z3-verifier` (mathematical invariant proving).
 
 ### Description
-Production guide for scaling test-time compute (inference-time reasoning) across frontier AI models including Google Gemini 4 Argon / Pro, Anthropic Claude 5.5 (Sonnet/Opus), OpenAI GPT-5.6 Sol, and xAI Grok 4.7. Provides concrete architectures for dynamic thinking budget allocation, tree-search exploration (MCTS, beam search), step-level Process Reward Model (PRM) verification, and self-consistency consensus loops.
+Production guide for scaling test-time compute (inference-time reasoning) across frontier AI models including Google Gemini 4 Argon / Pro, Anthropic Claude 5.6 (Sonnet/Opus), OpenAI GPT-6.2 Sol, and xAI Grok 4.7. Provides concrete architectures for dynamic thinking budget allocation, tree-search exploration (MCTS, beam search), step-level Process Reward Model (PRM) verification, and self-consistency consensus loops.
 
 ### Hard Guardrails (Declarative Invariants)
 - **Bounded Search Tree & Sampling Ceiling**: Inference-time search exploration routines (Monte Carlo Tree Search, Best-of-N, Beam Search) must enforce a hard upper bound of $N \le 16$ candidate rollouts and a maximum turn timeout of $T \le 30\text{ seconds}$ to eliminate runaway compute loops.
@@ -37,7 +37,7 @@ Production guide for scaling test-time compute (inference-time reasoning) across
 ### Trigger Conditions
 Activate this skill when:
 - Designing systems that tackle hard algorithmic, formal verification, or multi-step architectural problems.
-- Configuring model reasoning parameters (`thinkingBudget`, `budget_tokens`, `reasoning_effort`).
+- Configuring model reasoning parameters (`thinkingBudget`, `output_config.effort`, `reasoning_effort`).
 - Implementing inference-time search algorithms (Monte Carlo Tree Search, Best-of-N with verification).
 - Optimizing cost-vs-accuracy trade-offs to prevent over-spending on trivial tasks while maximizing reasoning on critical bottlenecks.
 
@@ -49,11 +49,11 @@ Activate this skill when:
 
 Inference-time compute scaling operates across three distinct operational tiers based on prompt entropy and execution risk:
 
-| Complexity Tier | Target Problem Types | Gemini 4 Argon / Pro (`thinkingBudget`) | Claude Sonnet / Opus 5.5 (`budget_tokens`) | GPT-5.6 Sol (`reasoning_effort`) | Grok 4.7 (`thinking_mode`) |
+| Complexity Tier | Target Problem Types | Gemini 4 Argon / Pro (`thinkingBudget`) | Claude Sonnet / Opus 5.6 (`output_config.effort`) | GPT-6.2 Sol (`reasoning_effort`) | Grok 4.7 (`thinking_mode`) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Tier 1: Deterministic / CRUD** | Simple UI components, DTO mappings, regex conversions | `0` (Disabled) or `1024` | `1024` | `low` | `fast` |
-| **Tier 2: Business Logic & APIs** | Multi-table DB transactions, authentication flows, REST schemas | `4096` - `8192` | `4096` - `8192` | `medium` | `fast` |
-| **Tier 3: Mission-Critical Hard** | Financial state machines, distributed consensus, cryptographic proofs, complex refactoring | `16384` - `32768` | `16384` - `32768` | `high` | `system2` |
+| **Tier 1: Deterministic / CRUD** | Simple UI components, DTO mappings, regex conversions | `0` (Disabled) or `1024` | `low` | `low` | `fast` |
+| **Tier 2: Business Logic & APIs** | Multi-table DB transactions, authentication flows, REST schemas | `4096` - `8192` | `medium` | `medium` | `fast` |
+| **Tier 3: Mission-Critical Hard** | Financial state machines, distributed consensus, cryptographic proofs, complex refactoring | `16384` - `32768` | `high` - `xhigh` | `high` | `system2` |
 
 #### 2. Entropy-Based Compute Dispatcher (TypeScript Implementation)
 
@@ -82,7 +82,7 @@ User Prompt ──┬──► Candidate 1 (Thinking = 8k) ──► Ephemeral S
 4. **Enforce Hard Timeout Bounds**: Set execution deadlines on reasoning calls to prevent tail latency explosions when models enter recursive chain-of-thought exploration.
 5. **Availability Fallback Invariant**:
    - If `Gemini 4` (`Argon` or `Pro`) is unprovisioned, rate-limited, or unavailable, degrade reasoning tasks instantly to **`Gemini 3.8 Flash`** with calibrated thinking budget (capped at 8,192 tokens).
-   - If `Claude Opus 5.5` is unprovisioned, rate-limited, or unavailable, degrade reasoning tasks instantly to **`Claude Opus 4.6`** (capping thinking budget at 16,384 tokens) while preserving deep reasoning and invariant safety.
+   - If `Claude Opus 5.6` is unprovisioned, rate-limited, or unavailable, degrade reasoning tasks instantly to **`Claude Sonnet 5.6`** (at `effort: high`) while preserving deep reasoning and invariant safety.
    - Pacing and reasoning loops must execute continuously without failing on missing model tiers.
 
 ---
@@ -91,7 +91,7 @@ User Prompt ──┬──► Candidate 1 (Thinking = 8k) ──► Ephemeral S
 
 | Anti-Pattern | Operational Consequence | Engineering Remedy |
 | :--- | :--- | :--- |
-| Max thinking tokens on simple string manipulation | 10x latency and 15x cost inflation | Route through lightweight classifier to set `budget_tokens: 0` |
+| Max thinking tokens on simple string manipulation | 10x latency and 15x cost inflation | Route through lightweight classifier to use `effort: low` |
 | Zero thinking tokens on concurrent state machines | Race conditions and hallucinated thread safety | Enforce minimum Tier 3 compute budget (`16384` tokens) |
 | Discarding thinking logs | Lost insight into mathematical edge cases | Store thinking blocks in persistent telemetry for model evaluation |
 

@@ -79,7 +79,7 @@ Google AI Mode (formerly AI Overviews) now powers the top of search results:
 | AI Engine | Source | Citable Content | Key Signal |
 |---|---|---|---|
 | **Google AI Mode** | Google index + Gemini | Yes — with source links | E-E-A-T, structured data |
-| **ChatGPT Search** | Bing index + GPT-5.6 Sol | Yes — with citations | Bing ranking, freshness |
+| **ChatGPT Search** | Bing index + GPT-6.2 Sol | Yes — with citations | Bing ranking, freshness |
 | **Perplexity** | Real-time web crawl | Yes — prominent citations | Authority, specificity |
 
 #### `/llms.txt` — AI Indexing Protocol

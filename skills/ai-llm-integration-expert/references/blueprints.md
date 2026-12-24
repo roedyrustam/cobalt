@@ -9,20 +9,12 @@ Production code templates offloaded via Progressive Disclosure from `SKILL.md`.
   import { streamText } from 'ai';
   import { anthropic } from '@ai-sdk/anthropic';
 
-  // Availability Fallback Invariant: Claude Sonnet 5.5 / Opus 5.5 -> Claude Opus 4.6
-  const getThinkingModel = () => {
-    try {
-      return anthropic('claude-sonnet-5.5');
-    } catch {
-      return anthropic('claude-opus-4.6');
-    }
-  };
-
   const result = streamText({
-    model: getThinkingModel(),
+    model: anthropic('claude-sonnet-5-6'),
     providerOptions: {
       anthropic: {
-        thinking: { type: 'enabled', budgetTokens: 4096 },
+        thinking: { type: 'adaptive' },
+        effort: 'medium',
       },
     },
     prompt: 'Refactor this distributed consensus engine...',

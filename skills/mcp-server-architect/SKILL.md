@@ -65,10 +65,10 @@ When acting as an AI Agent consuming external MCP servers:
 4. **Rate Limit Awareness**: Avoid rapid unthrottled loops against external MCP servers.
 
 ### High-Throughput / Batched MCP Tool Execution (Gemini 4 Pro Readiness & Fallback)
-- Ensure your MCP endpoints can handle **Massive Parallel Tool Execution** as models shift towards Agentic MoE architectures (Gemini 4 Pro / Gemini 4 Argon, Claude Opus 5.5).
+- Ensure your MCP endpoints can handle **Massive Parallel Tool Execution** as models shift towards Agentic MoE architectures (Gemini 4 Pro / Gemini 4 Argon, Claude Opus 5.6).
 - **Availability Fallback Invariant**: When orchestrating multi-tool agent loops:
   - Automatically and seamlessly degrade tasks from **Gemini 4** (`Argon` & `Pro`) to **`Gemini 3.8 Flash`** if Gemini 4 is unprovisioned, rate-limited, or unavailable (preserving native parallel tool call execution, sub-100ms TTFT, and 1M+ context window).
-  - Automatically and seamlessly degrade tasks from **Claude Opus 5.5** to **`Claude Opus 4.6`** if unprovisioned or rate-limited.
+  - Automatically and seamlessly degrade tasks from **Claude Opus 5.6** to **`Claude Sonnet 5.6`** if unprovisioned or rate-limited.
   - Zero disruption: MCP tool dispatchers must execute immediately through fallback paths without throwing unhandled missing-model errors.
 - Implement parallel sub-processing in tools that expect to be called concurrently (e.g., using `Promise.all` or `asyncio.gather` for batch database queries instead of blocking sequentially).
 

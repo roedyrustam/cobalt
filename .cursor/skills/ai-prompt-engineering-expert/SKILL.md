@@ -103,7 +103,7 @@ prompts:
 - [ ] Maintain a golden dataset of at least 50 test scenarios.
 - [ ] Automate eval suite execution on PRs modifying prompts or models.
 - [ ] Gate releases on >95% assertion pass rates.
-- [ ] Configure availability fallback paths (Gemini 4 -> Gemini 3.8 Flash, Claude Opus 5.5 -> Claude Opus 4.6).
+- [ ] Configure availability fallback paths (Gemini 4 -> Gemini 3.8 Flash, Claude Opus 5.6 -> Claude Sonnet 5.6).
 
 ### Hard Guardrails (Declarative Invariants)
 1. **XML Boundary Isolation on Untrusted User Inputs**:

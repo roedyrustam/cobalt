@@ -19,7 +19,7 @@ Panduan produksi untuk membangun aplikasi AI menggunakan **Vercel AI SDK (Core &
 - Mengintegrasikan chat percakapan, streaming respons, atau generative UI di React 19 / Next.js 16.
 - Menerapkan ekstraksi data terstruktur dengan validasi skema Zod via `generateObject` atau `streamObject`.
 - Membangun loop pemanggilan tool (*tool-calling loops*) multi-langkah di Route Handler atau Server Actions.
-- Beralih fleksibel antar penyedia model frontier (Claude Sonnet 5.5 / Fable 5.1, Gemini 4 Argon / Pro, OpenAI GPT-5.6 Sol, Grok 4.7, Ollama).
+- Beralih fleksibel antar penyedia model frontier (Claude Sonnet 5.6 / Fable 5.2, Gemini 4 Argon / Pro, OpenAI GPT-6.2 Sol, Grok 4.7, Ollama).
 - Mengelola status eksekusi tool, indikator loading, dan rendering komponen UI secara dinamis saat streaming berlangsung.
 
 ---
@@ -40,7 +40,7 @@ export async function POST(req: Request) {
   const { messages } = await req.json();
 
   const hasil = streamText({
-    model: anthropic('claude-sonnet-5.5-20261022'),
+    model: anthropic('claude-sonnet-5-6'),
     messages,
     maxSteps: 10, // Siklus iteratif pemanggilan tool hingga 10 langkah
     providerOptions: {
@@ -241,7 +241,7 @@ import { anthropic } from '@ai-sdk/anthropic';
 import { experimental_wrapLanguageModel as wrapLanguageModel } from 'ai';
 
 export const modelAudit = wrapLanguageModel({
-  model: anthropic('claude-sonnet-5.5-20261022'),
+  model: anthropic('claude-sonnet-5-6'),
   middleware: {
     wrapGenerate: async ({ doGenerate, params }) => {
       console.log(`[Middleware Audit] Panjang prompt sebelum generasi: ${params.prompt.length}`);
@@ -271,13 +271,13 @@ export async function POST(req: Request) {
       // 1. Tulis anotasi status awal
       dataStream.writeMessageAnnotation({ status: 'MEMULAI_AUDIT', timestamp: Date.now() });
 
-      // 2. Stream token LLM (dengan fallback Claude Opus 5.5 -> Claude Opus 4.6)
+      // 2. Stream token LLM (dengan fallback Claude Opus 5.6 -> Claude Sonnet 5.6)
       let modelTarget;
       try {
-        modelTarget = anthropic('claude-opus-5.5-20261022');
+        modelTarget = anthropic('claude-opus-5-6');
       } catch (galat) {
-        console.warn('[VercelAISDK] Claude Opus 5.5 tidak tersedia. Mengalihkan ke Claude Opus 4.6:', galat);
-        modelTarget = anthropic('claude-opus-4.6');
+        console.warn('[VercelAISDK] Claude Opus 5.6 tidak tersedia. Mengalihkan ke Claude Sonnet 5.6:', galat);
+        modelTarget = anthropic('claude-sonnet-5-6');
       }
 
       const hasil = streamText({
@@ -294,8 +294,8 @@ export async function POST(req: Request) {
 ### Matriks Eksekusi Berdaulat, Efisiensi Token & Invarian
 | Dimensi | Mandat Berdaulat & Kontrak Deterministik |
 | :--- | :--- |
-| **Kaskade Model Frontier** | High Fast / Medium / High (`Gemini 4 Carbon/Hydrogen/Neon/Argon/Pro`, `Grok 4.7 High Fast`, `Claude Sonnet/Opus 5.5`, `GPT-5.6 Sol`) |
-| **Invarian Fallback Ketersediaan** | `Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.5` -> `Claude Opus 4.6` (Bebas gagal saat model belum tersedia/kuota penuh) |
+| **Kaskade Model Frontier** | High Fast / Medium / High (`Gemini 4 Carbon/Hydrogen/Neon/Argon/Pro`, `Grok 4.7 High Fast`, `Claude Sonnet/Opus 5.6`, `GPT-6.2 Sol`) |
+| **Invarian Fallback Ketersediaan** | `Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.6` -> `Claude Sonnet 5.6` (Bebas gagal saat model belum tersedia/kuota penuh) |
 | **Protokol Hemat Token & KV-Cache** | Kunci instruksi & skema statis di prefix awal (`kv-cache-prefix-optimizer`); kirim potongan `CONTEXT_MAP.md` (<250 token/panggilan) saat Fan-Out |
 | **Eksekusi SaaT CLI & MCP** | CLI: `cobalt skill exec vercel-ai-sdk-expert <audit\|eval\|verify\|generate\|blueprint>` / MCP: `cobalt_skill_dispatch`, `cobalt_ast_query`, `cobalt_compile_cache`, `cobalt_optimize_budget`, `cobalt_verify_gate` |
 | **Invarian NFR & Anti-Slop** | Latensi P99 API < 85ms, paritas skema ketat OpenAPI 3.1 / TypeSpec, kontrak error RFC 9457 Problem Details, penegakan Idempotency-Key; kode 100% tuntas tanpa placeholder diverifikasi melalui `node scripts/check-anti-slop.js --strict` |

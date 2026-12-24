@@ -206,12 +206,12 @@ async function routePrompt(prompt, context) {
   } 
 
   if (context.requiresReasoning) {
-    // Complex reasoning: Route to advanced model (e.g., Claude Sonnet 5.5 High / Gemini 4 Argon / Claude Opus 5.5 / GPT-5.6 Sol)
+    // Complex reasoning: Route to advanced model (e.g., Claude Sonnet 5.6 High / Gemini 4 Argon / Claude Opus 5.6 / GPT-6.2 Sol)
     try {
       return await callModel('advanced-reasoning-model', prompt);
     } catch (error) {
-      // Invariant fallback chain: Gemini 4 -> Gemini 3.8 Flash, Claude Opus 5.5 -> Claude Opus 4.6
-      console.warn("Primary model unavailable, falling back to secondary (e.g., Gemini 3.8 Flash / Claude Opus 4.6)...", error);
+      // Invariant fallback chain: Gemini 4 -> Gemini 3.8 Flash, Claude Opus 5.6 -> Claude Sonnet 5.6
+      console.warn("Primary model unavailable, falling back to secondary (e.g., Gemini 3.8 Flash / Claude Sonnet 5.6)...", error);
       return await callModel('graceful-secondary-model', prompt);
     }
   }

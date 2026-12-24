@@ -60,7 +60,7 @@ cobalt's internal Swarm Director patterns (from `AGENTS.md`) map directly to the
 | Framework | Language | Best For | Key Differentiator |
 |---|---|---|---|
 | **LangGraph (v0.3+)** | Python / TypeScript | Complex stateful workflows & graphs | Graph-based, persistent checkpointers, time-travel debugging |
-| **OpenAI Agents SDK** | Python | GPT-5.6 Sol / o4-series native agents | Built-in agent handoffs, tracing, and tripwire guardrails |
+| **OpenAI Agents SDK** | Python | GPT-6.2 Sol / o4-series native agents | Built-in agent handoffs, tracing, and tripwire guardrails |
 | **Google ADK** | Python | Gemini-powered swarms | Native Vertex AI, multi-agent streaming, search grounding |
 | **Mastra.ai** | TypeScript | TS-first web apps & microservices | Built-in memory, evals, RAG, and native MCP support |
 | **CrewAI** | Python | Role-playing business teams & flows | Event-driven Flows, hierarchical manager execution, multi-tier memory |
