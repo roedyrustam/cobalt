@@ -137,6 +137,18 @@ export async function validateExtensionPackage(extensionDir = EXTENSION_DIR) {
     errors.push('README.md is too short');
   }
 
+  const iconRel = pkg.icon || 'icon.png';
+  if (path.isAbsolute(iconRel) || iconRel.includes('..')) {
+    errors.push('Extension icon must be a relative path inside extensions/vscode');
+  } else {
+    try {
+      const iconStat = await fs.stat(path.join(extensionDir, iconRel));
+      if (!iconStat.isFile() || iconStat.size === 0) errors.push('Extension icon is empty');
+    } catch {
+      errors.push(`Missing extension icon: ${iconRel}`);
+    }
+  }
+
   return {
     valid: errors.length === 0,
     errors,
@@ -166,12 +178,15 @@ export async function packageVsix(options = {}) {
   const pkgContent = await fs.readFile(path.join(extDir, 'package.json'), 'utf8');
   const codeContent = await fs.readFile(path.join(extDir, 'extension.js'), 'utf8');
   const readmeContent = await fs.readFile(path.join(extDir, 'README.md'), 'utf8');
+  const iconRel = pkg.icon || 'icon.png';
+  const iconContent = await fs.readFile(path.join(extDir, iconRel));
 
   const contentTypesXml = `<?xml version="1.0" encoding="utf-8"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="json" ContentType="application/json"/>
   <Default Extension="js" ContentType="application/javascript"/>
   <Default Extension="md" ContentType="text/markdown"/>
+  <Default Extension="png" ContentType="image/png"/>
   <Default Extension="vsixmanifest" ContentType="text/xml"/>
 </Types>`;
 
@@ -199,6 +214,7 @@ export async function packageVsix(options = {}) {
   <Assets>
     <Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true"/>
     <Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true"/>
+    <Asset Type="Microsoft.VisualStudio.Services.Icons.Default" Path="extension/${iconRel}" Addressable="true"/>
   </Assets>
 </PackageManifest>`;
 
@@ -207,7 +223,8 @@ export async function packageVsix(options = {}) {
     { path: 'extension.vsixmanifest', content: vsixManifestXml },
     { path: 'extension/package.json', content: pkgContent },
     { path: 'extension/extension.js', content: codeContent },
-    { path: 'extension/README.md', content: readmeContent }
+    { path: 'extension/README.md', content: readmeContent },
+    { path: `extension/${iconRel}`, content: iconContent }
   ];
 
   const archiveBuffer = createZipArchive(entries);

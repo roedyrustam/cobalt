@@ -165,6 +165,21 @@ test('installer generates native Kiro and OpenCode project layouts', async () =>
   }
 });
 
+test('VSIX packager bundles the Cobalt extension icon', async () => {
+  const { packageVsix } = await import('../scripts/package-extension.mjs');
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-vsix-'));
+  const outputFile = path.join(tmpDir, 'cobalt-companion.vsix');
+  try {
+    const result = await packageVsix({ outputFile });
+    assert.equal(result.entriesCount, 6);
+    const archive = await fs.readFile(outputFile);
+    assert.ok(archive.includes(Buffer.from('extension/icon.png')), 'VSIX must contain the extension icon entry');
+    assert.ok(archive.length > 60000, 'VSIX must include the Cobalt icon payload');
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true });
+  }
+});
+
 test('portable and Kiro hook bridges route prompts and emit compliant payloads', async () => {
   const sessionInput = JSON.stringify({ hook_event_name: 'SessionStart', session_id: 's1', cwd: PLUGIN_ROOT });
   const sessionOut = await new Promise((resolve, reject) => {
