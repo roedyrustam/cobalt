@@ -269,6 +269,17 @@ export function fastAuditEditedFile(filePath, cwd = process.cwd()) {
   return violations;
 }
 
+/**
+ * Claude Code reads `hookSpecificOutput.additionalContext`; Antigravity reads `injectSteps`.
+ * Claude Code is identified by the `hook_event_name` field it sends on stdin.
+ */
+function emitContext(payload, message) {
+  const response = payload.hook_event_name
+    ? { hookSpecificOutput: { hookEventName: payload.hook_event_name, additionalContext: message } }
+    : { injectSteps: [{ systemMessage: { systemMessage: message } }] };
+  process.stdout.write(JSON.stringify(response));
+}
+
 async function run() {
   const payload = await readStdin();
 
@@ -297,16 +308,7 @@ async function run() {
       process.stderr.write(`[Cobalt] Hook handler blackboard write error: ${writeErr.message}\n`);
     }
 
-    const response = {
-      injectSteps: [
-        {
-          systemMessage: {
-            systemMessage: `[Cobalt v${ECOSYSTEM_META.version}] Workspace context ready: ${ECOSYSTEM_META.skillCount} domain skills and ${ECOSYSTEM_META.subagentCount} specialist subagents available (Fullstack Craftsman, Quality Guardian, Swarm Architect, Data RAG Architect, FinTech Payment Sentinel, Cloud DevOps SRE, AI MCP Engineer, Mobile Spatial Craftsman, Reverse Security Auditor).${profileSuffix}`
-          }
-        }
-      ]
-    };
-    process.stdout.write(JSON.stringify(response));
+    emitContext(payload, `[Cobalt v${ECOSYSTEM_META.version}] Workspace context ready: ${ECOSYSTEM_META.skillCount} domain skills and ${ECOSYSTEM_META.subagentCount} specialist subagents available (Fullstack Craftsman, Quality Guardian, Swarm Architect, Data RAG Architect, FinTech Payment Sentinel, Cloud DevOps SRE, AI MCP Engineer, Mobile Spatial Craftsman, Reverse Security Auditor).${profileSuffix}`);
     return;
   }
 
@@ -325,15 +327,7 @@ async function run() {
       const profileSuffix = profileHint
         ? ` MCP profile hint: cobalt_tool_profile(action="set", profile="${profileHint}").`
         : '';
-      process.stdout.write(JSON.stringify({
-        injectSteps: [
-          {
-            systemMessage: {
-              systemMessage: `[Cobalt Router] Matched domain skills for this turn: ${skills.join(', ')}. Use cobalt_get_skill (mode="compact", tier="${modelTier}") or cobalt_skill_dispatch for surgical rules.${profileSuffix}`
-            }
-          }
-        ]
-      }));
+      emitContext(payload, `[Cobalt Router] Matched domain skills for this turn: ${skills.join(', ')}. Use cobalt_get_skill (mode="compact", tier="${modelTier}") or cobalt_skill_dispatch for surgical rules.${profileSuffix}`);
       return;
     }
     process.stdout.write(JSON.stringify({}));
@@ -350,15 +344,7 @@ async function run() {
       const profileHint = recommendProfileHint({ filePath });
       if (violations.length > 0) {
         const hintSuffix = profileHint ? ` Recommended MCP profile: ${profileHint}.` : '';
-        process.stdout.write(JSON.stringify({
-          injectSteps: [
-            {
-              systemMessage: {
-                systemMessage: `[Cobalt Guardrail] ${path.basename(filePath)} flagged ${violations.length} issue(s): ${violations.join('; ')}. Fix before continuing.${hintSuffix}`
-              }
-            }
-          ]
-        }));
+        emitContext(payload, `[Cobalt Guardrail] ${path.basename(filePath)} flagged ${violations.length} issue(s): ${violations.join('; ')}. Fix before continuing.${hintSuffix}`);
         return;
       }
     }

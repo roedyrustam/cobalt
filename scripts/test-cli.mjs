@@ -1580,7 +1580,7 @@ test('Cobalt CLI Test Suite', async (t) => {
     assert.strictEqual(JSON.parse(setCore.result.content[0].text).activeProfile, 'core');
 
     const coreList = await handleRpcRequest({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
-    assert.strictEqual(coreList.result.tools.length, 9);
+    assert.strictEqual(coreList.result.tools.length, 10);
 
     // Out-of-profile tool remains executable without breaking callers
     const sqlRes = await handleRpcRequest({

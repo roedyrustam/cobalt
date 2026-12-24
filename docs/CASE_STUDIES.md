@@ -72,4 +72,4 @@ In real engineering teams, developers use different AI IDEs and switch between r
 3. **Adaptive Context Shaping & Dynamic MCP Tool-Switching:**
    - Reasoning models receive lean `~225`-token Micro-Delta Invariants (`--tier=reasoning`) instead of repetitive tutorial prose.
    - Fast/edge models receive compact slices + primary blueprint + checklist (`--tier=fast`).
-   - MCP server starts with only 9 core tools (`--profile core`) and dynamically switches profiles via `notifications/tools/list_changed` when the agent touches `.sql`, `.tsx`, or security files.
+   - MCP server starts with only 10 core tools (`--profile core`) and dynamically switches profiles via `notifications/tools/list_changed` when the agent touches `.sql`, `.tsx`, or security files.

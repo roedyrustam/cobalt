@@ -448,7 +448,7 @@ function installForCursor(projectDir) {
     const mcpServers = {
         "cobalt-tools": {
             command: process.execPath,
-            args: [path.join(PLUGIN_ROOT, 'cli', 'mcp-server.mjs')]
+            args: [path.join(PLUGIN_ROOT, 'cli', 'mcp-server.mjs'), '--profile', 'core']
         },
         "xerj": {
             command: "xerj",
@@ -546,7 +546,7 @@ function installForWindsurf(projectDir) {
         const mcpServers = {
             "cobalt-tools": {
                 command: process.execPath,
-                args: [path.join(PLUGIN_ROOT, 'cli', 'mcp-server.mjs')]
+                args: [path.join(PLUGIN_ROOT, 'cli', 'mcp-server.mjs'), '--profile', 'core']
             },
             "xerj": {
                 command: "xerj",

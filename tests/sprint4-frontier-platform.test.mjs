@@ -439,7 +439,7 @@ describe('Sprint 4: Frontier Platform Optimization (Adaptive Shaping, Verifiers,
       assert.equal(messages[0].id, 1);
       assert.equal(messages[0].result.protocolVersion, '2025-03-26');
       assert.equal(messages[1].id, 2);
-      assert.equal(messages[1].result.tools.length, 9);
+      assert.equal(messages[1].result.tools.length, 10);
       assert.equal(messages[2].id, 3);
       assert.equal(messages[3].method, 'notifications/tools/list_changed');
       assert.equal(messages[4].id, 4);

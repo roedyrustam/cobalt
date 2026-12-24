@@ -3,7 +3,9 @@
     "cobalt-tools": {
       "command": "node",
       "args": [
-        "cli/mcp-server.mjs"
+        "cli/mcp-server.mjs",
+        "--profile",
+        "core"
       ]
     },
     "xerj": {

@@ -2,11 +2,17 @@
   "mcpServers": {
     "cobalt-tools": {
       "command": "node",
-      "args": ["cli/mcp-server.mjs"]
+      "args": [
+        "cli/mcp-server.mjs",
+        "--profile",
+        "core"
+      ]
     },
     "xerj": {
       "command": "xerj",
-      "args": ["mcp"],
+      "args": [
+        "mcp"
+      ],
       "env": {
         "XERJ_URL": "http://localhost:9200"
       }
