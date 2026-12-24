@@ -64,6 +64,21 @@ const platforms = {
 
 const DEFAULT_EXCLUDES = new Set(['.git', 'node_modules']);
 const BRAND_ASSET_FILES = ['icon.png', 'logo.png', 'logo.svg'];
+let selectedSkillNames = null;
+
+function copySkillsSync(skillsSrc, skillsDest) {
+    if (!selectedSkillNames) {
+        copyRecursiveSync(skillsSrc, skillsDest);
+        return;
+    }
+    fs.mkdirSync(skillsDest, { recursive: true });
+    for (const name of selectedSkillNames) {
+        const source = path.join(skillsSrc, name);
+        if (fs.existsSync(source)) {
+            copyRecursiveSync(source, path.join(skillsDest, name));
+        }
+    }
+}
 
 function installBrandAssets(destinationRoot) {
     const sourceAssets = path.join(PLUGIN_ROOT, 'assets');
@@ -255,7 +270,7 @@ function installKiroLayout(kiroRoot, scope) {
     const skillsSrc = path.join(PLUGIN_ROOT, 'skills');
     const skillsDest = path.join(kiroRoot, 'skills');
     if (fs.existsSync(skillsSrc) && path.resolve(skillsSrc) !== path.resolve(skillsDest)) {
-        copyRecursiveSync(skillsSrc, skillsDest);
+        copySkillsSync(skillsSrc, skillsDest);
         console.log(`  Copied Kiro skills -> ${skillsDest}`);
     }
 
@@ -389,7 +404,7 @@ function installForClaude(projectDir) {
     const skillsSrc = path.join(PLUGIN_ROOT, 'skills');
     const skillsDest = path.join(globalClaudeDir, 'skills');
     if (fs.existsSync(skillsSrc)) {
-        copyRecursiveSync(skillsSrc, skillsDest);
+        copySkillsSync(skillsSrc, skillsDest);
         console.log(`  ✅ Copied skills → ${skillsDest}`);
     }
 
@@ -450,7 +465,7 @@ function installForCursor(projectDir) {
     const skillsSrc = path.join(PLUGIN_ROOT, 'skills');
     const skillsDest = path.join(targetDir, '.cursor', 'skills');
     if (fs.existsSync(skillsSrc)) {
-        copyRecursiveSync(skillsSrc, skillsDest);
+        copySkillsSync(skillsSrc, skillsDest);
         console.log(`  ✅ Copied skills → ${skillsDest}`);
     }
 
@@ -496,7 +511,7 @@ function installForCodex(projectDir) {
     const skillsSrc = path.join(PLUGIN_ROOT, 'skills');
     const skillsDest = path.join(globalCodexDir, 'skills');
     if (fs.existsSync(skillsSrc)) {
-        copyRecursiveSync(skillsSrc, skillsDest);
+        copySkillsSync(skillsSrc, skillsDest);
         console.log(`  ✅ Copied skills → ${skillsDest}`);
     }
 
@@ -733,7 +748,7 @@ function runStatus(projectDir) {
 }
 
 // --- CLI ---
-function main() {
+async function main() {
     const args = process.argv.slice(2);
     if (args.length > 0 && !args[0].startsWith('-')) {
         const { spawnSync } = require('child_process');
@@ -773,6 +788,15 @@ function main() {
         }
         projectDir = nextArg;
     }
+    const packIdx = args.indexOf('--pack');
+    let packArg = null;
+    if (packIdx !== -1) {
+        packArg = args[packIdx + 1];
+        if (!packArg || packArg.startsWith('--')) {
+            console.error('❌ Error: --pack flag requires a value (comma-separated pack names or "smart").');
+            process.exit(1);
+        }
+    }
 
     const pkg = require('../package.json');
     const version = pkg.version || '6.0.0';
@@ -808,6 +832,7 @@ Options:
   --dry-run               Preview installation targets without writing to disk
   --uninstall             Remove Cobalt brand dirs + MCP entries (combine with platform flags or --all)
   --status                Show detected IDE platforms and Cobalt logo/icon installation status
+  --pack <names|smart>    Install only selected skill packs (comma-separated) or auto-select for workspace
   --help, -h              Show this help message
 
 Examples:
@@ -835,6 +860,29 @@ Examples:
         }
         runUninstall(selectedKeys, projectDir, dryRunFlag);
         return;
+    }
+
+    if (packArg) {
+        const { SKILL_PACKS, detectRecommendedPacks } = await import('./lib/skill-packs.mjs');
+        if (packArg === 'smart') {
+            const workspace = projectDir ? path.resolve(projectDir) : process.cwd();
+            const rec = await detectRecommendedPacks(workspace);
+            selectedSkillNames = new Set(rec.uniqueSkills);
+            console.log(`🎯 Smart pack selection: [${rec.packs.join(', ')}] -> ${selectedSkillNames.size} skill(s)`);
+        } else {
+            const packNames = packArg.split(',').map((name) => name.trim()).filter(Boolean);
+            const skills = new Set();
+            for (const name of packNames) {
+                const pack = SKILL_PACKS[name];
+                if (!pack) {
+                    console.error(`❌ Unknown skill pack '${name}'. Available: ${Object.keys(SKILL_PACKS).join(', ')}`);
+                    process.exit(1);
+                }
+                for (const skill of pack.skills) skills.add(skill);
+            }
+            selectedSkillNames = skills;
+            console.log(`🎯 Pack selection: [${packNames.join(', ')}] -> ${selectedSkillNames.size} skill(s)`);
+        }
     }
 
     console.log(`\n🚀 cobalt installer v${version}\n`);
@@ -937,9 +985,13 @@ Examples:
         console.log('');
     }
 
+    const installedSkillCount = selectedSkillNames ? selectedSkillNames.size : skillCount;
     console.log('✨ Installation complete!');
     console.log('⚡ Cobalt configuration synchronized for selected IDE platform(s).');
-    console.log(`🔗 All ${skillCount} skills are ready across configured IDE targets.\n`);
+    console.log(`🔗 ${installedSkillCount} skill(s) are ready across configured IDE targets.\n`);
 }
 
-main();
+main().catch((err) => {
+    console.error(`❌ Installer failed: ${err.message}`);
+    process.exit(1);
+});

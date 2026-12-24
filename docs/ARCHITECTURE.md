@@ -14,6 +14,7 @@
    - Installs rules, skills, MCP config, hooks, and brand assets into Antigravity, Claude Code, Cursor, Codex, Kiro, OpenCode, Windsurf, Cline/Roo, Trae, and Kimi.
    - Config merges are atomic (`tmp` + rename) with `*.cobalt.bak` backups.
    - `--status` reports detected platforms and brand asset status; `--uninstall --all` removes Cobalt brand dirs and MCP entries while preserving shared skills/rules.
+   - `--pack <names|smart>` installs only selected skill packs instead of copying all 160 skills.
 4. **Brand Assets** (`assets/`, `scripts/sync-brand-assets.mjs`)
    - Canonical masters in `assets/`; derived copies verified byte-identical via `npm run brand:check`.
    - See `docs/BRANDING.md` for manifest field mappings per IDE.
@@ -34,6 +35,7 @@
 | Manifest + brand + tool tier sync | `node scripts/verify-sync.mjs` |
 | Brand asset integrity | `npm run brand:check` |
 | Anti-Slop strict | `npm run anti-slop:strict` |
+| Skill prompt-injection heuristic audit | `npm run audit:skills` |
 | Tarball security audit | `npm run audit:tarball` |
 | Unified doctor | `npm run doctor` |
 | SBOM generation | `npm run sbom` |

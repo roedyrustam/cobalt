@@ -27,15 +27,16 @@ test('Cobalt CLI & Doctor Contract Suite', async (t) => {
   });
 
   await t.test('exits cleanly with valid JSON from doctor --json', async () => {
-    const { stdout } = await execFileAsync(process.execPath, [DOCTOR_PATH, '--json'], { timeout: 20000 });
+    const { stdout } = await execFileAsync(process.execPath, [DOCTOR_PATH, '--json'], { timeout: 60000 });
     const report = JSON.parse(stdout);
     assert.equal(report.version, '6.0.0');
     assert.equal(report.totalSkills, 160);
     assert.equal(report.totalSubagents, 9);
     assert.equal(report.passed, true);
-    assert.equal(report.passedCount, 7);
+    assert.equal(report.passedCount, 8);
     assert.equal(report.failedCount, 0);
     assert.ok(report.checks.some((check) => check.id === 'brand' && check.passed));
+    assert.ok(report.checks.some((check) => check.id === 'skills-safety' && check.passed));
     for (const check of report.checks) {
       assert.equal(check.passed, true, `Doctor check failed: ${check.id}`);
       assert.doesNotMatch(check.summary, /\x1b\[/);

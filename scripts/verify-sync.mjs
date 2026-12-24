@@ -14,6 +14,7 @@ import { checkRuleFiles } from './lib/rule-files.mjs';
 import { checkBrandAssets } from './sync-brand-assets.mjs';
 import { TOOLS } from './mcp/tool-registry.mjs';
 import { summarizeToolTiers } from './mcp/tool-permissions.mjs';
+import { auditSkillSafety } from './audit-skill-safety.mjs';
 
 export function checkDocumentVersions(rootDir, version) {
   const violations = [];
@@ -117,6 +118,11 @@ export function runVerifySync() {
   const tierSummary = summarizeToolTiers(TOOLS);
   if (tierSummary.missing.length > 0) {
     violations.push(`MCP tools missing permission tier classification: ${tierSummary.missing.join(', ')}`);
+  }
+
+  const skillSafety = auditSkillSafety(PLUGIN_ROOT);
+  for (const finding of skillSafety.findings) {
+    violations.push(`Skill safety violation [${finding.rule}] ${finding.file}:${finding.line}`);
   }
 
   const catalogPath = path.join(PLUGIN_ROOT, 'CATALOG.json');
