@@ -1,8 +1,8 @@
 {
   "schema": "cobalt-skill-slices/v6.0.0",
   "version": "6.0.0",
-  "compiledAt": "2026-12-23T21:31:30.344Z",
-  "contentDigest": "9709b710774627534c2af84821ca762a1a4dfa92eb8e2408877f0695df45580e",
+  "compiledAt": "2026-12-24T01:12:26.260Z",
+  "contentDigest": "f3dd41e265a2e36a72340bfe20ee5d55dd5e733eb78947939949f4a81c1c29ec",
   "totalSkills": 160,
   "totalCodeBlueprints": 889,
   "domains": {
@@ -210,8 +210,8 @@
     }
   },
   "metrics": {
-    "fullRegistryTokensApprox": 264355,
-    "compiledSlicesTokensApprox": 52608,
+    "fullRegistryTokensApprox": 264358,
+    "compiledSlicesTokensApprox": 52609,
     "avgTokensPerSlice": 329,
     "tokenReductionPercent": "80%"
   },
@@ -9665,7 +9665,7 @@
       "skill": "voice-ai-realtime-agent",
       "version": "6.0.0",
       "domain": "ai-llm",
-      "description": "Ultra-low latency conversational voice AI (<300ms) with WebRTC",
+      "description": "Ultra-low latency conversational voice AI (sub-300ms) with WebRTC",
       "supportedActions": [
         "audit",
         "verify",
