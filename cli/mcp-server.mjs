@@ -33,6 +33,7 @@ import {
   createSseServer
 } from '../scripts/mcp/transport-http.mjs';
 import { validateToolArguments } from '../scripts/mcp/argument-validator.mjs';
+import { evaluateStrictTierGuard, summarizeToolTiers } from '../scripts/mcp/tool-permissions.mjs';
 
 export const SUPPORTED_PROTOCOL_VERSIONS = Object.freeze([
   '2025-11-25',
@@ -77,6 +78,7 @@ export {
   TOOLS,
   TOOL_PROFILES,
   MCP_RESOURCES,
+  summarizeToolTiers,
   getActiveProfile,
   setActiveProfile,
   getFilteredTools,
@@ -319,6 +321,17 @@ export async function handleRpcRequest(request, options = {}) {
         jsonrpc: '2.0',
         id,
         error: { code: -32602, message: `Tool '${name}' not found.` }
+      };
+    }
+    const tierGuard = evaluateStrictTierGuard(canonicalName);
+    if (!tierGuard.allowed) {
+      return {
+        jsonrpc: '2.0',
+        id,
+        result: {
+          isError: true,
+          content: [{ type: 'text', text: `Error: ${tierGuard.reason}` }]
+        }
       };
     }
     const validation = validateToolArguments(toolDef, args);

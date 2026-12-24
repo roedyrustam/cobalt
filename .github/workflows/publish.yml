@@ -6,7 +6,7 @@ on:
       - 'v*'
 
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
 jobs:
@@ -45,6 +45,14 @@ jobs:
       - name: Generate CycloneDX SBOM
         run: npm run sbom -- --output sbom.cdx.json
 
+      - name: Package VS Code / Cursor VSIX and checksums
+        shell: bash
+        run: |
+          mkdir -p dist
+          VERSION="${GITHUB_REF_NAME#v}"
+          node scripts/package-extension.mjs --output "dist/cobalt-companion-${VERSION}.vsix"
+          sha256sum "dist/cobalt-companion-${VERSION}.vsix" sbom.cdx.json > dist/SHA256SUMS.txt
+
       - name: Install npm 12 for staged publishing
         run: npm install -g npm@12
 
@@ -52,3 +60,16 @@ jobs:
         run: npm stage publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Create GitHub Release with VSIX and SBOM
+        shell: bash
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            dist/*.vsix \
+            dist/SHA256SUMS.txt \
+            sbom.cdx.json \
+            --title "Cobalt ${GITHUB_REF_NAME}" \
+            --generate-notes \
+            --verify-tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -18,6 +18,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Validator Cleanup (`plugin.json`, `sidecars/swarm-cockpit/sidecar.json`, `docs/BRANDING.md`)**: Moved `privacyPolicyUrl`/`termsOfServiceUrl` into the accepted catalog extension and removed ignored sidecar icon fields so `agy plugin validate` reports no unknown-field warnings; documented canonical assets, sync workflow, IDE manifest mappings, and expected platform validator notes.
 - **Isolated-HOME Installer Test (`tests/platform-kiro-opencode.test.mjs`)**: Verifies all 10 IDE targets receive `icon.png`, `logo.png`, and `logo.svg`, Antigravity manifest carries `logo`, backups are created, and no temp files remain.
 
+### Cross-Platform CI, Release Pipeline & Runtime Safety
+- **CI Matrix (`.github/workflows/ci.yml`)**: Verify job now runs on Ubuntu, Windows, and macOS with brand checks and optional native validator gate on Linux.
+- **Release Automation (`.github/workflows/publish.yml`)**: Tag releases now package the VSIX companion extension, generate SHA-256 checksums for VSIX + SBOM, and create a GitHub Release with the artifacts after npm staged publishing.
+- **Installer Lifecycle (`scripts/install.js`)**: Added `--status` (detected IDE + logo/icon status) and `--uninstall [--dry-run]` (removes Cobalt brand/plugin dirs and `cobalt-tools` MCP entries while preserving shared skills/rules and unrelated MCP servers).
+- **MCP Permission Tiers (`scripts/mcp/tool-permissions.mjs`, `cli/mcp-server.mjs`, `scripts/verify-sync.mjs`)**: All 51 MCP tools classified as `read`/`compute`/`mutate`; `verify-sync` fails if a tool lacks a tier; opt-in `COBALT_MCP_STRICT_TIERS=1` blocks mutating tools unless `COBALT_MCP_ALLOW_MUTATING=1`.
+- **Architecture Docs (`docs/ARCHITECTURE.md`)**: Documented runtime surfaces, installer lifecycle, brand sync, permission tiers, and release supply-chain gates.
+
 ### Supply-Chain Evidence
 - **CycloneDX SBOM (`scripts/generate-sbom.mjs`, `npm run sbom`, `.github/workflows/publish.yml`)**: Added deterministic CycloneDX 1.5 SBOM generation from `package-lock.json` with purls, integrity hashes, and dependency graph; publish workflow generates the SBOM alongside npm provenance (`--provenance`).
 

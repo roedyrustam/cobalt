@@ -622,6 +622,116 @@ function installForOpenCode(projectDir) {
     }
 }
 
+function removePathSafe(targetPath, dryRun) {
+    if (!fs.existsSync(targetPath)) return false;
+    console.log(`  ${dryRun ? 'Would remove' : 'Removing'} ${targetPath}`);
+    if (!dryRun) fs.rmSync(targetPath, { recursive: true, force: true });
+    return true;
+}
+
+function removeMcpServerEntry(destPath, serverName, mode = 'mcpServers', dryRun = false) {
+    if (!fs.existsSync(destPath)) return false;
+    let parsed;
+    try {
+        parsed = JSON.parse(fs.readFileSync(destPath, 'utf8'));
+    } catch {
+        return false;
+    }
+    const container = mode === 'opencode' ? parsed?.mcp?.servers : parsed?.mcpServers;
+    if (!container || typeof container !== 'object' || !(serverName in container)) return false;
+    console.log(`  ${dryRun ? 'Would remove' : 'Removing'} MCP entry "${serverName}" from ${destPath}`);
+    delete container[serverName];
+    if (!dryRun) {
+        backupExistingFile(destPath);
+        writeFileAtomicSync(destPath, JSON.stringify(parsed, null, 2) + '\n');
+    }
+    return true;
+}
+
+function getCobaltTargets(projectDir) {
+    const cwd = projectDir ? path.resolve(projectDir) : process.cwd();
+    // Brand/manifest directories are always removable; MCP configs are scrubbed entry-by-entry.
+    return {
+        antigravity: { dirs: [path.join(HOME, '.gemini', 'config', 'plugins', 'cobalt')], mcp: [] },
+        claude: {
+            dirs: [path.join(HOME, '.claude', 'cobalt'), ...(projectDir ? [path.join(cwd, '.claude', 'cobalt')] : [])],
+            mcp: []
+        },
+        cursor: {
+            dirs: [path.join(HOME, '.cursor', 'cobalt'), path.join(cwd, '.cursor', 'cobalt')],
+            mcp: [{ path: path.join(HOME, '.cursor', 'mcp.json'), mode: 'mcpServers' }, { path: path.join(cwd, '.cursor', 'mcp.json'), mode: 'mcpServers' }]
+        },
+        codex: {
+            dirs: [path.join(HOME, '.codex', 'cobalt'), ...(projectDir ? [path.join(cwd, '.codex', 'cobalt')] : [])],
+            mcp: []
+        },
+        windsurf: {
+            dirs: [path.join(HOME, '.codeium', 'windsurf', 'cobalt'), path.join(cwd, '.windsurf', 'cobalt')],
+            mcp: [{ path: path.join(HOME, '.codeium', 'windsurf', 'mcp_config.json'), mode: 'mcpServers' }]
+        },
+        cline: {
+            dirs: [path.join(HOME, '.cline', 'cobalt'), path.join(HOME, '.roo-cline', 'cobalt'), path.join(cwd, '.cline', 'cobalt')],
+            mcp: []
+        },
+        trae: { dirs: [path.join(HOME, '.trae', 'cobalt'), path.join(cwd, '.trae', 'cobalt')], mcp: [] },
+        kimi: { dirs: [path.join(HOME, '.kimi', 'cobalt'), path.join(cwd, '.kimi', 'cobalt')], mcp: [] },
+        kiro: {
+            dirs: [path.join(HOME, '.kiro', 'cobalt'), path.join(cwd, '.kiro', 'cobalt')],
+            mcp: [{ path: path.join(HOME, '.kiro', 'settings', 'mcp.json'), mode: 'mcpServers' }]
+        },
+        opencode: {
+            dirs: [
+                path.join(HOME, '.config', 'opencode', 'cobalt'),
+                path.join(HOME, '.config', 'opencode', 'plugins', 'cobalt'),
+                path.join(cwd, '.opencode', 'cobalt'),
+                path.join(cwd, '.opencode', 'plugins', 'cobalt')
+            ],
+            mcp: [
+                { path: path.join(HOME, '.config', 'opencode', 'opencode.json'), mode: 'opencode' },
+                { path: path.join(cwd, '.opencode', 'opencode.json'), mode: 'opencode' }
+            ]
+        }
+    };
+}
+
+function runUninstall(selectedKeys, projectDir, dryRun) {
+    const targets = getCobaltTargets(projectDir);
+    let removed = 0;
+    for (const key of selectedKeys) {
+        const target = targets[key];
+        if (!target) continue;
+        for (const dir of target.dirs) {
+            if (removePathSafe(dir, dryRun)) removed++;
+        }
+        for (const entry of target.mcp) {
+            if (removeMcpServerEntry(entry.path, 'cobalt-tools', entry.mode, dryRun)) removed++;
+        }
+    }
+    console.log(`\n${dryRun ? 'Dry-run' : 'Uninstall'} complete: ${removed} Cobalt artifact(s) ${dryRun ? 'would be removed' : 'removed'}.`);
+    console.log('Shared skills/rules directories are intentionally preserved (remove them manually if no other IDE plugins rely on them).');
+}
+
+function runStatus(projectDir) {
+    const targets = getCobaltTargets(projectDir);
+    let installed = 0;
+    for (const [key, platform] of Object.entries(platforms)) {
+        const detected = platform.detect();
+        const brandDir = targets[key]?.dirs?.[0];
+        const assetsOk = Boolean(brandDir && BRAND_ASSET_FILES.every((file) => fs.existsSync(path.join(brandDir, 'assets', file))));
+        const manifestPath = brandDir ? path.join(brandDir, 'plugin.json') : null;
+        const manifestOk = Boolean(manifestPath && fs.existsSync(manifestPath) && (() => {
+            try {
+                return Boolean(JSON.parse(fs.readFileSync(manifestPath, 'utf8')).logo);
+            } catch {
+                return false;
+            }
+        })());
+        if (assetsOk) installed++;
+        console.log(`${detected ? '●' : '○'} ${platform.name}: ${detected ? 'detected' : 'not found'} | logo/icon: ${assetsOk ? 'installed' : 'missing'}${manifestOk ? ' | manifest logo: ok' : ''}`);
+    }
+    console.log(`\nBrand assets present for ${installed} platform target(s).`);
+}
+
 // --- CLI ---
 function main() {
     const args = process.argv.slice(2);
@@ -651,6 +761,8 @@ function main() {
     const kiroFlag = args.includes('--kiro');
     const opencodeFlag = args.includes('--opencode');
     const dryRunFlag = args.includes('--dry-run');
+    const uninstallFlag = args.includes('--uninstall');
+    const statusFlag = args.includes('--status');
     const projectIdx = args.indexOf('--project');
     let projectDir = null;
     if (projectIdx !== -1) {
@@ -694,6 +806,8 @@ Options:
   --opencode              Install for OpenCode (config, plugin, agents, MCP)
   --project <path>        Target project directory (for per-project rules installation)
   --dry-run               Preview installation targets without writing to disk
+  --uninstall             Remove Cobalt brand dirs + MCP entries (combine with platform flags or --all)
+  --status                Show detected IDE platforms and Cobalt logo/icon installation status
   --help, -h              Show this help message
 
 Examples:
@@ -704,6 +818,22 @@ Examples:
   npx github:roedyrustam/cobalt --windsurf --project ./my-app
   node scripts/install.js --all
 `);
+        return;
+    }
+
+    if (statusFlag) {
+        runStatus(projectDir);
+        return;
+    }
+
+    if (uninstallFlag) {
+        const selectedKeys = Object.keys(platforms).filter((key) =>
+            allFlag || args.includes(`--${key}`) || (key === 'antigravity' && agyFlag));
+        if (selectedKeys.length === 0) {
+            console.error('❌ Specify --all or at least one platform flag (e.g. --antigravity, --claude, --cursor).');
+            process.exit(1);
+        }
+        runUninstall(selectedKeys, projectDir, dryRunFlag);
         return;
     }
 

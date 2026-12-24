@@ -220,6 +220,24 @@ test('installer installs Cobalt logo/icon assets for every IDE in isolated HOME'
     await fs.access(path.join(fakeHome, '.cursor', 'mcp.json.cobalt.bak'));
     const cursorFiles = await fs.readdir(path.join(fakeHome, '.cursor'));
     assert.ok(!cursorFiles.some((file) => file.endsWith('.tmp')), 'atomic config writes must not leave temp files');
+
+    const { stdout: statusOut } = await execFileAsync(process.execPath, [installer, '--status'], {
+      cwd: fakeCwd,
+      env: { ...process.env, USERPROFILE: fakeHome, HOME: fakeHome }
+    });
+    assert.match(statusOut, /logo\/icon: installed/);
+
+    await execFileAsync(process.execPath, [installer, '--uninstall', '--all'], {
+      cwd: fakeCwd,
+      env: { ...process.env, USERPROFILE: fakeHome, HOME: fakeHome }
+    });
+    await assert.rejects(fs.access(path.join(fakeHome, '.gemini', 'config', 'plugins', 'cobalt')));
+    await assert.rejects(fs.access(path.join(fakeHome, '.config', 'opencode', 'plugins', 'cobalt')));
+    const cursorMcpAfter = await readJson(path.join(fakeHome, '.cursor', 'mcp.json'));
+    assert.equal(cursorMcpAfter.mcpServers['cobalt-tools'], undefined);
+    assert.ok(cursorMcpAfter.mcpServers.xerj, 'uninstall must preserve unrelated MCP servers');
+    const opencodeAfter = await readJson(path.join(fakeHome, '.config', 'opencode', 'opencode.json'));
+    assert.equal(opencodeAfter.mcp.servers['cobalt-tools'], undefined);
   } finally {
     await fs.rm(tmpRoot, { recursive: true, force: true });
   }
@@ -237,6 +255,19 @@ test('CycloneDX SBOM generator emits deterministic valid BOM with locked depende
   assert.ok(first.components.some((component) => component.name === '@inquirer/prompts'));
   assert.ok(first.components.every((component) => component.purl && Array.isArray(component.hashes) && component.hashes.length > 0));
   assert.ok(first.dependencies.some((entry) => entry.ref.includes('rudyrustam%2Fcobalt@')));
+});
+
+test('MCP permission tiers cover all tools and strict guard blocks mutating tools by default', async () => {
+  const { TOOLS } = await import('../scripts/mcp/tool-registry.mjs');
+  const { evaluateStrictTierGuard, summarizeToolTiers, TOOL_TIERS } = await import('../scripts/mcp/tool-permissions.mjs');
+  const summary = summarizeToolTiers(TOOLS);
+  assert.equal(summary.missing.length, 0);
+  assert.equal(Object.keys(TOOL_TIERS).length, TOOLS.length);
+  assert.ok(summary.counts.read > 0 && summary.counts.compute > 0 && summary.counts.mutate > 0);
+  assert.equal(evaluateStrictTierGuard('cobalt_memory', { COBALT_MCP_STRICT_TIERS: '1' }).allowed, false);
+  assert.equal(evaluateStrictTierGuard('cobalt_memory', { COBALT_MCP_STRICT_TIERS: '1', COBALT_MCP_ALLOW_MUTATING: '1' }).allowed, true);
+  assert.equal(evaluateStrictTierGuard('cobalt_list_skills', { COBALT_MCP_STRICT_TIERS: '1' }).allowed, true);
+  assert.equal(evaluateStrictTierGuard('cobalt_memory', {}).allowed, true);
 });
 
 test('portable and Kiro hook bridges route prompts and emit compliant payloads', async () => {
