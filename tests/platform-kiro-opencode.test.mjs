@@ -225,6 +225,20 @@ test('installer installs Cobalt logo/icon assets for every IDE in isolated HOME'
   }
 });
 
+test('CycloneDX SBOM generator emits deterministic valid BOM with locked dependencies', async () => {
+  const { generateSbom } = await import('../scripts/generate-sbom.mjs');
+  const first = generateSbom(PLUGIN_ROOT);
+  const second = generateSbom(PLUGIN_ROOT);
+  assert.equal(first.bomFormat, 'CycloneDX');
+  assert.equal(first.specVersion, '1.5');
+  assert.equal(first.serialNumber, second.serialNumber, 'SBOM must be deterministic');
+  assert.equal(first.metadata.component.name, '@rudyrustam/cobalt');
+  assert.ok(first.components.length >= 20);
+  assert.ok(first.components.some((component) => component.name === '@inquirer/prompts'));
+  assert.ok(first.components.every((component) => component.purl && Array.isArray(component.hashes) && component.hashes.length > 0));
+  assert.ok(first.dependencies.some((entry) => entry.ref.includes('rudyrustam%2Fcobalt@')));
+});
+
 test('portable and Kiro hook bridges route prompts and emit compliant payloads', async () => {
   const sessionInput = JSON.stringify({ hook_event_name: 'SessionStart', session_id: 's1', cwd: PLUGIN_ROOT });
   const sessionOut = await new Promise((resolve, reject) => {

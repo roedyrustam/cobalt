@@ -37,6 +37,7 @@ yarn-error.log*
 dist/
 coverage/
 extensions/vscode/*.vsix
+sbom.cdx.json
 *.tsbuildinfo
 
 # OS Metadata

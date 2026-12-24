@@ -95,6 +95,7 @@
     "verify:sync": "node scripts/verify-sync.mjs",
     "brand:sync": "node scripts/sync-brand-assets.mjs --write",
     "brand:check": "node scripts/sync-brand-assets.mjs --check",
+    "sbom": "node scripts/generate-sbom.mjs",
     "sync:rules": "node scripts/sync-rule-files.mjs",
     "check:rules": "node scripts/sync-rule-files.mjs --check",
     "audit:tarball": "node scripts/audit-tarball.mjs",

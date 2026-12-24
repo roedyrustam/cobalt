@@ -18,6 +18,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Validator Cleanup (`plugin.json`, `sidecars/swarm-cockpit/sidecar.json`, `docs/BRANDING.md`)**: Moved `privacyPolicyUrl`/`termsOfServiceUrl` into the accepted catalog extension and removed ignored sidecar icon fields so `agy plugin validate` reports no unknown-field warnings; documented canonical assets, sync workflow, IDE manifest mappings, and expected platform validator notes.
 - **Isolated-HOME Installer Test (`tests/platform-kiro-opencode.test.mjs`)**: Verifies all 10 IDE targets receive `icon.png`, `logo.png`, and `logo.svg`, Antigravity manifest carries `logo`, backups are created, and no temp files remain.
 
+### Supply-Chain Evidence
+- **CycloneDX SBOM (`scripts/generate-sbom.mjs`, `npm run sbom`, `.github/workflows/publish.yml`)**: Added deterministic CycloneDX 1.5 SBOM generation from `package-lock.json` with purls, integrity hashes, and dependency graph; publish workflow generates the SBOM alongside npm provenance (`--provenance`).
+
 ### Directory Hygiene & Cleanup
 - **Runtime Cleanup (`scripts/clean.mjs`, `npm run clean`)**: Added a safe cleanup command that removes generated `.agents/*` runtime state, test temp directories, coverage/build outputs, Python bytecode, and package/archive artifacts while preserving tracked source files. Anti-Slop scanning now ignores generated runtime paths for deterministic file-count metrics.
 
