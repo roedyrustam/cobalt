@@ -50,6 +50,11 @@ Run `npm run brand:sync` to regenerate byte-identical copies:
 
 Config merges are atomic (temp file + rename) and preserve a `*.cobalt.bak` backup when an existing config is changed.
 
+## Kiro / Vendor Tile Notes
+
+- Kiro Power tiles support an `iconUrl` field (512x512 PNG URL) only in the legacy `POWER.md` frontmatter layout; Cobalt ships as Agent Plugins 1.1 (`plugin.json`), where Kiro's loader reads description/displayName/author/keywords but not tile icons. Brand assets are still installed under `~/.kiro/cobalt/assets`. If Kiro exposes tile icon metadata for Agent Plugins, add `iconUrl` there and re-run `agy plugin validate`.
+- Windsurf, Cline/Roo, Trae, and Kimi have no documented local plugin icon metadata; Cobalt installs `assets/{icon.png,logo.png,logo.svg}` into their config roots for future/locale UI consumption.
+
 ## Known Validator Warnings
 
 - Antigravity reports `AGENTS.md` and `hooks/hooks.json` as structural notes/warnings because portable Agent Plugins load rules from `rules/AGENTS.md` and hooks from root `hooks.json`; both files are intentionally kept for cross-IDE compatibility.

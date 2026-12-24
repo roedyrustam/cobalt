@@ -79,6 +79,7 @@ export async function generateA2ACard(options = {}) {
     url: hostUrl,
     version: ECOSYSTEM_META.version,
     protocolVersion: '1.0.0',
+    iconUrl: 'https://raw.githubusercontent.com/roedyrustam/cobalt/main/assets/icon.png',
     capabilities: {
       streaming: true,
       pushNotifications: true,

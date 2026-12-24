@@ -18,6 +18,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Validator Cleanup (`plugin.json`, `sidecars/swarm-cockpit/sidecar.json`, `docs/BRANDING.md`)**: Moved `privacyPolicyUrl`/`termsOfServiceUrl` into the accepted catalog extension and removed ignored sidecar icon fields so `agy plugin validate` reports no unknown-field warnings; documented canonical assets, sync workflow, IDE manifest mappings, and expected platform validator notes.
 - **Isolated-HOME Installer Test (`tests/platform-kiro-opencode.test.mjs`)**: Verifies all 10 IDE targets receive `icon.png`, `logo.png`, and `logo.svg`, Antigravity manifest carries `logo`, backups are created, and no temp files remain.
 
+### Agent Card Branding & Vendor Notes
+- **A2A Agent Card Icon (`scripts/agent-card-generator.mjs`, `.well-known/agent.json`, `.agents/agent-card.json`)**: Added `iconUrl` pointing to the canonical Cobalt icon for A2A discovery UIs.
+- **Kiro / Vendor Icon Research (`docs/BRANDING.md`)**: Documented that Kiro Power tile icons require legacy `POWER.md` frontmatter `iconUrl` (512x512 PNG URL) while Agent Plugins 1.1 manifests do not expose tile icons; Windsurf/Cline/Trae/Kimi have no documented local plugin icon schema.
+
 ### Skill Safety & On-Demand Skill Packs
 - **Skill Safety Audit (`scripts/audit-skill-safety.mjs`, `npm run audit:skills`, `scripts/verify-sync.mjs`, `scripts/doctor.mjs`)**: Added heuristic prompt-injection/dangerous-directive scanner for all skill files with defensive-context allowlisting; wired into `verify-sync` and doctor (now 8 checks).
 - **Installer Skill Packs (`scripts/install.js --pack <names|smart>`)**: Installer now accepts curated pack names or smart workspace detection to copy only selected skills across IDE targets instead of all 160.
