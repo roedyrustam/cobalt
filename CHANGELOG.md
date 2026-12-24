@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Cross-IDE Brand Logo & Icon Installation
+- **Manifests (`plugin.json`, `gemini-extension.json`, `.claude-plugin/*`, `.cursor-plugin/plugin.json`, `.codex-plugin/plugin.json`, `package.json`, `.opencode/plugins/cobalt/package.json`)**: Added top-level `logo` for Antigravity/Agent Plugins (fixing the generic fallback icon) plus `logo`/`icon` references for every IDE platform manifest, with brand assets shipped inside the OpenCode plugin package.
+- **Installer & Guard (`scripts/install.js`, `scripts/verify-sync.mjs`, `tests/platform-kiro-opencode.test.mjs`)**: Installer now copies `assets/icon.png`, `assets/logo.png`, and `assets/logo.svg` plus platform manifests into Antigravity, Claude Code, Cursor, Codex, Kiro, OpenCode, Windsurf, Cline/Roo, Trae, and Kimi config roots; sync verifier enforces manifest logo/icon fields resolve to existing repo assets.
+
 ### Directory Hygiene & Cleanup
 - **Runtime Cleanup (`scripts/clean.mjs`, `npm run clean`)**: Added a safe cleanup command that removes generated `.agents/*` runtime state, test temp directories, coverage/build outputs, Python bytecode, and package/archive artifacts while preserving tracked source files. Anti-Slop scanning now ignores generated runtime paths for deterministic file-count metrics.
 
