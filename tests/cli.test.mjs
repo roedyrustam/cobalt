@@ -33,8 +33,9 @@ test('Cobalt CLI & Doctor Contract Suite', async (t) => {
     assert.equal(report.totalSkills, 160);
     assert.equal(report.totalSubagents, 9);
     assert.equal(report.passed, true);
-    assert.equal(report.passedCount, 6);
+    assert.equal(report.passedCount, 7);
     assert.equal(report.failedCount, 0);
+    assert.ok(report.checks.some((check) => check.id === 'brand' && check.passed));
     for (const check of report.checks) {
       assert.equal(check.passed, true, `Doctor check failed: ${check.id}`);
       assert.doesNotMatch(check.summary, /\x1b\[/);

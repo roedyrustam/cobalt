@@ -22,6 +22,7 @@ const PLUGIN_ROOT = path.resolve(__dirname, '..');
 
 const CHECKS = [
   { id: 'sync', label: 'Manifest & SSOT Sync', args: ['scripts/verify-sync.mjs'] },
+  { id: 'brand', label: 'Brand Asset Integrity', args: ['scripts/sync-brand-assets.mjs', '--check'] },
   { id: 'graph', label: 'Skill Dependency Graph', args: ['scripts/audit-graph.mjs'] },
   { id: 'validate', label: 'Skill Validation Gate', args: ['scripts/validate-skills.mjs'] },
   { id: 'anti-slop', label: 'Anti-Slop Strict Gate', args: ['scripts/check-anti-slop.js', '--strict'] },

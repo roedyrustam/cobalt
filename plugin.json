@@ -18,8 +18,6 @@
     "Dispatch fullstack-craftsman and quality-guardian in parallel",
     "Audit codebase invariants, AST symbols, and enforce anti-slop rules"
   ],
-  "privacyPolicyUrl": "https://github.com/roedyrustam/cobalt/blob/main/PRIVACY.md",
-  "termsOfServiceUrl": "https://github.com/roedyrustam/cobalt/blob/main/TERMS.md",
   "keywords": [
     "ai-agents",
     "multi-agent-swarm",
@@ -86,6 +84,8 @@
       "securityContact": "roedyrustam.id@gmail.com",
       "securityPolicy": "https://github.com/roedyrustam/cobalt/blob/main/SECURITY.md",
       "licenseUrl": "https://github.com/roedyrustam/cobalt/blob/main/LICENSE",
+      "privacyPolicyUrl": "https://github.com/roedyrustam/cobalt/blob/main/PRIVACY.md",
+      "termsOfServiceUrl": "https://github.com/roedyrustam/cobalt/blob/main/TERMS.md",
       "pricing": "free"
     },
     "org.cobalt.platforms": {

@@ -11,6 +11,7 @@ import { getEcosystemMetadata, PLUGIN_ROOT } from './lib/metadata.mjs';
 import { SKILL_GUARD_RULES } from './rules/index.mjs';
 import { SKILL_DOMAIN_MAP, SKILL_ALIASES } from './lib/domain-catalog.mjs';
 import { checkRuleFiles } from './lib/rule-files.mjs';
+import { checkBrandAssets } from './sync-brand-assets.mjs';
 
 export function checkDocumentVersions(rootDir, version) {
   const violations = [];
@@ -108,6 +109,8 @@ export function runVerifySync() {
       violations.push(`plugin.json org.cobalt.platforms.${platform} missing logo/icon`);
     }
   }
+
+  violations.push(...checkBrandAssets(PLUGIN_ROOT));
 
   const catalogPath = path.join(PLUGIN_ROOT, 'CATALOG.json');
   if (fs.existsSync(catalogPath)) {

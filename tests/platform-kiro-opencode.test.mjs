@@ -180,6 +180,51 @@ test('VSIX packager bundles the Cobalt extension icon', async () => {
   }
 });
 
+test('installer installs Cobalt logo/icon assets for every IDE in isolated HOME', async () => {
+  const tmpRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'cobalt-home-install-'));
+  const fakeHome = path.join(tmpRoot, 'home');
+  const fakeCwd = path.join(tmpRoot, 'cwd');
+  try {
+    for (const rel of ['.gemini', '.claude', '.cursor', '.codex', '.kiro', '.config/opencode', '.codeium/windsurf', '.cline', '.trae', '.kimi']) {
+      await fs.mkdir(path.join(fakeHome, rel), { recursive: true });
+    }
+    await fs.mkdir(fakeCwd, { recursive: true });
+    await fs.writeFile(path.join(fakeHome, '.cursor', 'mcp.json'), JSON.stringify({ mcpServers: {} }), 'utf8');
+
+    const installer = path.join(PLUGIN_ROOT, 'scripts', 'install.js');
+    await execFileAsync(process.execPath, [installer, '--all'], {
+      cwd: fakeCwd,
+      env: { ...process.env, USERPROFILE: fakeHome, HOME: fakeHome },
+      maxBuffer: 20 * 1024 * 1024
+    });
+
+    const brandDirs = [
+      path.join(fakeHome, '.gemini', 'config', 'plugins', 'cobalt', 'assets'),
+      path.join(fakeHome, '.claude', 'cobalt', 'assets'),
+      path.join(fakeHome, '.cursor', 'cobalt', 'assets'),
+      path.join(fakeHome, '.codex', 'cobalt', 'assets'),
+      path.join(fakeHome, '.kiro', 'cobalt', 'assets'),
+      path.join(fakeHome, '.config', 'opencode', 'cobalt', 'assets'),
+      path.join(fakeHome, '.codeium', 'windsurf', 'cobalt', 'assets'),
+      path.join(fakeHome, '.cline', 'cobalt', 'assets'),
+      path.join(fakeHome, '.trae', 'cobalt', 'assets'),
+      path.join(fakeHome, '.kimi', 'cobalt', 'assets')
+    ];
+    for (const dir of brandDirs) {
+      for (const asset of ['icon.png', 'logo.png', 'logo.svg']) {
+        await fs.access(path.join(dir, asset));
+      }
+    }
+    const antigravityManifest = await readJson(path.join(fakeHome, '.gemini', 'config', 'plugins', 'cobalt', 'plugin.json'));
+    assert.equal(antigravityManifest.logo, 'assets/logo.svg');
+    await fs.access(path.join(fakeHome, '.cursor', 'mcp.json.cobalt.bak'));
+    const cursorFiles = await fs.readdir(path.join(fakeHome, '.cursor'));
+    assert.ok(!cursorFiles.some((file) => file.endsWith('.tmp')), 'atomic config writes must not leave temp files');
+  } finally {
+    await fs.rm(tmpRoot, { recursive: true, force: true });
+  }
+});
+
 test('portable and Kiro hook bridges route prompts and emit compliant payloads', async () => {
   const sessionInput = JSON.stringify({ hook_event_name: 'SessionStart', session_id: 's1', cwd: PLUGIN_ROOT });
   const sessionOut = await new Promise((resolve, reject) => {

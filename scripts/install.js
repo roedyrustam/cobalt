@@ -112,6 +112,41 @@ function copyRecursiveSync(src, dest, excludes = DEFAULT_EXCLUDES) {
     }
 }
 
+function pruneStaleFiles(srcRoot, destRoot, relative = '') {
+    let removed = 0;
+    const destDir = path.join(destRoot, relative);
+    if (!fs.existsSync(destDir)) return removed;
+    for (const entry of fs.readdirSync(destDir, { withFileTypes: true })) {
+        if (DEFAULT_EXCLUDES.has(entry.name)) continue;
+        const rel = path.join(relative, entry.name);
+        const srcPath = path.join(srcRoot, rel);
+        const destPath = path.join(destRoot, rel);
+        if (!fs.existsSync(srcPath)) {
+            fs.rmSync(destPath, { recursive: true, force: true });
+            removed++;
+        } else if (entry.isDirectory()) {
+            removed += pruneStaleFiles(srcRoot, destRoot, rel);
+        }
+    }
+    return removed;
+}
+
+function writeFileAtomicSync(targetPath, content) {
+    fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+    const tempPath = `${targetPath}.${process.pid}.tmp`;
+    fs.writeFileSync(tempPath, content, 'utf8');
+    fs.renameSync(tempPath, targetPath);
+}
+
+function backupExistingFile(targetPath) {
+    if (!fs.existsSync(targetPath)) return;
+    try {
+        fs.copyFileSync(targetPath, `${targetPath}.cobalt.bak`);
+    } catch (err) {
+        console.warn(`  ! Could not back up ${targetPath}: ${err.message}`);
+    }
+}
+
 function mergeMcpConfigFile(destPath, incomingServers) {
     let existingMcp = { mcpServers: {} };
     if (fs.existsSync(destPath)) {
@@ -127,8 +162,10 @@ function mergeMcpConfigFile(destPath, incomingServers) {
         }
     }
     Object.assign(existingMcp.mcpServers, incomingServers);
-    fs.mkdirSync(path.dirname(destPath), { recursive: true });
-    fs.writeFileSync(destPath, JSON.stringify(existingMcp, null, 2), 'utf8');
+    const nextContent = JSON.stringify(existingMcp, null, 2);
+    if (fs.existsSync(destPath) && fs.readFileSync(destPath, 'utf8') === nextContent) return;
+    backupExistingFile(destPath);
+    writeFileAtomicSync(destPath, nextContent);
 }
 
 function mergeOpenCodeConfig(destPath, patch) {
@@ -155,8 +192,10 @@ function mergeOpenCodeConfig(destPath, patch) {
     if (!config.mcp.servers || typeof config.mcp.servers !== 'object') config.mcp.servers = {};
     Object.assign(config.mcp.servers, patch.mcpServers || {});
 
-    fs.mkdirSync(path.dirname(destPath), { recursive: true });
-    fs.writeFileSync(destPath, JSON.stringify(config, null, 2) + '\n', 'utf8');
+    const nextContent = JSON.stringify(config, null, 2) + '\n';
+    if (fs.existsSync(destPath) && fs.readFileSync(destPath, 'utf8') === nextContent) return;
+    backupExistingFile(destPath);
+    writeFileAtomicSync(destPath, nextContent);
 }
 
 function readAgentDefinitions() {
@@ -322,6 +361,8 @@ function installForAntigravity() {
     }
     console.log(`  📁 Copying to ${target}`);
     copyRecursiveSync(PLUGIN_ROOT, target);
+    const removed = pruneStaleFiles(PLUGIN_ROOT, target);
+    if (removed > 0) console.log(`  🧹 Removed ${removed} stale file(s)/folder(s)`);
     console.log('  ✅ Done.');
 }
 
@@ -676,16 +717,31 @@ Examples:
     console.log('');
 
     if (dryRunFlag) {
+        const cwd = path.resolve(projectDir || process.cwd());
+        const brandDestinations = {
+            antigravity: path.join(HOME, '.gemini', 'config', 'plugins', 'cobalt'),
+            claude: path.join(HOME, '.claude', 'cobalt'),
+            cursor: path.join(HOME, '.cursor', 'cobalt'),
+            codex: path.join(HOME, '.codex', 'cobalt'),
+            windsurf: path.join(HOME, '.codeium', 'windsurf', 'cobalt'),
+            cline: path.join(cwd, '.cline', 'cobalt'),
+            trae: path.join(cwd, '.trae', 'cobalt'),
+            kimi: path.join(cwd, '.kimi', 'cobalt'),
+            kiro: path.join(HOME, '.kiro', 'cobalt'),
+            opencode: path.join(HOME, '.config', 'opencode', 'cobalt')
+        };
         const selectedTargets = Object.entries(platforms)
             .filter(([key]) => allFlag || args.includes(`--${key}`) || (key === 'antigravity' && agyFlag))
             .map(([key, p]) => ({
                 id: key,
                 name: p.name,
-                destination: p.globalDir || path.resolve(projectDir || process.cwd())
+                destination: p.globalDir || cwd,
+                brandDestination: brandDestinations[key]
             }));
         console.log('🧪 Dry-run preview (no files written to disk):');
         for (const t of selectedTargets) {
             console.log(`  • ${t.name} -> ${t.destination}`);
+            console.log(`    logo/icon -> ${t.brandDestination}`);
         }
         console.log('');
         return;

@@ -33,6 +33,21 @@ jobs:
       - name: Syntax check build entrypoints
         run: npm run build
 
+      - name: Verify Cobalt brand assets
+        run: npm run brand:check
+
+      - name: Verify plugin manifests with native IDE validators (when available)
+        run: |
+          if command -v agy >/dev/null 2>&1; then
+            agy plugin validate . --json | tee /tmp/agy-validate.json
+            if grep -q "no logo" /tmp/agy-validate.json; then
+              echo "Antigravity validator reported missing plugin logo"
+              exit 1
+            fi
+          else
+            echo "agy CLI not available; repo brand verification still enforced by npm run brand:check"
+          fi
+
       - name: Run ecosystem and test suite
         run: npm test
 
