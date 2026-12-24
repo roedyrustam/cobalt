@@ -1,8 +1,8 @@
 {
   "schema": "cobalt-skill-slices/v6.0.0",
   "version": "6.0.0",
-  "compiledAt": "2026-12-24T01:12:26.260Z",
-  "contentDigest": "f3dd41e265a2e36a72340bfe20ee5d55dd5e733eb78947939949f4a81c1c29ec",
+  "compiledAt": "2026-12-24T01:18:21.660Z",
+  "contentDigest": "e1e18ab41d35efe48150d8ffe7d6c61888a9f71e12b93c094b4585d815c5388c",
   "totalSkills": 160,
   "totalCodeBlueprints": 889,
   "domains": {
@@ -210,8 +210,8 @@
     }
   },
   "metrics": {
-    "fullRegistryTokensApprox": 264358,
-    "compiledSlicesTokensApprox": 52609,
+    "fullRegistryTokensApprox": 264357,
+    "compiledSlicesTokensApprox": 52610,
     "avgTokensPerSlice": 329,
     "tokenReductionPercent": "80%"
   },
@@ -813,7 +813,7 @@
         {
           "title": "Blueprint 1: Blueprint 1",
           "language": "typescript",
-          "lines": 30
+          "lines": 22
         },
         {
           "title": "Blueprint 2: Blueprint 2",
@@ -845,7 +845,7 @@
       "cli": "cobalt skill exec ai-llm-integration-expert verify",
       "snippet": {
         "lang": "typescript",
-        "code": "import { streamText } from 'ai';\n  import { anthropic } from '@ai-sdk/anthropic';\n  const getThinkingModel = () => {\n    try {\n      return anthropic('claude-sonnet-5.5');"
+        "code": "import { streamText } from 'ai';\n  import { anthropic } from '@ai-sdk/anthropic';\n  const result = streamText({\n    model: anthropic('claude-sonnet-5-6'),\n    providerOptions: {"
       }
     },
     "ai-media-generation-expert": {
@@ -4515,7 +4515,7 @@
       "skill": "frontier-ai-models-expert",
       "version": "6.0.0",
       "domain": "ai-llm",
-      "description": "Frontier AI models orchestration (Grok 4.7, Gemini 4, Claude 5.5)",
+      "description": "Frontier AI models orchestration (Grok 4.7, Gemini 4, Claude 5.6)",
       "supportedActions": [
         "audit",
         "verify",
@@ -9290,7 +9290,7 @@
       "skill": "test-time-compute-optimizer",
       "version": "6.0.0",
       "domain": "ai-llm",
-      "description": "Dynamic test-time compute allocation, thinking budget orchestration, and reasoning token optimization across Gemini 4, Claude 5.5, Grok 4.7 & o3",
+      "description": "Dynamic test-time compute allocation, thinking budget orchestration, and reasoning token optimization across Gemini 4, Claude 5.6, Grok 4.7 & o3",
       "supportedActions": [
         "audit",
         "verify",
@@ -9321,7 +9321,7 @@
         {
           "title": "Blueprint 1: 2. Entropy-Based Compute Dispatcher (TypeScript Implementation)",
           "language": "typescript",
-          "lines": 103
+          "lines": 99
         },
         {
           "title": "Blueprint 2: Process Reward Model (PRM) Best-of-N Candidate Selector (TypeScript)",

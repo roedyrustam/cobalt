@@ -87,7 +87,7 @@ Enforce hard daily USD spend ceilings per tenant and automatically downgrade exp
 3. **Set Budget Alerts Early**: Configure daily/weekly cost alerts before going to production, not after the first billing shock.
 4. **Collect User Feedback Signals**: Implement thumbs up/down buttons on AI outputs and log them as quality scores in Langfuse.
 5. **Monitor Cache Hit Rates**: A drop in cache hit rate directly increases costs — alert on deviations from baseline.
-6. **Track Model Availability Fallbacks**: When Gemini 4 falls back to Gemini 3.8 Flash or Claude Opus 5.5 falls back to Claude Opus 4.6, tag trace metadata with `fallbackTriggered: true` to observe provider availability and SLA compliance.
+6. **Track Model Availability Fallbacks**: When Gemini 4 falls back to Gemini 3.8 Flash or Claude Opus 5.6 falls back to Claude Sonnet 5.6, tag trace metadata with `fallbackTriggered: true` to observe provider availability and SLA compliance.
 
 ---
 
@@ -105,7 +105,7 @@ Enforce hard daily USD spend ceilings per tenant and automatically downgrade exp
 - **Pre-Export PII Redaction**: MUST scrub emails, bearer tokens, and payment card numbers from prompt/completion strings before transmitting traces to external observability sinks.
 - **Zero-Division Safe Aggregations**: MUST guard metric array reductions (`metrics.length === 0`) before computing average cache hit rates or latency percentiles.
 - **Per-Tenant Spend Circuit-Breakers**: MUST enforce soft-cap model downgrades and hard-cap circuit-breakers per `tenantId` to prevent runaway token billing.
-- **Fallback Telemetry Tagging**: MUST tag spans with `fallbackTriggered: true` whenever a primary model degrades to a fallback model (`Gemini 4` -> `Gemini 3.8 Flash`, `Claude Opus 5.5` -> `Claude Opus 4.6`).
+- **Fallback Telemetry Tagging**: MUST tag spans with `fallbackTriggered: true` whenever a primary model degrades to a fallback model (`Gemini 4` -> `Gemini 3.8 Flash`, `Claude Opus 5.6` -> `Claude Sonnet 5.6`).
 
 
 ---

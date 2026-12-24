@@ -15,7 +15,7 @@ version: "6.0.0"
 ## English
 
 ### Executive Directive & Ephemeral UI Paradigm (2026 Shift)
-Traditional web applications render pre-compiled, static templates. Even modern AI chatbots largely output passive markdown text or static charts. In the Gemini 4 (fallback: Gemini 3.8 Flash) / Claude 5.5 (fallback: Claude Opus 4.6) / Muse Wonder era, this architecture is obsolete for high-agency coding and autonomous workflows.
+Traditional web applications render pre-compiled, static templates. Even modern AI chatbots largely output passive markdown text or static charts. In the Gemini 4 (fallback: Gemini 3.8 Flash) / Claude 5.6 (fallback: Claude Sonnet 5.6) / Muse Wonder era, this architecture is obsolete for high-agency coding and autonomous workflows.
 
 **Ephemeral Generative UI** is an architectural paradigm where interfaces are:
 1. **Synthesized on-the-fly**: Generated dynamically based on the exact query context, underlying data topology, and user cognitive state.
@@ -108,7 +108,7 @@ All ephemeral components must strictly comply with **Anti-Slop Pillar 7**:
 - **Hydration Target**: Under **450ms** from stream completion to interactive readiness.
 - **Input Sanitization**: All props supplied by the LLM MUST be strictly validated via Zod schemas before passing to client components to prevent indirect prompt injection (`prompt-injection-firewall`).
 - **Memory Hygiene**: Ephemeral components must clean up active polling subscriptions or event listeners when removed from the DOM.
-- **Model Availability Fallback**: If streaming structured UI manifests via Gemini 4 or Claude Opus 5.5, maintain seamless failover to Gemini 3.8 Flash and Claude Opus 4.6 to safeguard <100ms TTFS.
+- **Model Availability Fallback**: If streaming structured UI manifests via Gemini 4 or Claude Opus 5.6, maintain seamless failover to Gemini 3.8 Flash and Claude Sonnet 5.6 to safeguard <100ms TTFS.
 
 ### Hard Guardrails (Declarative Invariants)
 - **Sub-100ms Time-to-First-Skeleton (TTFS)**: Generative UI streams MUST emit an optimistic placeholder skeleton within $100\text{ms}$ of tool invocation initiation.

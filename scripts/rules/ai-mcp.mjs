@@ -231,16 +231,16 @@ export const AI_MCP_GUARD_RULES = Object.freeze({
     {
       id: 'FRONTIER_AI_UNBOUNDED_REASONING_BUDGET',
       severity: 'WARN',
-      name: 'Extended Thinking Enabled Without Explicit Budget Tokens Limit',
-      regex: /thinking\s*:\s*\{\s*type\s*:\s*['"]enabled['"]\s*\}(?![\s\S]{0,50}?\bbudget_tokens\b)/,
-      remediation: 'Specify budget_tokens when enabling extended thinking on frontier models (e.g. Claude Sonnet 5.5) to control latency and token costs.'
+      name: 'Manual Extended Thinking Is Rejected By Current Claude Models',
+      regex: /thinking\s*:\s*\{\s*type\s*:\s*['"]enabled['"]/,
+      remediation: 'Use thinking: { type: "adaptive" } with output_config: { effort }; type "enabled" returns HTTP 400 on current Claude models.'
     },
     {
       id: 'FRONTIER_AI_HARDCODED_UNFALLBACKABLE_MODEL',
       severity: 'WARN',
       name: 'Hardcoded Frontier Model Call Without Availability Fallback',
-      regex: /model\s*:\s*['"](?:gemini-4-(?:argon|hydrogen|neon|carbon|pro)|claude-(?:opus|sonnet)-5[.-]5(?:-medium|-high)?)['"](?![\s\S]{0,150}?\b(?:fallback|fallbackModel)\b)/,
-      remediation: 'Configure an explicit availability fallback (e.g. gemini-3.8-flash or claude-opus-4.6) for frontier models that may be unprovisioned.'
+      regex: /model\s*:\s*['"](?:gemini-4-(?:argon|hydrogen|neon|carbon|pro)|claude-(?:opus|sonnet|fable|haiku)-5(?:[.-]\d)?(?:-medium|-high)?|gemini-3\.\d-flash(?:-lite)?)['"](?![\s\S]{0,150}?\b(?:fallback|fallbackModel)\b)/,
+      remediation: 'Configure an explicit availability fallback (e.g. gemini-3.8-flash or claude-sonnet-5-6) for frontier models that may be unprovisioned.'
     }
   ],
   'ai-prompt-engineering-expert': [
@@ -292,7 +292,7 @@ export const AI_MCP_GUARD_RULES = Object.freeze({
       id: 'MODEL_CASCADE_UNSCORED_ROUTING',
       severity: 'WARN',
       name: 'Model Routing Direct to Flagship Reasoning Tier Without Complexity Scoring',
-      regex: /function\s+routeModel\s*\([^)]*\)[\s\S]{0,150}?return\s+['"](?:claude-opus-5\.5|gemini-4-pro)['"](?![\s\S]{0,200}?\bscoreComplexity\b)/,
+      regex: /function\s+routeModel\s*\([^)]*\)[\s\S]{0,150}?return\s+['"](?:claude-(?:opus|fable)-5-\d|gemini-4-(?:argon|pro))['"](?![\s\S]{0,200}?\bscoreComplexity\b)/,
       remediation: 'Evaluate task complexity with scoreComplexity() before routing directly to top-tier reasoning models.'
     },
     {

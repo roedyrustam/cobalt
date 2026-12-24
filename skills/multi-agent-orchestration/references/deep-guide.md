@@ -39,7 +39,7 @@ Mandatory safeguards before executing irreversible operations:
 - **Fallback Escalation**: If a specialist agent stalls or loops, the Swarm Director gracefully fallbacks to `fullstack-expert` or requests human guidance.
 - **Model Availability Fallback Invariant**: When orchestrating multi-agent swarms, if primary frontier models are unprovisioned or rate-limited:
   - If **Gemini 4** (Argon/Pro) is unavailable, worker and synthesis tasks gracefully fall back to **Gemini 3.8 Flash** (preserving 1M+ context window and rapid TTFT).
-  - If **Claude Opus 5.5** is unavailable, deep architectural coordination gracefully falls back to **Claude Opus 4.6** (preserving complex cross-domain synthesis).
+  - If **Claude Opus 5.6** is unavailable, deep architectural coordination gracefully falls back to **Claude Sonnet 5.6** (preserving complex cross-domain synthesis).
 - **Checkpoint Persistence**: Always persist intermediate progress to `PROGRESS.md` or `BLUEPRINT.md` so sessions can resume without losing context.
 
 #### 8. Narrative Simulation Swarms (Fable Paradigm)

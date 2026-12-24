@@ -13,7 +13,7 @@
 Connects and orchestrates with `modern-web-guidance`, `visual-ui-auditor`, `senior-frontend`, `design-system-architect`, `tailwind-expert`, `ui-ux-pro-max`, `modern-css-native-expert`, `multimodal-spatial-video-cloner`, `website-design-cloner`, `hig`, `svg-animation-motion-expert`, `frontier-ai-models-expert`, and `anti-slop` to produce pixel-perfect, accessible, production-grade code from visual inputs.
 
 ### Description
-Production workflow for transforming visual design artifacts (screenshots, Figma exports, whiteboard photos, PDF mockups) into clean, semantic, responsive frontend code. Leverages the native vision capabilities of late-2026 frontier models (Gemini 4 Argon/Pro 2M+ multimodal context, Claude Sonnet 5.5's pixel-level visual understanding, GPT-5.6 Sol, and Muse Wonder's generative layout comprehension) to extract layout structure, color palettes, typography, spacing, and interaction patterns — then maps them to the project's existing design system and component library.
+Production workflow for transforming visual design artifacts (screenshots, Figma exports, whiteboard photos, PDF mockups) into clean, semantic, responsive frontend code. Leverages the native vision capabilities of late-2026 frontier models (Gemini 4 Argon/Pro 2M+ multimodal context, Claude Sonnet 5.6's pixel-level visual understanding, GPT-6.2 Sol, and Muse Wonder's generative layout comprehension) to extract layout structure, color palettes, typography, spacing, and interaction patterns — then maps them to the project's existing design system and component library.
 
 ### Trigger Conditions
 Activate this skill when:
@@ -172,7 +172,7 @@ After generating code, render it and compare against the original screenshot:
 5. **Handle Text Content Realistically**: Extract actual text visible in the screenshot. Never substitute with lorem ipsum.
 6. **Availability Fallback Invariant**:
    - Primary vision analysis: Route to **`Gemini 4 Argon/Pro Vision`** with automated fallback to **`Gemini 3.8 Flash Vision`** if Gemini 4 is unprovisioned or experiencing quota limits.
-   - Architectural/layout reasoning: If using **`Claude Opus 5.5`**, automatically fallback to **`Claude Opus 4.6`**.
+   - Architectural/layout reasoning: If using **`Claude Opus 5.6`**, automatically fallback to **`Claude Sonnet 5.6`**.
    - Zero disruption: Extraction pipeline must execute immediately through fallback paths without throwing unhandled missing-model errors.
 
 ---

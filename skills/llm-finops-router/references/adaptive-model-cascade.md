@@ -19,8 +19,8 @@
 Production architecture for routing AI requests to the optimal model tier based on real-time task complexity assessment. Instead of sending every request to the most expensive frontier model, this skill implements an intelligent cascade across four late-2026 tiers:
 1. **Fast Tier (`Composer 2.5 Fast`, `Grok 4.6 High Fast`)**: Rapid multi-file diff application, single-file AST scans, and simple syntax transformations.
 2. **High Fast Tier (`Grok 4.7 High Fast`)**: Sub-second TTFT, real-time web groundings, and rapid test-assert loops.
-3. **Medium Tier (`Gemini 4 Argon Medium`, `GPT-5.6 Sol Medium`, `Claude Opus 5.5 Medium`)**: 2M+ monolithic repository ingestion, strict JSON schema contracts, and balanced CRUD feature implementations.
-4. **High Tier (`Claude Sonnet 5.5 High`, `Claude Fable 5.1 High`, `Muse Wonder High`, `Gemini 4 Pro`)**: Extended System-2 thinking (up to 64K tokens), formal verification, mission-critical architectural synthesis, and exploratory generative UI design.
+3. **Medium Tier (`Gemini 4 Argon Medium`, `GPT-6.2 Sol Medium`, `Claude Opus 5.6 Medium`)**: 2M+ monolithic repository ingestion, strict JSON schema contracts, and balanced CRUD feature implementations.
+4. **High Tier (`Claude Sonnet 5.6 High`, `Claude Fable 5.2 High`, `Muse Wonder High`, `Gemini 4 Pro`)**: Extended System-2 thinking (up to 64K tokens), formal verification, mission-critical architectural synthesis, and exploratory generative UI design.
 
 Achieves 45–70% cost reduction for typical production workloads where 60–80% of tasks do not require maximum reasoning compute.
 
@@ -28,7 +28,7 @@ Achieves 45–70% cost reduction for typical production workloads where 60–80%
 Activate this skill when:
 - Running AI features in production with significant token spend (>$500/month).
 - Building applications where response latency and cost vary across task complexities.
-- Routing IDE and agent tasks dynamically across Grok 4.7, Composer 2.5, Gemini 4 Argon, GPT-5.6 Sol, Claude Sonnet 5.5, and Muse Wonder.
+- Routing IDE and agent tasks dynamically across Grok 4.7, Composer 2.5, Gemini 4 Argon, GPT-6.2 Sol, Claude Sonnet 5.6, and Muse Wonder.
 - Designing self-healing escalation loops with fast heuristic quality gates.
 
 ---
@@ -60,14 +60,14 @@ USER REQUEST
               │                   │ GATE    │  Fail? → Escalate to MEDIUM
               │                   └─────────┘
               │
-              ├── MEDIUM ───────► Gemini 4 Argon / GPT-5.6 Sol / Claude Opus 5.5 ($1.25/1M)
+              ├── MEDIUM ───────► Gemini 4 Argon / GPT-6.2 Sol / Claude Opus 5.6 ($1.25/1M)
               │                        │
               │                   ┌────▼────┐
               │                   │ QUALITY │  Pass? → Return response
               │                   │ GATE    │  Fail? → Escalate to HIGH
               │                   └─────────┘
               │
-              └── HIGH ─────────► Claude Sonnet 5.5 / Fable 5.1 / Muse Wonder ($3.00/1M)
+              └── HIGH ─────────► Claude Sonnet 5.6 / Fable 5.2 / Muse Wonder ($3.00/1M)
                                        │
                                   Return response (Apex tier, no escalation)
 ```
@@ -176,13 +176,13 @@ export const CASCADE_TIERS: ModelTierConfig[] = [
   { tier: 'FAST', modelId: 'composer-2.5-fast', provider: 'cursor', costPer1MTokens: 0.10, fallbackModelId: 'grok-4.6-high-fast', fallbackProvider: 'xai' },
   { tier: 'HIGH_FAST', modelId: 'grok-4.7-high-fast', provider: 'xai', costPer1MTokens: 0.50, fallbackModelId: 'grok-4.6-high-fast', fallbackProvider: 'xai' },
   { tier: 'MEDIUM', modelId: 'gemini-4-argon-medium', provider: 'google', costPer1MTokens: 0.80, fallbackModelId: 'gemini-3.8-flash', fallbackProvider: 'google' },
-  { tier: 'HIGH', modelId: 'claude-sonnet-5.5-high', provider: 'anthropic', costPer1MTokens: 3.00, fallbackModelId: 'claude-opus-4.6', fallbackProvider: 'anthropic' },
+  { tier: 'HIGH', modelId: 'claude-sonnet-5-6', provider: 'anthropic', costPer1MTokens: 3.00, fallbackModelId: 'claude-sonnet-5-6', fallbackProvider: 'anthropic' },
 ];
 
 export const AVAILABILITY_FALLBACK_MATRIX: Record<string, { fallbackModel: string; fallbackProvider: string; reason: string }> = {
   'gemini-4-argon-medium': { fallbackModel: 'gemini-3.8-flash', fallbackProvider: 'google', reason: 'Gemini 4 not yet available / regional quota limit' },
   'gemini-4-pro': { fallbackModel: 'gemini-3.8-flash', fallbackProvider: 'google', reason: 'Gemini 4 not yet available / regional quota limit' },
-  'claude-opus-5.5-medium': { fallbackModel: 'claude-opus-4.6', fallbackProvider: 'anthropic', reason: 'Claude Opus 5.5 not yet available / tier fallback' },
+  'claude-opus-5-6': { fallbackModel: 'claude-sonnet-5-6', fallbackProvider: 'anthropic', reason: 'Claude Opus 5.6 not yet available / tier fallback' },
 };
 
 const TIER_SEQUENCE: CascadeTier[] = ['FAST', 'HIGH_FAST', 'MEDIUM', 'HIGH'];
@@ -211,7 +211,7 @@ export async function cascadeRequest(
         prompt,
       });
     } catch (error) {
-      // Automatic availability fallback (e.g. Gemini 4 -> Gemini 3.8 Flash, Claude Opus 5.5 -> Claude Opus 4.6)
+      // Automatic availability fallback (e.g. Gemini 4 -> Gemini 3.8 Flash, Claude Opus 5.6 -> Claude Sonnet 5.6)
       if (tierConfig.fallbackModelId && tierConfig.fallbackProvider) {
         console.warn(`[Cascade] Primary model ${activeModelId} unavailable, falling back to ${tierConfig.fallbackModelId}...`);
         activeModelId = tierConfig.fallbackModelId;
@@ -259,7 +259,7 @@ export async function cascadeRequest(
 1. **Mandatory Complexity Pre-Scoring**:
    - All AI execution loops MUST compute a task complexity score (`scoreComplexity(signals)`) before dispatching requests. Routing generic or low-complexity tasks directly to flagship reasoning models is strictly prohibited.
 2. **Deterministic Availability Fallback Invariant**:
-   - Every tier definition MUST declare an active availability fallback (`Gemini 4 Argon/Pro` -> `Gemini 3.8 Flash`, `Claude Opus 5.5` -> `Claude Opus 4.6`, `Grok 4.7` -> `Grok 4.6 High Fast`). System failure due to unhandled model unavailability or rate quota limits is forbidden.
+   - Every tier definition MUST declare an active availability fallback (`Gemini 4 Argon/Pro` -> `Gemini 3.8 Flash`, `Claude Opus 5.6` -> `Claude Sonnet 5.6`, `Grok 4.7` -> `Grok 4.6 High Fast`). System failure due to unhandled model unavailability or rate quota limits is forbidden.
 3. **Byte-Identical KV-Cache Prefix Preservation**:
    - Shared system prompts and tool definitions across cascade tiers MUST maintain byte-identical ordering at the prompt head to preserve upstream KV prompt caches across tier escalations.
 4. **Zero-LLM Fast Quality Gates**:

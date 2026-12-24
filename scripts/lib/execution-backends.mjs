@@ -5,6 +5,7 @@
  * fallback, and deterministic offline heuristic contracts.
  */
 
+import { MODELS } from './models.mjs';
 export const EXECUTION_BACKENDS = Object.freeze([
   'auto',
   'heuristic',
@@ -301,10 +302,10 @@ export async function executeWorkerWithBackend({
 
   if (backend === 'gemini-api' || backend === 'anthropic-api' || backend === 'openai-api' || backend === 'ollama') {
     const targetModel = backend === 'anthropic-api'
-      ? (modelAssignment.anthropicModel || 'claude-opus-4-6')
+      ? (modelAssignment.anthropicModel || MODELS.anthropic.balanced.id)
       : (options.model || modelAssignment.assignedModel);
     const targetFallback = backend === 'anthropic-api'
-      ? (modelAssignment.anthropicFallback || 'claude-opus-4-6')
+      ? (modelAssignment.anthropicFallback || MODELS.anthropic.balanced.fallback)
       : (modelAssignment.fallbackModel || 'gemini-3.8-flash');
 
     const llmRes = await callHttpLlmProvider({

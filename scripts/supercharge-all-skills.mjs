@@ -6,7 +6,7 @@
  * Strengthens all 160 skills across the Cobalt ecosystem:
  * 1. Modernizes any remaining legacy model references to the Late-2026 Frontier Matrix
  *    with mandatory Availability Fallback Invariants (Gemini 4 -> Gemini 3.8 Flash,
- *    Claude Opus 5.5 -> Claude Opus 4.6).
+ *    Claude Opus 5.6 -> Claude Sonnet 5.6).
  * 2. Enriches skills that have < 2 code blocks with complete, production-ready
  *    TypeScript executable blueprints (ensuring 100% of 160 skills have >= 2 code blocks).
  * 3. Injects a domain-tailored, bilingual Sovereign Execution, Token Efficiency & Invariants
@@ -26,50 +26,50 @@ const SKILLS_DIR = path.join(PLUGIN_ROOT, 'skills');
 
 const DOMAIN_EXECUTION_PROFILES = {
   'frontend': {
-    tierEn: 'High Fast / Medium / High (`Gemini 4 Carbon`, `Gemini 4 Neon`, `Gemini 4 Hydrogen`, `Gemini 4 Argon`, `Claude Sonnet 5.5 High`, `Muse Wonder High`, `Composer 2.5 Fast`)',
-    fallbackEn: '`Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.5` -> `Claude Opus 4.6`',
+    tierEn: 'High Fast / Medium / High (`Gemini 4 Carbon`, `Gemini 4 Neon`, `Gemini 4 Hydrogen`, `Gemini 4 Argon`, `Claude Sonnet 5.6 High`, `Muse Wonder High`, `Composer 2.5 Fast`)',
+    fallbackEn: '`Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.6` -> `Claude Sonnet 5.6`',
     mcpTools: '`cobalt_skill_dispatch`, `cobalt_visual_audit`, `cobalt_ast_query`, `cobalt_verify_gate`',
     nfrEn: 'LCP < 1.8s, INP < 100ms, CLS < 0.05, 1px crisp borders, 3-tier radius (6px/8px/12px), `tabular-nums`, 5-state interactive contract',
     nfrId: 'LCP < 1.8s, INP < 100ms, CLS < 0.05, border tegas 1px, radius 3-tier (6px/8px/12px), `tabular-nums`, kontrak interaktif 5-state'
   },
   'database-storage': {
-    tierEn: 'Medium / High (`Gemini 4 Neon`, `Gemini 4 Hydrogen`, `Gemini 4 Argon`, `GPT-5.6 Sol Medium`, `Claude Sonnet 5.5 High`)',
-    fallbackEn: '`Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.5` -> `Claude Opus 4.6`',
+    tierEn: 'Medium / High (`Gemini 4 Neon`, `Gemini 4 Hydrogen`, `Gemini 4 Argon`, `GPT-6.2 Sol Medium`, `Claude Sonnet 5.6 High`)',
+    fallbackEn: '`Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.6` -> `Claude Sonnet 5.6`',
     mcpTools: '`cobalt_skill_dispatch`, `cobalt_eval_sql`, `cobalt_verify_invariants`, `cobalt_verify_gate`',
     nfrEn: 'P99 Query Latency < 15ms, 100% Row Level Security (RLS) coverage on multi-tenant tables, explicit B-Tree indexes on all Foreign Keys',
     nfrId: 'Latensi Query P99 < 15ms, cakupan Row Level Security (RLS) 100% pada tabel multi-tenant, indeks B-Tree eksplisit pada seluruh Foreign Key'
   },
   'testing-security': {
-    tierEn: 'High Fast / High (`Gemini 4 Carbon`, `Gemini 4 Neon`, `Grok 4.7 High Fast`, `Claude Sonnet 5.5 High`, `Gemini 4 Pro`)',
-    fallbackEn: '`Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.5` -> `Claude Opus 4.6`; `Grok 4.7` -> `Grok 4.6 High Fast`',
+    tierEn: 'High Fast / High (`Gemini 4 Carbon`, `Gemini 4 Neon`, `Grok 4.7 High Fast`, `Claude Sonnet 5.6 High`, `Gemini 4 Pro`)',
+    fallbackEn: '`Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.6` -> `Claude Sonnet 5.6`; `Grok 4.7` -> `Grok 4.6 High Fast`',
     mcpTools: '`cobalt_skill_dispatch`, `cobalt_critic_validate`, `cobalt_self_heal`, `cobalt_eval_sandbox`, `cobalt_verify_invariants`',
     nfrEn: 'Zero OWASP Top 10 vectors, 0 hardcoded secrets, >= 90% branch coverage on domain logic, 0 Anti-Slop violations',
     nfrId: 'Nol celah OWASP Top 10, 0 kredensial hardcoded, cakupan pengujian >= 90% pada logika domain, 0 pelanggaran Anti-Slop'
   },
   'api-contracts': {
-    tierEn: 'Medium / High (`Gemini 4 Neon`, `Gemini 4 Hydrogen`, `Gemini 4 Argon`, `GPT-5.6 Sol Medium`, `Claude Sonnet 5.5 High`, `Grok 4.7 High Fast`)',
-    fallbackEn: '`Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.5` -> `Claude Opus 4.6`',
+    tierEn: 'Medium / High (`Gemini 4 Neon`, `Gemini 4 Hydrogen`, `Gemini 4 Argon`, `GPT-6.2 Sol Medium`, `Claude Sonnet 5.6 High`, `Grok 4.7 High Fast`)',
+    fallbackEn: '`Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.6` -> `Claude Sonnet 5.6`',
     mcpTools: '`cobalt_skill_dispatch`, `cobalt_ast_query`, `cobalt_compile_cache`, `cobalt_optimize_budget`, `cobalt_verify_gate`',
     nfrEn: 'P99 API Gateway Latency < 85ms, OpenAPI 3.1 / TypeSpec strict schema parity, RFC 9457 Problem Details error contracts, Idempotency-Key enforcement',
     nfrId: 'Latensi P99 API < 85ms, paritas skema ketat OpenAPI 3.1 / TypeSpec, kontrak error RFC 9457 Problem Details, penegakan Idempotency-Key'
   },
   'ai-llm': {
-    tierEn: 'High Fast / Medium / High (`Gemini 4 Carbon/Hydrogen/Neon/Argon/Pro`, `Grok 4.7 High Fast`, `Claude Sonnet/Opus 5.5`, `GPT-5.6 Sol`)',
-    fallbackEn: '`Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.5` -> `Claude Opus 4.6`',
+    tierEn: 'High Fast / Medium / High (`Gemini 4 Carbon/Hydrogen/Neon/Argon/Pro`, `Grok 4.7 High Fast`, `Claude Sonnet/Opus 5.6`, `GPT-6.2 Sol`)',
+    fallbackEn: '`Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.6` -> `Claude Sonnet 5.6`',
     mcpTools: '`cobalt_skill_dispatch`, `cobalt_compile_cache`, `cobalt_optimize_budget`, `cobalt_speculative_consensus`, `cobalt_get_skill (mode: compact)`',
     nfrEn: 'KV-Cache Hit Rate >= 92%, Subagent Fan-Out Slice < 350 tokens (`.skill-slices.json`), MCP v1.x & A2A Agent Card v1.0 strict schema compliance',
     nfrId: 'KV-Cache Hit Rate >= 92%, Slice Fan-Out Subagent < 350 token (`.skill-slices.json`), kepatuhan skema ketat MCP v1.x & A2A Agent Card v1.0'
   },
   'devops-cicd': {
-    tierEn: 'High Fast / Medium / High (`Gemini 4 Carbon`, `Gemini 4 Neon`, `Gemini 4 Hydrogen`, `Gemini 4 Argon`, `Claude Sonnet 5.5 High`, `Grok 4.7 High Fast`)',
-    fallbackEn: '`Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.5` -> `Claude Opus 4.6`',
+    tierEn: 'High Fast / Medium / High (`Gemini 4 Carbon`, `Gemini 4 Neon`, `Gemini 4 Hydrogen`, `Gemini 4 Argon`, `Claude Sonnet 5.6 High`, `Grok 4.7 High Fast`)',
+    fallbackEn: '`Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.6` -> `Claude Sonnet 5.6`',
     mcpTools: '`cobalt_skill_dispatch`, `cobalt_verify_gate`, `cobalt_self_heal`, `cobalt_terminal_monitor`',
     nfrEn: 'SLSA Level 3 provenance, rootless distroless container runtimes, zero `:latest` mutable tags, OpenTelemetry W3C TraceContext propagation',
     nfrId: 'Provenans SLSA Level 3, runtime kontainer distroless non-root, nol tag `:latest` mutabel, propagasi OpenTelemetry W3C TraceContext'
   },
   'mobile-desktop': {
-    tierEn: 'Medium / High (`Gemini 4 Neon`, `Gemini 4 Hydrogen`, `Claude Sonnet 5.5 High`, `Muse Wonder High`, `Gemini 4 Pro`, `Composer 2.5 Fast`)',
-    fallbackEn: '`Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.5` -> `Claude Opus 4.6`',
+    tierEn: 'Medium / High (`Gemini 4 Neon`, `Gemini 4 Hydrogen`, `Claude Sonnet 5.6 High`, `Muse Wonder High`, `Gemini 4 Pro`, `Composer 2.5 Fast`)',
+    fallbackEn: '`Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.6` -> `Claude Sonnet 5.6`',
     mcpTools: '`cobalt_skill_dispatch`, `cobalt_visual_audit`, `cobalt_verify_gate`, `cobalt_eval_sandbox`',
     nfrEn: '60fps (16.67ms) / 120Hz (8.33ms) frame budget, Zero-GC object allocation inside render loops, Tauri v2 / Expo SDK 53 least-privilege capability ACLs',
     nfrId: 'Anggaran frame 60fps (16.67ms) / 120Hz (8.33ms), Zero-GC di dalam render loop, kapabilitas hak akses minimum Tauri v2 / Expo SDK 53'
@@ -609,7 +609,7 @@ async function superchargeAllSkills() {
     content = content.replace(/daftar \d+ skill/g, 'daftar 160 skill');
     content = content.replace(/override_params:\s*\{\s*model:\s*"gemini-2\.5-pro"/g, 'override_params: { model: "gemini-4-argon-medium"');
     content = content.replace(/\(Gemini 2\.5 Flash\)/g, '(Gemini 4 Argon / Gemini 3.8 Flash)');
-    content = content.replace(/Bing index \+ GPT-4o/g, 'Bing index + GPT-5.6 Sol');
+    content = content.replace(/Bing index \+ GPT-4o/g, 'Bing index + GPT-6.2 Sol');
     content = content.replace(/`gpt-4o-realtime-preview`/g, '`gpt-5.6-realtime`');
     content = content.replace(/gpt-4o-realtime-preview/g, 'gpt-5.6-realtime');
 

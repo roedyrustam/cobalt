@@ -79,30 +79,26 @@ export async function executeOptimizedReasoning(
 
   try {
     const result = await generateText({
-      model: anthropic('claude-opus-5.5-20261022'),
+      model: anthropic('claude-opus-5-6'),
       prompt,
       providerOptions: {
         anthropic: {
-          thinking: {
-            type: 'enabled',
-            budgetTokens: budget.claudeBudgetTokens
-          }
+          thinking: { type: 'adaptive' },
+          effort: budget.claudeBudgetTokens >= 32768 ? 'high' : 'medium'
         }
       }
     });
     return result.text;
   } catch (err) {
-    // Automatic availability fallback: Claude Opus 5.5 -> Claude Opus 4.6
-    console.warn('[ComputeOptimizer] Claude Opus 5.5 unavailable, falling back to Claude Opus 4.6...');
+    // Automatic availability fallback: Claude Opus 5.6 -> Claude Sonnet 5.6
+    console.warn('[ComputeOptimizer] Claude Opus 5.6 unavailable, falling back to Claude Sonnet 5.6...');
     const fallbackResult = await generateText({
-      model: anthropic('claude-opus-4.6'),
+      model: anthropic('claude-sonnet-5-6'),
       prompt,
       providerOptions: {
         anthropic: {
-          thinking: {
-            type: 'enabled',
-            budgetTokens: Math.min(budget.claudeBudgetTokens, 16384)
-          }
+          thinking: { type: 'adaptive' },
+          effort: 'medium'
         }
       }
     });

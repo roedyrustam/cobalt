@@ -18,17 +18,17 @@ app.post('/api/analyze', async (c) => {
     summary: z.string().max(200),
   });
 
-  // Availability Fallback Invariant: Claude Opus 5.5 -> Claude Opus 4.6
+  // Availability Fallback Invariant: Claude Opus 5.6 -> Claude Sonnet 5.6
   let result;
   try {
     result = await generateObject({
-      model: anthropic('claude-opus-5.5'),
+      model: anthropic('claude-opus-5-6'),
       schema,
       prompt: `Analyze: ${content}`,
     });
   } catch {
     result = await generateObject({
-      model: anthropic('claude-opus-4.6'),
+      model: anthropic('claude-sonnet-5-6'),
       schema,
       prompt: `Analyze: ${content}`,
     });

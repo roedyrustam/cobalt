@@ -318,8 +318,8 @@ export function verifyTransferConformance(): void {
 ### Sovereign Invariants & Model Routing
 | Dimension | Sovereign Mandate & Deterministic Contract |
 | :--- | :--- |
-| **Model Cascade** | High / Extended Thinking (`Claude Sonnet 5.5 High`, `Gemini 4 Pro`) for Lean 4 tactic synthesis |
-| **Availability Fallback** | `Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.5` -> `Claude Opus 4.6`; `Grok 4.7` -> `Grok 4.6 High Fast` (Zero unhandled missing-model errors) |
+| **Model Cascade** | High / Extended Thinking (`Claude Sonnet 5.6 High`, `Gemini 4 Pro`) for Lean 4 tactic synthesis |
+| **Availability Fallback** | `Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.6` -> `Claude Sonnet 5.6`; `Grok 4.7` -> `Grok 4.6 High Fast` (Zero unhandled missing-model errors) |
 | **KV-Cache Protocol** | Pin standard mathlib import prefixes; transmit only target inductive definitions |
 | **Anti-Slop Invariant** | Absolute rejection of incomplete proofs or placeholder assertions |
 

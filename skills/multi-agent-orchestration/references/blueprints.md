@@ -151,7 +151,7 @@ class DeploymentFlow(Flow[PipelineState]):
             agents=[scanner, hardener],
             tasks=[audit_task, remediation_task],
             process=Process.hierarchical,
-            manager_llm="gpt-5.6-sol",
+            manager_llm="gpt-6.2-sol",
             memory=True,
             verbose=True
         )
@@ -303,7 +303,7 @@ import { z } from 'zod';
 const researcher = new Agent({
   name: 'researcher',
   instructions: 'Find and summarize accurate technical documentation.',
-  model: { provider: 'ANTHROPIC', name: 'claude-sonnet-5.5-20261022' },
+  model: { provider: 'ANTHROPIC', name: 'claude-sonnet-5-6' },
   memory: new MastraMemory({ storage: supabaseStorage }),
 });
 ```

@@ -15,7 +15,7 @@ Production code templates offloaded via Progressive Disclosure from `SKILL.md`.
 │ 2. High-DPI Screenshot Capture (1080p Desktop & 390p Mobile)           │
 │                                  │                                     │
 │                                  ▼                                     │
-│ 3. Frontier Vision LLM Audit (Gemini 4 Pro / Claude Sonnet 5.5 Vision) │
+│ 3. Frontier Vision LLM Audit (Gemini 4 Pro / Claude Sonnet 5.6 Vision) │
 │    • 40 Mandatory Anti-Slop Rules  • 1px Crisp Borders • Tabular-Nums  │
 │    • 7-Domain Visual Inspection    • Ban AI Gradients  • Unsized Media │
 │                                  │                                     │

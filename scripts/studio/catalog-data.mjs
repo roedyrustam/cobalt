@@ -23,7 +23,7 @@ export const RECIPES = {
   },
   'frontier-ai': {
     title: 'Frontier AI & MCP',
-    description: 'Frontier AI models (Gemini 4 Pro / Claude 5.5), KV-cache prefixing, model cascading, test-time compute, and MCP servers',
+    description: 'Frontier AI models (Gemini 4 Pro / Claude 5.6), KV-cache prefixing, model cascading, test-time compute, and MCP servers',
     skills: ['frontier-ai-models-expert', 'gemini-agent-booster', 'mcp-server-architect', 'kv-cache-prefix-optimizer', 'llm-finops-router', 'test-time-compute-optimizer']
   },
   'ai-stack': {

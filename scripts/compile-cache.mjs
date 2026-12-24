@@ -6,7 +6,7 @@
  * Enforces byte-deterministic instruction prefixes across all frontier models:
  * - Google Gemini (Context Caching & TTFT reduction)
  * - Anthropic Claude (Prompt Caching breakpoints >1024 tokens)
- * - OpenAI Codex / GPT-5.6 Sol / o3 (Automatic prefix caching >1024 tokens)
+ * - OpenAI Codex / GPT-6.2 Sol / o3 (Automatic prefix caching >1024 tokens)
  * - Cursor IDE (.cursorrules canonical alignment)
  *
  * Uses parallel Promise.all I/O + incremental mtime digest caching for <25ms execution.
@@ -161,7 +161,7 @@ export async function compileCache(options = {}) {
 
   log('\n  ⚡ Platform Prompt Caching Status:');
   log(`    ${claudeEligible ? '✅' : '⚠️'} Anthropic Claude Prompt Caching  : ${claudeEligible ? 'QUALIFIED (>1024 tokens)' : 'Below threshold'}`);
-  log(`    ${openAiEligible ? '✅' : '⚠️'} OpenAI Codex / GPT-5.6/o3 Cache : ${openAiEligible ? 'QUALIFIED (>1024 tokens)' : 'Below threshold'}`);
+  log(`    ${openAiEligible ? '✅' : '⚠️'} OpenAI Codex / GPT-6.2/o3 Cache : ${openAiEligible ? 'QUALIFIED (>1024 tokens)' : 'Below threshold'}`);
   log(`    ${geminiEligible ? '✅' : '⚠️'} Google Gemini KV-Cache Caching   : ${geminiEligible ? 'QUALIFIED (Prefix Pinning Active)' : 'Below threshold'}`);
   log(`    ✅ Cursor IDE Rules Alignment     : Pinned & Synchronized`);
 

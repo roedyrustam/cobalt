@@ -12,15 +12,15 @@
 ### Orchestration & Integration
 - **Upstream & Task Lifecycle**: `zero-to-prod-orchestrator` (Phase 4 AI agent integration), `brainstorming`, `session-memory-manager`.
 - **Reasoning Scaling & Search**: `test-time-compute-optimizer` (MCTS & process reward models), `multi-agent-orchestration` (swarm reasoning budgets).
-- **Frontier LLMs & Model Boosters**: `frontier-ai-models-expert` (Grok 4.7, Composer 2.5, Gemini 4 Argon, GPT-5.6 Sol, Claude Sonnet 5.5, Muse Wonder), `gemini-agent-booster` (native Gemini thinking allocation).
+- **Frontier LLMs & Model Boosters**: `frontier-ai-models-expert` (Grok 4.7, Composer 2.5, Gemini 4 Argon, GPT-6.2 Sol, Claude Sonnet 5.6, Muse Wonder), `gemini-agent-booster` (native Gemini thinking allocation).
 - **FinOps & Adaptive Execution**: `adaptive-model-cascade` (complexity threshold routing), `llm-finops-router` (cost tracking & budget caps), `kv-cache-prefix-optimizer` (cache locking).
 
 ### Description
 Production architecture for dynamically allocating and controlling reasoning thinking tokens (Extended Thinking / Test-Time Compute) across late-2026 frontier models. Instead of static uniform token limits that either starve complex formal verifications or waste massive token budgets on simple queries, this skill evaluates structural task signals (AST blast radius, security boundaries, multi-agent topologies) and applies calibrated reasoning envelopes:
 - `speed` (1K tokens): Ultra-fast AST checks, typos, documentation, and single unit tests (`Grok 4.7 High Fast`, `Composer 2.5 Fast`).
-- `balanced` (8K tokens): Standard fullstack features, component assembly, and API contracts (`Gemini 4 Argon Medium`, `GPT-5.6 Sol Medium`, `Claude Opus 5.5 Medium` — fallback: `Gemini 3.8 Flash`, `Claude Opus 4.6`).
-- `deep` (32K tokens): Multi-domain architecture refactoring, security audits, and generative UI synthesis (`Claude Sonnet 5.5 High`, `Claude Fable 5.1 High`, `Muse Wonder High`).
-- `exhaustive` (64K tokens): Cryptographic proofs, SMT invariant solving, and distributed race-condition auditing (`Claude Sonnet 5.5 High`, `Gemini 4 Pro Deep Think` — fallback: `Gemini 3.8 Flash`).
+- `balanced` (8K tokens): Standard fullstack features, component assembly, and API contracts (`Gemini 4 Argon Medium`, `GPT-6.2 Sol Medium`, `Claude Opus 5.6 Medium` — fallback: `Gemini 3.8 Flash`, `Claude Sonnet 5.6`).
+- `deep` (32K tokens): Multi-domain architecture refactoring, security audits, and generative UI synthesis (`Claude Sonnet 5.6 High`, `Claude Fable 5.2 High`, `Muse Wonder High`).
+- `exhaustive` (64K tokens): Cryptographic proofs, SMT invariant solving, and distributed race-condition auditing (`Claude Sonnet 5.6 High`, `Gemini 4 Pro Deep Think` — fallback: `Gemini 3.8 Flash`).
 
 ### Hard Guardrails (Declarative Invariants)
 - **Heuristic-Driven Thinking Envelope**: Extended thinking token budgets must be dynamically assigned based on AST blast radius and domain sensitivity (`speed` = 1,024, `balanced` = 8,192, `deep` = 32,768, `exhaustive` = 65,536). Static uniform token allocations across heterogeneous tasks are prohibited.
@@ -34,9 +34,9 @@ Production architecture for dynamically allocating and controlling reasoning thi
 
 ### Trigger Conditions
 Activate this skill when:
-- Designing prompt chains or agents utilizing models with thinking budget controls (e.g., `thinking: { type: "enabled", budget_tokens: N }` or `thinkingBudget: N`).
+- Designing prompt chains or agents utilizing models with thinking budget controls (e.g., `output_config: { effort }` for Claude, or `thinkingBudget: N`).
 - Running multi-agent swarms where leaf worker agents require lightweight budgets while root critic agents require deep reasoning.
-- Tuning inference latency and token expenditure across Grok 4.7, Gemini 4 Argon, GPT-5.6 Sol, Claude Sonnet 5.5, and Muse Wonder.
+- Tuning inference latency and token expenditure across Grok 4.7, Gemini 4 Argon, GPT-6.2 Sol, Claude Sonnet 5.6, and Muse Wonder.
 - Automating verification for high-consequence tasks (FinTech billing, cryptographic state machines, security audits).
 
 ---
@@ -56,9 +56,9 @@ TASK INGESTION
 SPEED     BALANCED      DEEP      EXHAUSTIVE
 (1,024)    (8,192)    (32,768)     (65,536)
   │           │           │           │
-Grok 4.7 /  Gemini 4    Claude 5.5  Claude 5.5
+Grok 4.7 /  Gemini 4    Claude 5.6  Claude 5.6
 Composer    Argon /     Sonnet /    Sonnet /
-2.5 Fast    GPT-5.6 Sol Muse Wonder Gemini 4 Pro
+2.5 Fast    GPT-6.2 Sol Muse Wonder Gemini 4 Pro
 ```
 
 #### 1. Token Budget Allocation Matrix
@@ -66,9 +66,9 @@ Composer    Argon /     Sonnet /    Sonnet /
 | Profile | Token Budget | Target Workload | Frontier Model Mapping |
 |---|---|---|---|
 | `speed` | 1,024 tokens | AST queries, documentation lookup, typos, single unit tests | Grok 4.7 High Fast / Composer 2.5 Fast |
-| `balanced` | 8,192 tokens | Feature implementation, component assembly, standard CRUD | Gemini 4 Argon Medium / GPT-5.6 Sol Medium / Claude Opus 5.5 Medium *(Fallback: Gemini 3.8 Flash / Claude Opus 4.6)* |
-| `deep` | 32,768 tokens | Architecture synthesis, cross-domain migrations, security audits, generative layout | Claude Sonnet 5.5 High / Claude Fable 5.1 High / Muse Wonder High |
-| `exhaustive` | 65,536 tokens | Cryptographic verification, SMT invariant proving, distributed sagas | Claude Sonnet 5.5 High / Gemini 4 Pro Deep Think *(Fallback: Gemini 3.8 Flash)* |
+| `balanced` | 8,192 tokens | Feature implementation, component assembly, standard CRUD | Gemini 4 Argon Medium / GPT-6.2 Sol Medium / Claude Opus 5.6 Medium *(Fallback: Gemini 3.8 Flash / Claude Sonnet 5.6)* |
+| `deep` | 32,768 tokens | Architecture synthesis, cross-domain migrations, security audits, generative layout | Claude Sonnet 5.6 High / Claude Fable 5.2 High / Muse Wonder High |
+| `exhaustive` | 65,536 tokens | Cryptographic verification, SMT invariant proving, distributed sagas | Claude Sonnet 5.6 High / Gemini 4 Pro Deep Think *(Fallback: Gemini 3.8 Flash)* |
 
 #### 2. Native Multi-Provider Payload Generation (TypeScript)
 
@@ -110,9 +110,9 @@ export function formatProviderThinkingPayload(
   switch (provider) {
     case 'anthropic':
       return {
-        thinking: {
-          type: 'enabled',
-          budget_tokens: config.budgetTokens,
+        thinking: { type: 'adaptive' },
+        output_config: {
+          effort: config.budgetTokens >= 65536 ? 'xhigh' : config.budgetTokens >= 32768 ? 'high' : config.budgetTokens >= 8192 ? 'medium' : 'low',
         },
       };
     case 'google':
@@ -145,7 +145,7 @@ export function formatProviderThinkingPayload(
 2. **Critics and Auditors Use `deep` Profile**: Subagents reviewing pull requests, auditing security boundaries, or validating type safety must receive 32K thinking envelopes.
 3. **Guard High Budgets with Circuit Breakers**: If a deep thinking call fails twice, do not retry with 64K tokens; step down to balanced mode and log telemetry.
 4. **Coordinate Thinking Budget with KV-Cache**: Place dynamic thinking envelopes inside request configs while keeping system prompt prefixes statically cached.
-5. **Availability Fallback Envelopes**: If Gemini 4 (Argon/Pro) is temporarily unprovisioned or quota-limited, automatically redirect thinking envelopes to Gemini 3.8 Flash. If Claude Opus 5.5 is unavailable, redirect reasoning workloads to Claude Opus 4.6.
+5. **Availability Fallback Envelopes**: If Gemini 4 (Argon/Pro) is temporarily unprovisioned or quota-limited, automatically redirect thinking envelopes to Gemini 3.8 Flash. If Claude Opus 5.6 is unavailable, redirect reasoning workloads to Claude Sonnet 5.6.
 
 ---
 

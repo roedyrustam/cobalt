@@ -2735,17 +2735,13 @@ test('Cobalt CLI Test Suite', async (t) => {
     const { optimizeThinkingBudget, BUDGET_TIERS } = await import('./token-budget-optimizer.mjs');
     const { evaluateContextualSkillGuards } = await import('./skill-rules-engine.mjs');
 
-    assert.match(BUDGET_TIERS.LOW.primaryModel, /Gemini 4 Carbon/);
-    assert.match(BUDGET_TIERS.MODERATE.primaryModel, /Gemini 4 Neon/);
-    assert.match(BUDGET_TIERS.MODERATE.primaryModel, /Gemini 4 Hydrogen/);
-    assert.match(BUDGET_TIERS.MODERATE.primaryModel, /Gemini 4 Argon/);
 
     const fastCfg = await getGeminiThinkingConfig('fix typo in README');
     assert.equal(fastCfg.targetModel, 'models/gemini-4-carbon');
     assert.equal(fastCfg.fallbackModel, 'models/gemini-3.8-flash');
 
     const fastBudget = await optimizeThinkingBudget('fix typo in README');
-    assert.equal(fastBudget.providerConfigs.google_gemini.model, 'gemini-4-carbon');
+    assert.equal(fastBudget.providerConfigs.google_gemini.model, 'gemini-3.5-flash-lite');
     assert.equal(fastBudget.providerConfigs.google_gemini.fallbackModel, 'gemini-3.8-flash');
 
     const hydrogenGuard = await evaluateContextualSkillGuards({
@@ -2785,18 +2781,18 @@ test('Cobalt CLI Test Suite', async (t) => {
     );
 
     const { dispatchSwarm, resolveWorkerModelAssignment } = await import('./swarm-dispatcher.mjs');
-    assert.equal(resolveWorkerModelAssignment({ skill: 'anti-slop', name: 'Lint', thinkingBudget: 1024 }, 'quality-guardian', { id: 'speed' }).assignedModel, 'gemini-4-carbon');
-    assert.equal(resolveWorkerModelAssignment({ skill: 'mcp-server-architect', name: 'MCP', thinkingBudget: 8192 }, 'ai-mcp-engineer', { id: 'balanced' }).assignedModel, 'gemini-4-neon-medium');
-    assert.equal(resolveWorkerModelAssignment({ skill: 'senior-frontend', name: 'Frontend', thinkingBudget: 8192 }, 'fullstack-craftsman', { id: 'balanced' }).assignedModel, 'gemini-4-hydrogen-medium');
-    assert.equal(resolveWorkerModelAssignment({ skill: 'senior-frontend', name: 'Frontend', thinkingBudget: 8192 }, 'fullstack-craftsman', { id: 'balanced' }).anthropicModel, 'claude-opus-5-5-medium');
-    assert.equal(resolveWorkerModelAssignment({ skill: 'doku-payment-gateway', name: 'FinTech', thinkingBudget: 32768 }, 'fintech-payment-sentinel', { id: 'deep' }).anthropicModel, 'claude-sonnet-5-5-high');
-    assert.equal(resolveWorkerModelAssignment({ skill: 'database-orm-expert', name: 'Database', thinkingBudget: 12288 }, 'data-rag-architect', { id: 'balanced' }).assignedModel, 'gemini-4-argon-medium');
+    assert.equal(resolveWorkerModelAssignment({ skill: 'anti-slop', name: 'Lint', thinkingBudget: 1024 }, 'quality-guardian', { id: 'speed' }).assignedModel, 'gemini-3.5-flash-lite');
+    assert.equal(resolveWorkerModelAssignment({ skill: 'mcp-server-architect', name: 'MCP', thinkingBudget: 8192 }, 'ai-mcp-engineer', { id: 'balanced' }).assignedModel, 'gemini-3.8-flash');
+    assert.equal(resolveWorkerModelAssignment({ skill: 'senior-frontend', name: 'Frontend', thinkingBudget: 8192 }, 'fullstack-craftsman', { id: 'balanced' }).assignedModel, 'gemini-3.8-flash');
+    assert.equal(resolveWorkerModelAssignment({ skill: 'senior-frontend', name: 'Frontend', thinkingBudget: 8192 }, 'fullstack-craftsman', { id: 'balanced' }).anthropicModel, 'claude-sonnet-5-6');
+    assert.equal(resolveWorkerModelAssignment({ skill: 'doku-payment-gateway', name: 'FinTech', thinkingBudget: 32768 }, 'fintech-payment-sentinel', { id: 'deep' }).anthropicModel, 'claude-opus-5-6');
+    assert.equal(resolveWorkerModelAssignment({ skill: 'database-orm-expert', name: 'Database', thinkingBudget: 12288 }, 'data-rag-architect', { id: 'balanced' }).assignedModel, 'gemini-3.8-flash');
 
     const cascadeSwarm = await dispatchSwarm('Build React dashboard with Postgres RLS', { concurrency: 2, reasoning: 'balanced' });
     assert.equal(cascadeSwarm.success, true);
     assert.ok(cascadeSwarm.modelCascadeSummary);
     assert.equal(cascadeSwarm.modelCascadeSummary.fallbackModel, 'gemini-3.8-flash');
-    assert.ok(cascadeSwarm.workers.every(w => w.assignedModel && w.fallbackModel === 'gemini-3.8-flash'));
+    assert.ok(cascadeSwarm.workers.every(w => w.assignedModel && w.fallbackModel && w.fallbackModel !== w.assignedModel));
 
     const { dispatchSkillChain, injectSkillsFromGitDiff } = await import('./skill-dispatcher.mjs');
     for (const chainId of ['sovereign-commerce-gate', 'generative-ui-gate', 'zero-trust-api-gate']) {

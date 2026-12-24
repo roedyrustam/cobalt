@@ -97,14 +97,14 @@ def ambil_model_agen():
     """
     Invarian Pengalihan Ketersediaan:
     - Gemini 4 Argon -> Gemini 3.8 Flash
-    - Claude Opus 5.5 -> Claude Opus 4.6
+    - Claude Opus 5.6 -> Claude Sonnet 5.6
     """
     env = os.getenv("ENV", "production")
     if env == "production":
         try:
-            return AnthropicModel('claude-opus-5.5')
+            return AnthropicModel('claude-opus-5-6')
         except Exception:
-            return AnthropicModel('claude-opus-4.6')
+            return AnthropicModel('claude-sonnet-5-6')
     elif env == "staging":
         try:
             return GoogleModel('gemini-4-argon')
@@ -193,9 +193,9 @@ agen_verifikator = Agent[KonteksRiset, LaporanFakta](
     system_prompt="Verifikasi kebenaran klaim teknis berdasarkan dokumen spesifikasi primer."
 )
 
-# Invarian Pengalihan Ketersediaan: Claude Opus 5.5 -> Claude Opus 4.6
-DIREKTUR_UTAMA = 'anthropic:claude-opus-5.5'
-DIREKTUR_PENGALIHAN = 'anthropic:claude-opus-4.6'
+# Invarian Pengalihan Ketersediaan: Claude Opus 5.6 -> Claude Sonnet 5.6
+DIREKTUR_UTAMA = 'anthropic:claude-opus-5-6'
+DIREKTUR_PENGALIHAN = 'anthropic:claude-sonnet-5-6'
 
 # Agen Utama / Direktur Sintesis
 agen_direktur = Agent[KonteksRiset, LaporanSintesis](
@@ -233,7 +233,7 @@ logfire.instrument_pydantic_ai()
 
 # 2. Operasi agen terlacak secara otomatis dalam dasbor telemetri
 agen_pemantau = Agent(
-    model='anthropic:claude-opus-5.5', # Invarian Pengalihan: degradasi ke claude-opus-4.6
+    model='anthropic:claude-opus-5-6', # Invarian Pengalihan: degradasi ke claude-sonnet-5-6
     system_prompt="Auditor pengoptimalan database otonom."
 )
 
@@ -246,8 +246,8 @@ def hitung_efisiensi_indeks(nama_tabel: str, jumlah_scan: int) -> float:
 ### Matriks Eksekusi Berdaulat, Efisiensi Token & Invarian
 | Dimensi | Mandat Berdaulat & Kontrak Deterministik |
 | :--- | :--- |
-| **Kaskade Model Frontier** | High Fast / Medium / High (`Gemini 4 Carbon/Hydrogen/Neon/Argon/Pro`, `Grok 4.7 High Fast`, `Claude Sonnet/Opus 5.5`, `GPT-5.6 Sol`) |
-| **Invarian Fallback Ketersediaan** | `Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.5` -> `Claude Opus 4.6` (Bebas gagal saat model belum tersedia/kuota penuh) |
+| **Kaskade Model Frontier** | High Fast / Medium / High (`Gemini 4 Carbon/Hydrogen/Neon/Argon/Pro`, `Grok 4.7 High Fast`, `Claude Sonnet/Opus 5.6`, `GPT-6.2 Sol`) |
+| **Invarian Fallback Ketersediaan** | `Gemini 4 (Carbon/Hydrogen/Neon/Argon/Pro)` -> `Gemini 3.8 Flash`; `Claude Opus 5.6` -> `Claude Sonnet 5.6` (Bebas gagal saat model belum tersedia/kuota penuh) |
 | **Protokol Hemat Token & KV-Cache** | Kunci instruksi & skema statis di prefix awal (`kv-cache-prefix-optimizer`); kirim potongan `CONTEXT_MAP.md` (<250 token/panggilan) saat Fan-Out |
 | **Eksekusi SaaT CLI & MCP** | CLI: `cobalt skill exec pydantic-ai-expert <audit\|eval\|verify\|generate\|blueprint>` / MCP: `cobalt_skill_dispatch`, `cobalt_ast_query`, `cobalt_compile_cache`, `cobalt_optimize_budget`, `cobalt_verify_gate` |
 | **Invarian NFR & Anti-Slop** | Latensi P99 API < 85ms, paritas skema ketat OpenAPI 3.1 / TypeSpec, kontrak error RFC 9457 Problem Details, penegakan Idempotency-Key; kode 100% tuntas tanpa placeholder diverifikasi melalui `node scripts/check-anti-slop.js --strict` |

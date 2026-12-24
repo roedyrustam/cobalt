@@ -76,14 +76,14 @@ def get_agent_model():
     """
     Availability Fallback Invariant:
     - Gemini 4 Argon -> Gemini 3.8 Flash
-    - Claude Opus 5.5 -> Claude Opus 4.6
+    - Claude Opus 5.6 -> Claude Sonnet 5.6
     """
     env = os.getenv("ENV", "production")
     if env == "production":
         try:
-            return AnthropicModel('claude-opus-5.5')
+            return AnthropicModel('claude-opus-5-6')
         except Exception:
-            return AnthropicModel('claude-opus-4.6')
+            return AnthropicModel('claude-sonnet-5-6')
     elif env == "staging":
         try:
             return GoogleModel('gemini-4-argon')
@@ -159,9 +159,9 @@ verifier_agent = Agent[ResearchContext, FactReport](
     system_prompt="Fact-check individual technical claims against primary specifications."
 )
 
-# Availability Fallback Invariant: Claude Opus 5.5 -> Claude Opus 4.6
-DIRECTOR_PRIMARY = 'anthropic:claude-opus-5.5'
-DIRECTOR_FALLBACK = 'anthropic:claude-opus-4.6'
+# Availability Fallback Invariant: Claude Opus 5.6 -> Claude Sonnet 5.6
+DIRECTOR_PRIMARY = 'anthropic:claude-opus-5-6'
+DIRECTOR_FALLBACK = 'anthropic:claude-sonnet-5-6'
 
 # Root Orchestrator Agent
 director_agent = Agent[ResearchContext, SynthesisReport](
@@ -241,7 +241,7 @@ async def generate_safe_migration(spec: str) -> SQLMigrationPlan:
 ┌─────────────────────────────────────────────────────────────┐
 │                    AGENT DEFINITION                         │
 │  Agent[DatabaseDeps, AuditReport](                          │
-│    model='anthropic:claude-opus-5.5',                        │
+│    model='anthropic:claude-opus-5-6',                        │
 │    result_type=AuditReport,                                 │
 │  )                                                          │
 └──────────────────────────────┬──────────────────────────────┘
@@ -275,7 +275,7 @@ logfire.instrument_pydantic_ai()
 
 # 2. Agent operations are automatically traced with token counts & tool timings
 monitor_agent = Agent(
-    model='anthropic:claude-opus-5.5', # Availability Fallback: degrades to claude-opus-4.6
+    model='anthropic:claude-opus-5-6', # Availability Fallback: degrades to claude-sonnet-5-6
     system_prompt="Autonomous database optimization auditor."
 )
 
