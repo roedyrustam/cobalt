@@ -1,6 +1,7 @@
 ---
 name: documentation-site-expert
-description: "Technical documentation sites: Mintlify, Docusaurus, and Storybook / Situs dokumentasi teknis: Mintlify, Docusaurus, dan Storybook."
+description: "Technical documentation sites: Mintlify, Docusaurus, and Storybook"
+description_id: "Situs dokumentasi teknis: Mintlify, Docusaurus, dan Storybook."
 author: "Roedy Rustam"
 version: "6.0.0"
 

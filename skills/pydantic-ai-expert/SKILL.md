@@ -1,6 +1,7 @@
 ---
 name: pydantic-ai-expert
-description: "Type-safe Python AI agents with Pydantic AI and structured outputs / Agen AI Python type-safe dengan Pydantic AI dan output terstruktur."
+description: "Type-safe Python AI agents with Pydantic AI and structured outputs"
+description_id: "Agen AI Python type-safe dengan Pydantic AI dan output terstruktur."
 author: "Roedy Rustam"
 version: "6.0.0"
 

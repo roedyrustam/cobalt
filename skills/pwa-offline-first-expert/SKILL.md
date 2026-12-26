@@ -1,6 +1,7 @@
 ---
 name: pwa-offline-first-expert
-description: "Offline-first PWA architecture, OPFS SQLite, and local sync / Arsitektur PWA offline-first, OPFS SQLite, dan sinkronisasi lokal."
+description: "Offline-first PWA architecture, OPFS SQLite, and local sync"
+description_id: "Arsitektur PWA offline-first, OPFS SQLite, dan sinkronisasi lokal."
 author: "Roedy Rustam"
 version: "6.0.0"
 

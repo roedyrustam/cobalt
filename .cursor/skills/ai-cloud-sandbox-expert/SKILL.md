@@ -1,6 +1,7 @@
 ---
 name: ai-cloud-sandbox-expert
-description: "Isolated cloud microVM sandboxes for AI code execution: Firecracker, E2B, Modal, Daytona, and egress controls / Sandbox microVM cloud terisolasi untuk eksekusi kode AI: Firecracker, E2B, Modal, Daytona, dan kontrol egress."
+description: "Isolated cloud microVM sandboxes for AI code execution: Firecracker, E2B, Modal, Daytona, and egress controls"
+description_id: "Sandbox microVM cloud terisolasi untuk eksekusi kode AI: Firecracker, E2B, Modal, Daytona, dan kontrol egress."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

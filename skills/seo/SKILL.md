@@ -1,6 +1,7 @@
 ---
 name: seo
-description: "Comprehensive SEO audits: technical, schema, and AI search readiness / Audit SEO menyeluruh: teknis, schema markup, dan pencarian AI."
+description: "Comprehensive SEO audits: technical, schema, and AI search readiness"
+description_id: "Audit SEO menyeluruh: teknis, schema markup, dan pencarian AI."
 author: "Roedy Rustam"
 version: "6.0.0"
 

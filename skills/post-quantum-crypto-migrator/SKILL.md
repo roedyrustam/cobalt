@@ -1,6 +1,7 @@
 ---
 name: post-quantum-crypto-migrator
-description: "NIST post-quantum cryptography migration (ML-KEM, ML-DSA) / Migrasi kriptografi pasca-kuantum NIST (ML-KEM, ML-DSA)."
+description: "NIST post-quantum cryptography migration (ML-KEM, ML-DSA)"
+description_id: "Migrasi kriptografi pasca-kuantum NIST (ML-KEM, ML-DSA)."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

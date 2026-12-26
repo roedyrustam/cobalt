@@ -71,7 +71,7 @@
 | `flutter-dart-expert` | `6.0.0` | Flutter 3.27+ and Dart 3.7+ cross-platform apps and Riverpod 3 / Aplikasi lintas platform Flutter 3.27+, Dart 3.7+, dan Riverpod 3. |
 | `form-validation-expert` | `6.0.0` | Form validation with React Hook Form, Zod v4, and server actions / Validasi formulir dengan React Hook Form, Zod v4, dan server actions. |
 | `formal-spec-z3-verifier` | `6.0.0` | Formal verification with Z3 SMT, Lean 4 theorem proving, TLA+, and Dafny mathematical invariant gating / Verifikasi formal dengan Z3 SMT, pembuktian teorema Lean 4, TLA+, dan gerbang invarian matematika Dafny. |
-| `frontier-ai-models-expert` | `6.0.0` | Frontier AI models orchestration (Grok 4.7, Gemini 4, Claude 5.5) / Orkestrasi model AI frontier (Grok 4.7, Gemini 4, Claude 5.5). |
+| `frontier-ai-models-expert` | `6.0.0` | Frontier AI models orchestration (Grok 4.7, Gemini 4, Claude 5.6) / Orkestrasi model AI frontier (Grok 4.7, Gemini 4, Claude 5.6). |
 | `fullstack-expert` | `6.0.0` | Polyglot fullstack development: TypeScript, Python, Go, and Rust / Pengembangan fullstack polyglot: TypeScript, Python, Go, dan Rust. |
 | `gemini-agent-booster` | `6.0.0` | Master optimization protocol for Gemini Agent, 2M+ context & tools / Protokol optimasi Gemini Agent, context 2M+, dan pemanggilan tool. |
 | `geospatial-maps-expert` | `6.0.0` | Maps and geospatial data: Mapbox GL JS, Leaflet, and PostGIS / Peta dan data geospasial: Mapbox GL JS, Leaflet, dan PostGIS. |
@@ -147,7 +147,7 @@
 | `tailwind-expert` | `6.0.0` | Tailwind CSS v4, CSS-first @theme configuration, and modern styling / Panduan Tailwind CSS v4, konfigurasi @theme, dan styling modern. |
 | `tanstack-query-expert` | `6.0.0` | TanStack Query v5, useSuspenseQuery, SSR hydration, and cache invalidation / Manajemen state server TanStack Query v5 dan hidrasi SSR. |
 | `tauri-expert` | `6.0.0` | Tauri 2.x cross-platform desktop & mobile apps with Rust 1.90+ / Aplikasi desktop & mobile Tauri 2.x dengan Rust 1.90+ dan IPC. |
-| `test-time-compute-optimizer` | `6.0.0` | Dynamic test-time compute allocation, thinking budget orchestration, and reasoning token optimization across Gemini 4, Claude 5.5, Grok 4.7 & o3 / Alokasi komputasi test-time dinamis, orkestrasi thinking budget, dan optimasi token penalaran. |
+| `test-time-compute-optimizer` | `6.0.0` | Dynamic test-time compute allocation, thinking budget orchestration, and reasoning token optimization across Gemini 4, Claude 5.6, Grok 4.7 & o3 / Alokasi komputasi test-time dinamis, orkestrasi thinking budget, dan optimasi token penalaran. |
 | `typescript-expert` | `6.0.0` | TypeScript 5.8–7.x strict type system, generics, isolated declarations, and branded types / Sistem tipe TypeScript 5.8–7.x, tipe strict, generics, dan branded types. |
 | `ui-ux-pro-max` | `6.0.0` | Comprehensive UI/UX design guide and BM25 search engine for 11 stacks / Panduan desain UI/UX komprehensif dan mesin pencari BM25 11 stack. |
 | `vector-db-rag-expert` | `6.0.0` | High-performance Vector DBs, Deep RAG, pgvector HNSW, and re-ranking / Vector DB performa tinggi, Deep RAG, pgvector HNSW, dan re-ranking. |

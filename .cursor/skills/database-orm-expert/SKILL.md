@@ -1,6 +1,7 @@
 ---
 name: database-orm-expert
-description: "Unified database ORM, schema migrations, edge DBs, and Supabase CLI / Database ORM terpadu, migrasi skema, edge DB, dan Supabase CLI."
+description: "Unified database ORM, schema migrations, edge DBs, and Supabase CLI"
+description_id: "Database ORM terpadu, migrasi skema, edge DB, dan Supabase CLI."
 author: "Roedy Rustam"
 version: "6.0.0"
 

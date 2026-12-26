@@ -1,6 +1,7 @@
 ---
 name: graphql-apollo-expert
-description: "GraphQL APIs with Apollo Server/Client, NestJS, and query caching / API GraphQL dengan Apollo Server/Client, NestJS, dan optimasi query."
+description: "GraphQL APIs with Apollo Server/Client, NestJS, and query caching"
+description_id: "API GraphQL dengan Apollo Server/Client, NestJS, dan optimasi query."
 author: "Roedy Rustam"
 version: "6.0.0"
 

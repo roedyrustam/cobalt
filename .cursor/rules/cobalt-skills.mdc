@@ -70,7 +70,7 @@ When addressing specific technical domains in Cursor, look up and read the corre
 | `living-codebase-ast-graph` | In-memory AST code knowledge graphs and refactoring blast radius |
 | `monorepo-architect` | Scalable monorepo architecture with Turborepo and pnpm workspaces |
 | `python-programming-expert` | Python 3.13/3.14+ type safety, FastAPI, Pydantic v2, uv, and pytest |
-| `rust-programming-expert` | Rust 2024 |
+| `rust-programming-expert` | Rust 2024 / v1.88+ memory safety, Brown Grounded Ownership & Permissions, async Axum, and zero-cost patterns |
 | `scalability-clean-code` | Clean code architecture, SOLID principles, and system scalability |
 | `spec-driven-development-expert` | Spec-Driven Development: TypeSpec, OpenAPI 3.1, Swagger UI, Orval/openapi-fetch typed codegen, and contract testing |
 | `typescript-expert` | TypeScript 5.8–7.x strict type system, generics, isolated declarations, and branded types |
@@ -88,12 +88,12 @@ When addressing specific technical domains in Cursor, look up and read the corre
 | `agentic-micro-economy-architect` | M2M micro-economies, agent wallets, swarm budgets, and HTTP 402 |
 | `ai-llm-integration-expert` | LLM integration, MCP v1.x protocols, hybrid reasoning, and RAG |
 | `ai-media-generation-expert` | AI media generation: Flux, Sora, Runway, ElevenLabs TTS, and Whisper |
-| `ai-prompt-engineering-expert` | Prompt engineering, strict JSON Schema |
+| `ai-prompt-engineering-expert` | Prompt engineering, strict JSON Schema / Zod structured output contracts, MCP enforcement, and evals (Promptfoo, DeepEval) |
 | `ai-safety-governance-expert` | AI safety, guardrails (NeMo, Llama Guard), bias audit, EU AI Act |
 | `computer-use-os-agent-expert` | Computer-using agents (CUA), desktop GUI automation, and VM sandbox |
 | `deep-research-analyst` | Autonomous deep research, evidence graph synthesis, citation checks |
 | `durable-agent-execution-expert` | Durable agent execution, Temporal AI workflows, and state replay |
-| `frontier-ai-models-expert` | Frontier AI models orchestration (Grok 4.7, Gemini 4, Claude 5.5) |
+| `frontier-ai-models-expert` | Frontier AI models orchestration (Grok 4.7, Gemini 4, Claude 5.6) |
 | `gemini-agent-booster` | Master optimization protocol for Gemini Agent, 2M+ context & tools |
 | `graph-rag-knowledge-expert` | Knowledge Graphs, GraphRAG, Neo4j, and multi-hop relational search |
 | `kv-cache-prefix-optimizer` | Deterministic prompt prefix engineering, 2M+ context window budget slicing, and KV-cache hit optimization |
@@ -108,7 +108,7 @@ When addressing specific technical domains in Cursor, look up and read the corre
 | `pydantic-ai-expert` | Type-safe Python AI agents with Pydantic AI and structured outputs |
 | `speculative-multi-draft-synthesizer` | Speculative multi-agent drafting and AST-aware code consensus |
 | `synthetic-data-finetuning-expert` | Synthetic dataset generation, QLoRA fine-tuning, and local SLM export |
-| `test-time-compute-optimizer` | Dynamic test-time compute allocation, thinking budget orchestration, and reasoning token optimization across Gemini 4, Claude 5.5, Grok 4.7 & o3 |
+| `test-time-compute-optimizer` | Dynamic test-time compute allocation, thinking budget orchestration, and reasoning token optimization across Gemini 4, Claude 5.6, Grok 4.7 & o3 |
 | `vector-db-rag-expert` | High-performance Vector DBs, Deep RAG, pgvector HNSW, and re-ranking |
 | `vercel-ai-sdk-expert` | Vercel AI SDK Core/UI, streaming structured data, and tool calling |
 | `voice-ai-realtime-agent` | Ultra-low latency conversational voice AI (sub-300ms) with WebRTC |
@@ -152,7 +152,7 @@ When addressing specific technical domains in Cursor, look up and read the corre
 | `formal-spec-z3-verifier` | Formal verification with Z3 SMT, Lean 4 theorem proving, TLA+, and Dafny mathematical invariant gating |
 | `logging-error-tracking-expert` | Structured logging (Pino) and error tracking (Sentry, Axiom) |
 | `mcp-sampling-critic` | MCP client sampling and critic-in-the-loop multi-model consensus |
-| `passkeys-webauthn-identity-expert` | FIDO2 |
+| `passkeys-webauthn-identity-expert` | FIDO2 / WebAuthn Passkeys, SimpleWebAuthn, and passwordless auth |
 | `post-quantum-crypto-migrator` | NIST post-quantum cryptography migration (ML-KEM, ML-DSA) |
 | `prompt-injection-firewall` | Runtime defenses against prompt injection, jailbreaks, and SSRF |
 | `property-mutation-testing-expert` | Property-based testing (fast-check) and mutation testing (Stryker) |

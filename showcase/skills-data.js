@@ -211,8 +211,8 @@ export const SKILLS_DATA = [
     "version": "6.0.0",
     "author": "Roedy Rustam",
     "trigger": "@ai-prompt-engineering-expert",
-    "summaryEn": "Prompt engineering, strict JSON Schema",
-    "summaryId": "Zod structured output contracts, MCP enforcement, and evals (Promptfoo, DeepEval).",
+    "summaryEn": "Prompt engineering, strict JSON Schema / Zod structured output contracts, MCP enforcement, and evals (Promptfoo, DeepEval)",
+    "summaryId": "Rekayasa prompt, kontrak output terstruktur JSON Schema ketat, MCP, dan evaluasi AI.",
     "tags": [
       "ai",
       "prompt",
@@ -1191,8 +1191,8 @@ export const SKILLS_DATA = [
     "version": "6.0.0",
     "author": "Roedy Rustam",
     "trigger": "@frontier-ai-models-expert",
-    "summaryEn": "Frontier AI models orchestration (Grok 4.7, Gemini 4, Claude 5.5)",
-    "summaryId": "Orkestrasi model AI frontier (Grok 4.7, Gemini 4, Claude 5.5).",
+    "summaryEn": "Frontier AI models orchestration (Grok 4.7, Gemini 4, Claude 5.6)",
+    "summaryId": "Orkestrasi model AI frontier (Grok 4.7, Gemini 4, Claude 5.6).",
     "tags": [
       "frontier",
       "ai",
@@ -1787,8 +1787,8 @@ export const SKILLS_DATA = [
     "version": "6.0.0",
     "author": "Roedy Rustam",
     "trigger": "@passkeys-webauthn-identity-expert",
-    "summaryEn": "FIDO2",
-    "summaryId": "WebAuthn Passkeys, SimpleWebAuthn, and passwordless auth.",
+    "summaryEn": "FIDO2 / WebAuthn Passkeys, SimpleWebAuthn, and passwordless auth",
+    "summaryId": "Autentikasi tanpa kata sandi Passkeys FIDO2 dan SimpleWebAuthn.",
     "tags": [
       "passkeys",
       "webauthn",
@@ -2089,8 +2089,8 @@ export const SKILLS_DATA = [
     "version": "6.0.0",
     "author": "Roedy Rustam",
     "trigger": "@rust-programming-expert",
-    "summaryEn": "Rust 2024",
-    "summaryId": "v1.88+ memory safety, Brown Grounded Ownership & Permissions, async Axum, and zero-cost patterns.",
+    "summaryEn": "Rust 2024 / v1.88+ memory safety, Brown Grounded Ownership & Permissions, async Axum, and zero-cost patterns",
+    "summaryId": "Pemrograman Rust modern: sistem izin kepemilikan Brown, async Axum, dan performa tinggi.",
     "tags": [
       "rust",
       "programming",
@@ -2518,7 +2518,7 @@ export const SKILLS_DATA = [
     "version": "6.0.0",
     "author": "Roedy Rustam",
     "trigger": "@test-time-compute-optimizer",
-    "summaryEn": "Dynamic test-time compute allocation, thinking budget orchestration, and reasoning token optimization across Gemini 4, Claude 5.5, Grok 4.7 & o3",
+    "summaryEn": "Dynamic test-time compute allocation, thinking budget orchestration, and reasoning token optimization across Gemini 4, Claude 5.6, Grok 4.7 & o3",
     "summaryId": "Alokasi komputasi test-time dinamis, orkestrasi thinking budget, dan optimasi token penalaran.",
     "tags": [
       "test",

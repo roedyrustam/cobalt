@@ -1,6 +1,7 @@
 ---
 name: session-memory-manager
-description: "Session memory lifecycle, context handoffs, and compact checkpoints / Manajemen memori sesi, handoff konteks, dan checkpoint ringkas."
+description: "Session memory lifecycle, context handoffs, and compact checkpoints"
+description_id: "Manajemen memori sesi, handoff konteks, dan checkpoint ringkas."
 author: "Roedy Rustam"
 version: "6.0.0"
 

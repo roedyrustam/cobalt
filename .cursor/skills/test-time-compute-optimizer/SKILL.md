@@ -1,6 +1,7 @@
 ---
 name: test-time-compute-optimizer
-description: "Dynamic test-time compute allocation, thinking budget orchestration, and reasoning token optimization across Gemini 4, Claude 5.6, Grok 4.7 & o3 / Alokasi komputasi test-time dinamis, orkestrasi thinking budget, dan optimasi token penalaran."
+description: "Dynamic test-time compute allocation, thinking budget orchestration, and reasoning token optimization across Gemini 4, Claude 5.6, Grok 4.7 & o3"
+description_id: "Alokasi komputasi test-time dinamis, orkestrasi thinking budget, dan optimasi token penalaran."
 author: "Roedy Rustam"
 version: "6.0.0"
 

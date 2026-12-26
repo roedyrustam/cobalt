@@ -1,6 +1,7 @@
 ---
 name: visual-ui-auditor
-description: "Multimodal vision UI audit against crisp borders, accessibility, and 40 anti-slop rules / Audit visual antarmuka UI multimodal berbasis standar WCAG 2.2 dan 40 aturan anti-slop."
+description: "Multimodal vision UI audit against crisp borders, accessibility, and 40 anti-slop rules"
+description_id: "Audit visual antarmuka UI multimodal berbasis standar WCAG 2.2 dan 40 aturan anti-slop."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

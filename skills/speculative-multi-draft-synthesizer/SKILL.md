@@ -1,6 +1,7 @@
 ---
 name: speculative-multi-draft-synthesizer
-description: "Speculative multi-agent drafting and AST-aware code consensus / Penyusunan draf spekulatif multi-agen dan konsensus kode sadar-AST."
+description: "Speculative multi-agent drafting and AST-aware code consensus"
+description_id: "Penyusunan draf spekulatif multi-agen dan konsensus kode sadar-AST."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

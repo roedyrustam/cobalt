@@ -1,6 +1,7 @@
 ---
 name: prompt-injection-firewall
-description: "Runtime defenses against prompt injection, jailbreaks, and SSRF / Pertahanan runtime terhadap prompt injection, jailbreak, dan SSRF."
+description: "Runtime defenses against prompt injection, jailbreaks, and SSRF"
+description_id: "Pertahanan runtime terhadap prompt injection, jailbreak, dan SSRF."
 author: "Roedy Rustam"
 version: "6.0.0"
 

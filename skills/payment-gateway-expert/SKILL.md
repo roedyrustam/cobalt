@@ -1,6 +1,7 @@
 ---
 name: payment-gateway-expert
-description: "Payment gateways integration (Stripe, Midtrans) and secure webhooks / Integrasi payment gateway (Stripe, Midtrans) dan webhook aman."
+description: "Payment gateways integration (Stripe, Midtrans) and secure webhooks"
+description_id: "Integrasi payment gateway (Stripe, Midtrans) dan webhook aman."
 author: "Roedy Rustam"
 version: "6.0.0"
 

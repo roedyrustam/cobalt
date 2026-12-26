@@ -308,7 +308,8 @@ export class ${humanTitle.replace(/\s+/g, '')}Service {
 
   return `---
 name: ${skillName}
-description: "${enDescription} / ${idDescription}"
+description: "${enDescription}"
+description_id: "${idDescription}"
 author: "Roedy Rustam"
 version: "${ECOSYSTEM_META.version}"
 ---

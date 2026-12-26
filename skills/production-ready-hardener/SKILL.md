@@ -1,6 +1,7 @@
 ---
 name: production-ready-hardener
-description: "Pre-deployment application hardening across security, perf, and tests / Pengerasan aplikasi pra-deploy: keamanan, performa, dan tes."
+description: "Pre-deployment application hardening across security, perf, and tests"
+description_id: "Pengerasan aplikasi pra-deploy: keamanan, performa, dan tes."
 author: "Roedy Rustam"
 version: "6.0.0"
 

@@ -1,6 +1,7 @@
 ---
 name: docker-container-expert
-description: "Production Docker containerization, BuildKit, distroless, and Compose / Kontainerisasi Docker produksi, BuildKit, distroless, dan Compose."
+description: "Production Docker containerization, BuildKit, distroless, and Compose"
+description_id: "Kontainerisasi Docker produksi, BuildKit, distroless, dan Compose."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

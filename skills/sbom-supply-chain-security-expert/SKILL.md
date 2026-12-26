@@ -1,6 +1,7 @@
 ---
 name: sbom-supply-chain-security-expert
-description: "Supply chain security, CycloneDX SBOM, Cosign signing, SLSA Level 3 / Keamanan rantai pasok software, SBOM CycloneDX, dan tanda tangan Cosign."
+description: "Supply chain security, CycloneDX SBOM, Cosign signing, SLSA Level 3"
+description_id: "Keamanan rantai pasok software, SBOM CycloneDX, dan tanda tangan Cosign."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

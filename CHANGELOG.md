@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.0.1] - 2026-12-24
+
+### Changed
+- **Skill descriptions**: `description` is now English only and the Indonesian text moved to `description_id` (160 skills and their Cursor copies). `CATALOG.json` still joins both. In Claude Code, the plugin's always-on cost measured by `claude plugin details` fell from about 14,760 to 8,760 tokens; `bench:skills` Top-8 recall stays at 100%.
+- **MCP**: bundled IDE configs start the server with `--profile core` (10 tools, including `cobalt_skill_dispatch`).
+- **Claude Code plugin**: `plugin.json` now declares the MCP server and lifecycle hooks (`hooks/claude-hooks.json`).
+- **Docs**: README, DOCUMENTATION, and SKILL_STANDARD updated to match.
+- Version bumped from 6.0.0 to 6.0.1.
+
+---
+
 ## [Unreleased]
 
 ### Cross-IDE Brand Logo & Icon Installation

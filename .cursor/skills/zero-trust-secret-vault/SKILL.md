@@ -1,6 +1,7 @@
 ---
 name: zero-trust-secret-vault
-description: "Zero-trust secret management (Infisical, Vault) and key rotation / Manajemen rahasia zero-trust (Infisical, Vault) dan rotasi API key."
+description: "Zero-trust secret management (Infisical, Vault) and key rotation"
+description_id: "Manajemen rahasia zero-trust (Infisical, Vault) dan rotasi API key."
 author: "Roedy Rustam"
 version: "6.0.0"
 

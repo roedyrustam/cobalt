@@ -1,6 +1,7 @@
 ---
 name: desktop-electron-expert
-description: "Electron 33+ desktop apps, IPC security, multi-window, and packaging / Aplikasi desktop Electron 33+, keamanan IPC, dan multi-window."
+description: "Electron 33+ desktop apps, IPC security, multi-window, and packaging"
+description_id: "Aplikasi desktop Electron 33+, keamanan IPC, dan multi-window."
 author: "Roedy Rustam"
 version: "6.0.0"
 

@@ -35,6 +35,10 @@ for (const dir of dirs.sort()) {
   const version = versionMatch ? versionMatch[1].trim() : ECOSYSTEM_META.version;
   const author = authorMatch ? authorMatch[1].trim() : 'Roedy Rustam';
 
+  // `description_id` is kept out of `description` so IDEs load fewer tokens; the catalog rejoins both for bilingual routing.
+  const idMatch = fm.match(/^description_id:\s*"?(.*?)"?\s*$/m);
+  if (idMatch) description = `${description} / ${idMatch[1]}`;
+
   skills.push({ name, description, version, author });
 }
 
@@ -61,7 +65,7 @@ console.log('✅ Updated CATALOG.md');
 const showcaseData = skills.map((s) => {
   const domain = SKILL_DOMAIN_MAP[s.name] || 'data';
   const cat = DOMAIN_CATEGORIES[domain] || DOMAIN_CATEGORIES.data;
-  const parts = s.description.split(/\s+\/\s+/);
+  const parts = s.description.split(/\s+\/\s+(?!.*\s\/\s)/);
   const summaryEn = (parts[0] || s.description).trim();
   const rawId = (parts[1] || summaryEn).trim();
   const summaryId = rawId.endsWith('.') ? rawId : `${rawId}.`;

@@ -1,6 +1,7 @@
 ---
 name: api-design-expert
-description: "API design best practices: REST, GraphQL, gRPC, tRPC, OpenAPI 3.1 / Desain API: praktik terbaik REST, GraphQL, gRPC, tRPC, OpenAPI 3.1."
+description: "API design best practices: REST, GraphQL, gRPC, tRPC, OpenAPI 3.1"
+description_id: "Desain API: praktik terbaik REST, GraphQL, gRPC, tRPC, OpenAPI 3.1."
 author: "Roedy Rustam"
 version: "6.0.0"
 

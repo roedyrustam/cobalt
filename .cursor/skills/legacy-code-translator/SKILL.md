@@ -1,6 +1,7 @@
 ---
 name: legacy-code-translator
-description: "Safely modernize legacy codebases (PHP, old React, MVC refactoring) into modern clean architectures / Modernisasi codebase legacy (PHP, React lama, refaktor MVC) ke arsitektur modern yang bersih."
+description: "Safely modernize legacy codebases (PHP, old React, MVC refactoring) into modern clean architectures"
+description_id: "Modernisasi codebase legacy (PHP, React lama, refaktor MVC) ke arsitektur modern yang bersih."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

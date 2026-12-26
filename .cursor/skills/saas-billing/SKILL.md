@@ -1,6 +1,7 @@
 ---
 name: saas-billing
-description: "SaaS billing state machines, subscription lifecycle, and webhooks / State machine billing SaaS, siklus langganan, dan webhook sinkron."
+description: "SaaS billing state machines, subscription lifecycle, and webhooks"
+description_id: "State machine billing SaaS, siklus langganan, dan webhook sinkron."
 author: "Roedy Rustam"
 version: "6.0.0"
 

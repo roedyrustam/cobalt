@@ -1,6 +1,7 @@
 ---
 name: vue-frontend-expert
-description: "Vue 3.5+ Composition API, Nuxt 4+ (latest), Pinia, and reactive architecture / Pengembangan Vue 3.5+ Composition API, Nuxt 4+ (terbaru), Pinia, dan arsitektur SPA/SSR."
+description: "Vue 3.5+ Composition API, Nuxt 4+ (latest), Pinia, and reactive architecture"
+description_id: "Pengembangan Vue 3.5+ Composition API, Nuxt 4+ (terbaru), Pinia, dan arsitektur SPA/SSR."
 author: "Roedy Rustam"
 version: "6.0.0"
 

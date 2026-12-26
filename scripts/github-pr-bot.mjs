@@ -223,7 +223,7 @@ function generatePrMarkdownReport(data) {
     }
   }
 
-  md += `---\n*Automated by [Cobalt Pro v6.0.0](https://github.com/roedyrustam/cobalt) • Sovereign Anti-Slop Quality Gate*\n`;
+  md += `---\n*Automated by [Cobalt Pro v6.0.1](https://github.com/roedyrustam/cobalt) • Sovereign Anti-Slop Quality Gate*\n`;
   return md;
 }
 

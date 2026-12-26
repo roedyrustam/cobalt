@@ -1,6 +1,7 @@
 ---
 name: svg-animation-motion-expert
-description: "Web animations: Framer Motion 12+, GSAP 3, and CSS scroll animations / Animasi web: Framer Motion 12+, GSAP 3, dan animasi scroll CSS."
+description: "Web animations: Framer Motion 12+, GSAP 3, and CSS scroll animations"
+description_id: "Animasi web: Framer Motion 12+, GSAP 3, dan animasi scroll CSS."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

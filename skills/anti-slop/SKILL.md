@@ -1,6 +1,7 @@
 ---
 name: anti-slop
-description: "Zero-tolerance Anti-AI Slop engine: crisp UI, clean code, no slop / Engine Anti-AI Slop: UI presisi, kode bersih tanpa placeholder."
+description: "Zero-tolerance Anti-AI Slop engine: crisp UI, clean code, no slop"
+description_id: "Engine Anti-AI Slop: UI presisi, kode bersih tanpa placeholder."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

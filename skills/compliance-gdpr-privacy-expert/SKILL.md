@@ -1,6 +1,7 @@
 ---
 name: compliance-gdpr-privacy-expert
-description: "Data privacy compliance: GDPR, CCPA, PDPA, and privacy-by-design / Kepatuhan privasi data: GDPR, CCPA, PDPA, dan audit trail privasi."
+description: "Data privacy compliance: GDPR, CCPA, PDPA, and privacy-by-design"
+description_id: "Kepatuhan privasi data: GDPR, CCPA, PDPA, dan audit trail privasi."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

@@ -1,6 +1,6 @@
 {
   "name": "@rudyrustam/cobalt",
-  "version": "6.0.0",
+  "version": "6.0.1",
   "description": "Cross-IDE AI engineering skills, deterministic guardrails, 30 executable verifiers, and MCP server with 160 specialized skills and 9 specialist subagents for Antigravity, Claude Code, Cursor, Windsurf, Codex, Kiro, and OpenCode.",
   "icon": "assets/logo.png",
   "logo": "assets/logo.png",

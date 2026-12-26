@@ -1,6 +1,7 @@
 ---
 name: ephemeral-generative-ui-architect
-description: "Ephemeral generative UI streaming with React 19 RSC & Vercel AI SDK / Streaming UI generatif efemeral dengan React 19 RSC & Vercel AI SDK."
+description: "Ephemeral generative UI streaming with React 19 RSC & Vercel AI SDK"
+description_id: "Streaming UI generatif efemeral dengan React 19 RSC & Vercel AI SDK."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

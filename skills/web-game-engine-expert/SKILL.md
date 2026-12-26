@@ -1,6 +1,7 @@
 ---
 name: web-game-engine-expert
-description: "Modern web game development: Three.js, Babylon.js, ECS, and physics / Pengembangan game web modern: Three.js, Babylon.js, ECS, dan fisika."
+description: "Modern web game development: Three.js, Babylon.js, ECS, and physics"
+description_id: "Pengembangan game web modern: Three.js, Babylon.js, ECS, dan fisika."
 author: "Roedy Rustam"
 version: "6.0.0"
 

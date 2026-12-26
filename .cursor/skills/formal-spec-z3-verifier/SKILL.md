@@ -1,6 +1,7 @@
 ---
 name: formal-spec-z3-verifier
-description: "Formal verification with Z3 SMT, Lean 4 theorem proving, TLA+, and Dafny mathematical invariant gating / Verifikasi formal dengan Z3 SMT, pembuktian teorema Lean 4, TLA+, dan gerbang invarian matematika Dafny."
+description: "Formal verification with Z3 SMT, Lean 4 theorem proving, TLA+, and Dafny mathematical invariant gating"
+description_id: "Verifikasi formal dengan Z3 SMT, pembuktian teorema Lean 4, TLA+, dan gerbang invarian matematika Dafny."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

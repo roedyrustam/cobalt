@@ -7,9 +7,10 @@ Every `skills/<name>/SKILL.md` MUST begin with YAML frontmatter:
 ```yaml
 ---
 name: skill-name
-description: Brief description in English / Deskripsi singkat dalam Bahasa Indonesia
+description: "Brief description in English"
+description_id: "Deskripsi singkat dalam Bahasa Indonesia"
 author: "Roedy Rustam"
-version: "6.0.0"
+version: "6.0.1"
 ---
 ```
 
@@ -18,7 +19,8 @@ version: "6.0.0"
 - Move long multi-file blueprints, verbose examples, and secondary-language deep dives into `skills/<name>/references/` (e.g. `references/blueprints.md`, `references/id.md`).
 
 ## 3. Bilingual Requirement
-- Frontmatter `description` MUST be bilingual (English / Bahasa Indonesia).
+- Frontmatter `description` MUST be English only: IDEs load it into every session, so it costs tokens on each turn.
+- Frontmatter `description_id` holds the Bahasa Indonesia version. `npm run catalog:sync` joins both into `CATALOG.json` as `English / Indonesia` for routing and search.
 - Core invariants must be understandable in both English and Bahasa Indonesia; deep translations may live in `references/id.md`.
 
 ## 4. Integration Matrix & Registration

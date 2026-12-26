@@ -1,6 +1,7 @@
 ---
 name: multi-agent-orchestration
-description: "Multi-agent systems, swarm patterns, and agentic memory coordination / Sistem multi-agen, pola swarm, dan koordinasi memori agen."
+description: "Multi-agent systems, swarm patterns, and agentic memory coordination"
+description_id: "Sistem multi-agen, pola swarm, dan koordinasi memori agen."
 author: "Roedy Rustam"
 version: "6.0.0"
 

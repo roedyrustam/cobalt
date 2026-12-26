@@ -1,6 +1,7 @@
 ---
 name: sse-websocket-streaming-expert
-description: "Real-time Server-Sent Events (SSE), WebSockets, and data streaming / Server-Sent Events (SSE), WebSockets, dan streaming data real-time."
+description: "Real-time Server-Sent Events (SSE), WebSockets, and data streaming"
+description_id: "Server-Sent Events (SSE), WebSockets, dan streaming data real-time."
 author: "Roedy Rustam"
 version: "6.0.0"
 

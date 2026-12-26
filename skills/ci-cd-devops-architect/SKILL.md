@@ -1,6 +1,7 @@
 ---
 name: ci-cd-devops-architect
-description: "CI/CD deployment pipelines, GitHub Actions reusable workflows, keyless OIDC auth, Docker, Kubernetes, and IaC / Pipeline deploy CI/CD, workflow GitHub Actions, auth OIDC keyless, Docker, Kubernetes, dan IaC."
+description: "CI/CD deployment pipelines, GitHub Actions reusable workflows, keyless OIDC auth, Docker, Kubernetes, and IaC"
+description_id: "Pipeline deploy CI/CD, workflow GitHub Actions, auth OIDC keyless, Docker, Kubernetes, dan IaC."
 author: "Roedy Rustam"
 version: "6.0.0"
 

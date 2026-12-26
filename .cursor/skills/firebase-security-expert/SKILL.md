@@ -1,6 +1,7 @@
 ---
 name: firebase-security-expert
-description: "Firebase security rules, authentication audit, and App Check / Audit keamanan Firebase rules, autentikasi, dan konfigurasi App Check."
+description: "Firebase security rules, authentication audit, and App Check"
+description_id: "Audit keamanan Firebase rules, autentikasi, dan konfigurasi App Check."
 author: "Roedy Rustam"
 version: "6.0.0"
 

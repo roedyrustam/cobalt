@@ -1,8 +1,8 @@
 {
-  "schema": "cobalt-skill-slices/v6.0.0",
-  "version": "6.0.0",
-  "compiledAt": "2026-12-24T01:18:21.660Z",
-  "contentDigest": "e1e18ab41d35efe48150d8ffe7d6c61888a9f71e12b93c094b4585d815c5388c",
+  "schema": "cobalt-skill-slices/v6.0.1",
+  "version": "6.0.1",
+  "compiledAt": "2026-12-24T14:04:19.123Z",
+  "contentDigest": "4a25e0a1b0f6eb47047a8d6c605da3b772b8da390d4a5d99e6b3873af5b2336d",
   "totalSkills": 160,
   "totalCodeBlueprints": 889,
   "domains": {
@@ -210,7 +210,7 @@
     }
   },
   "metrics": {
-    "fullRegistryTokensApprox": 264357,
+    "fullRegistryTokensApprox": 264997,
     "compiledSlicesTokensApprox": 52610,
     "avgTokensPerSlice": 329,
     "tokenReductionPercent": "80%"

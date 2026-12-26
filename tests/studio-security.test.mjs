@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { startStudioServer } from '../scripts/studio-server.mjs';
+import { readFileSync } from 'node:fs';
+
+const { version: VERSION } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 
 function sendRawRequest({ port, method = 'GET', path = '/', headers = {}, body = null }) {
   return new Promise((resolve, reject) => {
@@ -43,7 +46,7 @@ test('Studio Server P0/P1 Security & Integrity Suite', async (t) => {
     assert.equal(statusRes.status, 200);
     const status = JSON.parse(statusRes.body);
     assert.equal(status.totalSkills, 160);
-    assert.equal(status.version, '6.0.0');
+    assert.equal(status.version, VERSION);
 
     const graphRes = await sendRawRequest({ port, path: '/api/graph/skills' });
     assert.equal(graphRes.status, 200);
@@ -328,7 +331,7 @@ test('Studio Server P0/P1 Security & Integrity Suite', async (t) => {
   await t.test('exports consistent dual-entry metadata via index.mjs', async () => {
     const esm = await import('../index.mjs');
     assert.equal(esm.name, 'cobalt');
-    assert.equal(esm.version, '6.0.0');
-    assert.equal(esm.default.version, '6.0.0');
+    assert.equal(esm.version, VERSION);
+    assert.equal(esm.default.version, VERSION);
   });
 });

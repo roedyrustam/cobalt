@@ -159,7 +159,8 @@ export function synthesizeEvolvedSkillMarkdown({ name, category, techName, descr
 
   return `---
 name: ${name}
-description: "${enDesc} / ${idDesc}"
+description: "${enDesc}"
+description_id: "${idDesc}"
 author: "Roedy Rustam"
 version: "${ECOSYSTEM_META.version}"
 ---

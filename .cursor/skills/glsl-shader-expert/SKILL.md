@@ -1,6 +1,7 @@
 ---
 name: glsl-shader-expert
-description: "Web shaders: TSL, WebGPU WGSL, and WebGL GLSL in Three.js / Shader web modern: TSL, WebGPU WGSL, dan GLSL di Three.js."
+description: "Web shaders: TSL, WebGPU WGSL, and WebGL GLSL in Three.js"
+description_id: "Shader web modern: TSL, WebGPU WGSL, dan GLSL di Three.js."
 author: "Roedy Rustam"
 version: "6.0.0"
 

@@ -1,6 +1,7 @@
 ---
 name: global-a11y-i18n-expert
-description: "Web accessibility (WCAG 2.2), automated axe-core & Playwright a11y testing, and internationalization (i18n/RTL) / Aksesibilitas web (WCAG 2.2), pengujian otomatis axe-core & Playwright, dan internasionalisasi (i18n/RTL)."
+description: "Web accessibility (WCAG 2.2), automated axe-core & Playwright a11y testing, and internationalization (i18n/RTL)"
+description_id: "Aksesibilitas web (WCAG 2.2), pengujian otomatis axe-core & Playwright, dan internasionalisasi (i18n/RTL)."
 author: "Roedy Rustam"
 version: "6.0.0"
 

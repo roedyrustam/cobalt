@@ -1,6 +1,7 @@
 ---
 name: headless-cms-expert
-description: "Headless CMS integration: Sanity, Payload CMS, Strapi, Contentful, and Headless WordPress (WPGraphQL, ACF) / Integrasi Headless CMS: Sanity, Payload CMS, Strapi, Contentful, dan Headless WordPress (WPGraphQL, ACF)."
+description: "Headless CMS integration: Sanity, Payload CMS, Strapi, Contentful, and Headless WordPress (WPGraphQL, ACF)"
+description_id: "Integrasi Headless CMS: Sanity, Payload CMS, Strapi, Contentful, dan Headless WordPress (WPGraphQL, ACF)."
 author: "Roedy Rustam"
 version: "6.0.0"
 

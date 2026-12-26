@@ -1,6 +1,7 @@
 ---
 name: domain-driven-design-expert
-description: "Domain-Driven Design (DDD), aggregates, bounded contexts, and CQRS / Desain Berbasis Domain (DDD), aggregate, bounded context, dan CQRS."
+description: "Domain-Driven Design (DDD), aggregates, bounded contexts, and CQRS"
+description_id: "Desain Berbasis Domain (DDD), aggregate, bounded context, dan CQRS."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

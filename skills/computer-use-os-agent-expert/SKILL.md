@@ -1,6 +1,7 @@
 ---
 name: computer-use-os-agent-expert
-description: "Computer-using agents (CUA), desktop GUI automation, and VM sandbox / Agen CUA pengguna komputer, otomasi GUI desktop, dan sandbox VM."
+description: "Computer-using agents (CUA), desktop GUI automation, and VM sandbox"
+description_id: "Agen CUA pengguna komputer, otomasi GUI desktop, dan sandbox VM."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

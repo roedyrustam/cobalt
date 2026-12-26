@@ -1,6 +1,7 @@
 ---
 name: passkeys-webauthn-identity-expert
-description: "FIDO2 / WebAuthn Passkeys, SimpleWebAuthn, and passwordless auth / Autentikasi tanpa kata sandi Passkeys FIDO2 dan SimpleWebAuthn."
+description: "FIDO2 / WebAuthn Passkeys, SimpleWebAuthn, and passwordless auth"
+description_id: "Autentikasi tanpa kata sandi Passkeys FIDO2 dan SimpleWebAuthn."
 author: "Roedy Rustam"
 version: "6.0.0"
 
