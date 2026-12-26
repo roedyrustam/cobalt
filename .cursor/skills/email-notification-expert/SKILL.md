@@ -1,6 +1,7 @@
 ---
 name: email-notification-expert
-description: "Transactional email (Resend), React Email, and notification pipelines / Email transaksional (Resend), React Email, dan pipeline notifikasi."
+description: "Transactional email (Resend), React Email, and notification pipelines"
+description_id: "Email transaksional (Resend), React Email, dan pipeline notifikasi."
 author: "Roedy Rustam"
 version: "6.0.0"
 

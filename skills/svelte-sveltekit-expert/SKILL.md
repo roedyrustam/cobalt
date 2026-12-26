@@ -1,6 +1,7 @@
 ---
 name: svelte-sveltekit-expert
-description: "Svelte 5 Runes and SvelteKit 3+ (latest) server-first application architecture / Arsitektur aplikasi Svelte 5 Runes dan SvelteKit 3+ (terbaru) server-first."
+description: "Svelte 5 Runes and SvelteKit 3+ (latest) server-first application architecture"
+description_id: "Arsitektur aplikasi Svelte 5 Runes dan SvelteKit 3+ (terbaru) server-first."
 author: "Roedy Rustam"
 version: "6.0.0"
 

@@ -1,6 +1,7 @@
 ---
 name: graph-rag-knowledge-expert
-description: "Knowledge Graphs, GraphRAG, Neo4j, and multi-hop relational search / Knowledge Graph, GraphRAG, Neo4j, dan pencarian relasional multi-hop."
+description: "Knowledge Graphs, GraphRAG, Neo4j, and multi-hop relational search"
+description_id: "Knowledge Graph, GraphRAG, Neo4j, dan pencarian relasional multi-hop."
 author: "Roedy Rustam"
 version: "6.0.0"
 

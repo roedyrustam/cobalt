@@ -1,6 +1,7 @@
 ---
 name: modern-css-native-expert
-description: "Native CSS 2026: Anchor Positioning, View Transitions 2, @starting-style / Fitur CSS native: Anchor Positioning, View Transitions 2."
+description: "Native CSS 2026: Anchor Positioning, View Transitions 2, @starting-style"
+description_id: "Fitur CSS native: Anchor Positioning, View Transitions 2."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

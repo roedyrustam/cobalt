@@ -1,6 +1,7 @@
 ---
 name: llm-finops-router
-description: "AI FinOps, adaptive complexity-scored model cascading (Grok, Gemini, Claude), LiteLLM routing, and token cost control / FinOps AI, routing kaskade model adaptif (Grok, Gemini, Claude), LiteLLM, dan kontrol biaya token."
+description: "AI FinOps, adaptive complexity-scored model cascading (Grok, Gemini, Claude), LiteLLM routing, and token cost control"
+description_id: "FinOps AI, routing kaskade model adaptif (Grok, Gemini, Claude), LiteLLM, dan kontrol biaya token."
 author: "Roedy Rustam"
 version: "6.0.0"
 

@@ -1,6 +1,7 @@
 ---
 name: async-queue-temporal-expert
-description: "Async queues, distributed cron scheduling, durable sagas: BullMQ v5, Inngest, Trigger.dev, and Temporal.io / Antrean async, penjadwalan cron terdistribusi, & workflow tahan-gagal: BullMQ, Inngest, Trigger.dev, Temporal."
+description: "Async queues, distributed cron scheduling, durable sagas: BullMQ v5, Inngest, Trigger.dev, and Temporal.io"
+description_id: "Antrean async, penjadwalan cron terdistribusi, & workflow tahan-gagal: BullMQ, Inngest, Trigger.dev, Temporal."
 author: "Roedy Rustam"
 version: "6.0.0"
 

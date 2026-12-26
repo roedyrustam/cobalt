@@ -1,6 +1,7 @@
 ---
 name: fullstack-expert
-description: "Polyglot fullstack development: TypeScript, Python, Go, and Rust / Pengembangan fullstack polyglot: TypeScript, Python, Go, dan Rust."
+description: "Polyglot fullstack development: TypeScript, Python, Go, and Rust"
+description_id: "Pengembangan fullstack polyglot: TypeScript, Python, Go, dan Rust."
 author: "Roedy Rustam"
 version: "6.0.0"
 

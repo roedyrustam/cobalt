@@ -1,6 +1,7 @@
 ---
 name: apple-ecosystem-expert
-description: "Apple ecosystem development: iOS support, Safari WebKit, and HIG / Pengembangan ekosistem Apple: kompatibilitas iOS, Safari, dan HIG."
+description: "Apple ecosystem development: iOS support, Safari WebKit, and HIG"
+description_id: "Pengembangan ekosistem Apple: kompatibilitas iOS, Safari, dan HIG."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

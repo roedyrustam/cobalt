@@ -1,6 +1,7 @@
 ---
 name: go-programming-expert
-description: "Go 1.24+ microservices, sqlc, net/http, and concurrency patterns / Pemrograman Go 1.24+, microservices, sqlc, dan pola konkuren."
+description: "Go 1.24+ microservices, sqlc, net/http, and concurrency patterns"
+description_id: "Pemrograman Go 1.24+, microservices, sqlc, dan pola konkuren."
 author: "Roedy Rustam"
 version: "6.0.0"
 

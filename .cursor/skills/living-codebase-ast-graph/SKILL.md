@@ -1,6 +1,7 @@
 ---
 name: living-codebase-ast-graph
-description: "In-memory AST code knowledge graphs and refactoring blast radius / Graf pengetahuan AST in-memory dan radius dampak refaktor kode."
+description: "In-memory AST code knowledge graphs and refactoring blast radius"
+description_id: "Graf pengetahuan AST in-memory dan radius dampak refaktor kode."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

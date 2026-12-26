@@ -1,6 +1,7 @@
 ---
 name: vercel-ai-sdk-expert
-description: "Vercel AI SDK Core/UI, streaming structured data, and tool calling / Vercel AI SDK Core/UI, streaming data terstruktur, dan tool calling."
+description: "Vercel AI SDK Core/UI, streaming structured data, and tool calling"
+description_id: "Vercel AI SDK Core/UI, streaming data terstruktur, dan tool calling."
 author: "Roedy Rustam"
 version: "6.0.0"
 

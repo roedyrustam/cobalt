@@ -1,6 +1,7 @@
 ---
 name: kubernetes-gitops-platform-expert
-description: "Kubernetes & GitOps platform engineering: ArgoCD, Cilium, and KEDA / Platform engineering Kubernetes & GitOps: ArgoCD, Cilium, dan KEDA."
+description: "Kubernetes & GitOps platform engineering: ArgoCD, Cilium, and KEDA"
+description_id: "Platform engineering Kubernetes & GitOps: ArgoCD, Cilium, dan KEDA."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

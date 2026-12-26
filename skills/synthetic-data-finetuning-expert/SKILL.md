@@ -1,6 +1,7 @@
 ---
 name: synthetic-data-finetuning-expert
-description: "Synthetic dataset generation, QLoRA fine-tuning, and local SLM export / Generasi data sintetis, fine-tuning QLoRA, dan ekspor model SLM."
+description: "Synthetic dataset generation, QLoRA fine-tuning, and local SLM export"
+description_id: "Generasi data sintetis, fine-tuning QLoRA, dan ekspor model SLM."
 author: "Roedy Rustam"
 version: "6.0.0"
 

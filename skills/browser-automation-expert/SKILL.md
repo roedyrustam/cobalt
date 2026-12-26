@@ -1,6 +1,7 @@
 ---
 name: browser-automation-expert
-description: "Authorized browser automation (Stagehand, Browser-Use, Playwright), structured web extraction (Crawl4AI, Firecrawl), and visual QA / Otomasi browser resmi (Stagehand, Browser-Use, Playwright), ekstraksi data web terstruktur, dan visual QA."
+description: "Authorized browser automation (Stagehand, Browser-Use, Playwright), structured web extraction (Crawl4AI, Firecrawl), and visual QA"
+description_id: "Otomasi browser resmi (Stagehand, Browser-Use, Playwright), ekstraksi data web terstruktur, dan visual QA."
 author: "Roedy Rustam"
 version: "6.0.0"
 

@@ -1,6 +1,7 @@
 ---
 name: ecommerce-expert
-description: "E-commerce architecture, product catalogs, cart, and checkout UX / Arsitektur e-commerce, katalog produk, keranjang, dan checkout UX."
+description: "E-commerce architecture, product catalogs, cart, and checkout UX"
+description_id: "Arsitektur e-commerce, katalog produk, keranjang, dan checkout UX."
 author: "Roedy Rustam"
 version: "6.0.0"
 

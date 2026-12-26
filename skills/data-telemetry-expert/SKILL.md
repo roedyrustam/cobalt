@@ -1,6 +1,7 @@
 ---
 name: data-telemetry-expert
-description: "Observability, OpenTelemetry, metrics, and analytics (PostHog, Mixpanel) / Observabilitas, OpenTelemetry, metrik, dan analitik data."
+description: "Observability, OpenTelemetry, metrics, and analytics (PostHog, Mixpanel)"
+description_id: "Observabilitas, OpenTelemetry, metrik, dan analitik data."
 author: "Roedy Rustam"
 version: "6.0.0"
 

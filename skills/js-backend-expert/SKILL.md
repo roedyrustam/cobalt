@@ -1,6 +1,7 @@
 ---
 name: js-backend-expert
-description: "Node.js 24+, Bun, and Deno backend development (Hono, Fastify, Express) / Pengembangan backend Node.js, Bun, dan Deno (Hono, Fastify, Express)."
+description: "Node.js 24+, Bun, and Deno backend development (Hono, Fastify, Express)"
+description_id: "Pengembangan backend Node.js, Bun, dan Deno (Hono, Fastify, Express)."
 author: "Roedy Rustam"
 version: "6.0.0"
 

@@ -1,6 +1,7 @@
 ---
 name: llm-observability-expert
-description: "Production LLM observability, token cost tracking, and GenAI tracing / Observabilitas LLM produksi, pelacakan biaya, dan tracing GenAI."
+description: "Production LLM observability, token cost tracking, and GenAI tracing"
+description_id: "Observabilitas LLM produksi, pelacakan biaya, dan tracing GenAI."
 author: "Roedy Rustam"
 version: "6.0.0"
 

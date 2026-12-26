@@ -1,6 +1,7 @@
 ---
 name: monorepo-architect
-description: "Scalable monorepo architecture with Turborepo and pnpm workspaces / Arsitektur monorepo skalabel dengan Turborepo dan pnpm workspaces."
+description: "Scalable monorepo architecture with Turborepo and pnpm workspaces"
+description_id: "Arsitektur monorepo skalabel dengan Turborepo dan pnpm workspaces."
 author: "Roedy Rustam"
 version: "6.0.0"
 

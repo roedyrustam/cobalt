@@ -1,6 +1,6 @@
 {
   "name": "cobalt",
-  "version": "6.0.0",
+  "version": "6.0.1",
   "description": "Universal AI Agent Swarm & MCP plugin with 160 specialized skills and 9 autonomous subagents for Antigravity, Claude Code, Cursor, OpenAI Codex, Kiro, and OpenCode.",
   "homepage": "https://github.com/roedyrustam/cobalt",
   "keywords": [

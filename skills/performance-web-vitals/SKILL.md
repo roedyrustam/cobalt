@@ -1,6 +1,7 @@
 ---
 name: performance-web-vitals
-description: "Web performance optimization: Core Web Vitals (LCP, INP, CLS) / Optimasi performa web dan metrik Core Web Vitals (LCP, INP, CLS)."
+description: "Web performance optimization: Core Web Vitals (LCP, INP, CLS)"
+description_id: "Optimasi performa web dan metrik Core Web Vitals (LCP, INP, CLS)."
 author: "Roedy Rustam"
 version: "6.0.0"
 

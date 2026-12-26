@@ -1,6 +1,7 @@
 ---
 name: event-driven-architect
-description: "Event-driven microservices, message queues, and event sourcing / Arsitektur event-driven, antrean pesan, dan event sourcing."
+description: "Event-driven microservices, message queues, and event sourcing"
+description_id: "Arsitektur event-driven, antrean pesan, dan event sourcing."
 author: "Roedy Rustam"
 version: "6.0.0"
 

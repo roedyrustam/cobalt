@@ -1,6 +1,7 @@
 ---
 name: agentic-m2m-settlement
-description: "Autonomous M2M agent settlement, SNAP BI, and stablecoin clearing / Settlement agen M2M otonom, SNAP BI, dan kliring stablecoin."
+description: "Autonomous M2M agent settlement, SNAP BI, and stablecoin clearing"
+description_id: "Settlement agen M2M otonom, SNAP BI, dan kliring stablecoin."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

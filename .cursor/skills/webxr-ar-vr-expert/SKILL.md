@@ -1,6 +1,7 @@
 ---
 name: webxr-ar-vr-expert
-description: "WebXR spatial computing, WebVR, AR, and Mixed Reality in Babylon.js / Komputasi spasial WebXR, WebVR, AR, dan MR menggunakan Babylon.js."
+description: "WebXR spatial computing, WebVR, AR, and Mixed Reality in Babylon.js"
+description_id: "Komputasi spasial WebXR, WebVR, AR, dan MR menggunakan Babylon.js."
 author: "Roedy Rustam"
 version: "6.0.0"
 

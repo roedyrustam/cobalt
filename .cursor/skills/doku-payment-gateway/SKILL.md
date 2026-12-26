@@ -1,6 +1,7 @@
 ---
 name: doku-payment-gateway
-description: "DOKU payment gateway & MCP server: Checkout, SNAP BI (VA, QRIS), webhooks, and AI agentic commerce tools / Gateway pembayaran & MCP server DOKU: Checkout, SNAP BI (VA, QRIS), webhook, dan commerce agen AI."
+description: "DOKU payment gateway & MCP server: Checkout, SNAP BI (VA, QRIS), webhooks, and AI agentic commerce tools"
+description_id: "Gateway pembayaran & MCP server DOKU: Checkout, SNAP BI (VA, QRIS), webhook, dan commerce agen AI."
 author: "Roedy Rustam"
 version: "6.0.0"
 

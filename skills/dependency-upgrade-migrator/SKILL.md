@@ -1,6 +1,7 @@
 ---
 name: dependency-upgrade-migrator
-description: "Dependency upgrades, breaking change migrations, and codemod tooling / Upgrade dependensi, migrasi breaking change, dan otomasi codemod."
+description: "Dependency upgrades, breaking change migrations, and codemod tooling"
+description_id: "Upgrade dependensi, migrasi breaking change, dan otomasi codemod."
 author: "Roedy Rustam"
 version: "6.0.0"
 

@@ -1,6 +1,7 @@
 ---
 name: cloud-hosting-expert
-description: "Multi-tenant SaaS deployment on modern edge (Vercel, Cloudflare) / Deployment SaaS multi-tenant di edge modern (Vercel, Cloudflare)."
+description: "Multi-tenant SaaS deployment on modern edge (Vercel, Cloudflare)"
+description_id: "Deployment SaaS multi-tenant di edge modern (Vercel, Cloudflare)."
 author: "Roedy Rustam"
 version: "6.0.0"
 

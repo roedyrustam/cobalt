@@ -1,6 +1,7 @@
 ---
 name: mobile-expo-expert
-description: "React Native & Expo SDK 53–58 cross-platform mobile app development / Pengembangan aplikasi mobile React Native & Expo SDK 53–58."
+description: "React Native & Expo SDK 53–58 cross-platform mobile app development"
+description_id: "Pengembangan aplikasi mobile React Native & Expo SDK 53–58."
 author: "Roedy Rustam"
 
 version: "6.0.0"

@@ -1,7 +1,7 @@
 <div align="center">
   <img src="./assets/logo.png" alt="Cobalt Logo" width="140" style="border-radius: 18px; margin-bottom: 12px;" />
 
-# ⚡ Cobalt v6.0.0
+# ⚡ Cobalt v6.0.1
 
 **20 Core Deterministic Verifiers — < 2% False Positive, UU PDP Ready, Vendor-Agnostic PR Gate.**
 
@@ -9,7 +9,7 @@ Add executable AST guardrails, cross-IDE policy parity (`Cursor`, `Claude Code`,
 
 <p align="center">
   <a href="https://cobalt.vercel.app/"><img src="./assets/badges/showcase.svg" alt="Web Showcase" height="28" /></a>
-  <a href="https://github.com/roedyrustam/cobalt/releases"><img src="./assets/badges/npm.svg" alt="Release v6.0.0" height="28" /></a>
+  <a href="https://github.com/roedyrustam/cobalt/releases"><img src="./assets/badges/npm.svg" alt="Release v6.0.1" height="28" /></a>
   <a href="https://github.com/roedyrustam/cobalt/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-passing-brightgreen.svg" alt="CI Status" height="28" /></a>
   <a href="docs/BENCHMARKS.md"><img src="./assets/badges/verifiers.svg" alt="20 Core Verifiers" height="28" /></a>
   <a href="https://github.com/roedyrustam/cobalt/blob/main/LICENSE"><img src="./assets/badges/license.svg" alt="License" height="28" /></a>
@@ -54,7 +54,7 @@ npx github:roedyrustam/cobalt --all --dry-run   # preview IDE rule targets witho
 npx github:roedyrustam/cobalt --claude --project .
 ```
 
-- **Local verification:** `npm test` (`126/126` tests + `63/63` CLI checks + `1,139` files Anti-Slop strict at `0.0%` false positives) • `npm run doctor` (`6/6`) • `npm run eval:ab` (`12/12`) • `npm run bench:skills` (`100%` recall, `95.9%` token savings) • `npm run audit:tarball` (`2.27 MB`, `0` lifecycle hooks)
+- **Local verification:** `npm test` (Node test suite, CLI contract checks, and Anti-Slop strict gate) • `npm run doctor` (`8/8`) • `npm run eval:ab` (`12/12`) • `npm run bench:skills` (`100%` recall, `95.8%` token savings) • `npm run audit:tarball` (`2.4 MB`, `0` npm lifecycle scripts)
 - **Full reports:** [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) • [`docs/DIFFERENTIATION_STRATEGY.md`](docs/DIFFERENTIATION_STRATEGY.md) • [`docs/CASE_STUDIES.md`](docs/CASE_STUDIES.md) • [`SECURITY.md`](SECURITY.md)
 - **Optional shell installers:** [`install.sh`](install.sh) (Linux/macOS/WSL) • [`install.ps1`](install.ps1) (Windows PowerShell)
 
@@ -180,6 +180,15 @@ cobalt mcp
 # or npm run mcp
 ```
 
+**Default profile:** the bundled IDE configs start the server with `--profile core` (10 tools). Call `cobalt_tool_profile` with `action: "set"` to load `frontend`, `backend`, `security`, `ai-mcp`, or `full`.
+
+**Claude Code plugin:** installing the plugin registers this MCP server and three lifecycle hooks from `hooks/claude-hooks.json`. The hooks run `scripts/hook-handler.mjs`, add context to the session, and write state under `.agents/memory/` in your project.
+
+```bash
+/plugin marketplace add roedyrustam/cobalt
+/plugin install cobalt@cobalt
+```
+
 ### Registered Frontier MCP Tools:
 1. `cobalt_ast_query` — Query AST symbols, inspect function bodies, or compute refactoring blast radius.
 2. `cobalt_eval_sql` — Evaluate DDL schemas and audit PostgreSQL RLS policies in an in-memory sandbox.
@@ -217,7 +226,7 @@ cobalt mcp
 34. `cobalt_terminal_monitor` — Real-time system health, memory, and swarm telemetry monitor.
 35. `cobalt_speculative_consensus` — Parallel multi-draft speculative execution with AST-aware consensus arbitration.
 36. `cobalt_detect_stack` — Auto-detect project tech stack (`package.json`, `Cargo.toml`, `go.mod`, `pyproject.toml`) and recommend matching skills.
-37. `cobalt_tool_profile` — Dynamically switch active MCP tool exposure profiles (`full`, `core`, `frontend`, `backend`, `security`, `ai-mcp`) to cut schema token overhead by up to 75%.
+37. `cobalt_tool_profile` — Dynamically switch active MCP tool exposure profiles (`full`, `core`, `frontend`, `backend`, `security`, `ai-mcp`) to cut schema token overhead. The server starts in `core` (10 tools, about 8 KB of schema, against 33 KB for all 51).
 38. `cobalt_gemini_cache` — Prepare repository context caching payloads and estimate tokens for Gemini 4 Pro / 3.8 Flash Context Caching API (>32k tokens, 75–90% discount).
 39. `cobalt_gemini_budget` — Dynamic System-2 thinking budget controller generating calibrated `thinkingConfig` (`2K–64K` tokens) for Gemini 4 Pro / 3.8 Flash.
 40. `cobalt_sentinel_audit` — Fast in-memory Sentinel Gate auditing candidate or workspace files against Anti-Slop Pillars 1–7, 5-state UI contracts, and SQL RLS before persistence.
@@ -287,7 +296,7 @@ cobalt ci:heal [command|logPath] [--dry-run|--apply]
 # Standalone Single-Binary Compiler: package zero-dependency executable
 cobalt package:binary [--platform <os>] [--arch <arch>]
 
-# Run the complete Sovereign Quality & Anti-Slop Guard (1,139 files + 126 tests + 63 CLI checks)
+# Run the complete Sovereign Quality & Anti-Slop Guard (sync, skill validation, Anti-Slop, and all tests)
 cobalt guard
 ```
 

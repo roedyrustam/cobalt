@@ -3,7 +3,7 @@
   "name": "cobalt-swarm-master",
   "description": "Universal 160-Skill Autonomous Multi-Agent Swarm & SaaT Superintelligence Substrate",
   "url": "http://localhost:3888",
-  "version": "6.0.0",
+  "version": "6.0.1",
   "protocolVersion": "1.0.0",
   "iconUrl": "https://raw.githubusercontent.com/roedyrustam/cobalt/main/assets/icon.png",
   "capabilities": {
@@ -318,5 +318,5 @@
     "rpcEndpoint": "http://localhost:3888/api/mcp/execute",
     "totalTools": 51
   },
-  "timestamp": "2026-12-23T18:08:59.908Z"
+  "timestamp": "2026-12-26T07:54:09.782Z"
 }

@@ -1,6 +1,7 @@
 ---
 name: supabase-security-expert
-description: "Supabase security audit: RLS policies, RBAC, and data leak prevention / Audit keamanan Supabase: aturan RLS, RBAC, dan pencegahan bocor."
+description: "Supabase security audit: RLS policies, RBAC, and data leak prevention"
+description_id: "Audit keamanan Supabase: aturan RLS, RBAC, dan pencegahan bocor."
 author: "Roedy Rustam"
 version: "6.0.0"
 

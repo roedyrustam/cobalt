@@ -1,6 +1,7 @@
 ---
 name: cloudflare-workers-expert
-description: "Cloudflare Workers ecosystem: D1, KV, R2, Queues, Durable Objects / Ekosistem Cloudflare Workers: D1, KV, R2, Queues, Durable Objects."
+description: "Cloudflare Workers ecosystem: D1, KV, R2, Queues, Durable Objects"
+description_id: "Ekosistem Cloudflare Workers: D1, KV, R2, Queues, Durable Objects."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

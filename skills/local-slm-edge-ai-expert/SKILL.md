@@ -1,6 +1,7 @@
 ---
 name: local-slm-edge-ai-expert
-description: "Local SLMs & edge AI: WebLLM, Transformers.js v3, and WebGPU / SLM lokal & edge AI: WebLLM, Transformers.js v3, dan WebGPU."
+description: "Local SLMs & edge AI: WebLLM, Transformers.js v3, and WebGPU"
+description_id: "SLM lokal & edge AI: WebLLM, Transformers.js v3, dan WebGPU."
 author: "Roedy Rustam"
 version: "6.0.0"
 

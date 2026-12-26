@@ -1,6 +1,7 @@
 ---
 name: brainstorming
-description: "Master ideation protocol & architectural matrix before coding begins / Protokol ideasi utama & matriks arsitektur sebelum coding dimulai."
+description: "Master ideation protocol & architectural matrix before coding begins"
+description_id: "Protokol ideasi utama & matriks arsitektur sebelum coding dimulai."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

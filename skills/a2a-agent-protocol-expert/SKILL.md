@@ -1,6 +1,7 @@
 ---
 name: a2a-agent-protocol-expert
-description: "A2A agent protocol interoperability, Agent Cards, and MCP bridging / Protokol agen A2A, Agent Cards, dan integrasi MCP."
+description: "A2A agent protocol interoperability, Agent Cards, and MCP bridging"
+description_id: "Protokol agen A2A, Agent Cards, dan integrasi MCP."
 author: "Roedy Rustam"
 version: "6.0.0"
 

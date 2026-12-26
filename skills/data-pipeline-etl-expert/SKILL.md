@@ -1,6 +1,7 @@
 ---
 name: data-pipeline-etl-expert
-description: "Data pipelines, ETL/ELT, dbt, Airflow, ClickHouse, and DuckDB / Pipeline data, ETL/ELT, dbt, Airflow, ClickHouse, dan DuckDB."
+description: "Data pipelines, ETL/ELT, dbt, Airflow, ClickHouse, and DuckDB"
+description_id: "Pipeline data, ETL/ELT, dbt, Airflow, ClickHouse, dan DuckDB."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

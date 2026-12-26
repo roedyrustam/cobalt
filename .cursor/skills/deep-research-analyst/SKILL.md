@@ -1,6 +1,7 @@
 ---
 name: deep-research-analyst
-description: "Autonomous deep research, evidence graph synthesis, citation checks / Riset mendalam otonom, sintesis bukti, dan verifikasi sitasi."
+description: "Autonomous deep research, evidence graph synthesis, citation checks"
+description_id: "Riset mendalam otonom, sintesis bukti, dan verifikasi sitasi."
 author: "Roedy Rustam"
 version: "6.0.0"
 

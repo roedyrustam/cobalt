@@ -1,6 +1,7 @@
 ---
 name: solidjs-expert
-description: "SolidJS 2+ and SolidStart (latest) fine-grained reactivity and server rendering / SolidJS 2+ dan SolidStart (terbaru) dengan reaktivitas fine-grained."
+description: "SolidJS 2+ and SolidStart (latest) fine-grained reactivity and server rendering"
+description_id: "SolidJS 2+ dan SolidStart (terbaru) dengan reaktivitas fine-grained."
 author: "Roedy Rustam"
 version: "6.0.0"
 

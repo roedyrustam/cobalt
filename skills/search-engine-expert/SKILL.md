@@ -1,6 +1,7 @@
 ---
 name: search-engine-expert
-description: "Full-text search engines: Typesense, Meilisearch, and Elasticsearch / Mesin pencarian full-text: Typesense, Meilisearch, Elasticsearch."
+description: "Full-text search engines: Typesense, Meilisearch, and Elasticsearch"
+description_id: "Mesin pencarian full-text: Typesense, Meilisearch, Elasticsearch."
 author: "Roedy Rustam"
 version: "6.0.0"
 

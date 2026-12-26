@@ -1,6 +1,7 @@
 ---
 name: rich-text-editor-expert
-description: "Rich text editors integration (Tiptap, Lexical) & collaboration / Integrasi editor rich text (Tiptap, Lexical) dan kolaborasi."
+description: "Rich text editors integration (Tiptap, Lexical) & collaboration"
+description_id: "Integrasi editor rich text (Tiptap, Lexical) dan kolaborasi."
 author: "Roedy Rustam"
 version: "6.0.0"
 

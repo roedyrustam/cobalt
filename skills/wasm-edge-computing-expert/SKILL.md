@@ -1,6 +1,7 @@
 ---
 name: wasm-edge-computing-expert
-description: "WebAssembly (WASM), WASI Preview 2, Cloudflare edge computing, and ephemeral WASM sandboxes for untrusted code / WebAssembly (WASM), WASI Preview 2, edge computing, dan sandbox WASM efemeral untuk eksekusi kode aman."
+description: "WebAssembly (WASM), WASI Preview 2, Cloudflare edge computing, and ephemeral WASM sandboxes for untrusted code"
+description_id: "WebAssembly (WASM), WASI Preview 2, edge computing, dan sandbox WASM efemeral untuk eksekusi kode aman."
 author: "Roedy Rustam"
 version: "6.0.0"
 

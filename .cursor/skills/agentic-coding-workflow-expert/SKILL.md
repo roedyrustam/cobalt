@@ -1,6 +1,7 @@
 ---
 name: agentic-coding-workflow-expert
-description: "AI coding workflows, multi-agent code swarms, and CI/CD self-healing / Workflow koding AI, swarm multi-agen, dan self-healing CI/CD."
+description: "AI coding workflows, multi-agent code swarms, and CI/CD self-healing"
+description_id: "Workflow koding AI, swarm multi-agen, dan self-healing CI/CD."
 author: "Roedy Rustam"
 version: "6.0.0"
 

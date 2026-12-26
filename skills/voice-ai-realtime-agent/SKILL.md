@@ -1,6 +1,7 @@
 ---
 name: voice-ai-realtime-agent
-description: "Ultra-low latency conversational voice AI (sub-300ms) with WebRTC / AI suara percakapan latensi ultra-rendah (di bawah 300ms) dengan WebRTC."
+description: "Ultra-low latency conversational voice AI (sub-300ms) with WebRTC"
+description_id: "AI suara percakapan latensi ultra-rendah (di bawah 300ms) dengan WebRTC."
 author: "Roedy Rustam"
 version: "6.0.0"
 

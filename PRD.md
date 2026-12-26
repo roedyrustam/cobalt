@@ -1,7 +1,7 @@
 # 📋 Product Requirements Document (PRD): Skill-as-a-Tool (SaaT) Engine
 **Product**: `cobalt` Skill Supercharger & Tool Execution Engine  
 **NPM Package**: `@rudyrustam/cobalt`  
-**Version**: 6.0.0  
+**Version**: 6.0.1  
 **Status**: APPROVED ARCHITECTURE  
 **Target Release**: Q4 2026  
 

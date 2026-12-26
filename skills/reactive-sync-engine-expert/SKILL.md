@@ -1,6 +1,7 @@
 ---
 name: reactive-sync-engine-expert
-description: "Reactive sync engines (Zero, ElectricSQL) and instant mutations / Mesin sinkronisasi reaktif (Zero, ElectricSQL) dan mutasi instan."
+description: "Reactive sync engines (Zero, ElectricSQL) and instant mutations"
+description_id: "Mesin sinkronisasi reaktif (Zero, ElectricSQL) dan mutasi instan."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

@@ -1,6 +1,7 @@
 ---
 name: n8n-automation-expert
-description: "Workflow automation with n8n, custom nodes, and webhook triggers / Otomasi workflow dengan n8n, custom nodes, dan pemicu webhook."
+description: "Workflow automation with n8n, custom nodes, and webhook triggers"
+description_id: "Otomasi workflow dengan n8n, custom nodes, dan pemicu webhook."
 author: "Roedy Rustam"
 version: "6.0.0"
 ---

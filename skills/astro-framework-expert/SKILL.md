@@ -1,6 +1,7 @@
 ---
 name: astro-framework-expert
-description: "Astro 7+ (latest) framework: Live Content Collections, Islands, Fonts API, and View Transitions / Framework Astro 7+ (terbaru): Live Content Collections, Islands, Fonts API, dan View Transitions."
+description: "Astro 7+ (latest) framework: Live Content Collections, Islands, Fonts API, and View Transitions"
+description_id: "Framework Astro 7+ (terbaru): Live Content Collections, Islands, Fonts API, dan View Transitions."
 author: "Roedy Rustam"
 version: "6.0.0"
 

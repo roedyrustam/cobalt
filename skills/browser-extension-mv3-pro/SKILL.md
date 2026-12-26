@@ -1,6 +1,7 @@
 ---
 name: browser-extension-mv3-pro
-description: "Manifest V3 browser extensions, SidePanel API, and service workers / Pengembangan ekstensi browser Manifest V3, SidePanel, dan workers."
+description: "Manifest V3 browser extensions, SidePanel API, and service workers"
+description_id: "Pengembangan ekstensi browser Manifest V3, SidePanel, dan workers."
 author: "Roedy Rustam"
 version: "6.0.0"
 

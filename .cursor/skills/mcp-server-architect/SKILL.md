@@ -1,6 +1,7 @@
 ---
 name: mcp-server-architect
-description: "Model Context Protocol (MCP v1.x) server design in TS and Python / Merancang server Model Context Protocol (MCP v1.x) TS dan Python."
+description: "Model Context Protocol (MCP v1.x) server design in TS and Python"
+description_id: "Merancang server Model Context Protocol (MCP v1.x) TS dan Python."
 author: "Roedy Rustam"
 version: "6.0.0"
 

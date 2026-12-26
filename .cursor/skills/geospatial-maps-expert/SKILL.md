@@ -1,6 +1,7 @@
 ---
 name: geospatial-maps-expert
-description: "Maps and geospatial data: Mapbox GL JS, Leaflet, and PostGIS / Peta dan data geospasial: Mapbox GL JS, Leaflet, dan PostGIS."
+description: "Maps and geospatial data: Mapbox GL JS, Leaflet, and PostGIS"
+description_id: "Peta dan data geospasial: Mapbox GL JS, Leaflet, dan PostGIS."
 author: "Roedy Rustam"
 version: "6.0.0"
 

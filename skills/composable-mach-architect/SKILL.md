@@ -1,6 +1,7 @@
 ---
 name: composable-mach-architect
-description: "Composable MACH architecture: microservices, API mesh, and headless / Arsitektur MACH komposabel: microservices, API mesh, dan headless."
+description: "Composable MACH architecture: microservices, API mesh, and headless"
+description_id: "Arsitektur MACH komposabel: microservices, API mesh, dan headless."
 author: "Roedy Rustam"
 version: "6.0.0"
 

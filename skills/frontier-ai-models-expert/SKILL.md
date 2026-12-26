@@ -1,6 +1,7 @@
 ---
 name: frontier-ai-models-expert
-description: "Frontier AI models orchestration (Grok 4.7, Gemini 4, Claude 5.6) / Orkestrasi model AI frontier (Grok 4.7, Gemini 4, Claude 5.6)."
+description: "Frontier AI models orchestration (Grok 4.7, Gemini 4, Claude 5.6)"
+description_id: "Orkestrasi model AI frontier (Grok 4.7, Gemini 4, Claude 5.6)."
 author: "Roedy Rustam"
 version: "6.0.0"
 

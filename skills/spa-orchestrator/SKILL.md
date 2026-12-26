@@ -1,6 +1,7 @@
 ---
 name: spa-orchestrator
-description: "Single-Page (SPA) & Multi-Page (MPA) client architecture, TanStack Router, multi-entry asset bundling, and Hono RPC / Arsitektur SPA & MPA, TanStack Router, bundling multi-entri, dan alur state klien."
+description: "Single-Page (SPA) & Multi-Page (MPA) client architecture, TanStack Router, multi-entry asset bundling, and Hono RPC"
+description_id: "Arsitektur SPA & MPA, TanStack Router, bundling multi-entri, dan alur state klien."
 author: "Roedy Rustam"
 version: "6.0.0"
 

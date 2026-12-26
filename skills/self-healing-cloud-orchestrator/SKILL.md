@@ -1,6 +1,7 @@
 ---
 name: self-healing-cloud-orchestrator
-description: "Real-time log monitoring, proactive background health probes/watchers, crash detection, and auto-hotfixing / Pemantauan log real-time, background watcher proaktif, deteksi crash, dan auto-hotfix."
+description: "Real-time log monitoring, proactive background health probes/watchers, crash detection, and auto-hotfixing"
+description_id: "Pemantauan log real-time, background watcher proaktif, deteksi crash, dan auto-hotfix."
 author: "Roedy Rustam"
 version: "6.0.0"
 

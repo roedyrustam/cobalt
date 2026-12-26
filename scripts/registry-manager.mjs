@@ -44,6 +44,8 @@ export function parseSkillMarkdown(content) {
 
       if (nameMatch) meta.name = nameMatch[1].trim();
       if (descMatch) meta.description = descMatch[1].trim();
+      const idDescMatch = line.match(/^description_id:\s*"?(.*?)"?\s*$/);
+      if (idDescMatch) meta.description = `${meta.description.replace(/^"|"$/g, '')} / ${idDescMatch[1]}`;
       if (authorMatch) meta.author = authorMatch[1].trim();
       if (versionMatch) meta.version = versionMatch[1].trim();
     }

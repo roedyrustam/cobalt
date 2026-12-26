@@ -1,6 +1,7 @@
 ---
 name: typescript-expert
-description: "TypeScript 5.8–7.x strict type system, generics, isolated declarations, and branded types / Sistem tipe TypeScript 5.8–7.x, tipe strict, generics, dan branded types."
+description: "TypeScript 5.8–7.x strict type system, generics, isolated declarations, and branded types"
+description_id: "Sistem tipe TypeScript 5.8–7.x, tipe strict, generics, dan branded types."
 author: "Roedy Rustam"
 version: "6.0.0"
 
