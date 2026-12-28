@@ -191,7 +191,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         id: args?.customer_email,
         name: args?.customer_name,
         email: args?.customer_email,
-        phone: args?.customer_phone || '6281234567890'
+        ...(args?.customer_phone ? { phone: args.customer_phone } : {})
       }
     };
 
@@ -202,6 +202,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     });
 
     const data = await response.json();
+    if (!response.ok) {
+      return { isError: true, content: [{ type: 'text', text: `DOKU HTTP ${response.status}: ${JSON.stringify(data)}` }] };
+    }
     return {
       content: [{ type: 'text', text: JSON.stringify(data, null, 2) }]
     };
@@ -217,6 +220,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     });
 
     const data = await response.json();
+    if (!response.ok) {
+      return { isError: true, content: [{ type: 'text', text: `DOKU HTTP ${response.status}: ${JSON.stringify(data)}` }] };
+    }
     return {
       content: [{ type: 'text', text: JSON.stringify(data, null, 2) }]
     };

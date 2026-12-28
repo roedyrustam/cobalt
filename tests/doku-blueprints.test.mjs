@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 import { computeDokuSignature } from '../skills/doku-payment-gateway/scripts/snap-signature-verify.mjs';
+import { runSmokeTest } from '../skills/doku-payment-gateway/scripts/sandbox-smoke.mjs';
 
 const markdown = readFileSync(new URL('../skills/doku-payment-gateway/references/blueprints.md', import.meta.url), 'utf8').replace(/\r/g, '');
 
@@ -73,4 +74,28 @@ test('DOKU skill blueprints', async (t) => {
       /HTTP 400/
     );
   });
+});
+
+test('sandbox smoke test signs both calls the way DOKU documents and only targets the sandbox', async () => {
+  const calls = [];
+  const fetchImpl = async (url, init) => {
+    calls.push({ url, init });
+    return { ok: true, status: 200, text: async () => JSON.stringify({ response: { payment: { url: 'https://sandbox.doku.com/pay' } } }) };
+  };
+  await runSmokeTest({ clientId: 'BRN-1', secretKey: 'SK-test', fetchImpl });
+
+  assert.equal(calls.length, 2);
+  for (const { url, init } of calls) {
+    const { pathname, origin } = new URL(url);
+    assert.equal(origin, 'https://api-sandbox.doku.com');
+    const lines = [
+      'Client-Id:BRN-1',
+      `Request-Id:${init.headers['Request-Id']}`,
+      `Request-Timestamp:${init.headers['Request-Timestamp']}`,
+      `Request-Target:${pathname}`
+    ];
+    if (init.body) lines.push(`Digest:${crypto.createHash('sha256').update(init.body).digest('base64')}`);
+    const expected = crypto.createHmac('sha256', 'SK-test').update(lines.join('\n')).digest('base64');
+    assert.equal(init.headers.Signature, `HMACSHA256=${expected}`);
+  }
 });

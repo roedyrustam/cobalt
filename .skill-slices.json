@@ -1,10 +1,10 @@
 {
   "schema": "cobalt-skill-slices/v6.0.1",
   "version": "6.0.1",
-  "compiledAt": "2026-12-28T05:14:16.890Z",
-  "contentDigest": "0389875e25d203e6916c4c410b5cc24e71a22e3b60b16927d43893511d762044",
+  "compiledAt": "2026-12-28T05:22:11.467Z",
+  "contentDigest": "a9cc0fe1fd86da285156f277b29e500c17fd70ba288f010098369e69893d1af2",
   "totalSkills": 160,
-  "totalCodeBlueprints": 890,
+  "totalCodeBlueprints": 891,
   "domains": {
     "ai-llm": {
       "count": 32,
@@ -172,7 +172,7 @@
     },
     "testing-security": {
       "count": 32,
-      "blueprints": 196,
+      "blueprints": 197,
       "skills": [
         "agentic-m2m-settlement",
         "ai-code-review-autonomous",
@@ -210,8 +210,8 @@
     }
   },
   "metrics": {
-    "fullRegistryTokensApprox": 265029,
-    "compiledSlicesTokensApprox": 52612,
+    "fullRegistryTokensApprox": 265095,
+    "compiledSlicesTokensApprox": 52595,
     "avgTokensPerSlice": 329,
     "tokenReductionPercent": "80%"
   },
@@ -3418,7 +3418,7 @@
       ],
       "guardRulesCount": 12,
       "nfrContract": "100% complete zero-placeholder implementation",
-      "codeBlueprintsCount": 18,
+      "codeBlueprintsCount": 19,
       "languagesAvailable": [
         "bash",
         "html",
@@ -3435,6 +3435,11 @@
           "lines": 1
         },
         {
+          "title": "Sandbox Smoke Test",
+          "language": "bash",
+          "lines": 1
+        },
+        {
           "title": "Blueprint 1: Full Request Payload Schema",
           "language": "json",
           "lines": 53
@@ -3443,11 +3448,6 @@
           "title": "Blueprint 2: Webhook Verification & Atomic Idempotency (DOKU Checkout)",
           "language": "typescript",
           "lines": 37
-        },
-        {
-          "title": "Blueprint 3: Complete TypeScript Implementation (DOKU Checkout & SNAP Direct)",
-          "language": "typescript",
-          "lines": 155
         }
       ],
       "connectedSkillsCount": 19,

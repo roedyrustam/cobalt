@@ -89,6 +89,13 @@ node skills/doku-payment-gateway/scripts/snap-signature-verify.mjs --self-test
 ```
 
 
+### Sandbox Smoke Test
+Creates a Rp10.000 Checkout order in the DOKU sandbox and reads its status back. Keep `DOKU_CLIENT_ID` and `DOKU_SECRET_KEY` in a git-ignored `.env`:
+```bash
+node --env-file=.env skills/doku-payment-gateway/scripts/sandbox-smoke.mjs
+```
+
+
 ### Consolidated DOKU MCP Server & Agentic Commerce
 Includes DOKU MCP server tool contracts, Checkout/SNAP BI tool invocations, and signature verification — see [references/doku-mcp-server.md](references/doku-mcp-server.md).
 <a name="bahasa-indonesia"></a>
