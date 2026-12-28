@@ -16,13 +16,14 @@ export function computeDokuDigest(rawBody) {
 }
 
 export function computeDokuSignature({ clientId, requestId, timestamp, requestTarget, rawBody, secretKey }) {
-  const digest = computeDokuDigest(rawBody);
+  // GET and DELETE have no body, and DOKU expects no Digest line for them.
+  const digest = rawBody === undefined ? null : computeDokuDigest(rawBody);
   const component = [
     `Client-Id:${clientId}`,
     `Request-Id:${requestId}`,
     `Request-Timestamp:${timestamp}`,
     `Request-Target:${requestTarget}`,
-    `Digest:${digest}`
+    ...(digest ? [`Digest:${digest}`] : [])
   ].join('\n');
 
   const hmac = crypto.createHmac('sha256', secretKey).update(component, 'utf8').digest('base64');

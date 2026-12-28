@@ -214,6 +214,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     });
 
     const data = await res.json();
+    if (!res.ok) {
+      return { isError: true, content: [{ type: 'text', text: `DOKU HTTP ${res.status}: ${JSON.stringify(data)}` }] };
+    }
     return { content: [{ type: 'text', text: JSON.stringify(data, null, 2) }] };
   }
 
@@ -227,6 +230,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     });
 
     const data = await res.json();
+    if (!res.ok) {
+      return { isError: true, content: [{ type: 'text', text: `DOKU HTTP ${res.status}: ${JSON.stringify(data)}` }] };
+    }
     return { content: [{ type: 'text', text: JSON.stringify(data, null, 2) }] };
   }
 
